@@ -1,0 +1,65 @@
+{
+ "gpfss_selected": 21,
+ "gpfss_status": "ok",
+ "relative_window": 0.08,
+ "dropped_groups": [],
+ "mixing_gates": {
+  "fine_L8": {
+   "rhat_max": 1.0031512503821738,
+   "ess_min": 38602.365788740215,
+   "n_pass": 15,
+   "n": 15
+  },
+  "fine_L16": {
+   "rhat_max": 1.0154790157472249,
+   "ess_min": 9691.768814899364,
+   "n_pass": 15,
+   "n": 15
+  },
+  "fine_L24": {
+   "rhat_max": 1.036541725608341,
+   "ess_min": 4390.848417173535,
+   "n_pass": 15,
+   "n": 15
+  },
+  "wide_L8": {
+   "rhat_max": 1.0032362271486635,
+   "ess_min": 39783.932089416194,
+   "n_pass": 21,
+   "n": 21
+  },
+  "wide_L16": {
+   "rhat_max": 1.0119169838554598,
+   "ess_min": 10228.883769639695,
+   "n_pass": 21,
+   "n": 21
+  },
+  "wide_L24": {
+   "rhat_max": 1.036363036363253,
+   "ess_min": 4459.991479401439,
+   "n_pass": 21,
+   "n": 21
+  }
+ },
+ "gpfss_parameters": {
+  "Tc": 2.268822013490602,
+  "nu": 0.8681872504887994,
+  "beta_over_nu": 0.13283418445637804
+ },
+ "gpfss_coverage_of_eval_grid": {
+  "64": 0.75,
+  "128": 0.5555555555555556
+ },
+ "eval_grid_sizes": {
+  "64": 24,
+  "128": 18
+ },
+ "rollout_cost_factor_vs_broad_grid": {
+  "64": 2.6666666666666665,
+  "128": 2.0
+ },
+ "crossing_set_sizes": {
+  "64_128": 9
+ },
+ "sees": "per-chain equilibrium moments + R-hat/ESS from contract frames (L<=24)"
+}

@@ -1,0 +1,534 @@
+{
+ "schema_version": "isingemu-extract-v1",
+ "set": "contract0_periodic",
+ "scorers": [
+  {
+   "scorer": "isingemu/studies/driven_protocols/proto.py:stage_score",
+   "source_run": "driven_protocols/contract0",
+   "score_file": "results/driven_protocols/contract0/score.json",
+   "score_sha256_original": "9fb394232c94b801b65f4cfaebd265cfb1fc787f092e83b3d7510cd1824e3ba1",
+   "score_compare": {
+    "equal": true,
+    "n_diffs": 0,
+    "max_rel_diff": 0.0,
+    "bytes_identical": true
+   },
+   "rng_file": "rng/driven_protocols__contract0.npz",
+   "rng_sha256": "644eb043b57b882bcc0d161384252fbde199e81a1f504ce4aa27ee1d1ee67e8f",
+   "n_rng_events": 18
+  },
+  {
+   "scorer": "isingemu/studies/baseline_tdgl/tdgl_pipeline.py:stage_score",
+   "source_run": "baseline_tdgl/contract0",
+   "score_file": "results/baseline_tdgl/contract0/score.json",
+   "score_sha256_original": "82fdcb2188604ce4b93d93029511c38c7753ca6c7a2607bc92a40010ff0abfe0",
+   "score_compare": {
+    "equal": true,
+    "n_diffs": 0,
+    "max_rel_diff": 0.0,
+    "bytes_identical": true
+   },
+   "rng_file": "rng/baseline_tdgl__contract0.npz",
+   "rng_sha256": "f5a0028ac283c5af50dde746f8a4b00a4c748e93212e100ab267a6b5077756c5",
+   "n_rng_events": 20
+  },
+  {
+   "scorer": "isingemu/studies/learned_backbones/mlb.py:stage_score_i9",
+   "source_run": "learned_backbones/protocols",
+   "score_file": "results/learned_backbones/protocols/score_i9.json",
+   "score_sha256_original": "c1b0e8cd8697710e9ac88e1e7f7e6d49be26a0b4a9f422d6d1b2dacaa91ada83",
+   "score_compare": {
+    "equal": true,
+    "n_diffs": 0,
+    "max_rel_diff": 0.0,
+    "bytes_identical": true
+   },
+   "rng_file": "rng/learned_backbones__protocols.npz",
+   "rng_sha256": "49f127edde9d7488958baa97654e99c78c5b86c66ced71ef323a7e637aa73f9d",
+   "n_rng_events": 150
+  }
+ ],
+ "files": [
+  {
+   "file": "hyst_L128/truth.npz",
+   "sha256": "0d53b1e5f2fccb31051b99eb2e4952f4d8fa271a44abd61135c642e96a7dcc49",
+   "bytes": 722886,
+   "key": "hyst_L128",
+   "method": "truth",
+   "kind": "truth",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "truth/truth_hyst_L128.npz",
+   "source_sha256": "8b318ce595aced842fb2233e2fbd8f3d8fdb8458cad9dcb75cc39ba9039b689b",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 1.0393289376070945e-07,
+    "A_e": 1.8737780985566405e-07
+   }
+  },
+  {
+   "file": "hyst_L128/emu.npz",
+   "sha256": "d82f6023a206c8d7fc21cade38df5ba5d835c1f27746e3a03e8be4d07161f9b6",
+   "bytes": 723132,
+   "key": "hyst_L128",
+   "method": "emu",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/emu_hyst_L128.npz",
+   "source_sha256": "77e87ea62058e202c3edc6a5d8b9e0af7976cd1c787ae5f89cd8a6e6c564e070",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 1.0424742591060837e-07,
+    "A_e": 2.1091312137762772e-07
+   }
+  },
+  {
+   "file": "hyst_L128/emu_s2.npz",
+   "sha256": "4e654dc7eda59e18338be26eff4221c6d6ff4481c1bb3deb24174e806f2ebfa3",
+   "bytes": 723243,
+   "key": "hyst_L128",
+   "method": "emu_s2",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/emu_s2_hyst_L128.npz",
+   "source_sha256": "749ef4bee788c04211f993aaba2ae733a36dda845d7b1913fe43e8f5a6226ff7",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 1.1259962228907381e-07,
+    "A_e": 1.3123134910054092e-07
+   }
+  },
+  {
+   "file": "hyst_L128/emu_s3.npz",
+   "sha256": "798e6096000797c5c2284090e88638c3328c4c67897948ced5284519faad9490",
+   "bytes": 722741,
+   "key": "hyst_L128",
+   "method": "emu_s3",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/emu_s3_hyst_L128.npz",
+   "source_sha256": "e4729fed895340725154c93ae45c7f98a7b216f3df235031fdaea539c0039086",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 9.846047193855313e-08,
+    "A_e": 2.1692607674137922e-07
+   }
+  },
+  {
+   "file": "hyst_L128/m3.npz",
+   "sha256": "63953108d71739adfe527a2d722ada455e2c7b3cd65953d2d97316988b632863",
+   "bytes": 674317,
+   "key": "hyst_L128",
+   "method": "m3",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/m3_hyst_L128.npz",
+   "source_sha256": "da9f6a8a2f74d473842e46e4a28991281f978c8c98a6ee5a6af320eab2f48172",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 2.0976442952548309e-07,
+    "A_e": 3.1353895584452494e-07
+   }
+  },
+  {
+   "file": "hyst_L128/m3c4.npz",
+   "sha256": "fec43c99955e1e0897f480e62d4ce0db65bafa6f137d55d0b8ab9d7cc264a0c1",
+   "bytes": 705309,
+   "key": "hyst_L128",
+   "method": "m3c4",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/m3c4_hyst_L128.npz",
+   "source_sha256": "410c2bbc6448ddfe69704a42409320776b5a3cc10835321383a158ef8400b131",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 8.46331843791798e-08,
+    "A_e": 1.5474172244994008e-07
+   }
+  },
+  {
+   "file": "hyst_L128/relax.npz",
+   "sha256": "3dfb40b2249366e41734818865ca53975a764c1a48618aef58242411f26be13d",
+   "bytes": 15238,
+   "key": "hyst_L128",
+   "method": "relax",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/relax_hyst_L128.npz",
+   "source_sha256": "d930d63d7250f8a42c0cb35b457825637bddc62e5fb48fa665a40546a61fefcf",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 1.5635610183696156e-14,
+    "A_e": 7.963946621128523e-10
+   }
+  },
+  {
+   "file": "hyst_L128/fss_t.npz",
+   "sha256": "9eda07777b79e3c083509f24e563e8b185d9f159890635ef2ac4e5188b335982",
+   "bytes": 27930,
+   "key": "hyst_L128",
+   "method": "fss_t",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/fss_t_hyst_L128.npz",
+   "source_sha256": "360800a59052bed61343cb72947f9373bb6be2e6ac7acd115b89031a41d21e99",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 2.8037125506105322e-14,
+    "A_e": 5.583993342446003e-14
+   }
+  },
+  {
+   "file": "hystslow_L128/truth.npz",
+   "sha256": "3d99701efa51fe68b45d5fe18b0f80eb3a1b4007043615523beb2152761ab768",
+   "bytes": 1067323,
+   "key": "hystslow_L128",
+   "method": "truth",
+   "kind": "truth",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "truth/truth_hystslow_L128.npz",
+   "source_sha256": "5deff7748939926384c6b6718a9c588331aadfbc2122765b1ee9c6a6cb2a9be9",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 8.545740929630174e-08,
+    "A_e": 1.3446176845253014e-07
+   }
+  },
+  {
+   "file": "hystslow_L128/emu.npz",
+   "sha256": "c7ece2ace626936bcb49881c71a551305cde5daed7f5248d8075cb48c7dca6c2",
+   "bytes": 1068015,
+   "key": "hystslow_L128",
+   "method": "emu",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/emu_hystslow_L128.npz",
+   "source_sha256": "48a1801bd6f3900744893025b0695df76fb8fe1625e5f02ef7ad0f359caa53ea",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 7.809507058915783e-08,
+    "A_e": 7.604213570837315e-08
+   }
+  },
+  {
+   "file": "hystslow_L128/emu_s2.npz",
+   "sha256": "8bb84253d0b0b6554acfd598984addadfdcfdda69a5c2f67add043d62325f3f9",
+   "bytes": 1066919,
+   "key": "hystslow_L128",
+   "method": "emu_s2",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/emu_s2_hystslow_L128.npz",
+   "source_sha256": "418a070a7da5bf02d7415c7b42864598831f3ada16882280ea77b45e9bf8582f",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 7.923939458746656e-08,
+    "A_e": 1.0932864942263156e-07
+   }
+  },
+  {
+   "file": "hystslow_L128/emu_s3.npz",
+   "sha256": "5c2ed1fef1a23c8971e298945486bd3fce6c5662a659efe23c010dc8d1a6a8e6",
+   "bytes": 1066960,
+   "key": "hystslow_L128",
+   "method": "emu_s3",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/emu_s3_hystslow_L128.npz",
+   "source_sha256": "94c9227ac69934d6df2d1addee0624b9b62acf0a83323a44529761d85c8d335c",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 8.540613801223701e-08,
+    "A_e": 1.4979131652548866e-07
+   }
+  },
+  {
+   "file": "hystslow_L128/m3.npz",
+   "sha256": "b6aa78cfa9a5b98d2e033d24794d36d2ed713e2d8c7496403011a13f4af146d1",
+   "bytes": 996246,
+   "key": "hystslow_L128",
+   "method": "m3",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/m3_hystslow_L128.npz",
+   "source_sha256": "648cace2e7643016db8123f27980534b2ef193235a4eb42135f9a2086a1f4bd8",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 2.7572363554298474e-07,
+    "A_e": 3.3923080006903725e-07
+   }
+  },
+  {
+   "file": "hystslow_L128/m3c4.npz",
+   "sha256": "d52666563af7f2fabf5f52ce3d4522924b0121152e1a02bd3a62c5e18ce4938e",
+   "bytes": 1073243,
+   "key": "hystslow_L128",
+   "method": "m3c4",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/m3c4_hystslow_L128.npz",
+   "source_sha256": "8c695c8bfa9154a4ce9556c30a48444e3b5f952deda679481354dd709e828f64",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 4.164478648713147e-08,
+    "A_e": 1.0917902527372889e-07
+   }
+  },
+  {
+   "file": "hystslow_L128/relax.npz",
+   "sha256": "ebeea45894cd6fe7146c6c579c7c0097d5a841eb63e59ee669e58b5ecf656ee8",
+   "bytes": 19542,
+   "key": "hystslow_L128",
+   "method": "relax",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/relax_hystslow_L128.npz",
+   "source_sha256": "deba9129161b3fa33149bfbc23b15258d0812290c56557fcd5143491b2e2dbe9",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 6.516398042676055e-14,
+    "A_e": 0.0
+   }
+  },
+  {
+   "file": "hystslow_L128/fss_t.npz",
+   "sha256": "f3ad6895d902f708499c5eed38e4774f170e6cfb770e51c37f12e489ed04fcb4",
+   "bytes": 36557,
+   "key": "hystslow_L128",
+   "method": "fss_t",
+   "kind": "prediction",
+   "source_run": "driven_protocols/contract0",
+   "source_file": "pred/fss_t_hystslow_L128.npz",
+   "source_sha256": "ff17176570a40f6b9c5b1146aee5853e47024a1b438c8d132ea4eb33326b6681",
+   "lock_sha": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+   "self_check": {
+    "A_m": 2.464177574841693e-14,
+    "A_e": 2.613742014348484e-13
+   }
+  },
+  {
+   "file": "hyst_L128/tdgl.npz",
+   "sha256": "ac65228e2bf4113d185e19c149886aceb35f5cb76d02a8cd1881d4112f882fde",
+   "bytes": 706073,
+   "key": "hyst_L128",
+   "method": "tdgl",
+   "kind": "prediction",
+   "source_run": "baseline_tdgl/contract0",
+   "source_file": "pred/tdgl_hyst_L128.npz",
+   "source_sha256": "868f758b98b7ef8c01749fa6aae9a94f11b3f1692ea8a5cc0d46e284a2a2560b",
+   "lock_sha": "27d18126128a20728eb5ddd99611d56306cd64bd0d909b6fe5630a0919ebe845",
+   "self_check": {
+    "A_m": 2.3102626445978305e-06,
+    "A_e": 2.2458212716346788e-06
+   }
+  },
+  {
+   "file": "hystslow_L128/tdgl.npz",
+   "sha256": "a1185d443dd8a322a59c752930da4cb7cb41fa02bee6a653b11fee440f4cc0c7",
+   "bytes": 1045199,
+   "key": "hystslow_L128",
+   "method": "tdgl",
+   "kind": "prediction",
+   "source_run": "baseline_tdgl/contract0",
+   "source_file": "pred/tdgl_hystslow_L128.npz",
+   "source_sha256": "f9591c90274ec781533dcd56f35a22ba0bcadae0e4ebedf36bfa2fad9794785a",
+   "lock_sha": "27d18126128a20728eb5ddd99611d56306cd64bd0d909b6fe5630a0919ebe845",
+   "self_check": {
+    "A_m": 4.061373272903711e-06,
+    "A_e": 2.277828372954265e-06
+   }
+  },
+  {
+   "file": "hyst_L128/dilres_s1.npz",
+   "sha256": "cb7e1851a334fd7fab8a6289766748583c8d568a5f5c2741257dd5708abb4319",
+   "bytes": 732297,
+   "key": "hyst_L128",
+   "method": "dilres_s1",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/dilres_s1_hyst_L128.npz",
+   "source_sha256": "eae84ccda472693491c9dc4d8c9f765cd0d8b5d94481ff7db7abc10d1c16afa6",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 4.623398525304259e-08,
+    "A_e": 1.3285436994896687e-07
+   }
+  },
+  {
+   "file": "hyst_L128/dilres_s2.npz",
+   "sha256": "d598745970b6df1ff62dcf98cef0242125c55990fddf67de56bc2e39a88efbd2",
+   "bytes": 700476,
+   "key": "hyst_L128",
+   "method": "dilres_s2",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/dilres_s2_hyst_L128.npz",
+   "source_sha256": "0b6b3eedee7bb03fd0b1752aae3df9fde925800f57a5ccd5f7e324fea9a12548",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 5.961596964815141e-08,
+    "A_e": 1.207448484316173e-07
+   }
+  },
+  {
+   "file": "hyst_L128/dilres_s3.npz",
+   "sha256": "ebf4b2a5e37487118a4d33de5e168f2dfa0e00c7b1b8d4ef90cf73a755157b98",
+   "bytes": 694223,
+   "key": "hyst_L128",
+   "method": "dilres_s3",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/dilres_s3_hyst_L128.npz",
+   "source_sha256": "676c0cf1b704121d762909bd600e0c1b738c24fe6a727e52588bd485065cbd9a",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 6.01299308863835e-08,
+    "A_e": 1.1711903138942729e-07
+   }
+  },
+  {
+   "file": "hyst_L128/mpnn_s1.npz",
+   "sha256": "944881f1f90580854447e4b39e5d7372f166a7253727d16f821ca969e6e62c6b",
+   "bytes": 723870,
+   "key": "hyst_L128",
+   "method": "mpnn_s1",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/mpnn_s1_hyst_L128.npz",
+   "source_sha256": "8629f6f15d164a45b982512aa988949467dd8a28c8bf3087ff27536a49436c04",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 1.04769670268377e-07,
+    "A_e": 2.177272791207774e-07
+   }
+  },
+  {
+   "file": "hyst_L128/mpnn_s2.npz",
+   "sha256": "72c7ea5cbd5c06ea43dfddb8531894ae46a15a70ad1b5ee28d80e01b75719308",
+   "bytes": 724992,
+   "key": "hyst_L128",
+   "method": "mpnn_s2",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/mpnn_s2_hyst_L128.npz",
+   "source_sha256": "39f87b0376cfee383030947f479f4b2385ea3da50c9629be3fee9195e8f1de6a",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 9.276162844699332e-08,
+    "A_e": 2.2377315605814324e-07
+   }
+  },
+  {
+   "file": "hyst_L128/mpnn_s3.npz",
+   "sha256": "8dce30880b1f5b8c474b89e9a3e2f1d5cc1936c6fe2f3a9cbd9db990431db570",
+   "bytes": 723480,
+   "key": "hyst_L128",
+   "method": "mpnn_s3",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/mpnn_s3_hyst_L128.npz",
+   "source_sha256": "7543bf14795e406c1505b1e0e562399a7bfb9fe721255814551cf3dbc53e343e",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 1.2310679577180815e-07,
+    "A_e": 1.6239564978367037e-07
+   }
+  },
+  {
+   "file": "hystslow_L128/dilres_s1.npz",
+   "sha256": "bf5de03bf410d8c4496986d8ee98d793d009053bffc8b5b2e9cf0ac95ceb899c",
+   "bytes": 1084773,
+   "key": "hystslow_L128",
+   "method": "dilres_s1",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/dilres_s1_hystslow_L128.npz",
+   "source_sha256": "9ff428332b620750b2957b0f9ae5ee7630b967be28e3f73587b3d065e8283f09",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 4.8412835728604475e-08,
+    "A_e": 1.6041670054452969e-07
+   }
+  },
+  {
+   "file": "hystslow_L128/dilres_s2.npz",
+   "sha256": "dbf472b0de78551580be5116bec4043b7568550540e069a328db04766852ca06",
+   "bytes": 1065699,
+   "key": "hystslow_L128",
+   "method": "dilres_s2",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/dilres_s2_hystslow_L128.npz",
+   "source_sha256": "20667153a7729d2c84df6ebbea63703e2b5547f34e9c00509ad82e145a51fe56",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 3.41920200203969e-08,
+    "A_e": 4.235001696852535e-08
+   }
+  },
+  {
+   "file": "hystslow_L128/dilres_s3.npz",
+   "sha256": "4738b8f67481cc26c2f7ed4f2517039fd390417ddfb6a7e6d41bc3ef588819d8",
+   "bytes": 1034536,
+   "key": "hystslow_L128",
+   "method": "dilres_s3",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/dilres_s3_hystslow_L128.npz",
+   "source_sha256": "a748a47455e31a1dd76b518b88f1448175d603c4c798b443f372fac1f57a851e",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 6.608896157350886e-08,
+    "A_e": 7.527212800174104e-08
+   }
+  },
+  {
+   "file": "hystslow_L128/mpnn_s1.npz",
+   "sha256": "d94f81fb18c3fed58dd6f6d5ad73677be88b37b508a48c787ee71ac61439d5c7",
+   "bytes": 1068642,
+   "key": "hystslow_L128",
+   "method": "mpnn_s1",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/mpnn_s1_hystslow_L128.npz",
+   "source_sha256": "7670fe01c28d79756be9434b452fbda623f751d3da10750273d8cb19eaf6911e",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 7.419061193224589e-08,
+    "A_e": 1.1298948869051853e-07
+   }
+  },
+  {
+   "file": "hystslow_L128/mpnn_s2.npz",
+   "sha256": "9c28eae8152261307cf00ce072b930b04904446992a73437eb49b834f651c218",
+   "bytes": 1069631,
+   "key": "hystslow_L128",
+   "method": "mpnn_s2",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/mpnn_s2_hystslow_L128.npz",
+   "source_sha256": "011a055636fdbb183f80807bde71291912dd0bb52a6f9af30da6b9f007fd9821",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 8.906955802557238e-08,
+    "A_e": 7.346919601481581e-08
+   }
+  },
+  {
+   "file": "hystslow_L128/mpnn_s3.npz",
+   "sha256": "b87e33940ea042e7a4e4d4ba6a53b16387026494c41186bc9ec7ecdf0210d945",
+   "bytes": 1069329,
+   "key": "hystslow_L128",
+   "method": "mpnn_s3",
+   "kind": "prediction",
+   "source_run": "learned_backbones/protocols",
+   "source_file": "pred/mpnn_s3_hystslow_L128.npz",
+   "source_sha256": "a184b04d19386fb69c0109a832b240d088da2940d46bead3b56697916baaddb1",
+   "lock_sha": "cbfb79469e5722b1d017d010e8c369d1dd427cf95d7d85f3ece28909ef75d479",
+   "self_check": {
+    "A_m": 8.329805845367672e-08,
+    "A_e": 1.053222023392654e-07
+   }
+  }
+ ],
+ "note": "the pilot-run chain files (diagnostic stationarity test) and the small-system L=24 chain files (not used by any scorer statistic) are in archive record A only"
+}

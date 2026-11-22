@@ -1,0 +1,9 @@
+{
+  "stage": "convergence",
+  "elapsed_s": 1604.994398618117,
+  "execution_completed": true,
+  "scientific_success_not_implied": true,
+  "device": "cpu",
+  "threads": 1,
+  "contract_seed": 0
+}

@@ -1,0 +1,364 @@
+{
+ "rule": "pooled win iff >= 2 of 3 contract seeds win by the frozen per-contract rule (fixed denominator 3); only freshly re-verified runs count",
+ "task": "protocol",
+ "verifier": "pooled_decision.verified_decision v2",
+ "per_contract": {
+  "0": {
+   "status": "win",
+   "eligible": true,
+   "reason": "verified",
+   "win": true,
+   "provenance": {
+    "lock_sha256": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+    "truth_manifest_sha256": "23a9c020e939a77358e8f7b6a23f433b54f1dbc5d5b50fb4ba64bfa819561345",
+    "score_sha256": "9fb394232c94b801b65f4cfaebd265cfb1fc787f092e83b3d7510cd1824e3ba1",
+    "config": "<root>/driven_protocols/cfg_main.json",
+    "config_sha256": "f4195474e6dc29c3878f122d2cfd0721a1be2e098eb32bd7af0c9a0ea69be8b3",
+    "decision_script_sha256": "0c7191ffb54a62095191c6727296069baa120c611c747d25cbe0687ae9ed6088",
+    "lock_module_sha256": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+    "score_binding": {
+     "lock_sha256": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+     "truth_manifest_sha256": "23a9c020e939a77358e8f7b6a23f433b54f1dbc5d5b50fb4ba64bfa819561345",
+     "scorer_sha256": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+    }
+   }
+  },
+  "1": {
+   "status": "primary_not_available",
+   "eligible": true,
+   "reason": "verified",
+   "win": false,
+   "provenance": {
+    "lock_sha256": "34d1f5250d3399aafb72cdd7ef97044f02808b010e4e4728b5f0203ce4af67fe",
+    "truth_manifest_sha256": "8fc5067ba74e71e69927167be95c13fe4a7ab12d04d27615c3e29e143a7ca661",
+    "score_sha256": "328a0ce02153353e74d6bd86f86e4ad306c60531b9d5bf07b918e8a670b2ef9a",
+    "config": "<root>/driven_protocols/cfg_rep_s1.json",
+    "config_sha256": "4f54076100de3bb1089d1729ff6fdb084f600e39301214c990cecf4189a2b711",
+    "decision_script_sha256": "0c7191ffb54a62095191c6727296069baa120c611c747d25cbe0687ae9ed6088",
+    "lock_module_sha256": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+    "score_binding": {
+     "lock_sha256": "34d1f5250d3399aafb72cdd7ef97044f02808b010e4e4728b5f0203ce4af67fe",
+     "truth_manifest_sha256": "8fc5067ba74e71e69927167be95c13fe4a7ab12d04d27615c3e29e143a7ca661",
+     "scorer_sha256": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+    }
+   }
+  },
+  "2": {
+   "status": "win",
+   "eligible": true,
+   "reason": "verified",
+   "win": true,
+   "provenance": {
+    "lock_sha256": "d330e035f30bc473ad54f350ca8d361a7f4d576bbe457736f64f4929ee31a5a7",
+    "truth_manifest_sha256": "5088a678befc9ae8909e4b1918bfe62a787e63cdc0fd4cbad5041a3bd2969cc6",
+    "score_sha256": "847605ff98a5ba4236a84cee7519233cbb972b4c59b284947ee81e714761ff09",
+    "config": "<root>/driven_protocols/cfg_rep_s2.json",
+    "config_sha256": "4edacd165552dff62a93f8f1409e2d9888ed85ff5f8f248a67ebe26764c58872",
+    "decision_script_sha256": "0c7191ffb54a62095191c6727296069baa120c611c747d25cbe0687ae9ed6088",
+    "lock_module_sha256": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+    "score_binding": {
+     "lock_sha256": "d330e035f30bc473ad54f350ca8d361a7f4d576bbe457736f64f4929ee31a5a7",
+     "truth_manifest_sha256": "5088a678befc9ae8909e4b1918bfe62a787e63cdc0fd4cbad5041a3bd2969cc6",
+     "scorer_sha256": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+    }
+   }
+  }
+ },
+ "n_contract_wins": 2,
+ "pooled_win": true,
+ "replication": "partially replicated (one of s1, s2 wins)",
+ "units": [
+  {
+   "contract_seed": 0,
+   "unit": "emu",
+   "delta": -12.573097752457821,
+   "available": true,
+   "better": true
+  },
+  {
+   "contract_seed": 0,
+   "unit": "emu_s2",
+   "delta": -12.54922238057648,
+   "available": true,
+   "better": true
+  },
+  {
+   "contract_seed": 0,
+   "unit": "emu_s3",
+   "delta": -12.520393934917253,
+   "available": true,
+   "better": true
+  },
+  {
+   "contract_seed": 1,
+   "unit": "emu",
+   "delta": null,
+   "available": false,
+   "better": false
+  },
+  {
+   "contract_seed": 1,
+   "unit": "emu_s2",
+   "delta": null,
+   "available": false,
+   "better": false
+  },
+  {
+   "contract_seed": 1,
+   "unit": "emu_s3",
+   "delta": null,
+   "available": false,
+   "better": false
+  },
+  {
+   "contract_seed": 2,
+   "unit": "emu",
+   "delta": -12.466556584484668,
+   "available": true,
+   "better": true
+  },
+  {
+   "contract_seed": 2,
+   "unit": "emu_s2",
+   "delta": -12.469553955230285,
+   "available": true,
+   "better": true
+  },
+  {
+   "contract_seed": 2,
+   "unit": "emu_s3",
+   "delta": null,
+   "available": false,
+   "better": false
+  }
+ ],
+ "n_units_planned": 9,
+ "n_units_better": 5,
+ "n_units_available": 5,
+ "unknown_contract_keys_ignored": [],
+ "note": "s0 was decided before this plan for driven protocols (known); it is not re-decided (its regenerated decision must equal the official stored numbers). Unit counts are descriptive (fixed denominator 9).",
+ "records": {
+  "0": {
+   "contract_seed": 0,
+   "out": "<root>/driven_protocols/contract0",
+   "verifier": "pooled_decision.verified_decision v2",
+   "verified_now": true,
+   "rule": "headline (emu) CI upper < 0 AND n_better >= 2 of n_planned=3 (fixed denominator)",
+   "status": "win",
+   "prereg_win": true,
+   "headline": {
+    "point": -12.573097752457821,
+    "ci95": [
+     -13.003092405955421,
+     -12.143103098960221
+    ],
+    "ci_upper_below_0": true,
+    "primary_status": null
+   },
+   "n_planned": 3,
+   "n_better": 3,
+   "n_available": 3,
+   "n_unavailable": 0,
+   "frac_better_of_planned": 1.0,
+   "frac_better_given_available": 1.0,
+   "units": [
+    {
+     "unit": "emu",
+     "delta": -12.573097752457821,
+     "ci95": [
+      -13.003092405955421,
+      -12.143103098960221
+     ],
+     "available": true,
+     "better": true
+    },
+    {
+     "unit": "emu_s2",
+     "delta": -12.54922238057648,
+     "ci95": [
+      -12.984551388810843,
+      -12.113893372342119
+     ],
+     "available": true,
+     "better": true
+    },
+    {
+     "unit": "emu_s3",
+     "delta": -12.520393934917253,
+     "ci95": [
+      -12.954392509587572,
+      -12.086395360246934
+     ],
+     "available": true,
+     "better": true
+    }
+   ],
+   "note": "frac_better_given_available is descriptive only and is NOT the pre-registered rule; not available -> reported as-is, no rerun",
+   "integrity": {
+    "lock_ok": true,
+    "truth_manifest_ok": true,
+    "binding_ok": true
+   },
+   "identity_problems": [],
+   "provenance": {
+    "lock_sha256": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+    "truth_manifest_sha256": "23a9c020e939a77358e8f7b6a23f433b54f1dbc5d5b50fb4ba64bfa819561345",
+    "score_sha256": "9fb394232c94b801b65f4cfaebd265cfb1fc787f092e83b3d7510cd1824e3ba1",
+    "config": "<root>/driven_protocols/cfg_main.json",
+    "config_sha256": "f4195474e6dc29c3878f122d2cfd0721a1be2e098eb32bd7af0c9a0ea69be8b3",
+    "decision_script_sha256": "0c7191ffb54a62095191c6727296069baa120c611c747d25cbe0687ae9ed6088",
+    "lock_module_sha256": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+    "score_binding": {
+     "lock_sha256": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
+     "truth_manifest_sha256": "23a9c020e939a77358e8f7b6a23f433b54f1dbc5d5b50fb4ba64bfa819561345",
+     "scorer_sha256": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+    }
+   },
+   "stored_decision_sha256": "98802e1895efb3e3e2298468996871b1218284f10829f523fe5ce9fd629297c7",
+   "stored_decision_matches": true
+  },
+  "1": {
+   "contract_seed": 1,
+   "out": "<root>/driven_protocols/contract1",
+   "verifier": "pooled_decision.verified_decision v2",
+   "verified_now": true,
+   "rule": "headline (emu) CI upper < 0 AND n_better >= 2 of n_planned=3 (fixed denominator)",
+   "status": "primary_not_available",
+   "prereg_win": false,
+   "headline": {
+    "point": null,
+    "ci95": null,
+    "ci_upper_below_0": false,
+    "primary_status": "not available (no stationary window, or a primary method is not periodic-stationary)"
+   },
+   "n_planned": 3,
+   "n_better": 0,
+   "n_available": 0,
+   "n_unavailable": 3,
+   "frac_better_of_planned": 0.0,
+   "frac_better_given_available": null,
+   "units": [
+    {
+     "unit": "emu",
+     "delta": null,
+     "ci95": null,
+     "available": false,
+     "better": false
+    },
+    {
+     "unit": "emu_s2",
+     "delta": null,
+     "ci95": null,
+     "available": false,
+     "better": false
+    },
+    {
+     "unit": "emu_s3",
+     "delta": null,
+     "ci95": null,
+     "available": false,
+     "better": false
+    }
+   ],
+   "note": "frac_better_given_available is descriptive only and is NOT the pre-registered rule; not available -> reported as-is, no rerun",
+   "integrity": {
+    "lock_ok": true,
+    "truth_manifest_ok": true,
+    "binding_ok": true
+   },
+   "identity_problems": [],
+   "provenance": {
+    "lock_sha256": "34d1f5250d3399aafb72cdd7ef97044f02808b010e4e4728b5f0203ce4af67fe",
+    "truth_manifest_sha256": "8fc5067ba74e71e69927167be95c13fe4a7ab12d04d27615c3e29e143a7ca661",
+    "score_sha256": "328a0ce02153353e74d6bd86f86e4ad306c60531b9d5bf07b918e8a670b2ef9a",
+    "config": "<root>/driven_protocols/cfg_rep_s1.json",
+    "config_sha256": "4f54076100de3bb1089d1729ff6fdb084f600e39301214c990cecf4189a2b711",
+    "decision_script_sha256": "0c7191ffb54a62095191c6727296069baa120c611c747d25cbe0687ae9ed6088",
+    "lock_module_sha256": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+    "score_binding": {
+     "lock_sha256": "34d1f5250d3399aafb72cdd7ef97044f02808b010e4e4728b5f0203ce4af67fe",
+     "truth_manifest_sha256": "8fc5067ba74e71e69927167be95c13fe4a7ab12d04d27615c3e29e143a7ca661",
+     "scorer_sha256": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+    }
+   },
+   "stored_decision_sha256": "5aac083dec06e03837feaecac4154c4b92e0082aae9edfffe93f9c35214d70be",
+   "stored_decision_matches": true
+  },
+  "2": {
+   "contract_seed": 2,
+   "out": "<root>/driven_protocols/contract2",
+   "verifier": "pooled_decision.verified_decision v2",
+   "verified_now": true,
+   "rule": "headline (emu) CI upper < 0 AND n_better >= 2 of n_planned=3 (fixed denominator)",
+   "status": "win",
+   "prereg_win": true,
+   "headline": {
+    "point": -12.466556584484668,
+    "ci95": [
+     -12.887031322476727,
+     -12.046081846492608
+    ],
+    "ci_upper_below_0": true,
+    "primary_status": null
+   },
+   "n_planned": 3,
+   "n_better": 2,
+   "n_available": 2,
+   "n_unavailable": 1,
+   "frac_better_of_planned": 0.6666666666666666,
+   "frac_better_given_available": 1.0,
+   "units": [
+    {
+     "unit": "emu",
+     "delta": -12.466556584484668,
+     "ci95": [
+      -12.887031322476727,
+      -12.046081846492608
+     ],
+     "available": true,
+     "better": true
+    },
+    {
+     "unit": "emu_s2",
+     "delta": -12.469553955230285,
+     "ci95": [
+      -12.890014765908138,
+      -12.049093144552433
+     ],
+     "available": true,
+     "better": true
+    },
+    {
+     "unit": "emu_s3",
+     "delta": null,
+     "ci95": null,
+     "available": false,
+     "better": false
+    }
+   ],
+   "note": "frac_better_given_available is descriptive only and is NOT the pre-registered rule; not available -> reported as-is, no rerun",
+   "integrity": {
+    "lock_ok": true,
+    "truth_manifest_ok": true,
+    "binding_ok": true
+   },
+   "identity_problems": [],
+   "provenance": {
+    "lock_sha256": "d330e035f30bc473ad54f350ca8d361a7f4d576bbe457736f64f4929ee31a5a7",
+    "truth_manifest_sha256": "5088a678befc9ae8909e4b1918bfe62a787e63cdc0fd4cbad5041a3bd2969cc6",
+    "score_sha256": "847605ff98a5ba4236a84cee7519233cbb972b4c59b284947ee81e714761ff09",
+    "config": "<root>/driven_protocols/cfg_rep_s2.json",
+    "config_sha256": "4edacd165552dff62a93f8f1409e2d9888ed85ff5f8f248a67ebe26764c58872",
+    "decision_script_sha256": "0c7191ffb54a62095191c6727296069baa120c611c747d25cbe0687ae9ed6088",
+    "lock_module_sha256": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+    "score_binding": {
+     "lock_sha256": "d330e035f30bc473ad54f350ca8d361a7f4d576bbe457736f64f4929ee31a5a7",
+     "truth_manifest_sha256": "5088a678befc9ae8909e4b1918bfe62a787e63cdc0fd4cbad5041a3bd2969cc6",
+     "scorer_sha256": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+    }
+   },
+   "stored_decision_sha256": "c9ab5ef5c425040048172d4bd380b4fbebee092f6c4c1c7328b73fb1fc13ba9c",
+   "stored_decision_matches": true
+  }
+ }
+}

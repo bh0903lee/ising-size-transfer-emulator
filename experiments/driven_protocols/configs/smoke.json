@@ -1,0 +1,89 @@
+{
+ "lock_note": "smoke run (CPU plumbing check), not an experiment",
+ "contract": "${DATA}/matched_comparison/contract0/contract",
+ "kernels": {
+  "emu": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "${DATA}/matched_comparison/contract0/pred/net_emu_s1.pt"
+  },
+  "emu_s2": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "${DATA}/matched_comparison/contract0/pred/net_emu_s2.pt"
+  },
+  "emu_s3": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "${DATA}/matched_comparison/contract0/pred/net_emu_s3.pt"
+  },
+  "m3": {
+   "type": "param",
+   "ar": 1,
+   "net": "${DATA}/matched_comparison/contract0/pred/net_m3.pt"
+  },
+  "m3c4": {
+   "type": "param",
+   "ar": 4,
+   "net": "${DATA}/matched_comparison/contract0/pred/net_m3c4.pt"
+  }
+ },
+ "replication_methods": [
+  "emu",
+  "emu_s2",
+  "emu_s3"
+ ],
+ "protocols": [
+  {
+   "name": "kz_lin",
+   "kind": "linear",
+   "T_start": 3.0,
+   "T_end": 1.8,
+   "ramp_sweeps": 60,
+   "hold_sweeps": 20,
+   "rec_every": 4
+  },
+  {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 2.27,
+   "amp": 0.25,
+   "period": 40,
+   "n_periods": 6,
+   "rec_every": 2,
+   "burn": 100,
+   "window_start": 2
+  }
+ ],
+ "eval": {
+  "sizes": [
+   32
+  ],
+  "chains": 12,
+  "burn": 60
+ },
+ "tierB": {
+  "chains": 12
+ },
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 20
+ },
+ "primary": {
+  "protocol": "hyst",
+  "L": 32,
+  "metric": "A_m_rel",
+  "pair": [
+   "emu",
+   "fss_t"
+  ],
+  "note": "smoke"
+ },
+ "gpfss_relative_window": 0.25,
+ "gpfss_scan_points": 41,
+ "nboot": 20
+}

@@ -1,0 +1,178 @@
+{
+ "job": "mpnn_s2_P3200_L128",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P3200",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 3200,
+  "n_periods": 8,
+  "rec_every": 16,
+  "burn": 6000,
+  "window_start": 3
+ },
+ "family": "mpnn",
+ "net_sha256": "d11b4da5fe9432c8f95ae570036a9bc06643451fc91458fb74adcffe7d3440e5",
+ "rng_label": "('driven_xi', 'mpnn_s2', 'P3200', 128)",
+ "host": "node1",
+ "gpu": "6",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 38854.64416265488,
+ "checkpoint_lineage": [
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 1000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 2000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 3000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 4000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 5000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 6000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 7000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 7600
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 8000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 9000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 10000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 10800
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 12000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 12400
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 13000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 14000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 15000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 15600
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 16000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 17000
+  },
+  {
+   "token": "fd2582d723434265a7b60de04fd6fab1",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "6",
+   "k": 18000
+  }
+ ],
+ "sha256": "9c481dad1e4cf0a01fcf0a0f3f823b6987c14cb967e530abcba5bf40eb68a71d",
+ "token": "fd2582d723434265a7b60de04fd6fab1",
+ "card": "node1:6",
+ "finished_utc": "2026-11-11 14:33:46",
+ "done_utc": "2026-11-11 14:33:46"
+}

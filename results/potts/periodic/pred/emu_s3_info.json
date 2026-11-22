@@ -1,0 +1,8 @@
+{
+ "source": "emu_s3",
+ "net_sha256": "4b645e0209d193d2232e4dddd3d1e4e5015cbc236ffeebabf00674998e748729",
+ "contract_id": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
+ "headline": true,
+ "sees": "eq-task contract frames (equilibrium + quench fraction); never a temperature protocol",
+ "roll_s_hyst_L128": 44584.001559495926
+}

@@ -1,0 +1,169 @@
+{
+ "name": "A3p_natural16_recalibration_v1",
+ "stream": "a3p",
+ "target": "NN",
+ "force_cpu": false,
+ "smoke": false,
+ "model_subset": null,
+ "root_seed": 2026100801,
+ "wide": {
+  "scan_range": [
+   1.5,
+   4.0001,
+   0.05
+  ],
+  "scan_chains": 126,
+  "len_scan": {
+   "burn": 1500,
+   "nrec": 600,
+   "stride": 6
+  },
+  "u_level": 0.6,
+  "offsets": [
+   -0.34,
+   0.4601,
+   0.01
+  ],
+  "chains": 510,
+  "len": {
+   "burn": 4000,
+   "nrec": 4000,
+   "stride": 10
+  }
+ },
+ "curve_sizes": [
+  16,
+  32,
+  64
+ ],
+ "ecurve_offsets": [
+  -0.02,
+  0.0801,
+  0.002
+ ],
+ "ecurve_chains": {
+  "16": 510,
+  "32": 255,
+  "64": 126
+ },
+ "len_curve": {
+  "16": {
+   "burn": 4000,
+   "nrec": 4000,
+   "stride": 10
+  },
+  "32": {
+   "burn": 20000,
+   "nrec": 8000,
+   "stride": 20
+  },
+  "64": {
+   "burn": 40000,
+   "nrec": 8000,
+   "stride": 50
+  }
+ },
+ "bootstrap": 200,
+ "s2_size": 24,
+ "s2_chains": 255,
+ "s2_temp_stride": 1,
+ "len_s2": {
+  "burn": 8000,
+  "nrec": 4000,
+  "stride": 24
+ },
+ "ecurve_rerun_shift": 0.08,
+ "tsm_dir": "diag_tc_precision/data",
+ "tc_cal_ref": "diag_tc_precision/data/cal_emu101_{target}.json",
+ "mixing": {
+  "rhat_max": 1.1,
+  "ess_min": 100
+ },
+ "scale": 1.0,
+ "decision_size": 128,
+ "save_every_s": 240,
+ "scores": {
+  "su": 0.01,
+  "sm": 0.05,
+  "min_valid_frac": 0.5
+ },
+ "zoos": {
+  "a3": {
+   "config": "isingemu/reference/diag_model_zoo/configs/primary.json",
+   "config_digest": "8a499fb1b19bebdd0ad665b74c519257754988b3c15f5ce2b5c1e8d0abd3ee49",
+   "package": "zoo_primary",
+   "model_dir": "diag_model_zoo/primary/data",
+   "results": "diag_model_zoo/primary/results_{target}.json",
+   "scores": "diag_model_zoo/primary/data/scores_{target}.json",
+   "scores_lock": "diag_model_zoo/primary/state/scores_{target}.done"
+  },
+  "a3b": {
+   "config": "isingemu/reference/diag_model_zoo/configs/heldout.json",
+   "config_digest": "830814900a07b5f313a0c424bf40b114b9bbe5da07dfaef2040b58cc8c22c929",
+   "package": "zoo_heldout",
+   "model_dir": "diag_model_zoo/heldout/data",
+   "results": "diag_model_zoo/heldout/results_{target}.json",
+   "scores": "diag_model_zoo/heldout/data/scores_{target}.json",
+   "scores_lock": "diag_model_zoo/heldout/state/scores_{target}.done"
+  }
+ },
+ "analysis": {
+  "bootstrap_rank": 2000,
+  "ci": 0.95,
+  "s2_chain_boot": true
+ },
+ "frozen_from": {
+  "config": "isingemu/reference/diag_model_zoo/configs/primary.json",
+  "name": "A3_model_selection_v2.1",
+  "note": "calibration B = the primary-zoo procedure as in the recalibration study: the keys in FROZEN_KEYS (zoo_natural/jobs.py) equal the primary zoo config (checked at run time); changed vs the recalibration study: RNG stream label 'a3c' -> 'a3p', model set = the 16 natural models of the held-out zoo (zoo_list ['a3b'], model_kinds ['natural']), estimation analysis (zoo_natural/analysis.py) instead of gates; zoos.a3 kept only as the frozen-key reference"
+ },
+ "eval_sizes": [
+  64,
+  128
+ ],
+ "x_eval": [
+  -0.02,
+  -0.01,
+  0.0,
+  0.01,
+  0.02
+ ],
+ "x_eval_large": [
+  -0.01,
+  0.0,
+  0.01
+ ],
+ "large_from": 128,
+ "eval_chains": {
+  "64": 63,
+  "128": 63
+ },
+ "len_eval": {
+  "64": {
+   "burn": 150000,
+   "nrec": 7500,
+   "stride": 80
+  },
+  "128": {
+   "burn": 300000,
+   "nrec": 6000,
+   "stride": 200
+  }
+ },
+ "tc_config": "isingemu/reference/diag_tc_precision/configs/tc.json",
+ "eval_sizes_B": [
+  128
+ ],
+ "zoo_list": [
+  "a3b"
+ ],
+ "model_kinds": [
+  "natural"
+ ],
+ "reading": {
+  "close_below": 0.3,
+  "open_from": 0.4,
+  "min_models": 14
+ },
+ "prereg_note": "Pre-registered before any run: estimation of the calibration test-retest reliability of E128 on the 16 natural models of the held-out zoo; primary rho_EE = Spearman(E128_A, E128_B) with bootstrap 95% CI and one-way variance decomposition; reading CLOSE if rho_EE < 0.30, OPEN if >= 0.40, else INDETERMINATE, INCOMPLETE if fewer than 14 models with both E128 or planned jobs missing; no pass/fail on S2 vs S1; S2_B locked before E128_B is computed."
+}

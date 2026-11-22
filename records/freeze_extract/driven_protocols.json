@@ -1,0 +1,193 @@
+{
+ "schema": "freeze_extract_v1",
+ "study": "driven_protocols",
+ "original_manifest": "freeze/driven_protocols/FREEZE_MANIFEST.json",
+ "original_manifest_sha256": "e41bb573cfa0451788c5801341f5b5ce60b0a14a7613b0eb1899fae8d10cdd78",
+ "frozen_utc": "2026-10-16 04:42:36 UTC",
+ "registration_sha256": [
+  {
+   "public_path": "registration/driven_protocols/PREREGISTRATION_FROZEN.md",
+   "sha256": "c65c17f254a3907fd76e3e6553a1843d9ad1afa88b3fceb669902de9f749b23b",
+   "matches_archived_original": true
+  }
+ ],
+ "config_sha256": [
+  {
+   "public_path": "records/originals/driven_protocols/configs/cfg_main.json",
+   "sha256": "f4195474e6dc29c3878f122d2cfd0721a1be2e098eb32bd7af0c9a0ea69be8b3"
+  }
+ ],
+ "code_sha256": [
+  {
+   "public_path": "isingemu/lib/fsslib/fss.py",
+   "sha256": "1905efc14e5a260c3242f899148ac17b8ff5f3a7fe97f472b66440d3f406288e"
+  },
+  {
+   "public_path": "isingemu/studies/matched_comparison/h2h.py",
+   "sha256": "228e53fc1a08ccdb68e2c14867aeec441b05ca82740f002ae0f781290d7e113b"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/__init__.py",
+   "sha256": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/contract.py",
+   "sha256": "c84c42dd2297ab8885ea5b6a24efb0abcd794b4bcf57e824fc12777ddbd41ce5"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/dynscale.py",
+   "sha256": "47f06467af14e8564ec53753a9e4fd8155888996f292b4aae84593ab897aeabd"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/eqcurve.py",
+   "sha256": "b6815371efb91b4c2e01b77339bad8d98b558ee1c45fe287d1d980140b050bc7"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/fssw.py",
+   "sha256": "71fcdf3e435a630f8ddb7b495c759d2e25b5e59979aeaf2f7e80c9d9eee0ecbb"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/kernels.py",
+   "sha256": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/lock.py",
+   "sha256": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/rollout.py",
+   "sha256": "848a08829227ed084ec5356fe0fdb38ed22c67b42b6aa615c82b6757176d6837"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/score.py",
+   "sha256": "9f9f2e57a04f81b10905921a0bab0e49a9ad03f9d4450d124610c209d603d8f8"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/sim.py",
+   "sha256": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/stationarity.py",
+   "sha256": "584276b85592a0d8cef9fb3ba75500b315781f49ed0e01054e66a792b8d19d10"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/stats.py",
+   "sha256": "9272b30ec9af5d647f111abbf7236c9b1f6198bfae6f4cb046c33b28056ae754"
+  },
+  {
+   "public_path": "isingemu/studies/temperature_gradient/inh.py",
+   "sha256": "848c7d1d66bb855fb9d911b3e1ebfc80d57838dfc5b67750739ace4f2ff22563"
+  },
+  {
+   "public_path": "isingemu/lib/coarse_emulator.py",
+   "sha256": "1488e794b4049ccd07f0909dd45600cfe5ada90bc671497eacc113290eac4126"
+  },
+  {
+   "public_path": "isingemu/studies/driven_protocols/precal_periodic.py",
+   "sha256": "a75b6b3e39bf1eecd2d9d8325dfaaa7ff225653c0770d9608dc71bb2458e1553"
+  },
+  {
+   "public_path": "isingemu/studies/driven_protocols/proto.py",
+   "sha256": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "131ad934b16e4fc63a049714b60eea3178f13438c420cd8044abe843a827e626"
+  },
+  {
+   "public_path": "isingemu/reference/diag_quench/quench_study/fits.py",
+   "sha256": "777447d10441629c6a59149062f8ca023da98e89b5df5e6f1d42df9d826f0f19"
+  }
+ ],
+ "other_sha256": [
+  {
+   "public_path": "data/matched_comparison/contract0/contract/contract.json (record B)",
+   "sha256": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s1.manifest.json",
+   "sha256": "87c414cf62c9e4cd599daddd5de24b7dfbc85baa24d8fd34212943cdc86ee0ae"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s1.pt",
+   "sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s2.manifest.json",
+   "sha256": "11345394cca5a45f126aca3ec75ce5943f749165c2e9629bd24d7b293c27c97a"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s2.pt",
+   "sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s3.manifest.json",
+   "sha256": "10afaaf75895a29697d4b0e64e37cd4e51264189a471d66b8c1597c03c97ed06"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s3.pt",
+   "sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_m3.manifest.json",
+   "sha256": "d7aa6a74840b45920ba6fb4807dba03e930ef1ec1c57a7671656b51dd3e20cec"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_m3.pt",
+   "sha256": "9481f1bf6cd9bc0c13087f4570827ab56fdd6040477955d45f3f0d19440e274a"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_m3c4.manifest.json",
+   "sha256": "f3cbc75e454325a979ab36efa6cffdbe944a3eda1cb9b8ec5bb2875b7348d5b5"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_m3c4.pt",
+   "sha256": "67d212395513b002b3113401590e6c576ad4164ead8dc6976873a6a7a6e71dda"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "40a06ed08ec97106b336f042141c2013d5905a61492cf4cbc33324429e133b3f"
+  },
+  {
+   "public_path": "data/driven_protocols/precal_L128/precal.json",
+   "sha256": "6e8fac8f691dcd6b78347f9542c9b729a9f13af4f038b3a797e45d65ffa85bb6"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "021f832da8f4fa1368416ede5992e94212c1e1f9597e1a189b433a7254b6b4e8"
+  },
+  {
+   "public_path": "data/driven_protocols/precal_L128_v2/precal.json",
+   "sha256": "43efee7ea2b8978cf50bb5d8a14c9f75e73dbb578cea0fec363439d1c94c428a"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "97517321f6db9833d2e15be5059f408773efa8209ebd45c7881e97600ff0e004"
+  }
+ ],
+ "combined_hashes": [
+  {
+   "field": "config_sha256",
+   "sha256": "f4195474e6dc29c3878f122d2cfd0721a1be2e098eb32bd7af0c9a0ea69be8b3"
+  },
+  {
+   "field": "code_sha256_combined",
+   "sha256": "1b28d5c73b9ada1aca3ebb3ca337f06406bfa0924ef8085e087d488e40c442df"
+  },
+  {
+   "field": "prereg_sha256",
+   "sha256": "c65c17f254a3907fd76e3e6553a1843d9ad1afa88b3fceb669902de9f749b23b"
+  }
+ ],
+ "registration_documents_archived": [
+  {
+   "archive_path": "registration/driven_protocols/PREREGISTRATION_FROZEN.md",
+   "sha256": "c65c17f254a3907fd76e3e6553a1843d9ad1afa88b3fceb669902de9f749b23b"
+  },
+  {
+   "archive_path": "registration/driven_protocols/REPLICATION_PLAN.md",
+   "sha256": "9de6b0a58b4d744478b833394fdc624f90ccd79c8b340bb24e86d927cbbcf33f"
+  }
+ ],
+ "notes": "English extract of the original freeze manifest. Code hashes refer to the original (unedited) files and cannot be checked against the released code; configuration hashes refer to the original configuration files archived under records/originals/; registration hashes refer to the documents archived under registration/ in record A."
+}

@@ -1,0 +1,555 @@
+{
+ "I5_dilres_vs_emu": {
+  "units": [
+   {
+    "contract": 0,
+    "method": "dilres_s1",
+    "delta": 0.958435095846653,
+    "se": 0.005675690199479991,
+    "ci95": [
+     0.9473107430556722,
+     0.9695594486376338
+    ],
+    "status": "available"
+   },
+   {
+    "contract": 0,
+    "method": "dilres_s2",
+    "delta": 2.982532328926027,
+    "se": 0.010385763730436821,
+    "ci95": [
+     2.9621762320143707,
+     3.002888425837683
+    ],
+    "status": "available"
+   },
+   {
+    "contract": 0,
+    "method": "dilres_s3",
+    "delta": 4.227835536003113,
+    "se": 0.012291101613914328,
+    "ci95": [
+     4.2037449768398405,
+     4.251926095166385
+    ],
+    "status": "available"
+   }
+  ],
+  "headline": {
+   "contract": 0,
+   "method": "dilres_s1",
+   "delta": 0.958435095846653,
+   "se": 0.005675690199479991,
+   "ci95": [
+    0.9473107430556722,
+    0.9695594486376338
+   ],
+   "status": "available"
+  },
+  "n_planned": 3,
+  "thr": 2,
+  "n_emu_better": 3,
+  "n_baseline_better": 0,
+  "p_raw": 0.0,
+  "p_holm": 0.0,
+  "holm_family": [
+   "I5_dilres",
+   "I5_mpnn",
+   "I9_dilres",
+   "I9_mpnn"
+  ],
+  "verdict": "emulator better"
+ },
+ "I5_dilres_vs_gpfss": {
+  "units": [
+   {
+    "contract": 0,
+    "method": "dilres_s1",
+    "delta_gpfss_minus_F": -0.694450080378824,
+    "ci95": [
+     -0.7033885430443876,
+     -0.6855116177132605
+    ],
+    "ratio_F_over_gpfss": 84.11531750725686
+   },
+   {
+    "contract": 0,
+    "method": "dilres_s2",
+    "delta_gpfss_minus_F": -0.9808635711510714,
+    "ci95": [
+     -0.9914150449750416,
+     -0.9703120973271011
+    ],
+    "ratio_F_over_gpfss": 118.3947407465936
+   },
+   {
+    "contract": 0,
+    "method": "dilres_s3",
+    "delta_gpfss_minus_F": -1.0218805074532564,
+    "ci95": [
+     -1.032668238062198,
+     -1.0110927768443148
+    ],
+    "ratio_F_over_gpfss": 123.30385629032187
+   }
+  ],
+  "insufficient_support": false,
+  "n_better": 0,
+  "thr": 2,
+  "verdict": "tie or worse",
+  "closure_2x": true
+ },
+ "I9_dilres_vs_emu": {
+  "units": [
+   {
+    "method": "dilres_s1",
+    "vs": "emu",
+    "delta": null,
+    "se": null,
+    "ci95": null,
+    "status": "not available (no stationary window, or a primary method is not periodic-stationary)"
+   },
+   {
+    "method": "dilres_s2",
+    "vs": "emu_s2",
+    "delta": 15.084580642445129,
+    "se": 0.25555204985220026,
+    "ci95": [
+     14.583698624734817,
+     15.585462660155441
+    ],
+    "status": "available"
+   },
+   {
+    "method": "dilres_s3",
+    "vs": "emu_s3",
+    "delta": 12.79268727903095,
+    "se": 0.22164925334866714,
+    "ci95": [
+     12.358254742467564,
+     13.227119815594337
+    ],
+    "status": "available"
+   }
+  ],
+  "headline": {
+   "method": "dilres_s1",
+   "vs": "emu",
+   "delta": null,
+   "se": null,
+   "ci95": null,
+   "status": "not available (no stationary window, or a primary method is not periodic-stationary)"
+  },
+  "n_planned": 3,
+  "thr": 2,
+  "n_emu_better": 2,
+  "n_baseline_better": 0,
+  "p_raw": 1.0,
+  "p_holm": 1.0,
+  "holm_family": [
+   "I5_dilres",
+   "I5_mpnn",
+   "I9_dilres",
+   "I9_mpnn"
+  ],
+  "verdict": "no reliable ordering"
+ },
+ "I9_dilres_vs_fss_t": {
+  "headline": {
+   "spec": {
+    "protocol": "hyst",
+    "L": 128,
+    "metric": "A_m_rel",
+    "pair": [
+     "dilres_s1",
+     "fss_t"
+    ],
+    "note": "headline = (b)-selected checkpoint of seed 1; distribution over replication_methods"
+   },
+   "status": "not available (no stationary window, or a primary method is not periodic-stationary)"
+  },
+  "distribution": {
+   "n_units": 3,
+   "n_available": 2,
+   "mean": 1.4038258029911725,
+   "sd": 1.6002285496099025,
+   "min": 0.272293344113697,
+   "max": 2.535358261868648,
+   "frac_unit_better": 0.0,
+   "units": [
+    {
+     "method": "dilres_s1",
+     "delta": null,
+     "status": "not available (unit or comparator not periodic-stationary on the window, or missing)"
+    },
+    {
+     "method": "dilres_s2",
+     "delta": 2.535358261868648,
+     "ci95": [
+      2.455176375519456,
+      2.6155401482178404
+     ],
+     "sd": 0.040909125688363406
+    },
+    {
+     "method": "dilres_s3",
+     "delta": 0.272293344113697,
+     "ci95": [
+      0.23914386277047606,
+      0.3054428254569179
+     ],
+     "sd": 0.016913000685316794
+    }
+   ],
+   "statistic": "|rel_u| - |rel_fss_t| (negative: unit u closer to truth), paired on the same truth resample"
+  },
+  "n_better": 0,
+  "verdict": "no win shown"
+ },
+ "I5_mpnn_vs_emu": {
+  "units": [
+   {
+    "contract": 0,
+    "method": "mpnn_s1",
+    "delta": 0.09551448374986649,
+    "se": 0.003323966435112536,
+    "ci95": [
+     0.08899950953704591,
+     0.10202945796268706
+    ],
+    "status": "available"
+   },
+   {
+    "contract": 0,
+    "method": "mpnn_s2",
+    "delta": 0.1401486312970519,
+    "se": 0.003264326331678578,
+    "ci95": [
+     0.1337505516869619,
+     0.1465467109071419
+    ],
+    "status": "available"
+   },
+   {
+    "contract": 0,
+    "method": "mpnn_s3",
+    "delta": 0.019045837223529816,
+    "se": 0.00207082614490457,
+    "ci95": [
+     0.014987017979516858,
+     0.023104656467542773
+    ],
+    "status": "available"
+   }
+  ],
+  "headline": {
+   "contract": 0,
+   "method": "mpnn_s1",
+   "delta": 0.09551448374986649,
+   "se": 0.003323966435112536,
+   "ci95": [
+    0.08899950953704591,
+    0.10202945796268706
+   ],
+   "status": "available"
+  },
+  "n_planned": 3,
+  "thr": 2,
+  "n_emu_better": 3,
+  "n_baseline_better": 0,
+  "p_raw": 1.390977547326916e-181,
+  "p_holm": 4.172932641980748e-181,
+  "holm_family": [
+   "I5_dilres",
+   "I5_mpnn",
+   "I9_dilres",
+   "I9_mpnn"
+  ],
+  "verdict": "emulator better"
+ },
+ "I5_mpnn_vs_gpfss": {
+  "units": [
+   {
+    "contract": 0,
+    "method": "mpnn_s1",
+    "delta_gpfss_minus_F": -0.14404411612349113,
+    "ci95": [
+     -0.15068188199881835,
+     -0.13740635024816392
+    ],
+    "ratio_F_over_gpfss": 18.23993240828087
+   },
+   {
+    "contract": 0,
+    "method": "mpnn_s2",
+    "delta_gpfss_minus_F": -0.18905898927050194,
+    "ci95": [
+     -0.19556055184546348,
+     -0.1825574266955404
+    ],
+    "ratio_F_over_gpfss": 23.627541366611954
+   },
+   {
+    "contract": 0,
+    "method": "mpnn_s3",
+    "delta_gpfss_minus_F": -0.10493522880869469,
+    "ci95": [
+     -0.11083744317472281,
+     -0.09903301444266656
+    ],
+    "ratio_F_over_gpfss": 13.559181871465242
+   }
+  ],
+  "insufficient_support": false,
+  "n_better": 0,
+  "thr": 2,
+  "verdict": "tie or worse",
+  "closure_2x": true
+ },
+ "I9_mpnn_vs_emu": {
+  "units": [
+   {
+    "method": "mpnn_s1",
+    "vs": "emu",
+    "delta": -0.007291567026162293,
+    "se": 0.029529441877955368,
+    "ci95": [
+     -0.0651692731069548,
+     0.050586139054630226
+    ],
+    "status": "available"
+   },
+   {
+    "method": "mpnn_s2",
+    "vs": "emu_s2",
+    "delta": 0.209354391045656,
+    "se": 0.04306665549613402,
+    "ci95": [
+     0.12494374627323333,
+     0.29376503581807867
+    ],
+    "status": "available"
+   },
+   {
+    "method": "mpnn_s3",
+    "vs": "emu_s3",
+    "delta": 0.03245935270486755,
+    "se": 0.019871781374036147,
+    "ci95": [
+     -0.006489338788243301,
+     0.0714080441979784
+    ],
+    "status": "available"
+   }
+  ],
+  "headline": {
+   "method": "mpnn_s1",
+   "vs": "emu",
+   "delta": -0.007291567026162293,
+   "se": 0.029529441877955368,
+   "ci95": [
+    -0.0651692731069548,
+    0.050586139054630226
+   ],
+   "status": "available"
+  },
+  "n_planned": 3,
+  "thr": 2,
+  "n_emu_better": 2,
+  "n_baseline_better": 1,
+  "p_raw": 0.804966016731337,
+  "p_holm": 1.0,
+  "holm_family": [
+   "I5_dilres",
+   "I5_mpnn",
+   "I9_dilres",
+   "I9_mpnn"
+  ],
+  "verdict": "no reliable ordering"
+ },
+ "I9_mpnn_vs_fss_t": {
+  "headline": {
+   "spec": {
+    "protocol": "hyst",
+    "L": 128,
+    "metric": "A_m_rel",
+    "pair": [
+     "mpnn_s1",
+     "fss_t"
+    ],
+    "note": "headline = (b)-selected checkpoint of seed 1; distribution over replication_methods"
+   },
+   "statistic": "|rel_mpnn_s1| - |rel_fss_t| on the same truth resample",
+   "point": -12.580389319483984,
+   "ci95": [
+    -12.95827527425604,
+    -12.202503364711928
+   ],
+   "sd": 0.19279895651635495
+  },
+  "distribution": {
+   "n_units": 3,
+   "n_available": 3,
+   "mean": -12.46939729707573,
+   "sd": 0.12132745256448477,
+   "min": -12.580389319483984,
+   "max": -12.339867989530825,
+   "frac_unit_better": 1.0,
+   "units": [
+    {
+     "method": "mpnn_s1",
+     "delta": -12.580389319483984,
+     "ci95": [
+      -12.95827527425604,
+      -12.202503364711928
+     ],
+     "sd": 0.19279895651635495
+    },
+    {
+     "method": "mpnn_s2",
+     "delta": -12.339867989530825,
+     "ci95": [
+      -12.70206326498834,
+      -11.97767271407331
+     ],
+     "sd": 0.18479350788648705
+    },
+    {
+     "method": "mpnn_s3",
+     "delta": -12.487934582212384,
+     "ci95": [
+      -12.911719124075796,
+      -12.064150040348972
+     ],
+     "sd": 0.21621660299153703
+    }
+   ],
+   "statistic": "|rel_u| - |rel_fss_t| (negative: unit u closer to truth), paired on the same truth resample"
+  },
+  "n_better": 3,
+  "verdict": "win"
+ },
+ "_status": "final",
+ "_validity": {
+  "i5_s0": [],
+  "i9": []
+ },
+ "_holm_family": {
+  "tests": [
+   "I5_dilres",
+   "I5_mpnn",
+   "I9_dilres",
+   "I9_mpnn"
+  ],
+  "size": 4,
+  "p_raw": {
+   "I5_dilres": 0.0,
+   "I5_mpnn": 1.390977547326916e-181,
+   "I9_dilres": 1.0,
+   "I9_mpnn": 0.804966016731337
+  },
+  "p_holm": {
+   "I5_dilres": 0.0,
+   "I5_mpnn": 4.172932641980748e-181,
+   "I9_mpnn": 1.0,
+   "I9_dilres": 1.0
+  }
+ },
+ "_scope": "Result statement is limited to: this training/selection budget, this information contract (matched comparison contract seeds [0]), the common staged categorical output, and these two backbones (dilres, mpnn). The driven protocols comparison was added after the driven protocols result was known (prospectively fixed baseline comparison, not blind).",
+ "I9_frozen_official": {
+  "source": "<root>/driven_protocols/contract0/score.json",
+  "sha256": "9fb394232c94b801b65f4cfaebd265cfb1fc787f092e83b3d7510cd1824e3ba1",
+  "primary_result": {
+   "spec": {
+    "protocol": "hyst",
+    "L": 128,
+    "metric": "A_m_rel",
+    "pair": [
+     "emu",
+     "fss_t"
+    ],
+    "note": "headline = (b)-selected checkpoint of seed 1; distribution over replication_methods"
+   },
+   "statistic": "|rel_emu| - |rel_fss_t| on the same truth resample",
+   "point": -12.573097752457821,
+   "ci95": [
+    -13.003092405955421,
+    -12.143103098960221
+   ],
+   "sd": 0.2193850272946936,
+   "distribution_over_units": {
+    "n_units": 3,
+    "n_available": 3,
+    "mean": -12.54757135598385,
+    "sd": 0.026390670842012836,
+    "min": -12.573097752457821,
+    "max": -12.520393934917253,
+    "frac_unit_better": 1.0,
+    "units": [
+     {
+      "method": "emu",
+      "delta": -12.573097752457821,
+      "ci95": [
+       -13.003092405955421,
+       -12.143103098960221
+      ],
+      "sd": 0.2193850272946936
+     },
+     {
+      "method": "emu_s2",
+      "delta": -12.54922238057648,
+      "ci95": [
+       -12.984551388810843,
+       -12.113893372342119
+      ],
+      "sd": 0.22210663685426663
+     },
+     {
+      "method": "emu_s3",
+      "delta": -12.520393934917253,
+      "ci95": [
+       -12.954392509587572,
+       -12.086395360246934
+      ],
+      "sd": 0.22142784421955067
+     }
+    ],
+    "statistic": "|rel_u| - |rel_fss_t| (negative: unit u closer to truth), paired on the same truth resample"
+   }
+  },
+  "note": "OFFICIAL frozen protocol-study result (frozen scorer, frozen method set); never replaced by the re-bootstrap below"
+ },
+ "_rules": "PREREGISTRATION_DRAFT.md section 6 (fixed denominators and fixed 4-test Holm family; missing / not-available / invalid units count against the claim)",
+ "_binding": {
+  "schema": "mlb_decision_v2",
+  "inputs": {
+   "i5_s0": {
+    "path": "s0/score_i5.json",
+    "sha256": "9aa1fa052377c10eb60caf0f4369dadbc7b7c7781f3503fc47f03c479e59a649"
+   },
+   "i9": {
+    "path": "i9/score_i9.json",
+    "sha256": "c1b0e8cd8697710e9ac88e1e7f7e6d49be26a0b4a9f422d6d1b2dacaa91ada83"
+   }
+  },
+  "decide_code_sha": "fcb407a2ccf77aae9489159061db16722f0332f0ca259324e3f81502fe359f30",
+  "cfg_sha": "e7776f722ae180dae4dd7e4b34acde1230699ee5a005d051a5eea83d46eb1afe",
+  "decision_cfg": {
+   "decision": {
+    "i5_stat": "E_m2_L128"
+   },
+   "families": [
+    "dilres",
+    "mpnn"
+   ],
+   "model_seeds": [
+    1,
+    2,
+    3
+   ],
+   "contract_seeds": [
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "job": "emu_s3_P100_L128",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P100",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 100,
+  "n_periods": 64,
+  "rec_every": 1,
+  "burn": 6000,
+  "window_start": 32
+ },
+ "family": "emu",
+ "net_sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a",
+ "rng_label": "('driven_xi', 'emu_s3', 'P100', 128)",
+ "host": "node2",
+ "gpu": "4",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 4286.254903316498,
+ "checkpoint_lineage": [
+  {
+   "token": "2d294b5b50b640a3b7c7fff7d6223936",
+   "device": "NVIDIA RTX A6000",
+   "host": "node2",
+   "gpu": "4",
+   "k": 2000
+  },
+  {
+   "token": "2d294b5b50b640a3b7c7fff7d6223936",
+   "device": "NVIDIA RTX A6000",
+   "host": "node2",
+   "gpu": "4",
+   "k": 4000
+  },
+  {
+   "token": "2d294b5b50b640a3b7c7fff7d6223936",
+   "device": "NVIDIA RTX A6000",
+   "host": "node2",
+   "gpu": "4",
+   "k": 6000
+  },
+  {
+   "token": "2d294b5b50b640a3b7c7fff7d6223936",
+   "device": "NVIDIA RTX A6000",
+   "host": "node2",
+   "gpu": "4",
+   "k": 7300
+  },
+  {
+   "token": "2d294b5b50b640a3b7c7fff7d6223936",
+   "device": "NVIDIA RTX A6000",
+   "host": "node2",
+   "gpu": "4",
+   "k": 8600
+  }
+ ],
+ "sha256": "5ed3ef61b2a6163ad9e2d63eb1040b58d86b518aeef45173e504c9a2548b332a",
+ "token": "2d294b5b50b640a3b7c7fff7d6223936",
+ "card": "node2:4",
+ "finished_utc": "2026-11-11 18:03:18",
+ "done_utc": "2026-11-11 18:03:20"
+}

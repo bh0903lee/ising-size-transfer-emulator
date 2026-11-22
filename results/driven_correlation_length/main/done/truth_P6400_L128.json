@@ -1,0 +1,29 @@
+{
+ "job": "truth_P6400_L128",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P6400",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 6400,
+  "n_periods": 6,
+  "rec_every": 32,
+  "burn": 6000,
+  "window_start": 2
+ },
+ "family": "micro",
+ "rng_label": "('driven_xi', 'truth|1135f6c1861c0602', 'P6400', 128)",
+ "host": "node1",
+ "gpu": "6",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 427.76371932029724,
+ "checkpoint_lineage": [],
+ "sha256": "715242c6779ebed6bff553c24dcabe0fda5eaa3920966f560d35013a0e8da55e",
+ "token": "4d63861cd20e46bbafc28eb5c8a99ff7",
+ "card": "node1:6",
+ "finished_utc": "2026-11-11 18:53:19",
+ "done_utc": "2026-11-11 18:53:19"
+}

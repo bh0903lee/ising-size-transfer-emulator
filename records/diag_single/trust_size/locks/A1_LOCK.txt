@@ -1,0 +1,10 @@
+A1 trust-size predictor — pre-registration lock
+UTC: 2026-10-08T00:40:00Z
+sha256:
+e21e1d7bbc8f6a8e41ab277f835e1d2fdb0481aac0c59cd632a721f76fdfa3b1  claude_scale/src/a1_trust.py
+32d05a1c932538a3bebfe4872df13025ffe67c827d24a9d018554541db8a75bd  claude_scale/config_a1.json
+02ed38859ab5a67011318290e143fb33b838b56017da708bbfacb0546b523031  claude_scale/tests/test_a1_trust.py
+sha256 (lockcheck predictions, informational): 92c29fee83a3774954cf6439f10e5efeade40ab1290528bd87d3f236886503d0
+tests: 11/11 OK (python -B -m unittest discover -s claude_scale/tests, CPU)
+held-out truth npz of new targets present at lock time (ls claude_tc/out_tc/data | grep -E '^tlarge_J0(25|75).*\.npz$' || echo none):
+none

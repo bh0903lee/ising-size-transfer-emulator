@@ -1,0 +1,10 @@
+{
+ "design": "3ee892081495c6ad",
+ "tref": "bc370fbda15a13ac",
+ "data": "a85adb30911947b8",
+ "train": "de51dec7dd46ceb6",
+ "truth": "d2ec72a060ea4023",
+ "eval": "ae7e78cb776f3e1d",
+ "fss": "f7ed8da30260e782",
+ "ctxcurve": "1d39c7cde1adcdae"
+}

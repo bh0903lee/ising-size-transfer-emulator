@@ -1,0 +1,29 @@
+{
+ "job": "small_P100_L24",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P100",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 100,
+  "n_periods": 64,
+  "rec_every": 1,
+  "burn": 6000,
+  "window_start": 32
+ },
+ "family": "micro",
+ "rng_label": "('driven_xi', 'small', 'P100', 24)",
+ "host": "node1",
+ "gpu": "4",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 20.32602095603943,
+ "checkpoint_lineage": [],
+ "sha256": "b57c8bd78ad797544e61eeaf603e310fa7b40e8a10af3236584d0bcaafb27f00",
+ "token": "ba102478fe0143659aa7fd0c8198426e",
+ "card": "node1:4",
+ "finished_utc": "2026-11-11 17:44:14",
+ "done_utc": "2026-11-11 17:44:15"
+}

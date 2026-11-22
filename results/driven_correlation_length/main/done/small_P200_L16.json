@@ -1,0 +1,29 @@
+{
+ "job": "small_P200_L16",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P200",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 200,
+  "n_periods": 24,
+  "rec_every": 2,
+  "burn": 6000,
+  "window_start": 8
+ },
+ "family": "micro",
+ "rng_label": "('driven_xi', 'small', 'P200', 16)",
+ "host": "node2",
+ "gpu": "1",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 10.012002229690552,
+ "checkpoint_lineage": [],
+ "sha256": "9fb1b0a77006d4584aafb28ba3c53e0b72cd4c5190d19a8ae7bd5cee22733c12",
+ "token": "62c93eee086143f3990a4021bde4580c",
+ "card": "node2:1",
+ "finished_utc": "2026-11-11 17:46:04",
+ "done_utc": "2026-11-11 17:46:05"
+}

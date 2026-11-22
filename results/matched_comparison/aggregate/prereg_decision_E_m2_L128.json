@@ -1,0 +1,96 @@
+{
+ "stat": "E_m2_L128",
+ "rule": "headline (seed 0, emu_s1) Delta > 0 AND n_better >= 7 of n_planned=9 (fixed denominator)",
+ "status": "no_win",
+ "prereg_win": false,
+ "aggregate_status": "complete",
+ "headline": {
+  "contract_seed": 0,
+  "method": "emu_s1",
+  "delta_emu_minus_gpfss": 0.025969803317361685,
+  "available": true,
+  "better": false,
+  "reason": null
+ },
+ "n_planned": 9,
+ "n_better": 5,
+ "n_available": 9,
+ "n_unavailable": 0,
+ "frac_better_of_planned": 0.5555555555555556,
+ "frac_better_given_available": 0.5555555555555556,
+ "units": [
+  {
+   "contract_seed": 0,
+   "method": "emu_s1",
+   "delta_emu_minus_gpfss": 0.025969803317361685,
+   "available": true,
+   "better": false,
+   "reason": null
+  },
+  {
+   "contract_seed": 0,
+   "method": "emu_s2",
+   "delta_emu_minus_gpfss": 0.0017521139075096556,
+   "available": true,
+   "better": false,
+   "reason": null
+  },
+  {
+   "contract_seed": 0,
+   "method": "emu_s3",
+   "delta_emu_minus_gpfss": 0.06913645563917717,
+   "available": true,
+   "better": false,
+   "reason": null
+  },
+  {
+   "contract_seed": 1,
+   "method": "emu_s1",
+   "delta_emu_minus_gpfss": -0.055210660769294276,
+   "available": true,
+   "better": true,
+   "reason": null
+  },
+  {
+   "contract_seed": 1,
+   "method": "emu_s2",
+   "delta_emu_minus_gpfss": -0.0030824724572405954,
+   "available": true,
+   "better": true,
+   "reason": null
+  },
+  {
+   "contract_seed": 1,
+   "method": "emu_s3",
+   "delta_emu_minus_gpfss": -0.056652765347312464,
+   "available": true,
+   "better": true,
+   "reason": null
+  },
+  {
+   "contract_seed": 2,
+   "method": "emu_s1",
+   "delta_emu_minus_gpfss": 0.01034111627394911,
+   "available": true,
+   "better": false,
+   "reason": null
+  },
+  {
+   "contract_seed": 2,
+   "method": "emu_s2",
+   "delta_emu_minus_gpfss": -0.03497567302530054,
+   "available": true,
+   "better": true,
+   "reason": null
+  },
+  {
+   "contract_seed": 2,
+   "method": "emu_s3",
+   "delta_emu_minus_gpfss": -0.08463739226554874,
+   "available": true,
+   "better": true,
+   "reason": null
+  }
+ ],
+ "note": "frac_better_given_available is descriptive only and is NOT the pre-registered rule"
+}

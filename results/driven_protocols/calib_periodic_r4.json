@@ -1,0 +1,300 @@
+{
+ "tolerances": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.1,
+  "area_floor": 0.005,
+  "nb": 100
+ },
+ "results": {
+  "hyst_L32_x1": {
+   "chains": 66,
+   "delta_phase_0.1": {
+    "pass_rate": 0.0,
+    "check_pass_rates": {
+     "slope_m": 0.875,
+     "slope_e": 1.0,
+     "half_change_m": 0.0,
+     "half_change_e": 0.125,
+     "phase_change_m": 0.125,
+     "phase_change_e": 0.625
+    }
+   },
+   "delta_phase_0.15": {
+    "pass_rate": 0.0,
+    "check_pass_rates": {
+     "slope_m": 0.875,
+     "slope_e": 1.0,
+     "half_change_m": 0.0,
+     "half_change_e": 0.125,
+     "phase_change_m": 0.25,
+     "phase_change_e": 0.875
+    }
+   },
+   "delta_phase_0.2": {
+    "pass_rate": 0.0,
+    "check_pass_rates": {
+     "slope_m": 0.875,
+     "slope_e": 1.0,
+     "half_change_m": 0.0,
+     "half_change_e": 0.125,
+     "phase_change_m": 0.25,
+     "phase_change_e": 1.0
+    }
+   }
+  },
+  "hyst_L32_x4": {
+   "chains": 264,
+   "delta_phase_0.1": {
+    "pass_rate": 0.5,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 0.875,
+     "half_change_e": 0.875,
+     "phase_change_m": 0.5,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.15": {
+    "pass_rate": 0.625,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 0.875,
+     "half_change_e": 0.875,
+     "phase_change_m": 0.75,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.2": {
+    "pass_rate": 0.75,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 0.875,
+     "half_change_e": 0.875,
+     "phase_change_m": 0.875,
+     "phase_change_e": 1.0
+    }
+   }
+  },
+  "hyst_L32_x10": {
+   "chains": 660,
+   "delta_phase_0.1": {
+    "pass_rate": 0.875,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 0.875,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.15": {
+    "pass_rate": 1.0,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 1.0,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.2": {
+    "pass_rate": 1.0,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 1.0,
+     "phase_change_e": 1.0
+    }
+   }
+  },
+  "hyst_L32_x30": {
+   "chains": 1980,
+   "delta_phase_0.1": {
+    "pass_rate": 1.0,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 1.0,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.15": {
+    "pass_rate": 1.0,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 1.0,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.2": {
+    "pass_rate": 1.0,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 1.0,
+     "phase_change_e": 1.0
+    }
+   }
+  },
+  "hyst_L48_x1": {
+   "chains": 66,
+   "delta_phase_0.1": {
+    "pass_rate": 0.0,
+    "check_pass_rates": {
+     "slope_m": 0.25,
+     "slope_e": 1.0,
+     "half_change_m": 0.0,
+     "half_change_e": 0.75,
+     "phase_change_m": 0.25,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.15": {
+    "pass_rate": 0.0,
+    "check_pass_rates": {
+     "slope_m": 0.25,
+     "slope_e": 1.0,
+     "half_change_m": 0.0,
+     "half_change_e": 0.75,
+     "phase_change_m": 0.25,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.2": {
+    "pass_rate": 0.0,
+    "check_pass_rates": {
+     "slope_m": 0.25,
+     "slope_e": 1.0,
+     "half_change_m": 0.0,
+     "half_change_e": 0.75,
+     "phase_change_m": 0.375,
+     "phase_change_e": 1.0
+    }
+   }
+  },
+  "hyst_L48_x4": {
+   "chains": 264,
+   "delta_phase_0.1": {
+    "pass_rate": 0.125,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 0.375,
+     "half_change_e": 1.0,
+     "phase_change_m": 0.125,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.15": {
+    "pass_rate": 0.125,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 0.375,
+     "half_change_e": 1.0,
+     "phase_change_m": 0.375,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.2": {
+    "pass_rate": 0.125,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 0.375,
+     "half_change_e": 1.0,
+     "phase_change_m": 0.625,
+     "phase_change_e": 1.0
+    }
+   }
+  },
+  "hyst_L48_x10": {
+   "chains": 660,
+   "delta_phase_0.1": {
+    "pass_rate": 0.5,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 0.5,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.15": {
+    "pass_rate": 0.875,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 0.875,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.2": {
+    "pass_rate": 1.0,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 1.0,
+     "phase_change_e": 1.0
+    }
+   }
+  },
+  "hyst_L48_x30": {
+   "chains": 1980,
+   "delta_phase_0.1": {
+    "pass_rate": 0.75,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 0.75,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.15": {
+    "pass_rate": 1.0,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 1.0,
+     "phase_change_e": 1.0
+    }
+   },
+   "delta_phase_0.2": {
+    "pass_rate": 1.0,
+    "check_pass_rates": {
+     "slope_m": 1.0,
+     "slope_e": 1.0,
+     "half_change_m": 1.0,
+     "half_change_e": 1.0,
+     "phase_change_m": 1.0,
+     "phase_change_e": 1.0
+    }
+   }
+  }
+ }
+}

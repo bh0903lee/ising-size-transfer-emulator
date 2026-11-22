@@ -1,0 +1,14 @@
+{
+  "elapsed_s": 96.90662476792932,
+  "before": {
+    "free_bytes": 39126499328,
+    "total_bytes": 51041271808,
+    "reserved_bytes": 27262976
+  },
+  "after": {
+    "free_bytes": 39126499328,
+    "total_bytes": 51041271808,
+    "reserved_bytes": 27262976
+  },
+  "device": "cuda"
+}

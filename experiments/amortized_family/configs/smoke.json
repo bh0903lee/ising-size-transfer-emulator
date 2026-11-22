@@ -1,0 +1,155 @@
+{
+ "out": "out_smoke",
+ "design": {
+  "n_train": 8,
+  "interp": [
+   [
+    1.0,
+    0.25
+   ]
+  ],
+  "extrap": [
+   [
+    1.0,
+    0.75
+   ]
+  ],
+  "seed": 20261014
+ },
+ "tref": {
+  "sizes": [
+   8,
+   12,
+   16
+  ],
+  "chains": 18,
+  "burn": 300,
+  "nrec": 300,
+  "w1": 0.3,
+  "n1": 9,
+  "w2": 0.06,
+  "n2": 5,
+  "on_fail": "exclude"
+ },
+ "data": {
+  "fit_L": 16,
+  "fit_offsets": [
+   -0.2,
+   -0.1,
+   -0.04,
+   0.0,
+   0.04,
+   0.1,
+   0.25
+  ],
+  "fit_chains": 6,
+  "fit_burn": 100,
+  "fit_frames": 40,
+  "val_chains": 6,
+  "val_frames": 20,
+  "ctx_sizes": [
+   16
+  ],
+  "ctx_offsets": [
+   -0.05,
+   0.0,
+   0.05
+  ],
+  "ctx_chains": 3,
+  "ctx_burn": 100,
+  "ctx_frames": 16,
+  "ctx_reps": 2,
+  "ctx_reps_train": 2
+ },
+ "modes": [
+  "oracle",
+  "oracle_tref",
+  "amortised",
+  "amortised_tonly",
+  "amortised_framesonly"
+ ],
+ "seeds": [
+  1
+ ],
+ "train": {
+  "iters": 20,
+  "systems_per_iter": 4,
+  "chains_per_iter": 30,
+  "lr": 0.002,
+  "z_dim": 4,
+  "hidden": 32,
+  "enc_width": 16,
+  "ctx_min": 16,
+  "ctx_max": 48,
+  "ctx_eval": 32
+ },
+ "eval": {
+  "sizes": [
+   16
+  ],
+  "offsets": [
+   -0.02,
+   0.0,
+   0.02
+  ],
+  "chains": 6,
+  "burn": {
+   "16": 50
+  },
+  "nrec": {
+   "16": 100
+  }
+ },
+ "fss": {
+  "sizes": [
+   8,
+   16,
+   24
+  ],
+  "chains": 6,
+  "burn": 100,
+  "nrec": 200,
+  "method": "all",
+  "ladder": [
+   4
+  ],
+  "ladder_chains": 6,
+  "ladder_n_T": 3,
+  "ladder_burn": 20
+ },
+ "ctxcurve": {
+  "sizes": [
+   32
+  ],
+  "ridge": 0.001,
+  "roll_sizes": [
+   16
+  ],
+  "roll_offsets": [
+   0.0
+  ],
+  "chains": 6,
+  "burn": 20,
+  "nrec": 40,
+  "modes": [
+   "amortised"
+  ]
+ },
+ "m6": {
+  "f_rule": "rms_gap",
+  "eps_U4": 0.0001,
+  "eps_rms": 0.01,
+  "kappa": 0.25,
+  "amortised_rms_max": 0.05,
+  "min_frac": 0.8,
+  "splits": [
+   "interp"
+  ],
+  "sizes": [
+   16
+  ],
+  "precondition": "oracle_relative",
+  "kappa_oracle": 2.0,
+  "eps_abs_oracle": 0.0004
+ }
+}

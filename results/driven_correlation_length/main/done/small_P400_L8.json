@@ -1,0 +1,29 @@
+{
+ "job": "small_P400_L8",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P400",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 400,
+  "n_periods": 16,
+  "rec_every": 2,
+  "burn": 6000,
+  "window_start": 5
+ },
+ "family": "micro",
+ "rng_label": "('driven_xi', 'small', 'P400', 8)",
+ "host": "node2",
+ "gpu": "1",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 11.162520408630371,
+ "checkpoint_lineage": [],
+ "sha256": "aae58299adaa00b5831d8e8ea8b44ae591be7795b0a6b2d9cd03c160c4a11aa7",
+ "token": "8f837a50378549fe90f99ea7cca71d7d",
+ "card": "node2:1",
+ "finished_utc": "2026-11-11 17:45:52",
+ "done_utc": "2026-11-11 17:45:53"
+}

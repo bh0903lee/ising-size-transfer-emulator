@@ -1,0 +1,20 @@
+{
+ "precal_site_steep_r0": 165.15330290794373,
+ "precal_bond_steep_r0": 248.6619656085968,
+ "precal_site_gentle_r0": 156.93309831619263,
+ "precal_bond_gentle_r0": 248.64925241470337,
+ "precal_site_clamp_nearTc_r0": 171.46136379241943,
+ "precal_bond_clamp_nearTc_r0": 262.86737513542175,
+ "precal_site_steep_r1": 156.92802596092224,
+ "precal_bond_steep_r1": 248.64274215698242,
+ "precal_site_gentle_r1": 156.92495608329773,
+ "precal_bond_gentle_r1": 542.6171789169312,
+ "precal_site_clamp_nearTc_r1": 518.5297479629517,
+ "precal_bond_clamp_nearTc_r1": 1423.2195699214935,
+ "precal_site_steep_r2": 1119.663424730301,
+ "precal_bond_steep_r2": 2039.9357919692993,
+ "precal_site_gentle_r2": 1268.8735871315002,
+ "precal_bond_gentle_r2": 2013.4722321033478,
+ "precal_site_clamp_nearTc_r2": 1198.5458812713623,
+ "precal_bond_clamp_nearTc_r2": 1845.4556546211243
+}

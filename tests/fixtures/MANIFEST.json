@@ -1,0 +1,507 @@
+{
+ "schema": "isingemu-fixtures-v1",
+ "note": "Golden fixtures produced by the original study code on CPU (torch 2.9.0+cu128, numpy 1.26.4); see tests/fixtures/README in SCHEMA documentation.",
+ "files": [
+  {
+   "file": "models/emulator_sample.npz",
+   "sha256": "130f3c53919772ac5c1a2374668fb034330ea5bc8320031d473ae1111b9def10",
+   "bytes": 185032,
+   "original": "isingemu/lib/coarse_emulator.py:Emu, VARS, gen; isingemu/lib/h2hlib/kernels.py:load_p2_emu, FieldEmu, ParamKernel; isingemu/lib/h2hlib/rollout.py:kernel_init_eq, eq_curve",
+   "port": null,
+   "call": "Weights: w.<param> = the released matched-comparison contract-0 checkpoint net_emu_s1.pt (variant C4r5); m3.w.*, m3c4.w.* = net_m3.pt, net_m3c4.pt. coarse_emulator.DEV = 'cpu'. FieldEmu fe = load_p2_emu(<weights>, 'C4r5'). g = gen('fixture', 'emu', 4); y0 = kernel_init_eq(6, 4, g); ys = y0[:, None]; 3x y = fe.step(ys, in_T, g), ys = y[:, None] -> fieldemu_steps; with the final ys: ms = fe.stages(4); fe(ys, in_T, zeros, ms[0][1], ms[0][2]) -> fieldemu_logits_stage0; same with the per-site field linspace(1.8, 3.0, 16).view(1,4,4) expanded -> fieldemu_logits_field; fe.nll(ys, in_T, (ys[:,0]*2+2).round().long()) -> fieldemu_nll. Pilot class: emu = Emu(**VARS['C4r5']) with the same weights, g2 = coarse_emulator.gen('fixture', 'p2emu', 4), from y0: 3x emu.step -> p2emu_steps. eq_curve('emu', fe, 8, [2.0, 2.4], 3, 2, 4, 'fixture') -> eq_emu_*; eq_curve('truth', None, ...) -> eq_truth_*. ParamKernel(ar=1|4) with m3/m3c4 weights, gk = gen('fixture', name, 4), from y0 3 steps -> <name>_steps.",
+   "inputs": [
+    "in_T"
+   ],
+   "outputs": [
+    "eq_emu_ec",
+    "eq_emu_half",
+    "eq_emu_m2",
+    "eq_emu_m2_h1",
+    "eq_emu_m2_h2",
+    "eq_emu_m4",
+    "eq_emu_m4_h1",
+    "eq_emu_m4_h2",
+    "eq_emu_mabs",
+    "eq_truth_ec",
+    "eq_truth_half",
+    "eq_truth_m2",
+    "eq_truth_m2_h1",
+    "eq_truth_m2_h2",
+    "eq_truth_m4",
+    "eq_truth_m4_h1",
+    "eq_truth_m4_h2",
+    "eq_truth_mabs",
+    "fieldemu_logits_field",
+    "fieldemu_logits_stage0",
+    "fieldemu_nll",
+    "fieldemu_steps",
+    "m3_steps",
+    "m3c4_steps",
+    "p2emu_steps",
+    "y0"
+   ],
+   "tolerance": "bitwise (exact equality of every output array)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "models/factorial_estimator.npz",
+   "sha256": "20afcacbb14d4e84fb9bb96b18b703987c794c4a962bd1f188e0c29f7f53ed84",
+   "bytes": 10966,
+   "original": "isingemu/studies/structure_objective_factorial/exact2x2.py:sticky_net, all_states, full_kernel, moments, exact_grad, lambda2; fcore.py:Obs, stat_names, stats_from_moments; rollout_stats.py:R1Objective; gate_estimator.py:metrics, TEMPS, SCALES, LAGS",
+   "port": null,
+   "call": "Exactly gate_estimator.main for ar=1 on the 625-state 2x2 system, device 'cpu', with smaller settings: net = sticky_net(1, device='cpu', steps=60); S = all_states('cpu', float64); net.double(); lambda2 per T in TEMPS; G0 = stats_from_moments(moments(full_kernel(net, T, S), S, Obs(LAGS))); ref = G0 + 1.0 * scales (shift 1); exact gradient gex and R_exact summed over TEMPS with all statistic weights 1; net.float(); obj = R1Objective(net, refs, json.loads(in_cfg_json), 'fixture|gate4', 'cpu') with refs = {4: dict(fnames=Obs(LAGS).fnames, temps=TEMPS, stats=ref)}; 3 updates obj.step(net, 1.0) with grads zeroed -> E rows, R_unbiased, R_plugin; metrics(E, gex, R_unbiased, R_plugin) -> metrics_json",
+   "inputs": [
+    "in_cfg_json"
+   ],
+   "outputs": [
+    "states",
+    "G0",
+    "ref",
+    "gex",
+    "R_exact",
+    "lambda2",
+    "E",
+    "R_unbiased",
+    "R_plugin",
+    "metrics_json",
+    "net_params"
+   ],
+   "tolerance": "bitwise (exact equality of every output array); metrics_json exact after json.loads",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": "sticky_net training steps reduced from 400 to 60 and burn 400 -> 40, chains 24 per temperature, 3 updates (CPU budget)."
+  },
+  {
+   "file": "models/family_forward.npz",
+   "sha256": "2399aea71b02c24ed75a0644e24606af68881b5667cf824801a25580f1e6b330",
+   "bytes": 36765,
+   "original": "isingemu/studies/amortized_family/fam/model.py:FamilyModel, CondEmu, SetEncoder, context_view",
+   "port": null,
+   "call": "net = FamilyModel('amortised', z_dim=4, hidden=16, rf=5, ar=4, enc_width=8); net.load_state_dict({k: p.<k>}); eval. ctx = [context_view('amortised', in_pairs, in_Tctx, in_Tref), context_view('amortised', in_pairs2, in_Tctx2, in_Tref)]; z = net.system_code(context=ctx); cond = net.cond(in_T, z); st = net.emu.stages(4, 'cpu'); logits_stage0 = net.emu(in_ys, cond, zeros_like(in_ys[:, 0]), st[0][1], st[0][2]); nll_sites = net.emu.nll_sites(in_ys, cond, in_tgt); step = net.emu.step(in_ys, cond, gen('fixture', 'family', 4)) (h2hlib.sim.gen on cpu)",
+   "inputs": [
+    "in_T",
+    "in_Tctx",
+    "in_Tctx2",
+    "in_Tref",
+    "in_pairs",
+    "in_pairs2",
+    "in_tgt",
+    "in_ys"
+   ],
+   "outputs": [
+    "z",
+    "cond",
+    "logits_stage0",
+    "nll_sites",
+    "step"
+   ],
+   "tolerance": "bitwise (exact equality of every output array)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": "Parameters: seeded initialisation (torch.manual_seed(20261112)) with the zero-initialised FiLM head filled by seeded noise so every path is exercised; stored as p.<name>."
+  },
+  {
+   "file": "models/gpfss_fit.npz",
+   "sha256": "3db6eb17920c5e7df105a678c79f8a066fccf68a547cac96ef234101ed6b5c79",
+   "bytes": 10767,
+   "original": "isingemu/lib/fsslib/fss.py:fit_model, predict",
+   "port": null,
+   "call": "rows = dict(T=in_T, L=in_L, y=in_y, se=in_se, tc_bounds=tuple(in_tc_bounds)); for c in json.loads(in_candidates_json): m = fit_model(rows, c); predict(m, in_req_L, in_req_T) -> out_json list of {candidate, model, predictions}",
+   "inputs": [
+    "in_L",
+    "in_T",
+    "in_candidates_json",
+    "in_req_L",
+    "in_req_T",
+    "in_se",
+    "in_tc_bounds",
+    "in_y"
+   ],
+   "outputs": [
+    "out_json"
+   ],
+   "tolerance": "exact on the JSON (json.loads of out_json; floats by repr); the fit is deterministic numpy/scipy",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": "Synthetic Ising-like rows (4 sizes x 7 temperatures, seeded noise); one polynomial and two GP candidates."
+  },
+  {
+   "file": "models/legacy_ising_steps.npz",
+   "sha256": "afea2f2793ed57e91fd9a83b6894b7df63c08280a9f69d4e2a6c95593a6c230d",
+   "bytes": 2656,
+   "original": "isingemu/lib/legacy_core/sim.py:IsingSim, make_gen, coarse",
+   "port": null,
+   "call": "for (J2, tag) in ((0, 'nn'), (0.15, 'j2')): g = make_gen('fixture', 'legacy', tag, 8); sm = IsingSim(8, in_T, J2, g); s = sm.init(6, group=6) -> <tag>_s0; 3x s = sm.step(s) -> <tag>_s; coarse(s), sm.mag(s). Module DEV set to 'cpu'.",
+   "inputs": [
+    "in_T"
+   ],
+   "outputs": [
+    "nn_s0",
+    "nn_s",
+    "nn_coarse",
+    "nn_mag",
+    "j2_s0",
+    "j2_s",
+    "j2_coarse",
+    "j2_mag"
+   ],
+   "tolerance": "bitwise (exact equality of every output array)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "models/micro_ising_steps.npz",
+   "sha256": "26700838f8463a33e7b43512bb16416713f535b5a4090b5777a6d6f8e4d069fb",
+   "bytes": 4181,
+   "original": "isingemu/lib/h2hlib/sim.py:Micro, coarse, coarse_energy, micro_energy, gen, seed_of",
+   "port": null,
+   "call": "nn: g = gen('fixture', 'micro', 8); sm = Micro(8, in_T, g); x = sm.init(6) -> nn_x0; 4x x = sm.step(x) -> nn_x[k]; coarse(x) -> nn_coarse; coarse_energy(coarse(x)) -> nn_coarse_energy; micro_energy(x) -> nn_micro_energy. j2: gen('fixture', 'micro_j2', 8), Micro(8, in_T, g, J2=.5), init_random(6) -> j2_x0, 3 steps -> j2_x, micro_energy(x, .5). bond: gen('fixture', 'micro_bond', 8), Micro(8, in_T_field, g, mode='bond'), init(6), 3 steps. seed_of('fixture', 'micro', 8) -> seed_of_label",
+   "inputs": [
+    "in_T",
+    "in_T_field"
+   ],
+   "outputs": [
+    "nn_x0",
+    "nn_x",
+    "nn_coarse",
+    "nn_coarse_energy",
+    "nn_micro_energy",
+    "j2_x0",
+    "j2_x",
+    "j2_micro_energy",
+    "bond_x0",
+    "bond_x",
+    "seed_of_label"
+   ],
+   "tolerance": "bitwise (exact equality of every output array)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "models/potts_step.npz",
+   "sha256": "9dc6ade1d01cacf8b0ed0f72c37e0e0058e0638c9fb94c74c4cceec9aeb8cd90",
+   "bytes": 2866,
+   "original": "isingemu/studies/potts/pottslib/sim.py:PottsMicro, coarse_codes, rho_codes, m2_from_rho, coarse_energy, micro_energy, mag_micro",
+   "port": null,
+   "call": "g = gen('fixture', 'potts', 8, device='cpu'); sm = PottsMicro(8, in_T, g); x = sm.init(6) -> x0; 3x x = sm.step(x) -> x[k]; code = coarse_codes(x); rho_codes(code); m2_from_rho(rho); coarse_energy(code); micro_energy(x); mag_micro(x)",
+   "inputs": [
+    "in_T"
+   ],
+   "outputs": [
+    "x0",
+    "x",
+    "coarse_codes",
+    "rho",
+    "m2",
+    "coarse_energy",
+    "micro_energy",
+    "mag_micro"
+   ],
+   "tolerance": "bitwise (exact equality of every output array)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "models/quench_meter.npz",
+   "sha256": "3bc08e6737b7aed96152317dd2037c39edcf56c0cb04eaecd9474d4814ecc5a5",
+   "bytes": 2425,
+   "original": "isingemu/lib/quench_meter.py:shell_map, Q2Meter, R_from_sums",
+   "port": null,
+   "call": "j, nn, J = shell_map(8) -> shell_j, shell_nn, shell_J; sh, s0, s1 = Q2Meter(16, 'cpu')(in_phi); R = R_from_sums(s0[None], s1[None]) (numpy inputs)",
+   "inputs": [
+    "in_phi"
+   ],
+   "outputs": [
+    "shell_j",
+    "shell_nn",
+    "shell_J",
+    "sh",
+    "s0",
+    "s1",
+    "R"
+   ],
+   "tolerance": "bitwise (exact equality of every output array)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "models/tdgl_step.npz",
+   "sha256": "48e6fa7d8af4ea6072ecf3f4863cf7303257841752e4bf438ff5ebb454354511",
+   "bytes": 6209,
+   "original": "isingemu/studies/baseline_tdgl/tdgl.py:TDGLKernel, init_thirds, langevin, static_sample",
+   "port": null,
+   "call": "th = json.loads(in_theta_json) (the released TDGL fit), k = TDGLKernel(th, in_Tc, in_h_max); g = gen('fixture', 'tdgl', 8); y0 = init_thirds(6, 8, g); ys = y0[:, None]; 2x y = k.step(ys, in_T, g), ys = y[:, None] -> steps; k.n_substeps. static_sample({a0,a1,b,K of th}, [2.1, 2.5], 4, 3, 30, 20, gen('fixture', 'tdgl_static', 8), in_Tc) -> static_*",
+   "inputs": [
+    "in_T",
+    "in_Tc",
+    "in_h_max",
+    "in_theta_json"
+   ],
+   "outputs": [
+    "y0",
+    "steps",
+    "n_substeps",
+    "static_m2",
+    "static_m4",
+    "static_ec",
+    "static_q2",
+    "static_acc"
+   ],
+   "tolerance": "bitwise (exact equality of every output array)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "ports/correlation_length.npz",
+   "sha256": "a472efb30bb7076dd528e03228d0ca57037be6ab0ec89b859cd7a7459d81efac",
+   "bytes": 5201,
+   "original": "isingemu/studies/driven_correlation_length/driven_xi.py:xi12, r_half, ci (+ seed_of per-key bootstrap weights, Run.__init__)",
+   "port": "xi12 and r_half; percentile / point-centred intervals; per-key seeded chain-bootstrap weights",
+   "call": "xi12(in_S1, in_S2, in_l); r_half(in_Sk, in_l) (Sk [n_phase, l, l//2+1]); ci(.5, in_boots) / ci(.5, in_boots, 'pc') / ci(.5, in_boots[:10], 'pc', .95) -> ci_json; seed = seed_of('xi_boot', 'hyst', 8, 64, 'emu') % 2**32 (h2hlib.sim.seed_of); rs = RandomState(seed); 5x bincount(strat_resample(rs, 12), minlength=12) / 12 -> boot_weights",
+   "inputs": [
+    "in_S1",
+    "in_S2",
+    "in_Sk",
+    "in_boots",
+    "in_l"
+   ],
+   "outputs": [
+    "xi12",
+    "r_half",
+    "ci_json",
+    "boot_seed",
+    "boot_weights"
+   ],
+   "tolerance": "exact (float equality; JSON outputs compared after json.loads); NaN positions must match",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": "The bootstrap label in the real runs is cfg boot_label; the key tuple here is illustrative."
+  },
+  {
+   "file": "ports/factorial_statistics.npz",
+   "sha256": "5576fed8c28c8aa503739c7c3a1905b6cef406a83d43ac49cd1f1aa6ce3bdcdd",
+   "bytes": 43810,
+   "original": "isingemu/studies/structure_objective_factorial/analysis.py:analyze (C1-C5 via c_contrast, c3_interaction, c4_tost, c5_slope, H3 non-inferiority, holm); H5: rank correlation of seed-mean validation NLL vs P1 with a joint seed bootstrap (computed in the manuscript number script, not a released module)",
+   "port": "factorial C1-C5 / H3 / H5 statistics",
+   "call": "tab = {(r['struct'], r['arm'], r['seed'], r['L']): {P1, P2, floor, nonstationary, failed} for r in json.loads(in_tab_json)}; analyze(tab, json.loads(in_acfg_json), floors={int(k): v for k, v in json.loads(in_floors_json).items()}) -> out_analysis_json (tuples become lists). H5: rho = scipy.stats.spearmanr(in_h5_nll.mean(1), in_h5_p64.mean(1)).statistic; rng = np.random.default_rng(20261109); 400x i = rng.integers(0, 5, 5), spearmanr(nll[:, i].mean(1), p64[:, i].mean(1)); 5th / 95th percentiles -> out_h5_json (the paper uses 4000 replicates)",
+   "inputs": [
+    "in_acfg_json",
+    "in_floors_json",
+    "in_h5_nll",
+    "in_h5_p64",
+    "in_tab_json"
+   ],
+   "outputs": [
+    "out_analysis_json",
+    "out_h5_json"
+   ],
+   "tolerance": "exact (float equality; JSON outputs compared after json.loads)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": "Synthetic result table on the registered design (configs/main.json analysis block, floor0 = 0.005, floors given)."
+  },
+  {
+   "file": "ports/family_scoring.npz",
+   "sha256": "233ba5678bc11d1fc5b4b385769d72aae7bab79d0be4ec6b5e8fde04dbf9d50f",
+   "bytes": 6825,
+   "original": "isingemu/studies/amortized_family/fam/score.py:jackknife, excess_ci, delta_ci",
+   "port": "family D(U4) aggregation (bias-corrected jackknife, excess interval, paired delta interval)",
+   "call": "jp = jackknife(dict(m2=in_m2, m4=in_m4)); jt = jackknife(dict(m2=in_truth_m2, m4=in_truth_m4)); dA = jp.est[0] - jt.est[0]; vA = jp.var[0]; vt = jt.var[0]; excess_ci(dA, vA + vt) -> excess_A; excess_ci(in_dB, vt) -> excess_B; delta_ci(dA, vA, in_dB, 0, vt, dA - in_dB) -> delta; D_U4 = sqrt(mean(dA^2)); E_noise = mean(vA + vt)",
+   "inputs": [
+    "in_dB",
+    "in_m2",
+    "in_m4",
+    "in_truth_m2",
+    "in_truth_m4"
+   ],
+   "outputs": [
+    "out_json"
+   ],
+   "tolerance": "exact (float equality; JSON outputs compared after json.loads)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "ports/holm.npz",
+   "sha256": "639e45c6360f389eed727387c96c02e4355fdcd27e05363aaf14b2329b0e1d5b",
+   "bytes": 2217,
+   "original": "isingemu/studies/learned_backbones/mlb.py:holm; isingemu/studies/structure_objective_factorial/analysis.py:holm",
+   "port": "Holm step-down adjusted p-values (both variants)",
+   "call": "mlb.holm(json.loads(in_pvals_json)) -> out_holm_json (dict name -> adjusted p); analysis.holm(json.loads(in_family_pvals_json)) -> out_family_holm_json; analysis.holm(dict(fp, C3=None)) -> out_family_holm_incomplete_json",
+   "inputs": [
+    "in_family_pvals_json",
+    "in_pvals_json"
+   ],
+   "outputs": [
+    "out_holm_json",
+    "out_family_holm_json",
+    "out_family_holm_incomplete_json"
+   ],
+   "tolerance": "exact (float equality; JSON outputs compared after json.loads)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "ports/periodic.npz",
+   "sha256": "db0733bf4f6675ecf78c0a322f86d1bbfc820b46e125e1b023a85cdf0c70893a",
+   "bytes": 68744,
+   "original": "isingemu/studies/driven_protocols/proto.py:schedule, cycle_of, cycle_areas, phase_curves, periodic_stats, phase_u, periodic_test, errors, cycles_report",
+   "port": "shoelace cycle area; cycle_of; phase_u U-statistic and jackknife; periodic_test decision logic; paired window contrasts (cycles_report)",
+   "call": "p = json.loads(in_protocol_json); pcfg = json.loads(in_periodic_cfg_json); W = in_window; m, ec = in_emu_m, in_emu_ec; m2c = (m**2).mean(1); ecc = ec.mean(1) (float32 means). cycle_of(in_t, p); cycle_areas(in_t, in_T, m2c|ecc, p); phase_curves(in_t, m**2, p, W[:2]); periodic_stats(in_t, in_T, m2c, ecc, p, W, .005); phase_u(in_t, m2c, m**2, p, W); phase_u(in_t, in_fss_t_m2, None, p, W); periodic_test(in_t, in_T, m, ec, p, W, pcfg, RandomState(99)) and the RNG state after it (rs_state_after_test_keys/pos); periodic_test(..., None, None, ..., RandomState(1), point=(in_relax_m2, in_relax_ecd)); errors(p, in_T, m2c, ecc, truth m2c, truth ecc, 2.29) (float64 casts); cycles_report(p, truth, pilot, K={emu, kern}, Q={relax, fss_t} (keys m2, ec), RandomState(20261017), 40, pcfg, dict(protocol='hyst', L=8, metric='A_m_rel', pair=['emu', 'fss_t']), replication=['emu', 'kern']); truth/pilot/K dicts hold t, T, m, ec; the free-text quasi_static_control_area.note is removed from cycles_report_json",
+   "inputs": [
+    "in_T",
+    "in_emu_ec",
+    "in_emu_m",
+    "in_fss_t_ecd",
+    "in_fss_t_m2",
+    "in_kern_ec",
+    "in_kern_m",
+    "in_periodic_cfg_json",
+    "in_pilot_ec",
+    "in_pilot_m",
+    "in_protocol_json",
+    "in_relax_ecd",
+    "in_relax_m2",
+    "in_t",
+    "in_truth_ec",
+    "in_truth_m",
+    "in_window"
+   ],
+   "outputs": [
+    "cycle_areas_e",
+    "cycle_areas_m",
+    "cycle_of",
+    "cycles_report_json",
+    "errors_json",
+    "periodic_stats_json",
+    "periodic_test_point_json",
+    "periodic_test_rollout_json",
+    "phase_curves_m",
+    "phase_u_point_json",
+    "phase_u_rollout_json",
+    "rs_state_after_test_keys",
+    "rs_state_after_test_pos"
+   ],
+   "tolerance": "exact (float equality; JSON outputs compared after json.loads); ports that reassociate sums may use 1e-12 relative",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "ports/resampling.npz",
+   "sha256": "ba1eb46b8efef9aa0fca82e48b97a65a4708e2b70fe1e9efdbddfcd367ed4a3e",
+   "bytes": 11431,
+   "original": "isingemu/lib/h2hlib/score.py:strat_resample, strat_halves, paired_ci, moments",
+   "port": "strat_resample, strat_halves and paired_ci with RandomState.set_state replay; chain-bootstrap means",
+   "call": "for n in (12, 10): rs = RandomState(5); 4x strat_resample(rs, n) -> strat_resample_n<n>; rs = RandomState(6); strat_halves(rs, n) -> strat_halves_a/b_n<n>. Replay: rs = RandomState(); rs.set_state(('MT19937', state_keys, state_pos, state_has_gauss, state_cached_gaussian)); strat_resample(rs, 12) -> replay_strat_resample; rs.randn() -> replay_randn. paired_ci(.31, in_paired_ci_boots) -> paired_ci (lo, hi, sd); paired_ci(.3, [nan, 1.]) is all None. moments(in_m2, in_m4, in_mabs, 16, [2.1, 2.3, 2.5], in_idx) -> moments_idx_*; moments(in_m2, in_m4, None, 16, ...) -> moments_full_*",
+   "inputs": [
+    "in_idx",
+    "in_m2",
+    "in_m4",
+    "in_mabs",
+    "in_paired_ci_boots"
+   ],
+   "outputs": [
+    "in_paired_ci_boots",
+    "moments_full_U4",
+    "moments_full_chi",
+    "moments_full_chic",
+    "moments_full_m2",
+    "moments_idx_U4",
+    "moments_idx_chi",
+    "moments_idx_chic",
+    "moments_idx_m2",
+    "paired_ci",
+    "paired_ci_none",
+    "replay_randn",
+    "replay_strat_resample",
+    "state_cached_gaussian",
+    "state_has_gauss",
+    "state_keys",
+    "state_pos",
+    "strat_halves_a_n10",
+    "strat_halves_a_n12",
+    "strat_halves_b_n10",
+    "strat_halves_b_n12",
+    "strat_resample_n10",
+    "strat_resample_n12"
+   ],
+   "tolerance": "exact (float equality; JSON outputs compared after json.loads)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "ports/spearman_bootstrap.npz",
+   "sha256": "9a00c0e3649ccc58ef2718cfd2bbd2d8d51bf0380f30332bb5b4ec4c72c0fbf9",
+   "bytes": 8646,
+   "original": "isingemu/reference/diag_model_zoo/zoo_primary/analysis.py:spearman, rank_boot, ci",
+   "port": "Spearman with bootstrap CI (models resampled, numpy default_rng)",
+   "call": "S = {k: in_S_k}; spearman(S[k], in_E) for each k; rb = rank_boot(S, in_Eb, in_idx, np.random.default_rng(20261013), ('S1', 'S2')); ci(rb[k], .95) and ci(rb[k], .9) -> out_json",
+   "inputs": [
+    "in_E",
+    "in_Eb",
+    "in_S_S1",
+    "in_S_S2",
+    "in_S_S3",
+    "in_S_S4",
+    "in_idx"
+   ],
+   "outputs": [
+    "out_json"
+   ],
+   "tolerance": "exact (float equality; JSON outputs compared after json.loads)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  },
+  {
+   "file": "ports/tdgl_residuals.npz",
+   "sha256": "534653e0d6abe893e9b881c21311b9b8a0154c8ac3f02a4b8b756c1dbb2f3b17",
+   "bytes": 7069,
+   "original": "isingemu/studies/baseline_tdgl/fit.py:static_loss, quench_resid, tau_resid",
+   "port": "TDGL standardized residuals",
+   "call": "static_loss(in_val_m, in_se_m, dict(static=dict(val=in_val, se=in_se, L=in_L, T=in_T)), json.loads(in_scales_json)) -> (static_loss, static_resid); quench_resid(.05, {8: (in_mq_s, in_mq_lm), 16: (in_mq_s, in_mq_lm)}, dict(quench=dict(k=in_q_k, lm2_L8=..., se_L8=..., lm2_L16=..., se_L16=...)), [8, 16]); tau_resid(.05, .3, dict(ltau_s=in_mt_ltau_s, closed=in_mt_closed), dict(tau=dict(L=in_tau_L, T=in_tau_T, ltau=in_tau_ltau)), [8, 16], 2.269, .2)",
+   "inputs": [
+    "in_L",
+    "in_T",
+    "in_mq_lm",
+    "in_mq_s",
+    "in_mt_closed",
+    "in_mt_ltau_s",
+    "in_q_k",
+    "in_q_lm2_L16",
+    "in_q_lm2_L8",
+    "in_q_se_L16",
+    "in_q_se_L8",
+    "in_scales_json",
+    "in_se",
+    "in_se_m",
+    "in_tau_L",
+    "in_tau_T",
+    "in_tau_ltau",
+    "in_val",
+    "in_val_m"
+   ],
+   "outputs": [
+    "static_loss",
+    "static_resid",
+    "quench_resid",
+    "tau_resid"
+   ],
+   "tolerance": "exact (float equality; JSON outputs compared after json.loads)",
+   "device": "cpu",
+   "torch_threads": 1,
+   "notes": ""
+  }
+ ]
+}

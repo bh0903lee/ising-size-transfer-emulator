@@ -1,0 +1,9 @@
+{
+  "stage": "compare24",
+  "elapsed_s": 1546.0704456754029,
+  "execution_completed": true,
+  "scientific_success_not_implied": true,
+  "device": "cuda",
+  "threads": 1,
+  "contract_seed": 0
+}

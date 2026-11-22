@@ -1,0 +1,106 @@
+{
+ "lock_note": "Potts replication of the driven-protocols study, MAIN (generated from cfg_proto_main_draft.json by finalize_cfg)",
+ "eq_run": "MAIN_OUT_eq",
+ "kernels": {
+  "emu": "emu_s1",
+  "emu_s2": "emu_s2",
+  "emu_s3": "emu_s3"
+ },
+ "replication_methods": [
+  "emu",
+  "emu_s2",
+  "emu_s3"
+ ],
+ "protocols": [
+  {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 0.995,
+   "amp": 0.1096,
+   "period": 200,
+   "n_periods": 24,
+   "rec_every": 2,
+   "burn": 6000,
+   "window_start": 8
+  }
+ ],
+ "eval": {
+  "sizes": [
+   128
+  ],
+  "chains": 1320,
+  "burn": 2000
+ },
+ "tierB": {
+  "chains": 1320
+ },
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "primary": {
+  "protocol": "hyst",
+  "L": 128,
+  "metric": "A_m_rel",
+  "pair": [
+   "emu",
+   "fss_t"
+  ]
+ },
+ "gpfss_relative_window": 0.25,
+ "gpfss_method": "all",
+ "nboot": 1000,
+ "precal": {
+  "sizes": [
+   128
+  ],
+  "chains": [
+   660,
+   1320
+  ],
+  "n_rep": 6,
+  "schedule": [
+   24,
+   36,
+   48
+  ],
+  "max_tries": 3,
+  "accept_chains": 1320,
+  "verify_reps": 6,
+  "window_rule": "n//3",
+  "rng": "precal|t<try>|n<n_periods>|r<rep>|ch<chains>; verification precal_verify|n<n>|r<rep>|ch<accept_chains>",
+  "final_failure": "if no candidate passes 6/6 at accept_chains: periodic primary NOT_AVAILABLE (precal_failed); no protocol production runs; no further tries"
+ },
+ "net_sha256": {
+  "emu_s1": "9a730f4044945c0363e1cfc2ab9598fe93590d6e4a647fa205462faa6bb4ab11",
+  "emu_s2": "dcf20aa8d8761faaa5ffad689ef2ba65d42be3d1fa73aa7b830696b495500ddf",
+  "emu_s3": "4b645e0209d193d2232e4dddd3d1e4e5015cbc236ffeebabf00674998e748729"
+ },
+ "precal_decision": {
+  "path": "precal_L128/precal_decision.json",
+  "sha256": "1d2408f479f4df25abdfcd36c7b118e7aaa3aee102d7ef6e40764404b94bc64b"
+ },
+ "derived_from": {
+  "draft": "cfg_proto_main_draft.json",
+  "draft_sha256": "dcd516957af755987cf284964afc353ac4f156f76688c68b29e87184077a7657",
+  "generation_code_sha256": {
+   "potts_proto.py": "1063e6c8c983c25a1e94e1d9a8bcda0e5eb0ca6a951d2d5f4b48372f3453b3d8"
+  },
+  "precal_decision_sha256": "1d2408f479f4df25abdfcd36c7b118e7aaa3aee102d7ef6e40764404b94bc64b",
+  "net_sha256": {
+   "emu_s1": "9a730f4044945c0363e1cfc2ab9598fe93590d6e4a647fa205462faa6bb4ab11",
+   "emu_s2": "dcf20aa8d8761faaa5ffad689ef2ba65d42be3d1fa73aa7b830696b495500ddf",
+   "emu_s3": "4b645e0209d193d2232e4dddd3d1e4e5015cbc236ffeebabf00674998e748729"
+  },
+  "eq_net_manifest_sha256": {
+   "emu_s1": "878eeae05d57222a8c6b05e7e893c12d6eb2dc9fd13f4a9ae45c2c616b26ff75",
+   "emu_s2": "b7c62dc4def2253d8ae2fac86d1f2c87e3ba90c77a6ed62d52fc942bea658d57",
+   "emu_s3": "dd0f45262e7ff0ec4f573e1dfa5289412d9250d7218a114fbce0edd3a7af0052"
+  },
+  "utc": "2026-10-28 22:27:39 UTC"
+ }
+}

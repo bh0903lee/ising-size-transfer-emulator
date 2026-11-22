@@ -1,0 +1,122 @@
+{
+ "schema": "potts_guard_v1",
+ "file": "emu_s3_hyst_L128.npz",
+ "identity": {
+  "schema": "potts_proto_rollout_v1",
+  "method": "emu_s3",
+  "source": "emu_s3",
+  "net_sha256": "4b645e0209d193d2232e4dddd3d1e4e5015cbc236ffeebabf00674998e748729",
+  "net_manifest_sha256": "dd0f45262e7ff0ec4f573e1dfa5289412d9250d7218a114fbce0edd3a7af0052",
+  "contract_id": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
+  "protocol": {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 0.995,
+   "amp": 0.1096,
+   "period": 200,
+   "n_periods": 24,
+   "rec_every": 2,
+   "burn": 6000,
+   "window_start": 8
+  },
+  "L": 128,
+  "chains": 1320,
+  "burn": 6000,
+  "rng": [
+   "protocol",
+   "emu_s3",
+   "hyst",
+   128
+  ],
+  "code": {
+   "rollout.py": "f66b1b61646b676260cce174324b2337dca6958dafdfee4a11241f52b5850faa",
+   "emu.py": "3891e3b5361f208cd9697aaa413eeed9e78b8f87639638823ab926510caeae1c",
+   "sim.py": "8a993e26bcda156755b4d93970cd18544ba6b537c416156c8e9f6736323e6c0e",
+   "guard.py": "ffadbfe1d77b80027414ea2f93a629196290eff2e0c51e1e846532536603166e",
+   "h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd",
+   "h2hlib/kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+   "protoreuse.py": "bd71b36e538c4855a4c50565b49c379a20c3bcb996fd86311e16b8e05e95848d"
+  },
+  "device": "cuda",
+  "torch": "2.9.0+cu128",
+  "compile": false
+ },
+ "identity_sha": "4172466ceedea105565c12a49a1388bda283bd0558a1a932511966598acdc0db",
+ "sha256": "211a5796c635e520438e8a3a993e4b56e21092dffc7306f6ca4263e56fd55fb5",
+ "shapes": {
+  "t": [
+   1200
+  ],
+  "T": [
+   1200
+  ],
+  "m": [
+   1200,
+   1320
+  ],
+  "ec": [
+   1200,
+   1320
+  ]
+ },
+ "dtypes": {
+  "t": "int64",
+  "T": "float64",
+  "m": "float32",
+  "ec": "float32"
+ },
+ "written_utc": "2026-11-04 14:18:50 UTC",
+ "host": "node1",
+ "wall_s": 44584.001559495926,
+ "checkpoint_saves": [
+  171,
+  342,
+  511,
+  657,
+  828,
+  999,
+  1170,
+  1341,
+  1512,
+  1683,
+  1854,
+  2025,
+  2196,
+  2367,
+  2538,
+  2709,
+  2880,
+  3051,
+  3222,
+  3393,
+  3564,
+  3735,
+  3906,
+  4077,
+  4248,
+  4419,
+  4590,
+  4761,
+  4932,
+  5105,
+  5276,
+  5447,
+  5618,
+  5789,
+  5960,
+  6131,
+  6302,
+  6473,
+  6644,
+  6815,
+  6986,
+  7159,
+  7330,
+  7501,
+  7672,
+  7843,
+  8014,
+  8185,
+  8356
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "rule": "headline (emu) CI upper < 0 AND n_better >= 2 of n_planned=3 (fixed denominator)",
+ "status": "win",
+ "prereg_win": true,
+ "headline": {
+  "point": -12.573097752457821,
+  "ci95": [
+   -13.003092405955421,
+   -12.143103098960221
+  ],
+  "ci_upper_below_0": true,
+  "primary_status": null
+ },
+ "n_planned": 3,
+ "n_better": 3,
+ "n_available": 3,
+ "n_unavailable": 0,
+ "frac_better_of_planned": 1.0,
+ "frac_better_given_available": 1.0,
+ "units": [
+  {
+   "unit": "emu",
+   "delta": -12.573097752457821,
+   "ci95": [
+    -13.003092405955421,
+    -12.143103098960221
+   ],
+   "available": true,
+   "better": true
+  },
+  {
+   "unit": "emu_s2",
+   "delta": -12.54922238057648,
+   "ci95": [
+    -12.984551388810843,
+    -12.113893372342119
+   ],
+   "available": true,
+   "better": true
+  },
+  {
+   "unit": "emu_s3",
+   "delta": -12.520393934917253,
+   "ci95": [
+    -12.954392509587572,
+    -12.086395360246934
+   ],
+   "available": true,
+   "better": true
+  }
+ ],
+ "note": "frac_better_given_available is descriptive only and is NOT the pre-registered rule; not available -> reported as-is, no rerun",
+ "integrity": {
+  "lock_ok": true,
+  "truth_manifest_ok": true,
+  "binding_ok": true
+ }
+}

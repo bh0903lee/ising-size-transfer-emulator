@@ -1,0 +1,95 @@
+{
+ "schema": "freeze_extract_v1",
+ "study": "amortized_family",
+ "original_manifest": "freeze/amortized_family/FREEZE_MANIFEST.json",
+ "original_manifest_sha256": "7e34f3d5a0e2d2a828acd89a8155787c07138245f1da6d75a06c5a252622f72a",
+ "frozen_utc": "2026-10-15T23:18:34.715684Z",
+ "registration_sha256": [
+  {
+   "public_path": "registration/amortized_family/PREREGISTRATION_FROZEN.md",
+   "sha256": "0f54ae60e63f4bc1604582fbc5da2f4fff9a7e038f5b979227f9b49c7a999a6a",
+   "matches_archived_original": true
+  }
+ ],
+ "config_sha256": [
+  {
+   "public_path": "records/originals/amortized_family/configs/cfg_main.json",
+   "sha256": "f4320b7dad2be440d8a9740be2ff5e433244b7e417fb9e17e8e56968b2a5d216"
+  }
+ ],
+ "code_sha256": [
+  {
+   "public_path": "isingemu/lib/fsslib/fss.py",
+   "sha256": "1905efc14e5a260c3242f899148ac17b8ff5f3a7fe97f472b66440d3f406288e"
+  },
+  {
+   "public_path": "isingemu/lib/legacy_core/sim.py",
+   "sha256": "bee9fa4305c8c276fc2638f6bf5730f6d6db7c1c18b7a63da59d3351c513a485"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/__init__.py",
+   "sha256": "b28e5e8e7717b27e2ba570deb691c0938551efd95e160cbe69d5a38927642939"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/data.py",
+   "sha256": "927b5fc64ccb134f715079c36de11b99c1a7857e7dd0d3fc27568d0c096d919e"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/evaluate.py",
+   "sha256": "86babe9805aa57111507fdf2b2255e9b202953dc0c79cc0322a33cd3180f4d57"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/fss_bridge.py",
+   "sha256": "33bb8f843b33f5f418889b2aadcd5b95d4084ed1a89daab81ff828748a43445b"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/model.py",
+   "sha256": "205886326a2cb92ca60968e3063a895ead5a4aeff72a24288eaf59794f69bb26"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/score.py",
+   "sha256": "403551d32bd7414f2f2c7a50f5cab9a3711eab407f9149cab6e3caf08b4bf10b"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/sim.py",
+   "sha256": "da02cbd178249367690880a5c02aba025a244916011153daebb82974ffd6c5e8"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/systems.py",
+   "sha256": "28f0791c94b8a6a84489c481fe163aed2641a4043b726e50bcb3ec58a46b021b"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/train.py",
+   "sha256": "ba307d54c5c984cc48623d457fbb3466b85168ed5f9a6fa0fd1480e35b014ec3"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/fam/util.py",
+   "sha256": "3f87a6f2ebb8363ff7ad85a7cfd447956afa0710b27df8c3f90e1db6db1968bf"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "076ae13cca5632bf532ea398ba99aeb7eee63513c0fd1c74cb3434151ecc457d"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/trajectory_rule_check.py",
+   "sha256": "ecc73af596daa8efe1816922462931f915adc3622136465994aab341e89288db"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/run.py",
+   "sha256": "115ab94027a4b64d36a30a4099f035f9104d08493769a578a117e828e15505f0"
+  },
+  {
+   "public_path": "isingemu/studies/amortized_family/tref_gate.py",
+   "sha256": "ec320e52523c3b7626f138643d89ba6f4a883f5e6b4ff04118d69589952c5c75"
+  }
+ ],
+ "other_sha256": [],
+ "combined_hashes": [],
+ "registration_documents_archived": [
+  {
+   "archive_path": "registration/amortized_family/PREREGISTRATION_FROZEN.md",
+   "sha256": "0f54ae60e63f4bc1604582fbc5da2f4fff9a7e038f5b979227f9b49c7a999a6a"
+  }
+ ],
+ "notes": "English extract of the original freeze manifest. Code hashes refer to the original (unedited) files and cannot be checked against the released code; configuration hashes refer to the original configuration files archived under records/originals/; registration hashes refer to the documents archived under registration/ in record A."
+}

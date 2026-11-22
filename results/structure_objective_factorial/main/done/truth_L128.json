@@ -1,0 +1,24 @@
+{
+ "job": "truth_L128",
+ "kind": "truth",
+ "host": "node1",
+ "gpu": "3",
+ "device": "NVIDIA RTX A6000",
+ "seconds": 7255.234179019928,
+ "pilot_equal": true,
+ "pilot_source": "${DATA}/pilot_large_size/curve_truth_L128.npz",
+ "wall_s": 7255.341766119003,
+ "outputs": {
+  "truth_L128/curve_truth_L128.npz": {
+   "size": 275844,
+   "sha256": "edf28139aae3f4164ecc500f2b7da978eedfc1da522d5f6d00a7e4650abe3877",
+   "mtime": 1792142611.317303,
+   "content": "bfabdb92a17e644842085ce42a5bcca2398d87c4e259900611e5deed4fe25305",
+   "diagnostic": false
+  }
+ },
+ "outputs_hash": "c177da491a260b2b4f24211ef53ef49aa741eec9c6d0025e38239c96fbcbf416",
+ "spec_hash": "0dd5d96e68105dfc543338ff6be27b389fa9320b7a8a3c2c7220f45e272b81e3",
+ "parents": {},
+ "code_hash": "ac589ba3369935c7d01c289302598be1c64f05c79333c5244f1e96dc9dd73601"
+}

@@ -1,0 +1,97 @@
+experiment,level,job_type,n_jobs,n_gpu_jobs,n_cpu_jobs,gpu_job_hours_final,cpu_job_hours_final,gpu_hours_interrupted,mean_hours_per_job,devices,gpu_models,L_sizes,chain_sweeps,launch_utc,first_job_start_utc,last_done_utc,span_hours,pre_run_estimate,estimate_source,status
+tc,experiment,ALL,119,67,52,111.32,0.02,81.41,0.94,GPU0 GPU1 GPU4 GPU5 GPU6 GPU7 CPU,A6000,,,2026-10-06 01:23:55,2026-10-06 01:23:55,2026-10-09 00:46:56,71.38,GPU 80–100 h (wall clock 15–24 h),original/diag_tc_precision/PREREGISTRATION.md; doc 62,measured (JOB_OK secs; interrupted attempts inferred)
+tc,type,ecurve,28,28,0,43.22,0.00,25.75,1.54,GPU0 GPU1 GPU4 GPU5 GPU6 GPU7,,32 64 128 256,,,,,,,,measured + inferred interrupted
+tc,type,truth,6,6,0,25.22,0.00,9.05,4.20,GPU5,,32 64 128,,,,,,,,measured + inferred interrupted
+tc,type,epred,21,21,0,21.70,0.00,46.61,1.03,GPU1 GPU5,,32 64 128,,,,,,,,measured + inferred interrupted
+tc,type,tsm,5,5,0,10.22,0.00,0.00,2.04,GPU4 GPU5 GPU6 GPU7,,,,,,,,,,measured
+tc,type,cpred,3,3,0,8.54,0.00,0.00,2.85,GPU5,,32 64 128,,,,,,,,measured
+tc,type,mcurves,2,2,0,2.27,0.00,0.00,1.14,GPU4 GPU5,,,,,,,,,,measured
+tc,type,mtrain,2,2,0,0.14,0.00,0.00,0.07,GPU4 GPU5,,,,,,,,,,measured
+tc,type,cal,35,0,35,0.00,0.01,0.00,0.00,CPU,,,,,,,,,,measured
+tc,type,ecal,7,0,7,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+tc,type,fss,5,0,5,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+tc,type,cal_classical,4,0,4,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+tc,type,analysis,1,0,1,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+main,experiment,ALL,95,74,21,55.17,0.05,0.00,0.58,GPU1 GPU2 GPU3 GPU6 GPU7 CPU,A6000/H100,,,2026-10-02 01:44:12,2026-10-02 01:44:12,2026-10-02 12:29:21,10.75,(no documented prior estimate),original/diag_calibration/PREREGISTRATION.md,measured (JOB_OK secs)
+main,type,eval,45,45,0,24.68,0.00,0.00,0.55,GPU1 GPU2 GPU3 GPU6 GPU7,,32 64 128,,,,,,,,measured
+main,type,tlarge,9,9,0,16.36,0.00,0.00,1.82,GPU1 GPU2 GPU3 GPU6 GPU7,,32 64 128,,,,,,,,measured
+main,type,eval_classical,6,6,0,11.22,0.00,0.00,1.87,GPU1 GPU6 GPU7,,32 64 128,,,,,,,,measured
+main,type,curves,5,5,0,1.80,0.00,0.00,0.36,GPU1 GPU2 GPU3 GPU6 GPU7,,,,,,,,,,measured
+main,type,curves_classical,1,1,0,0.54,0.00,0.00,0.54,GPU3,,,,,,,,,,measured
+main,type,tsmall,3,3,0,0.43,0.00,0.00,0.14,GPU2 GPU3,,,,,,,,,,measured
+main,type,train,5,5,0,0.14,0.00,0.00,0.03,GPU1 GPU2 GPU3 GPU6 GPU7,,,,,,,,,,measured
+main,type,calib,15,0,15,0.00,0.04,0.00,0.00,CPU,,,,,,,,,,measured
+main,type,calib_classical,2,0,2,0.00,0.01,0.00,0.00,CPU,,,,,,,,,,measured
+main,type,fss,3,0,3,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+main,type,analysis,1,0,1,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+dyn,experiment,ALL,47,40,7,9.62,0.00,0.00,0.20,GPU0 GPU1 GPU4 GPU5 GPU6 GPU7 CPU,A6000,,,2026-10-02 12:29:38,2026-10-02 12:29:38,2026-10-02 15:40:58,3.19,(no documented prior estimate),original/diag_relaxation_modes/PREREGISTRATION.md,measured (JOB_OK secs)
+dyn,type,dtruth,6,6,0,7.20,0.00,0.00,1.20,GPU0 GPU1 GPU6 GPU7,,32 64 128,,,,,,,,measured
+dyn,type,deval,18,18,0,2.03,0.00,0.00,0.11,GPU1 GPU4 GPU5 GPU6 GPU7,,32 64 128,,,,,,,,measured
+dyn,type,dsmallemu,12,12,0,0.23,0.00,0.00,0.02,GPU0 GPU1 GPU6 GPU7,,8 16,,,,,,,,measured
+dyn,type,dsmall,4,4,0,0.16,0.00,0.00,0.04,GPU1 GPU6 GPU7,,8 16,,,,,,,,measured
+dyn,type,danalysis,1,0,1,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+dyn,type,dfit,6,0,6,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+two_size,experiment,ALL,7,7,0,1.89,0.00,0.00,0.27,GPU5,A6000,,,2026-10-08 06:03:39,2026-10-08 11:43:23,2026-10-09 01:46:04.641632,14.04,GPU about 2 h,PREREGISTRATION_A4.md; doc 65 §1,measured (job-log secs + runner.log; device model from torch)
+two_size,type,a4curve,7,7,0,1.89,0.00,0.00,0.27,GPU5,,,,,,,,,,measured
+zoo_primary,experiment,ALL,733,456,277,95.61,0.05,0.06,0.13,GPU5 CPU,A6000,,3.9e+11,2026-10-08 03:20:13,2026-10-08 10:45:44,2026-10-11 04:50:47,66.08,GPU 43–94 h,PREREGISTRATION_A3.md; doc 65 §1,measured (JOB_OK secs; interrupted attempts inferred)
+zoo_primary,type,ecurve,117,117,0,52.11,0.00,0.00,0.45,GPU5,,16 32 64,2.46e+11,,,,,,,measured
+zoo_primary,type,eval,156,156,0,38.31,0.00,0.00,0.25,GPU5,,64 128,4.05e+10,,,,,,,measured
+zoo_primary,type,wide,39,39,0,2.69,0.00,0.00,0.07,GPU5,,,7.22e+10,,,,,,,measured
+zoo_primary,type,s2roll,78,78,0,1.75,0.00,0.00,0.02,GPU5,,,3.1e+10,,,,,,,measured
+zoo_primary,type,train,24,24,0,0.68,0.00,0.00,0.03,GPU5,,,,,,,,,,measured
+zoo_primary,type,itune,1,1,0,0.03,0.00,0.06,0.03,GPU5,,,,,,,,,,measured + inferred interrupted
+zoo_primary,type,ecal,39,0,39,0.00,0.02,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_primary,type,s1data,1,1,0,0.02,0.00,0.00,0.02,GPU5,,,7.55e+06,,,,,,,measured
+zoo_primary,type,nll,39,39,0,0.01,0.00,0.00,0.00,GPU5,,,,,,,,,,measured
+zoo_primary,type,analysis,2,0,2,0.00,0.01,0.00,0.01,CPU,,,,,,,,,,measured
+zoo_primary,type,ecurveR,117,0,117,0.00,0.01,0.00,0.00,CPU,,16 32 64,,,,,,,,measured
+zoo_primary,type,cal,78,0,78,0.00,0.01,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_primary,type,ecal0,39,0,39,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_primary,type,scores,2,0,2,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_primary,type,idata,1,1,0,0.00,0.00,0.00,0.00,GPU5,,,1.01e+07,,,,,,,measured
+zoo_heldout,experiment,ALL,357,211,146,48.78,0.02,4.54,0.14,GPU0 GPU5 CPU,A6000,,2.18e+11,2026-10-08 10:03:06,2026-10-08 10:45:43,2026-10-10 16:50:59,54.09,GPU 23–50 h (queue table: 25–45 h),PREREGISTRATION_A3B.md; doc 65 §1,measured (JOB_OK secs; interrupted attempts inferred)
+zoo_heldout,type,ecurve,72,72,0,32.87,0.00,0.00,0.46,GPU0,,16 32 64,1.52e+11,,,,,,,measured
+zoo_heldout,type,eval,48,48,0,11.92,0.00,0.00,0.25,GPU0,,64 128,1.25e+10,,,,,,,measured
+zoo_heldout,type,wide,24,24,0,1.72,0.00,0.00,0.07,GPU0,,,4.44e+10,,,,,,,measured
+zoo_heldout,type,train,16,16,0,1.57,0.00,0.07,0.10,GPU0,,,,,,,,,,measured + inferred interrupted
+zoo_heldout,type,s2roll,24,24,0,0.60,0.00,0.00,0.02,GPU0,,,9.55e+09,,,,,,,measured
+zoo_heldout,type,s1data,1,1,0,0.04,0.00,0.00,0.04,GPU5,,,7.55e+06,,,,,,,measured
+zoo_heldout,type,itune,1,1,0,0.04,0.00,4.47,0.04,GPU0,,,,,,,,,,measured + inferred interrupted
+zoo_heldout,type,nll,24,24,0,0.02,0.00,0.00,0.00,GPU0,,,,,,,,,,measured
+zoo_heldout,type,ecal,24,0,24,0.00,0.01,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_heldout,type,ecurveR,72,0,72,0.00,0.00,0.00,0.00,CPU,,16 32 64,,,,,,,,measured
+zoo_heldout,type,analysis,1,0,1,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_heldout,type,ecal0,24,0,24,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_heldout,type,idata,1,1,0,0.00,0.00,0.00,0.00,GPU5,,,1.01e+07,,,,,,,measured
+zoo_heldout,type,cal,24,0,24,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_heldout,type,scores,1,0,1,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+interpolation,experiment,ALL,9,9,0,9.19,0.00,0.00,1.02,GPU0 GPU5,A6000,,,2026-10-09 01:38:50,2026-10-09 01:38:50,2026-10-11 01:51:11.884077,48.21,GPU about 20 h ±30 % (queue table: 5–10 h),PREREGISTRATION_E1B.md; doc 65 §1,measured (job-log secs + runner.log; device model from torch)
+interpolation,type,e1b,9,9,0,9.19,0.00,0.00,1.02,GPU0 GPU5,,32 64 128,,,,,,,,measured
+zoo_recalibration,experiment,ALL,470,234,236,71.85,0.05,0.00,0.15,GPU0 GPU1 CPU,A6000,,3.45e+11,2026-10-11 01:32:37,2026-10-11 01:52:53,2026-10-11 22:31:11,20.64,about 56 job-h (71.9 job-h after the v2 recheck; in-run estimate about 72),PREREGISTRATION_A3C.md §7; doc 65,measured (JOB_OK secs)
+zoo_recalibration,type,ecurve,117,117,0,52.31,0.00,0.00,0.45,GPU0 GPU1,,16 32 64,2.46e+11,,,,,,,measured
+zoo_recalibration,type,eval,39,39,0,15.72,0.00,0.00,0.40,GPU0 GPU1,,128,1.11e+10,,,,,,,measured
+zoo_recalibration,type,wide,39,39,0,3.08,0.00,0.00,0.08,GPU0,,,7.22e+10,,,,,,,measured
+zoo_recalibration,type,s2roll,39,39,0,0.73,0.00,0.00,0.02,GPU0 GPU1,,,1.55e+10,,,,,,,measured
+zoo_recalibration,type,analysis,1,0,1,0.00,0.02,0.00,0.02,CPU,,,,,,,,,,measured
+zoo_recalibration,type,ecal,39,0,39,0.00,0.01,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_recalibration,type,ecurveR,117,0,117,0.00,0.01,0.00,0.00,CPU,,16 32 64,,,,,,,,measured
+zoo_recalibration,type,cal,39,0,39,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_recalibration,type,ecal0,39,0,39,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+zoo_recalibration,type,scores,1,0,1,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+quench,experiment,ALL,161,136,25,25.91,0.41,0.00,0.16,GPU0 GPU1 CPU,A6000,,6.15e+10,2026-10-12 01:04:44,2026-10-12 01:04:47,2026-10-12 08:29:50,7.42,GPU 15–25 h (v1.1: 23.9 job-h),PREREGISTRATION_B1.md §8; doc 65 §1,measured (JOB_OK secs)
+quench,type,lroll,45,45,0,18.16,0.00,0.00,0.40,GPU0 GPU1,,64 128,2.02e+10,,,,,,,measured
+quench,type,tlq,6,6,0,3.38,0.00,0.00,0.56,GPU0 GPU1,,64 128,6.72e+08,,,,,,,measured
+quench,type,m3cur,3,3,0,2.55,0.00,0.00,0.85,GPU0 GPU1,,,2.78e+10,,,,,,,measured
+quench,type,lroll_cl,3,3,0,1.34,0.00,0.00,0.45,GPU0 GPU1,,64 128,6.72e+08,,,,,,,measured
+quench,type,analysis,1,0,1,0.00,0.40,0.00,0.40,CPU,,,,,,,,,,measured
+quench,type,sroll,60,60,0,0.32,0.00,0.00,0.01,GPU0 GPU1,,16 24,1.03e+10,,,,,,,measured
+quench,type,rep,3,3,0,0.06,0.00,0.00,0.02,GPU0 GPU1,,,7.24e+08,,,,,,,measured
+quench,type,sroll_cl,4,4,0,0.05,0.00,0.00,0.01,GPU1,,16 24,6.88e+08,,,,,,,measured
+quench,type,tsq,12,12,0,0.05,0.00,0.00,0.00,GPU0 GPU1,,8 16 24,5.16e+08,,,,,,,measured
+quench,type,pred,2,0,2,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+quench,type,clock,2,0,2,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+quench,type,lock,1,0,1,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+quench,type,cal,15,0,15,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+quench,type,m4,2,0,2,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+quench,type,pilot,1,0,1,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured
+quench,type,cal_cl,1,0,1,0.00,0.00,0.00,0.00,CPU,,,,,,,,,,measured

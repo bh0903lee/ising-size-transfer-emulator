@@ -1,0 +1,29 @@
+{
+ "job": "truth_P800_L64",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P800",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 800,
+  "n_periods": 12,
+  "rec_every": 4,
+  "burn": 6000,
+  "window_start": 4
+ },
+ "family": "micro",
+ "rng_label": "('driven_xi', 'truth|1135f6c1861c0602', 'P800', 64)",
+ "host": "node1",
+ "gpu": "3",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 51.71691656112671,
+ "checkpoint_lineage": [],
+ "sha256": "248e61e7eccace264aadb7d2b4a2247b54e01c1fa2f56f2c6bcc2fd1e370ce64",
+ "token": "73816058eed446c697f6896e98816df0",
+ "card": "node1:3",
+ "finished_utc": "2026-11-11 18:49:58",
+ "done_utc": "2026-11-11 18:49:58"
+}

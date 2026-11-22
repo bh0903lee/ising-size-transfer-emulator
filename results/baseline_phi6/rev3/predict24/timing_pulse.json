@@ -1,0 +1,19 @@
+{
+  "elapsed_s": 12.722453832626343,
+  "dt_table": [
+    {
+      "T": 2.0,
+      "n_substeps": 2,
+      "effective_dt": 0.016074453883852063,
+      "fine_mala_dt": 0.016074453883852063,
+      "physical_substep_sweeps": 1.0
+    },
+    {
+      "T": 2.5999999046325684,
+      "n_substeps": 3,
+      "effective_dt": 0.016384438936436714,
+      "fine_mala_dt": 0.016384438936436714,
+      "physical_substep_sweeps": 0.6666666666666666
+    }
+  ]
+}

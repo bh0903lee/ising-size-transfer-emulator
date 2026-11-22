@@ -1,0 +1,7 @@
+{
+ "stage": "predict",
+ "worker": "hyst+kz_lin_r1000+kz_lin_r2500+kz_lin_r400+slowramp",
+ "seconds": 7764.0499792099,
+ "pid": 962955,
+ "end_utc": "2026-10-20 03:27:59"
+}

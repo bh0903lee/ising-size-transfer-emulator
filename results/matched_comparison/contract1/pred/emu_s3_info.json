@@ -1,0 +1,80 @@
+{
+ "type": "p2",
+ "variant": "C4r5",
+ "selection_chosen": {
+  "lr": 0.002,
+  "iters": 8000,
+  "val_nll": 0.8640212118625641,
+  "name": "cand_lr0.002_it8000"
+ },
+ "selection_edge_flags": {
+  "initial": [
+   "iters_max"
+  ],
+  "expansion": [
+   [
+    0.002,
+    8000
+   ]
+  ],
+  "final": [
+   "iters_max"
+  ]
+ },
+ "lr": 0.002,
+ "iters": 8000,
+ "trained_on": "train chains of the contract (validation chains held out)",
+ "train_s": 9.57016110420227,
+ "seed": 3,
+ "train_sizes": [
+  16,
+  24
+ ],
+ "train_on_quench": true,
+ "quench_fraction": 0.25,
+ "contract_pure": true,
+ "headline": true,
+ "sees": "contract equilibrium frames + contract quench frames",
+ "provenance": {
+  "schema": "h2h_net_manifest_v1",
+  "method": "emu_s3",
+  "type": "p2",
+  "variant": "C4r5",
+  "ar": null,
+  "contract_id": "ca247fa22c1508dbd580c112cadc4570fc6e639bda524e797b2e7c98d36d5cab",
+  "contract_J2": 0.0,
+  "contract_sizes": [
+   8,
+   16,
+   24
+  ],
+  "contract_seed": 1,
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "seed": 3,
+  "lr": 0.002,
+  "iters": 8000,
+  "selection": {
+   "lr": 0.002,
+   "iters": 8000,
+   "val_nll": 0.8640212118625641,
+   "name": "cand_lr0.002_it8000"
+  },
+  "info_tier": "A (contract coarse frames + contract quench frames)",
+  "net_sha256": "f9c5ac2075d9da9cc656f84a1afe5f3023715fe7a4a7ef9b83236acf89fe5607",
+  "kernels_sha256": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff"
+ },
+ "roll_eq_s_L128": 306521.0300168991,
+ "roll_eq_s_L64": 66097.5912861824,
+ "roll_q_s_L64": 2065.9903585910797,
+ "roll_q_s_L128": 7930.188598394394,
+ "parts": [
+  "emu_s3_info_eq128.json",
+  "emu_s3_info_eq64.json",
+  "emu_s3_info_quench.json"
+ ]
+}

@@ -1,0 +1,432 @@
+{
+ "name": "full",
+ "comment": "Main design: grid rf {3,5,7,9} x ar {1,2,4} x hist {1,2} = 24 structures + 7 control structures, 4 arms, 5 seeds; stage A evaluation at L16/32/64; stage B at L128 for 8 prespecified ar=4 structures x {nllm, nllm_r1} x 5 seeds + the L24-selected cell. Primary confirmatory aim: r1 vs NLL at L128 (C1/C2, H3). Frozen before the run; rho = 1.0 from the weight pilot (weight_pilot.json). The configuration as run is in the verification archive (same values).",
+ "out": "out",
+ "structures": {
+  "rf": [
+   3,
+   5,
+   7,
+   9
+  ],
+  "ar": [
+   1,
+   2,
+   4
+  ],
+  "hist": [
+   1,
+   2
+  ],
+  "hidden": 64,
+  "rf_mode": "depth"
+ },
+ "extra_structures": [
+  {
+   "rf": 3,
+   "ar": 4,
+   "hist": 1,
+   "rf_mode": "fixeddepth",
+   "depth": 4,
+   "arms": [
+    "nllm"
+   ]
+  },
+  {
+   "rf": 5,
+   "ar": 4,
+   "hist": 1,
+   "rf_mode": "fixeddepth",
+   "depth": 4,
+   "arms": [
+    "nllm"
+   ]
+  },
+  {
+   "rf": 7,
+   "ar": 4,
+   "hist": 1,
+   "rf_mode": "fixeddepth",
+   "depth": 4,
+   "arms": [
+    "nllm"
+   ]
+  },
+  {
+   "rf": 3,
+   "ar": 4,
+   "hist": 1,
+   "hidden": 179,
+   "arms": [
+    "nllm"
+   ]
+  },
+  {
+   "rf": 9,
+   "ar": 4,
+   "hist": 1,
+   "hidden": 40,
+   "arms": [
+    "nllm"
+   ]
+  },
+  {
+   "rf": 5,
+   "ar": 4,
+   "hist": 1,
+   "rf_mode": "kernel",
+   "arms": [
+    "nllm"
+   ]
+  },
+  {
+   "rf": 9,
+   "ar": 4,
+   "hist": 1,
+   "rf_mode": "kernel",
+   "arms": [
+    "nllm"
+   ]
+  }
+ ],
+ "arms": {
+  "nll": {
+   "pool": "l16"
+  },
+  "r1": {
+   "pool": "l16",
+   "r1": true
+  },
+  "nllm": {
+   "pool": "matched"
+  },
+  "nllm_r1": {
+   "pool": "matched",
+   "r1": true
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "data": {
+  "L": 16,
+  "train_chains": 128,
+  "train_frames": 2000,
+  "val_chains": 64,
+  "val_frames": 300,
+  "burn": 4000
+ },
+ "train": {
+  "order_min": 4,
+  "iters_pre": 4000,
+  "lr_pre": 0.002,
+  "iters_fine": 1000,
+  "lr_fine": 0.0003,
+  "nll_mem_gb": 4,
+  "r1": {
+   "balance": "calibrated",
+   "rho": 1.0,
+   "calib_updates": 8,
+   "every": 1,
+   "sizes": [
+    8,
+    16
+   ],
+   "temps": [
+    2.1,
+    2.2,
+    2.2691853,
+    2.35,
+    2.5,
+    2.7
+   ],
+   "chains": 384,
+   "K": {
+    "8": 64,
+    "16": 144
+   },
+   "W": 32,
+   "burn": {
+    "8": 500,
+    "16": 1000
+   },
+   "lags": [
+    1,
+    4,
+    16
+   ],
+   "stat_scales": {
+    "U4": 0.01,
+    "logm2": 0.02,
+    "e": 0.005,
+    "logS1": 0.03,
+    "logS11": 0.03,
+    "rho": 0.02
+   },
+   "stat_weights": {},
+   "mem_gb": 4,
+   "K_rule": "K_L >= 6 x max tau_int over r1 observables (incl. c1), 6 temperatures and {microscopic, F3, C4r5} at L; long runs 20000 steps x 128 chains/T: L8 9.7 (F3, c16), L16 22.7 (C4r5, Tc, c16) -> K = 64 (6.6 tau), 144 (6.3 tau)",
+   "lag_rule": "odd lag 1 added: with even lags only, Y_t=(-1)^t X_t has identical U4/m2/S(k) and identical even-lag autocorrelations; rho(1) flips sign",
+   "rho_rule": "weight pilot (weight_pilot.json, valrho pool): R_val(L24) smallest at rho=1.0 in all 4 cells, NLL(Tc) degradation <= 5e-5 << delta_NLL 0.005 (preregistration); grid edge, not extended (the preregistration has no extension rule)"
+  }
+ },
+ "ref": {
+  "train": {
+   "chains": 512,
+   "burn": {
+    "8": 2000,
+    "16": 4000
+   },
+   "nrec": {
+    "8": 10000,
+    "16": 10000
+   },
+   "chunk": 1000,
+   "store_frames": true
+  },
+  "val": {
+   "chains": 1024,
+   "burn": {
+    "24": 8000
+   },
+   "nrec": {
+    "24": 20000
+   },
+   "chunk": 1000
+  }
+ },
+ "val": {
+  "sizes": [
+   24
+  ],
+  "chains": 384,
+  "burn": {
+   "24": 2000
+  },
+  "windows": 40,
+  "batches": 5
+ },
+ "select": {
+  "candidate_arms": [
+   "nll",
+   "r1",
+   "nllm",
+   "nllm_r1"
+  ],
+  "required_seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "size": 24,
+  "tie_k": 1.0,
+  "nll_control": {
+   "r1": "nll",
+   "nllm_r1": "nllm"
+  },
+  "delta_nll": 0.005
+ },
+ "stageB": {
+  "sizes": [
+   128
+  ],
+  "structures": [
+   {
+    "rf": 3,
+    "ar": 4,
+    "hist": 1
+   },
+   {
+    "rf": 3,
+    "ar": 4,
+    "hist": 2
+   },
+   {
+    "rf": 5,
+    "ar": 4,
+    "hist": 1
+   },
+   {
+    "rf": 5,
+    "ar": 4,
+    "hist": 2
+   },
+   {
+    "rf": 7,
+    "ar": 4,
+    "hist": 1
+   },
+   {
+    "rf": 7,
+    "ar": 4,
+    "hist": 2
+   },
+   {
+    "rf": 9,
+    "ar": 4,
+    "hist": 1
+   },
+   {
+    "rf": 9,
+    "ar": 4,
+    "hist": 2
+   }
+  ],
+  "arms": [
+   "nllm",
+   "nllm_r1"
+  ],
+  "selected": true
+ },
+ "eval": {
+  "sizes": [
+   16,
+   32,
+   64
+  ],
+  "Ts": [
+   2.2,
+   2.24,
+   2.2691853,
+   2.3,
+   2.35,
+   2.42,
+   2.5,
+   2.55,
+   2.6
+  ],
+  "chains": 192,
+  "burn": {
+   "16": 2000,
+   "32": 4000,
+   "64": 16000,
+   "128": 40000
+  },
+  "nrec": {
+   "16": 8000,
+   "32": 16000,
+   "64": 32000,
+   "128": 64000
+  },
+  "chunks": {
+   "16": 1,
+   "32": 1,
+   "64": 1,
+   "128": 3
+  },
+  "extended": true,
+  "extended_truth": true,
+  "lags": [
+   1,
+   4,
+   16,
+   64
+  ],
+  "nboot": 2000,
+  "nblocks": 8,
+  "ckpt_every": 4000
+ },
+ "analysis": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "r1_arm": "nllm_r1",
+  "control_arm": "nllm",
+  "c3_arm": "nllm",
+  "stageA_L": 64,
+  "stageB": {
+   "L": 128,
+   "structs": [
+    "rf3_ar4_h1",
+    "rf3_ar4_h2",
+    "rf5_ar4_h1",
+    "rf5_ar4_h2",
+    "rf7_ar4_h1",
+    "rf7_ar4_h2",
+    "rf9_ar4_h1",
+    "rf9_ar4_h2"
+   ]
+  },
+  "design": {
+   "rf": [
+    3,
+    5,
+    7,
+    9
+   ],
+   "ar": [
+    1,
+    2,
+    4
+   ],
+   "hist": [
+    1,
+    2
+   ]
+  },
+  "c4_rfs": [
+   5,
+   7,
+   9
+  ],
+  "delta_hist": {
+   "mult": 1.0,
+   "L": 64
+  },
+  "delta_slope": {
+   "mult": 1.0,
+   "L": 128,
+   "per": 3
+  },
+  "floor0": "truth_L64_floor_U4",
+  "cell_pass": {
+   "U4": 0.03,
+   "Tc_pp": 5.0
+  },
+  "good_structs": [
+   "rf5_ar4_h1",
+   "rf5_ar4_h2",
+   "rf7_ar4_h1",
+   "rf7_ar4_h2",
+   "rf9_ar4_h1",
+   "rf9_ar4_h2"
+  ],
+  "delta_ni": {
+   "mult": 0.5,
+   "L": 128
+  },
+  "c5_structs": [
+   "rf3_ar4_h1",
+   "rf3_ar4_h2",
+   "rf5_ar4_h1",
+   "rf5_ar4_h2",
+   "rf7_ar4_h1",
+   "rf7_ar4_h2",
+   "rf9_ar4_h1",
+   "rf9_ar4_h2"
+  ],
+  "c5_arm": "nllm_r1",
+  "c5_sizes": [
+   16,
+   32,
+   64,
+   128
+  ],
+  "c5_note": "confirmatory C5 = slope non-inferiority on the prespecified stage-B structures x r1 arm; L24-selected cell slope is descriptive only",
+  "c4_hists": [
+   1,
+   2
+  ],
+  "c4_note": "C4 reduced scope (opt1): memory TOST compares hist 2 vs hist 1 only (ar = 4, rf >= 5); planning power at true effect 0 is 0.34 (alpha .05), may end undetermined"
+ }
+}

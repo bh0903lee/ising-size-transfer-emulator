@@ -1,0 +1,215 @@
+{
+ "chosen": {
+  "struct": "rf5_ar4_h1",
+  "arm": "nllm_r1_rho0.1",
+  "score": 0.23621282250227796,
+  "key": "rf5_ar4_h1|nllm_r1_rho0.1"
+ },
+ "tie_set": [
+  "rf5_ar4_h1|nllm_r1_rho0.1",
+  "rf5_ar4_h1|nllm_r1_rho0.3",
+  "rf5_ar4_h1|nllm_r1_rho1.0"
+ ],
+ "table": {
+  "rf3_ar1_h1|nllm": {
+   "struct": "rf3_ar1_h1",
+   "arm": "nllm",
+   "score": 1087.6930565093069,
+   "se": 0.8001809243683564,
+   "nll_Tc": 0.8353985548019409,
+   "R_seeds": [
+    1087.6930565093069
+   ]
+  },
+  "rf3_ar1_h1|nllm_r1_rho0.1": {
+   "struct": "rf3_ar1_h1",
+   "arm": "nllm_r1_rho0.1",
+   "score": 1078.1144857952597,
+   "se": 1.1306419925135391,
+   "nll_Tc": 0.8353979587554932,
+   "R_seeds": [
+    1078.1144857952597
+   ]
+  },
+  "rf3_ar1_h1|nllm_r1_rho0.3": {
+   "struct": "rf3_ar1_h1",
+   "arm": "nllm_r1_rho0.3",
+   "score": 1058.6349808575283,
+   "se": 0.8129250627094241,
+   "nll_Tc": 0.8353979587554932,
+   "R_seeds": [
+    1058.6349808575283
+   ]
+  },
+  "rf3_ar1_h1|nllm_r1_rho1.0": {
+   "struct": "rf3_ar1_h1",
+   "arm": "nllm_r1_rho1.0",
+   "score": 993.8911897011636,
+   "se": 0.4793528062522119,
+   "nll_Tc": 0.8354074954986572,
+   "R_seeds": [
+    993.8911897011636
+   ]
+  },
+  "rf3_ar4_h1|nllm": {
+   "struct": "rf3_ar4_h1",
+   "arm": "nllm",
+   "score": 224.96044887945004,
+   "se": 1.2222730713934076,
+   "nll_Tc": 0.8037378787994385,
+   "R_seeds": [
+    224.96044887945004
+   ]
+  },
+  "rf3_ar4_h1|nllm_r1_rho0.1": {
+   "struct": "rf3_ar4_h1",
+   "arm": "nllm_r1_rho0.1",
+   "score": 211.6221816491797,
+   "se": 1.0329531467404678,
+   "nll_Tc": 0.8037378787994385,
+   "R_seeds": [
+    211.6221816491797
+   ]
+  },
+  "rf3_ar4_h1|nllm_r1_rho0.3": {
+   "struct": "rf3_ar4_h1",
+   "arm": "nllm_r1_rho0.3",
+   "score": 188.0651012372739,
+   "se": 0.6807524361782287,
+   "nll_Tc": 0.8037378787994385,
+   "R_seeds": [
+    188.0651012372739
+   ]
+  },
+  "rf3_ar4_h1|nllm_r1_rho1.0": {
+   "struct": "rf3_ar4_h1",
+   "arm": "nllm_r1_rho1.0",
+   "score": 131.28960775042682,
+   "se": 0.6376104599787645,
+   "nll_Tc": 0.8037492632865906,
+   "R_seeds": [
+    131.28960775042682
+   ]
+  },
+  "rf5_ar1_h1|nllm": {
+   "struct": "rf5_ar1_h1",
+   "arm": "nllm",
+   "score": 1021.7685367263176,
+   "se": 1.001938257484359,
+   "nll_Tc": 0.835087776184082,
+   "R_seeds": [
+    1021.7685367263176
+   ]
+  },
+  "rf5_ar1_h1|nllm_r1_rho0.1": {
+   "struct": "rf5_ar1_h1",
+   "arm": "nllm_r1_rho0.1",
+   "score": 1007.210556350223,
+   "se": 0.950117357556504,
+   "nll_Tc": 0.8350875377655029,
+   "R_seeds": [
+    1007.210556350223
+   ]
+  },
+  "rf5_ar1_h1|nllm_r1_rho0.3": {
+   "struct": "rf5_ar1_h1",
+   "arm": "nllm_r1_rho0.3",
+   "score": 980.2203088705583,
+   "se": 0.6295289281958222,
+   "nll_Tc": 0.8350884914398193,
+   "R_seeds": [
+    980.2203088705583
+   ]
+  },
+  "rf5_ar1_h1|nllm_r1_rho1.0": {
+   "struct": "rf5_ar1_h1",
+   "arm": "nllm_r1_rho1.0",
+   "score": 879.3475599832045,
+   "se": 1.1838859545924938,
+   "nll_Tc": 0.835105836391449,
+   "R_seeds": [
+    879.3475599832045
+   ]
+  },
+  "rf5_ar4_h1|nllm": {
+   "struct": "rf5_ar4_h1",
+   "arm": "nllm",
+   "score": 0.41563016604630143,
+   "se": 0.04848464893881841,
+   "nll_Tc": 0.8008273839950562,
+   "R_seeds": [
+    0.41563016604630143
+   ]
+  },
+  "rf5_ar4_h1|nllm_r1_rho0.1": {
+   "struct": "rf5_ar4_h1",
+   "arm": "nllm_r1_rho0.1",
+   "score": 0.23621282250227796,
+   "se": 0.054838866155290156,
+   "nll_Tc": 0.8008366227149963,
+   "R_seeds": [
+    0.23621282250227796
+   ]
+  },
+  "rf5_ar4_h1|nllm_r1_rho0.3": {
+   "struct": "rf5_ar4_h1",
+   "arm": "nllm_r1_rho0.3",
+   "score": 0.20000990494542503,
+   "se": 0.041421698807165515,
+   "nll_Tc": 0.8008444309234619,
+   "R_seeds": [
+    0.20000990494542503
+   ]
+  },
+  "rf5_ar4_h1|nllm_r1_rho1.0": {
+   "struct": "rf5_ar4_h1",
+   "arm": "nllm_r1_rho1.0",
+   "score": 0.18851589562354767,
+   "se": 0.028297817850666263,
+   "nll_Tc": 0.8008766174316406,
+   "R_seeds": [
+    0.18851589562354767
+   ]
+  }
+ },
+ "ineligible": {},
+ "rule": {
+  "candidate_arms": [
+   "nllm",
+   "nllm_r1_rho0.1",
+   "nllm_r1_rho0.3",
+   "nllm_r1_rho1.0"
+  ],
+  "required_seeds": [
+   1
+  ],
+  "size": 24,
+  "tie_k": 1.0,
+  "nll_control": {
+   "nllm_r1_rho0.1": "nllm",
+   "nllm_r1_rho0.3": "nllm",
+   "nllm_r1_rho1.0": "nllm"
+  },
+  "delta_nll": 0.005
+ },
+ "inputs": {
+  "val_rf3_ar1_h1_nllm_s1": "474217931f29553a3c689536239a0f1a05429f1a766a25f775461f450ef31520",
+  "val_rf3_ar1_h1_nllm_r1_rho0.1_s1": "0077d8f058ce00867a79709cc31388a83827e235f9ac14469eda2ab22e3eac60",
+  "val_rf3_ar1_h1_nllm_r1_rho0.3_s1": "2f1afdf80d87822900779d176e830720d6ff4cd99aa6bc6d50aa5a5217008304",
+  "val_rf3_ar1_h1_nllm_r1_rho1.0_s1": "05ca1703ae7302f415e119df29752bef1c68acb52c440611941bbd3df1094243",
+  "val_rf3_ar4_h1_nllm_s1": "f8471c6b77b9657ce133ac1f5504abfc0be0c4a95cfb15d4245a7dae16dab816",
+  "val_rf3_ar4_h1_nllm_r1_rho0.1_s1": "88b1bcd8fbb23270a3ded6a0b41540fe55787adf23847a988dc208b44052b0be",
+  "val_rf3_ar4_h1_nllm_r1_rho0.3_s1": "59f49e0c4c64d45d736a924927c54c7dfcd9903972c01abefb6558b5082bf141",
+  "val_rf3_ar4_h1_nllm_r1_rho1.0_s1": "4b984e5d96536f277d74e9c52c525c2485b10751d40634c9be9e781766ee2b8f",
+  "val_rf5_ar1_h1_nllm_s1": "5bac6ade32992d4627a2f7a45f2c8a646d377303bda578ee1be414cd1a2a8d90",
+  "val_rf5_ar1_h1_nllm_r1_rho0.1_s1": "b5bfc31426e0b937e8036db410615bad005029725875b0407d013877b8f0fb06",
+  "val_rf5_ar1_h1_nllm_r1_rho0.3_s1": "0c1c989b3482976e089329266df2c1b983dda3cb2a8c31e5d5b6a1ba7018a84d",
+  "val_rf5_ar1_h1_nllm_r1_rho1.0_s1": "96b46277a30fb250c0bf2cbf35ee1decb5d9bc3cfb5c919c4dcc1ec0ea01bb8e",
+  "val_rf5_ar4_h1_nllm_s1": "b7f8f687bfd8656e16957e3cb30bd02de268569937326b2587cdff43bf26e171",
+  "val_rf5_ar4_h1_nllm_r1_rho0.1_s1": "792591897a64b0c64f57d702c8f344e5d8d119aa14cf6ed3138f7f156971fdd8",
+  "val_rf5_ar4_h1_nllm_r1_rho0.3_s1": "e9609d334aef551b1d1e20a8e6a5321cc075f1bd7d57acc2f99d8ed243f983dd",
+  "val_rf5_ar4_h1_nllm_r1_rho1.0_s1": "dd0d19739207f8dd2faeedc4be582e4540d359a047e4340524e13b24e4afa5d7"
+ },
+ "excluded_failed_vals": [],
+ "written": "2026-10-15 19:57:54 UTC"
+}

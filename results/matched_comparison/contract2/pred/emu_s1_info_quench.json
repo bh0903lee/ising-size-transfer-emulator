@@ -1,0 +1,71 @@
+{
+ "type": "p2",
+ "variant": "C4r5",
+ "selection_chosen": {
+  "lr": 0.002,
+  "iters": 4000,
+  "val_nll": 0.8641514182090759,
+  "name": "cand_lr0.002_it4000"
+ },
+ "selection_edge_flags": {
+  "initial": [
+   "iters_max"
+  ],
+  "expansion": [
+   [
+    0.002,
+    8000
+   ]
+  ],
+  "final": []
+ },
+ "lr": 0.002,
+ "iters": 4000,
+ "trained_on": "train chains of the contract (validation chains held out)",
+ "train_s": 8.466990947723389,
+ "seed": 1,
+ "train_sizes": [
+  16,
+  24
+ ],
+ "train_on_quench": true,
+ "quench_fraction": 0.25,
+ "contract_pure": true,
+ "headline": true,
+ "sees": "contract equilibrium frames + contract quench frames",
+ "provenance": {
+  "schema": "h2h_net_manifest_v1",
+  "method": "emu_s1",
+  "type": "p2",
+  "variant": "C4r5",
+  "ar": null,
+  "contract_id": "104dfbc0e8d898e2288124bd448eb56aa60cc6a04e677bac680784b77b477e93",
+  "contract_J2": 0.0,
+  "contract_sizes": [
+   8,
+   16,
+   24
+  ],
+  "contract_seed": 2,
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "seed": 1,
+  "lr": 0.002,
+  "iters": 4000,
+  "selection": {
+   "lr": 0.002,
+   "iters": 4000,
+   "val_nll": 0.8641514182090759,
+   "name": "cand_lr0.002_it4000"
+  },
+  "info_tier": "A (contract coarse frames + contract quench frames)",
+  "net_sha256": "4f0fde6b0131a2f275d2c20a701bb39aca1297669f4ddb71a8113d420e01b308",
+  "kernels_sha256": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff"
+ },
+ "roll_q_s_L64": 2068.1601481437683,
+ "roll_q_s_L128": 10024.096841812134
+}

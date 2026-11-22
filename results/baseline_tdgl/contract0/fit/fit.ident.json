@@ -1,0 +1,25 @@
+{
+ "identity": {
+  "targets_sha256": "6054c5fadf546f921b8a5d10ae82f62acd463d7b25e714b34729b8040007c579",
+  "Tc_source": 2.2691853,
+  "fit_cfg_sha256": "428093b77d05b281bbc8c8e15f00545edecf1370d903ca9518690cfe2563c785",
+  "T_range_check": [
+   1.8,
+   3.0
+  ],
+  "code": {
+   "protocol_baseline2/b2.py": "5b021c3fb4ea310e880f666ac231892ad4e763965a6c3fbd4122a20c6543ca88",
+   "protocol_baseline2/fit.py": "8dac54ecd316f75c45005efd5edca3a92c53043e44ac8a4174d1b147a2cd132d",
+   "protocol_baseline2/tdgl.py": "2ff92fe1a439bc0c0761d8e9961eea612a6d922cfe73bee088acbfee9218c813",
+   "headtohead/h2hlib/contract.py": "c84c42dd2297ab8885ea5b6a24efb0abcd794b4bcf57e824fc12777ddbd41ce5",
+   "headtohead/h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd",
+   "headtohead/h2hlib/stats.py": "9272b30ec9af5d647f111abbf7236c9b1f6198bfae6f4cb046c33b28056ae754"
+  }
+ },
+ "env": {
+  "device": "cuda",
+  "torch": "2.9.0+cu128",
+  "numpy": "1.26.4"
+ },
+ "sha256": "dab7d5b3829c1e3268b7bc2e712b19c43a72b55a884f41b5513c335e19dce9cf"
+}

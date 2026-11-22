@@ -1,0 +1,55 @@
+{
+ "gpfss_selected": 20,
+ "gpfss_status": "ok",
+ "relative_window": 0.08,
+ "dropped_groups": [],
+ "mixing_gates": {
+  "fine_L8": {
+   "rhat_max": 1.004281135206098,
+   "ess_min": 29834.315339886693,
+   "n_pass": 15,
+   "n": 15
+  },
+  "fine_L16": {
+   "rhat_max": 1.021304936822237,
+   "ess_min": 6578.761211069987,
+   "n_pass": 15,
+   "n": 15
+  },
+  "fine_L24": {
+   "rhat_max": 1.0536038116328237,
+   "ess_min": 3206.8188791421035,
+   "n_pass": 15,
+   "n": 15
+  },
+  "wide_L8": {
+   "rhat_max": 1.003906113491356,
+   "ess_min": 28957.006313977032,
+   "n_pass": 21,
+   "n": 21
+  },
+  "wide_L16": {
+   "rhat_max": 1.0199867030044638,
+   "ess_min": 7055.304591527614,
+   "n_pass": 21,
+   "n": 21
+  },
+  "wide_L24": {
+   "rhat_max": 1.0478206904590983,
+   "ess_min": 3260.945714362623,
+   "n_pass": 21,
+   "n": 21
+  }
+ },
+ "gpfss_parameters": {
+  "Tc": 0.9949620069129176,
+  "nu": 0.7739126330725031,
+  "beta_over_nu": 0.13970190489670772
+ },
+ "eval_grid_sizes": {
+  "64": 18,
+  "128": 14
+ },
+ "contract_id": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
+ "sees": "per-chain |M|^2, |M|^4 + R-hat/ESS from contract frames (L<=24)"
+}

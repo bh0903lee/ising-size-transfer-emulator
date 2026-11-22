@@ -1,0 +1,181 @@
+{
+ "schema": "freeze_extract_v1",
+ "study": "temperature_gradient",
+ "original_manifest": "freeze/temperature_gradient/FREEZE_MANIFEST.json",
+ "original_manifest_sha256": "0d7ac3998cd28a138f3febd9406b91ce368f30cfaa7b40130fde3dc0b369a756",
+ "frozen_utc": "2026-10-16 04:42:36 UTC",
+ "registration_sha256": [
+  {
+   "public_path": "registration/temperature_gradient/PREREGISTRATION_FROZEN.md",
+   "sha256": "84c14527d229acec5db126de4740a8e32f4946eaaa58bb77d6d297f7d4822ad4",
+   "matches_archived_original": true
+  }
+ ],
+ "config_sha256": [
+  {
+   "public_path": "records/originals/temperature_gradient/configs/cfg_main.json",
+   "sha256": "5b016e0967f64b0a3157b6b50be25af92eb767582d8f265a4e03fda29b309658"
+  }
+ ],
+ "code_sha256": [
+  {
+   "public_path": "isingemu/lib/fsslib/fss.py",
+   "sha256": "1905efc14e5a260c3242f899148ac17b8ff5f3a7fe97f472b66440d3f406288e"
+  },
+  {
+   "public_path": "isingemu/studies/matched_comparison/h2h.py",
+   "sha256": "228e53fc1a08ccdb68e2c14867aeec441b05ca82740f002ae0f781290d7e113b"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/__init__.py",
+   "sha256": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/contract.py",
+   "sha256": "c84c42dd2297ab8885ea5b6a24efb0abcd794b4bcf57e824fc12777ddbd41ce5"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/dynscale.py",
+   "sha256": "47f06467af14e8564ec53753a9e4fd8155888996f292b4aae84593ab897aeabd"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/eqcurve.py",
+   "sha256": "b6815371efb91b4c2e01b77339bad8d98b558ee1c45fe287d1d980140b050bc7"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/fssw.py",
+   "sha256": "71fcdf3e435a630f8ddb7b495c759d2e25b5e59979aeaf2f7e80c9d9eee0ecbb"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/kernels.py",
+   "sha256": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/lock.py",
+   "sha256": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/rollout.py",
+   "sha256": "848a08829227ed084ec5356fe0fdb38ed22c67b42b6aa615c82b6757176d6837"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/score.py",
+   "sha256": "9f9f2e57a04f81b10905921a0bab0e49a9ad03f9d4450d124610c209d603d8f8"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/sim.py",
+   "sha256": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/stationarity.py",
+   "sha256": "584276b85592a0d8cef9fb3ba75500b315781f49ed0e01054e66a792b8d19d10"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/stats.py",
+   "sha256": "9272b30ec9af5d647f111abbf7236c9b1f6198bfae6f4cb046c33b28056ae754"
+  },
+  {
+   "public_path": "isingemu/studies/temperature_gradient/inh.py",
+   "sha256": "848c7d1d66bb855fb9d911b3e1ebfc80d57838dfc5b67750739ace4f2ff22563"
+  },
+  {
+   "public_path": "isingemu/studies/temperature_gradient/precal_stationarity.py",
+   "sha256": "53fed59aaae37b7674b9a64689c9fca997f11628391dc60db41876175645b351"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "ef00319dbea09022833d063eef040e2193b78250748e41825ae41975d46db8db"
+  },
+  {
+   "public_path": "isingemu/lib/coarse_emulator.py",
+   "sha256": "1488e794b4049ccd07f0909dd45600cfe5ada90bc671497eacc113290eac4126"
+  },
+  {
+   "public_path": "isingemu/reference/diag_quench/quench_study/fits.py",
+   "sha256": "777447d10441629c6a59149062f8ca023da98e89b5df5e6f1d42df9d826f0f19"
+  }
+ ],
+ "other_sha256": [
+  {
+   "public_path": "data/matched_comparison/contract0/contract/contract.json (record B)",
+   "sha256": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s1.manifest.json",
+   "sha256": "87c414cf62c9e4cd599daddd5de24b7dfbc85baa24d8fd34212943cdc86ee0ae"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s1.pt",
+   "sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s2.manifest.json",
+   "sha256": "11345394cca5a45f126aca3ec75ce5943f749165c2e9629bd24d7b293c27c97a"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s2.pt",
+   "sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s3.manifest.json",
+   "sha256": "10afaaf75895a29697d4b0e64e37cd4e51264189a471d66b8c1597c03c97ed06"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s3.pt",
+   "sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_m3.manifest.json",
+   "sha256": "d7aa6a74840b45920ba6fb4807dba03e930ef1ec1c57a7671656b51dd3e20cec"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_m3.pt",
+   "sha256": "9481f1bf6cd9bc0c13087f4570827ab56fdd6040477955d45f3f0d19440e274a"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_m3c4.manifest.json",
+   "sha256": "f3cbc75e454325a979ab36efa6cffdbe944a3eda1cb9b8ec5bb2875b7348d5b5"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_m3c4.pt",
+   "sha256": "67d212395513b002b3113401590e6c576ad4164ead8dc6976873a6a7a6e71dda"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "2cbc3e8f38ac3bfb67d96774d8e10ee8a2f9f39b8c1fc75b3fda241a07a8d9ed"
+  },
+  {
+   "public_path": "data/temperature_gradient/precal_L128/precal.json",
+   "sha256": "a12abf542170381bedfbc08e88e41df4616d7388da6d238a0f89c71fe7c19015"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "04690a81aec59bed38cbc2f83eb0e459499e4fb23c27c33c9611f2ad95c7622a"
+  }
+ ],
+ "combined_hashes": [
+  {
+   "field": "config_sha256",
+   "sha256": "5b016e0967f64b0a3157b6b50be25af92eb767582d8f265a4e03fda29b309658"
+  },
+  {
+   "field": "code_sha256_combined",
+   "sha256": "b094c9a4effa10f87a09071082d3d3da49a27a9575bfe791253e8d0843f10469"
+  },
+  {
+   "field": "prereg_sha256",
+   "sha256": "84c14527d229acec5db126de4740a8e32f4946eaaa58bb77d6d297f7d4822ad4"
+  }
+ ],
+ "registration_documents_archived": [
+  {
+   "archive_path": "registration/temperature_gradient/PREREGISTRATION_FROZEN.md",
+   "sha256": "84c14527d229acec5db126de4740a8e32f4946eaaa58bb77d6d297f7d4822ad4"
+  },
+  {
+   "archive_path": "registration/temperature_gradient/REPLICATION_PLAN.md",
+   "sha256": "d20f57812facc4a1de9ab200c86b9f1ede89dc83c17a9668441d13d78aec1189"
+  }
+ ],
+ "notes": "English extract of the original freeze manifest. Code hashes refer to the original (unedited) files and cannot be checked against the released code; configuration hashes refer to the original configuration files archived under records/originals/; registration hashes refer to the documents archived under registration/ in record A."
+}

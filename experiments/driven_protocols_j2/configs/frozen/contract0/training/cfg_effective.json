@@ -1,0 +1,366 @@
+{
+ "target_name": "J050",
+ "lock_note": "J2-variant J050 contract + (b) rollout_val selection only (preregistration); matched-comparison target stages (kernels/lock/truth/score) are NOT run",
+ "contract": {
+  "J2": 0.5,
+  "sizes": [
+   8,
+   16,
+   24
+  ],
+  "T_wide": [
+   2.684777,
+   2.852575,
+   3.020374,
+   3.188172,
+   3.355971,
+   3.52377,
+   3.691568,
+   3.859367,
+   4.027165,
+   4.194964,
+   4.362762,
+   4.530561,
+   4.698359,
+   4.866158,
+   5.033956,
+   5.201755,
+   5.369554,
+   5.537352,
+   5.705151,
+   5.872949,
+   6.040748
+  ],
+  "fine_rel": [
+   -0.035,
+   -0.03,
+   -0.025,
+   -0.02,
+   -0.015,
+   -0.01,
+   -0.005,
+   0.0,
+   0.005,
+   0.01,
+   0.015,
+   0.02,
+   0.025,
+   0.03,
+   0.035
+  ],
+  "pilot_L": 16,
+  "pilot_U": 0.61,
+  "chains": 128,
+  "burn_sweeps": {
+   "8": 4000,
+   "16": 4000,
+   "24": 8000
+  },
+  "nframes": {
+   "8": 2000,
+   "16": 2000,
+   "24": 2000
+  },
+  "quench": {
+   "Tq": 3.80766,
+   "chains": 1024,
+   "t_max": 20000
+  },
+  "seed": 0
+ },
+ "methods": {
+  "emu_s1": {
+   "type": "p2",
+   "variant": "C4r5",
+   "iters": 4000,
+   "seed": 1,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25,
+   "selection": {
+    "lr": [
+     0.001,
+     0.002,
+     0.005
+    ],
+    "iters": [
+     2000,
+     4000
+    ],
+    "eval_every": 1000,
+    "val_frac": 0.25,
+    "expand_on_edge": true,
+    "criterion": "rollout_val",
+    "rollout": {
+     "chains": 48,
+     "burn": 2000,
+     "nrec": 4000
+    }
+   }
+  },
+  "emu_s2": {
+   "type": "p2",
+   "variant": "C4r5",
+   "iters": 4000,
+   "seed": 2,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25,
+   "selection": {
+    "lr": [
+     0.001,
+     0.002,
+     0.005
+    ],
+    "iters": [
+     2000,
+     4000
+    ],
+    "eval_every": 1000,
+    "val_frac": 0.25,
+    "expand_on_edge": true,
+    "criterion": "rollout_val",
+    "rollout": {
+     "chains": 48,
+     "burn": 2000,
+     "nrec": 4000
+    }
+   }
+  },
+  "emu_s3": {
+   "type": "p2",
+   "variant": "C4r5",
+   "iters": 4000,
+   "seed": 3,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25,
+   "selection": {
+    "lr": [
+     0.001,
+     0.002,
+     0.005
+    ],
+    "iters": [
+     2000,
+     4000
+    ],
+    "eval_every": 1000,
+    "val_frac": 0.25,
+    "expand_on_edge": true,
+    "criterion": "rollout_val",
+    "rollout": {
+     "chains": 48,
+     "burn": 2000,
+     "nrec": 4000
+    }
+   }
+  },
+  "m3": {
+   "type": "param",
+   "ar": 1,
+   "iters": 4000,
+   "seed": 1,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25,
+   "selection": {
+    "lr": [
+     0.01,
+     0.05,
+     0.2
+    ],
+    "iters": [
+     2000,
+     8000
+    ],
+    "eval_every": 2000,
+    "val_frac": 0.25,
+    "expand_on_edge": true,
+    "criterion": "rollout_val",
+    "rollout": {
+     "chains": 48,
+     "burn": 2000,
+     "nrec": 4000
+    }
+   }
+  },
+  "m3c4": {
+   "type": "param",
+   "ar": 4,
+   "iters": 4000,
+   "seed": 1,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25,
+   "selection": {
+    "lr": [
+     0.01,
+     0.05,
+     0.2
+    ],
+    "iters": [
+     2000,
+     8000
+    ],
+    "eval_every": 2000,
+    "val_frac": 0.25,
+    "expand_on_edge": true,
+    "criterion": "rollout_val",
+    "rollout": {
+     "chains": 48,
+     "burn": 2000,
+     "nrec": 4000
+    }
+   }
+  }
+ },
+ "targets": {
+  "sizes": [
+   64,
+   128
+  ],
+  "Ts": [
+   3.691568,
+   3.758687,
+   3.80766,
+   3.859367,
+   3.943266,
+   4.060725,
+   4.194964,
+   4.278863,
+   4.362762
+  ],
+  "chains": 192,
+  "burn": {
+   "64": 16000,
+   "128": 40000
+  },
+  "nrec": {
+   "64": 32000,
+   "128": 64000
+  },
+  "crossing_pairs": [
+   [
+    64,
+    128
+   ]
+  ],
+  "focus_T": 3.80766,
+  "quench": {
+   "sizes": [
+    64,
+    128
+   ],
+   "Tq": 3.80766,
+   "chains": 1024,
+   "t": [
+    2,
+    4,
+    6,
+    10,
+    14,
+    22,
+    32,
+    50,
+    74,
+    110,
+    164,
+    244,
+    364,
+    544,
+    812,
+    1212,
+    1810,
+    2700,
+    4030,
+    6016,
+    8978,
+    13400,
+    20000
+   ]
+  },
+  "n_dense": 9,
+  "n_cross": 9,
+  "support_scan": {
+   "n": 201,
+   "pad": 0.02
+  }
+ },
+ "m4_omegas": [
+  1.0,
+  0.5,
+  2.0
+ ],
+ "gpfss_method": "all",
+ "nboot": 1000,
+ "score_ref": "emu_s1",
+ "contract_seeds": [
+  0,
+  1,
+  2
+ ],
+ "replication_note": "run each seed into its own OUTDIR: h2h.py all --cfg THIS --out OUT_s{k} --contract-seed k; then h2h.py aggregate --outs OUT_s0 OUT_s1 OUT_s2 --out AGG",
+ "model_seed_groups": {
+  "emu": [
+   "emu_s1",
+   "emu_s2",
+   "emu_s3"
+  ]
+ },
+ "stationarity": {
+  "tol_m2": 0.05,
+  "tol_U4": 0.02,
+  "tol_group_sd": 0.06
+ },
+ "penalty": {
+  "m2": 1.0,
+  "U4": 1.0
+ },
+ "replication_contrast": {
+  "methods": [
+   "emu_s1",
+   "emu_s2",
+   "emu_s3"
+  ],
+  "vs": "gpfss",
+  "stats": [
+   "E_m2_L64",
+   "E_U4_L64",
+   "E_m2_L128",
+   "E_U4_L128"
+  ],
+  "unit": "one PER-SEED SELECTED checkpoint per (contract seed, model seed): 3 contracts x 3 model seeds = 9 units; NOT all selection candidates",
+  "contrast": "PAIRED E_variant - E_gpfss on the common promised mask (score.pair_contrasts); broad-grid stats inadmissible (GP-FSS has no broad support)"
+ },
+ "selection_decision": "user decision 2026-10-15 (b) rollout_val for every learned baseline, unchanged from the frozen matched-comparison config",
+ "n7_note": "temperatures = frozen matched-comparison nearest-neighbour values x R = 3.80766/2.2691853 = 1.677985; contract recipe (sizes, chains, burn, frames, fine_rel, pilot L16 U4 0.61, quench chains/t_max), methods, selection grids/budgets and rollout_val rule unchanged",
+ "tc_source": {
+  "value": 3.80766,
+  "sd_16_24": 0.00063,
+  "crossing_8_16": 3.80651,
+  "Tref": 3.80738,
+  "file": "diag_tc_precision RESULTS table (original Markdown file, not released; English extract RESULTS_table.json)",
+  "file_sha256": "f36fd8a69ba0c7fdf29d0b633c71791c4bdc116cdd6c7f511bb625eb89a50464",
+  "row": "| J050 | 3.80738 | 3.80651 | 3.80766 | 0.00063 | \u2014 |",
+  "estimator": "J050 (16,24) Binder-cumulant crossing of a separate source calibration (microscopic J050 truth, L = 8, 16, 24 only)",
+  "role": "used IN COMMON for the task design: (i) contract training grid T_wide (x R), (ii) contract training quench Tq = Tc* (every learned baseline trains on it, train_on_quench = true), (iii) the matched-comparison-style target settings of the contract config (not run for the J2 variant), (iv) every driven-protocols protocol temperature (x R). Not a model input beyond these data/schedules.",
+  "information_per_baseline": "learned (emu_s1-3, m3, m3c4): Tc* only through the contract training grid and quench data; relax: the contract GP-FSS Tc (frozen code), not Tc*; fss_t: small-system micro runs of the same Tc*-based schedule; the temperature schedule is identical for all methods.",
+  "uncertainty": "0.00063 is the statistical sd of the (16,24) crossing only. The finite-size shift is not included: (8,16) vs (16,24) differ by 0.00115, and the same estimator on NN is -0.067 % from the exact Onsager value (about -0.0026 at the J050 scale if it transferred). Tc* is NOT the exact infinite-volume Tc; the sd is not an uncertainty of an independent system."
+ }
+}

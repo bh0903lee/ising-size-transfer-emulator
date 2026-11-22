@@ -1,0 +1,172 @@
+{
+ "schema": "potts_net_manifest_v1",
+ "method": "emu_s2",
+ "seed": 2,
+ "variant": "AR4-RF5",
+ "hidden": 64,
+ "arch": {
+  "n_params": 49039,
+  "state_shapes": {
+   "centre": [],
+   "inv_idx": [
+    6,
+    3
+   ],
+   "out_idx": [
+    6,
+    15
+   ],
+   "net.0.weight": [
+    64,
+    12,
+    3,
+    3
+   ],
+   "net.0.bias": [
+    64
+   ],
+   "net.2.weight": [
+    64,
+    64,
+    3,
+    3
+   ],
+   "net.2.bias": [
+    64
+   ],
+   "net.4.weight": [
+    64,
+    64,
+    1,
+    1
+   ],
+   "net.4.bias": [
+    64
+   ],
+   "net.6.weight": [
+    15,
+    64,
+    1,
+    1
+   ],
+   "net.6.bias": [
+    15
+   ]
+  },
+  "hist": 1,
+  "ar": 4,
+  "rf": 5,
+  "centre": 0.9778878688812256
+ },
+ "contract_id": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
+ "contract_seed": 0,
+ "train_sizes": [
+  16,
+  24
+ ],
+ "train_on_quench": true,
+ "quench_fraction": 0.25,
+ "split": [
+  {
+   "entry": 0,
+   "kind": "eq",
+   "n_train": 3456,
+   "n_val": 1152,
+   "overlap": 0,
+   "val_idx_sha256": "83365c9cd28ac68e7e4a00e1b4d19bfa10322ae3d4798e86adb8348e11cb7294"
+  },
+  {
+   "entry": 1,
+   "kind": "eq",
+   "n_train": 3456,
+   "n_val": 1152,
+   "overlap": 0,
+   "val_idx_sha256": "5e0ed59f8ecf454870c85c50c244a9118e313b21b28de924eaeb4f455be653d2"
+  },
+  {
+   "entry": 2,
+   "kind": "quench",
+   "n_train": 768,
+   "n_val": 256,
+   "overlap": 0,
+   "val_idx_sha256": "3f8e52a5e8cfdb15d94f2adab73dbe3cc0a6103e63bbddceb558291faabe7289"
+  },
+  {
+   "entry": 3,
+   "kind": "quench",
+   "n_train": 768,
+   "n_val": 256,
+   "overlap": 0,
+   "val_idx_sha256": "48c8f9b37141dc905a83bf973129ed844cf4974d80f0f25f4c030e6a87a3fc07"
+  }
+ ],
+ "split_sha256": "7a147a2008c241bd782c11372e2a4d3619c196698c730c7a55084734b02b4782",
+ "selection_cfg": {
+  "lr": [
+   0.001,
+   0.002,
+   0.005
+  ],
+  "iters": [
+   2000,
+   4000
+  ],
+  "eval_every": 1000,
+  "val_frac": 0.25,
+  "split_seed": 20261020,
+  "expand_on_edge": true,
+  "criterion": "rollout_val",
+  "rollout": {
+   "chains": 48,
+   "burn": 2000,
+   "nrec": 4000
+  }
+ },
+ "selection_cfg_sha256": "51a06c78dba30937a5cd72f1f9610eec98e6c0b77204a0b6167193ac89c81745",
+ "chosen": {
+  "lr": 0.005,
+  "iters": 4000,
+  "val_nll": 1.3766080737113953,
+  "name": "cand_lr0.005_it4000"
+ },
+ "initial_winner": {
+  "name": "cand_lr0.005_it4000",
+  "lr": 0.005,
+  "iters": 4000,
+  "criterion": "rollout_val"
+ },
+ "edge_flags_initial": [
+  "lr_max",
+  "iters_max"
+ ],
+ "expansion": [
+  [
+   0.005,
+   8000
+  ],
+  [
+   0.02,
+   4000
+  ]
+ ],
+ "edge_flags_final": [],
+ "n_candidates": 8,
+ "selection_identity_sha": "7cb89fd6f68675298400f652a5c02c239427b8ba6d96284bc5a964b80d4ef056",
+ "code": {
+  "emu.py": "3891e3b5361f208cd9697aaa413eeed9e78b8f87639638823ab926510caeae1c",
+  "sim.py": "8a993e26bcda156755b4d93970cd18544ba6b537c416156c8e9f6736323e6c0e",
+  "select.py": "21c05f72b4ccd723f7f56d92bab026170b6ad02336595454e3d3026c4f53a340",
+  "rollout.py": "f66b1b61646b676260cce174324b2337dca6958dafdfee4a11241f52b5850faa",
+  "h2hlib/kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+  "h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd"
+ },
+ "torch": "2.9.0+cu128",
+ "device": "cuda",
+ "compile": false,
+ "precision": "float32",
+ "selection_record": "emu_s2_selection.json",
+ "selection_record_sha256": "7b19503fd83a39c38cbabcdde499429a9882a5874377a5d0c5f75dd459aec7ff",
+ "net_sha256": "dcf20aa8d8761faaa5ffad689ef2ba65d42be3d1fa73aa7b830696b495500ddf",
+ "created_utc": "2026-10-21 23:16:33 UTC",
+ "sees": "contract coarse frames (L in train_sizes) + quench frames if train_on_quench; no microscopic spins, no L > 24"
+}

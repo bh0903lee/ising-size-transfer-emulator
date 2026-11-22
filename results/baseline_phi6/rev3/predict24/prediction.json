@@ -1,0 +1,8 @@
+{
+  "L": 24,
+  "fit_passed": false,
+  "reference_opened": false,
+  "emulator_opened": false,
+  "fitting_forbidden_after_this_stage": true,
+  "chains": 96
+}

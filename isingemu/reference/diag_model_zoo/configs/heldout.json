@@ -1,0 +1,402 @@
+{
+ "name": "A3b_heldout_zoo_v1",
+ "root_seed": 2026100801,
+ "scale": 1.0,
+ "force_cpu": false,
+ "targets": {
+  "NN": 0.0
+ },
+ "primary_target": "NN",
+ "models": [
+  {
+   "id": "n301",
+   "kind": "natural",
+   "seed": 301,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 0,
+   "variant": "data64",
+   "chains": 64
+  },
+  {
+   "id": "n302",
+   "kind": "natural",
+   "seed": 302,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 1,
+   "variant": "data64",
+   "chains": 64
+  },
+  {
+   "id": "n303",
+   "kind": "natural",
+   "seed": 303,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 0,
+   "variant": "data1023",
+   "chains": 1023
+  },
+  {
+   "id": "n304",
+   "kind": "natural",
+   "seed": 304,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 1,
+   "variant": "data1023",
+   "chains": 1023
+  },
+  {
+   "id": "n305",
+   "kind": "natural",
+   "seed": 305,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 0,
+   "variant": "Tnarrow",
+   "temps": "narrow"
+  },
+  {
+   "id": "n306",
+   "kind": "natural",
+   "seed": 306,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 1,
+   "variant": "Tnarrow",
+   "temps": "narrow"
+  },
+  {
+   "id": "n307",
+   "kind": "natural",
+   "seed": 307,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 0,
+   "variant": "TwideNoTc",
+   "temps": "wide_noTc"
+  },
+  {
+   "id": "n308",
+   "kind": "natural",
+   "seed": 308,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 1,
+   "variant": "TwideNoTc",
+   "temps": "wide_noTc"
+  },
+  {
+   "id": "n309",
+   "kind": "natural",
+   "seed": 309,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 0,
+   "variant": "src8",
+   "L_src": 8
+  },
+  {
+   "id": "n310",
+   "kind": "natural",
+   "seed": 310,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 1,
+   "variant": "src8",
+   "L_src": 8
+  },
+  {
+   "id": "n311",
+   "kind": "natural",
+   "seed": 311,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 0,
+   "variant": "src32",
+   "L_src": 32
+  },
+  {
+   "id": "n312",
+   "kind": "natural",
+   "seed": 312,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 1,
+   "variant": "src32",
+   "L_src": 32
+  },
+  {
+   "id": "n313",
+   "kind": "natural",
+   "seed": 313,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 0,
+   "variant": "deep",
+   "n_hidden_1x1": 2
+  },
+  {
+   "id": "n314",
+   "kind": "natural",
+   "seed": 314,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 1,
+   "variant": "deep",
+   "n_hidden_1x1": 2
+  },
+  {
+   "id": "n315",
+   "kind": "natural",
+   "seed": 315,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 0,
+   "variant": "shallow",
+   "n_hidden_1x1": 0
+  },
+  {
+   "id": "n316",
+   "kind": "natural",
+   "seed": 316,
+   "hidden": 64,
+   "iters": 8000,
+   "rep": 1,
+   "variant": "shallow",
+   "n_hidden_1x1": 0
+  },
+  {
+   "id": "xsp003",
+   "kind": "intervention",
+   "base": "m101",
+   "direction": "spatial",
+   "target": 0.003
+  },
+  {
+   "id": "xsp005",
+   "kind": "intervention",
+   "base": "m101",
+   "direction": "spatial",
+   "target": 0.005
+  },
+  {
+   "id": "xsp020",
+   "kind": "intervention",
+   "base": "m101",
+   "direction": "spatial",
+   "target": 0.02
+  },
+  {
+   "id": "xps003",
+   "kind": "intervention",
+   "base": "m101",
+   "direction": "persistence",
+   "target": 0.003
+  },
+  {
+   "id": "xps005",
+   "kind": "intervention",
+   "base": "m101",
+   "direction": "persistence",
+   "target": 0.005
+  },
+  {
+   "id": "xps020",
+   "kind": "intervention",
+   "base": "m101",
+   "direction": "persistence",
+   "target": 0.02
+  },
+  {
+   "id": "xwl105",
+   "kind": "wholelattice",
+   "base": "m101",
+   "clock_factor": 1.05
+  },
+  {
+   "id": "xwl120",
+   "kind": "wholelattice",
+   "base": "m101",
+   "clock_factor": 1.2
+  }
+ ],
+ "train_chains": 255,
+ "s1data": {
+  "chains": 96,
+  "records": 32,
+  "gap": 16,
+  "burn": 3000
+ },
+ "idata": {
+  "chains": 64,
+  "records": 32,
+  "gap": 16,
+  "burn": 3000
+ },
+ "itune": {
+  "base": "m101",
+  "targets": [
+   0.003,
+   0.005,
+   0.02
+  ],
+  "tolerance": 0.002,
+  "grid_points": 31,
+  "max_refine": 40,
+  "thermal_sign": "+",
+  "spatial_sign": "+"
+ },
+ "wide": {
+  "scan_range": [
+   1.5,
+   4.0001,
+   0.05
+  ],
+  "scan_chains": 126,
+  "len_scan": {
+   "burn": 1500,
+   "nrec": 600,
+   "stride": 6
+  },
+  "u_level": 0.6,
+  "offsets": [
+   -0.34,
+   0.4601,
+   0.01
+  ],
+  "chains": 510,
+  "len": {
+   "burn": 4000,
+   "nrec": 4000,
+   "stride": 10
+  }
+ },
+ "curve_sizes": [
+  16,
+  32,
+  64
+ ],
+ "ecurve_offsets": [
+  -0.02,
+  0.0801,
+  0.002
+ ],
+ "ecurve_chains": {
+  "16": 510,
+  "32": 255,
+  "64": 126
+ },
+ "len_curve": {
+  "16": {
+   "burn": 4000,
+   "nrec": 4000,
+   "stride": 10
+  },
+  "32": {
+   "burn": 20000,
+   "nrec": 8000,
+   "stride": 20
+  },
+  "64": {
+   "burn": 40000,
+   "nrec": 8000,
+   "stride": 50
+  }
+ },
+ "bootstrap": 200,
+ "s2_size": 24,
+ "s2_chains": 255,
+ "s2_temp_stride": 1,
+ "len_s2": {
+  "burn": 8000,
+  "nrec": 4000,
+  "stride": 24
+ },
+ "eval_sizes": [
+  64,
+  128
+ ],
+ "decision_size": 128,
+ "s4_size": 64,
+ "large_from": 128,
+ "x_eval": [
+  -0.02,
+  -0.01,
+  0.0,
+  0.01,
+  0.02
+ ],
+ "x_eval_large": [
+  -0.01,
+  0.0,
+  0.01
+ ],
+ "eval_chains": {
+  "64": 63,
+  "128": 63
+ },
+ "len_eval": {
+  "64": {
+   "burn": 150000,
+   "nrec": 7500,
+   "stride": 80
+  },
+  "128": {
+   "burn": 300000,
+   "nrec": 6000,
+   "stride": 200
+  }
+ },
+ "tsm_dir": "diag_tc_precision/data",
+ "tc_cal_ref": "diag_tc_precision/data/cal_emu101_{target}.json",
+ "tc_config": "isingemu/reference/diag_tc_precision/configs/tc.json",
+ "e2_fit": "diag_tc_precision/runs/e2_{target}_fit001.json",
+ "truth_dir": "diag_calibration/data",
+ "fake_truth": false,
+ "scores": {
+  "su": 0.01,
+  "sm": 0.05,
+  "min_valid_frac": 0.5,
+  "s1_reference": "m101"
+ },
+ "gates": {
+  "rho_min": 0.6,
+  "margin": 0.3,
+  "ci": 0.95,
+  "regret_max": 1.5,
+  "se_mult": 2.0,
+  "max_unresolved": 3
+ },
+ "a3_3_base": null,
+ "bootstrap_rank": 2000,
+ "mixing": {
+  "rhat_max": 1.1,
+  "ess_min": 100
+ },
+ "save_every_s": 240,
+ "ecurve_rerun_shift": 0.08,
+ "reference_models": [
+  {
+   "id": "m101",
+   "kind": "existing",
+   "seed": 101,
+   "hidden": 64,
+   "iters": 8000,
+   "path": "diag_calibration/data/train_s101.pt"
+  }
+ ],
+ "pooled": {
+  "a3_results": "diag_model_zoo/primary/results_{target}.json",
+  "a3_s1data": "diag_model_zoo/primary/data/s1data.json",
+  "bootstrap": 2000
+ },
+ "frozen_from": {
+  "config": "isingemu/reference/diag_model_zoo/configs/primary.json",
+  "name": "A3_model_selection_v2.1",
+  "note": "score rules, data streams (root_seed), calibration, eval cells, lengths and gates copied unchanged from the primary zoo; changed: models (new zoo), reference_models (m101 = base only), targets (NN only), itune.targets, gate-3 base (none), pooled (descriptive), one thread per job"
+ },
+ "prereg_note": "Pre-registered before any result: held-out replication of the primary-zoo rules on 24 new models (8 natural variants x 2 seeds along data volume, temperature range, source size and depth; dose ladder spatial/persistence dNLL 0.003/0.005/0.02 and whole-lattice clock 1.05/1.2 on m101); gates 1 and 2 with identical thresholds; NN only; pooled analysis of both zoos descriptive."
+}

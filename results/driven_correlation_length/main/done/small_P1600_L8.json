@@ -1,0 +1,29 @@
+{
+ "job": "small_P1600_L8",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P1600",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 1600,
+  "n_periods": 10,
+  "rec_every": 8,
+  "burn": 6000,
+  "window_start": 4
+ },
+ "family": "micro",
+ "rng_label": "('driven_xi', 'small', 'P1600', 8)",
+ "host": "node1",
+ "gpu": "4",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 14.487376689910889,
+ "checkpoint_lineage": [],
+ "sha256": "cdf7ba24a072840b736df4d5382269cdfb9a408dac1b4e0d2f9e7c027e8e8cce",
+ "token": "ab64ecc1a6f24ddd9a637ffab201c152",
+ "card": "node1:4",
+ "finished_utc": "2026-11-11 17:45:24",
+ "done_utc": "2026-11-11 17:45:24"
+}

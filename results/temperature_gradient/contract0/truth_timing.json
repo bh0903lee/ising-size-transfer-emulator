@@ -1,0 +1,11 @@
+{
+ "site_steep": 659.2739810943604,
+ "bond_steep": 986.728761434555,
+ "hom_steep": 16492.77461695671,
+ "site_gentle": 512.0761940479279,
+ "bond_gentle": 810.8189513683319,
+ "hom_gentle": 18188.353483438492,
+ "site_clamp_nearTc": 558.0490987300873,
+ "bond_clamp_nearTc": 856.9362692832947,
+ "hom_clamp_nearTc": 19719.38050055504
+}

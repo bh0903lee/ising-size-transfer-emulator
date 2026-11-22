@@ -1,0 +1,80 @@
+{
+ "rule": "headline (emu) lea_fair - emu CI lower > 0 AND n_better >= 2 of n_planned=3 model seeds (fixed denominator)",
+ "status": "win",
+ "prereg_win": true,
+ "comparable": true,
+ "headline": {
+  "point": 0.06078832581913993,
+  "ci95": [
+   0.05959999315233068,
+   0.061976658485949174
+  ],
+  "ci_lower_above_0": true
+ },
+ "n_planned": 3,
+ "n_better": 3,
+ "n_available": 3,
+ "n_unavailable": 0,
+ "frac_better_of_planned": 1.0,
+ "frac_better_given_available": 1.0,
+ "units": [
+  {
+   "unit": "emu",
+   "delta": 0.06078832581913993,
+   "ci95": [
+    0.05959999315233068,
+    0.061976658485949174
+   ],
+   "available": true,
+   "better": true
+  },
+  {
+   "unit": "emu_s2",
+   "delta": 0.05846883085831031,
+   "ci95": [
+    0.056339800138081854,
+    0.06059786157853877
+   ],
+   "available": true,
+   "better": true
+  },
+  {
+   "unit": "emu_s3",
+   "delta": 0.06128532238579318,
+   "ci95": [
+    0.06025675482039842,
+    0.06231388995118794
+   ],
+   "available": true,
+   "better": true
+  }
+ ],
+ "prior_variants_separate": [
+  {
+   "unit": "emuorig",
+   "delta": 0.058362776034464686,
+   "ci95": [
+    0.056504490360779,
+    0.06022106170815037
+   ],
+   "available": true,
+   "better": true
+  },
+  {
+   "unit": "emunull1",
+   "delta": 0.05905373682542667,
+   "ci95": [
+    0.05729342985971479,
+    0.06081404379113854
+   ],
+   "available": true,
+   "better": true
+  }
+ ],
+ "note": "prior variants (same seed-1 checkpoint, other temperature priors) are a sensitivity check, not replication units; frac_better_given_available is descriptive only",
+ "integrity": {
+  "lock_ok": true,
+  "truth_manifest_ok": true,
+  "binding_ok": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "precal_j2_id_v1",
+ "rng_label": "precal_J050|7",
+ "protocol": {
+  "name": "hystslow",
+  "kind": "periodic",
+  "T_mid": 3.809027,
+  "amp": 0.419496,
+  "period": 400,
+  "n_periods": 16,
+  "rec_every": 2,
+  "burn": 6000
+ },
+ "L": 128,
+ "chains": 660,
+ "burn": 6000,
+ "J2": 0.5,
+ "precal_j2_sha256": "e403384d64490a934aaf5d2ccbea34978e27fdd0742e61b5a3f4ae76f4f97b20",
+ "proto_sha256": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5",
+ "calib_input_sha256": "7f4dc994d857919384c2dd5fe8cc33ef56d19cc25864fade80c809cb7e109d4d",
+ "stage_a_manifest_sha256": "0f5be291cb392eb0b61ab2d0fc92ef62c9581c3eb77697f762614fe2bfd4187b",
+ "npz_sha256": "579f4de0912411a2feaeff680b0c0c7f14ca1bd1174a0d960323051abf6663d5"
+}

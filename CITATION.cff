@@ -1,0 +1,19 @@
+# The DOIs of the paper, of this repository and of the two archive records are assigned at publication
+# and will be added here (fields `doi`, `identifiers` and `preferred-citation.doi`).
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper below."
+title: "ising-size-transfer-emulator: code, results and verification"
+type: software
+authors:
+  - family-names: Lee
+    given-names: Byounghwa
+license: MIT
+version: "1.0.0"
+repository-code: "https://github.com/bh0903lee/ising-size-transfer-emulator"
+preferred-citation:
+  type: article
+  title: "A learned stochastic simulator trained on small Ising lattices predicts the suppressed large-system response to periodic temperature driving"
+  authors:
+    - family-names: Lee
+      given-names: Byounghwa
+  year: 2026

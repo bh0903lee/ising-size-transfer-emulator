@@ -1,0 +1,207 @@
+{
+ "out": "out_main",
+ "design": {
+  "n_train": 32,
+  "seed": 20261014
+ },
+ "tref": {
+  "sizes": [
+   8,
+   12,
+   16
+  ],
+  "chains": 66,
+  "burn": 2000,
+  "nrec": 3000,
+  "w1": 0.3,
+  "n1": 25,
+  "w2": 0.06,
+  "n2": 13,
+  "on_fail": "abort"
+ },
+ "data": {
+  "fit_L": 16,
+  "fit_offsets": [
+   -0.25,
+   -0.2,
+   -0.15,
+   -0.1,
+   -0.06,
+   -0.03,
+   0.0,
+   0.03,
+   0.06,
+   0.1,
+   0.15,
+   0.25,
+   0.35
+  ],
+  "fit_chains": 66,
+  "fit_burn": 4000,
+  "fit_frames": 1500,
+  "val_chains": 18,
+  "val_frames": 300,
+  "ctx_sizes": [
+   16,
+   24
+  ],
+  "ctx_offsets": [
+   -0.06,
+   -0.03,
+   0.0,
+   0.03,
+   0.06
+  ],
+  "ctx_chains": 3,
+  "ctx_burn": 4000,
+  "ctx_frames": 32,
+  "ctx_reps": 5,
+  "ctx_reps_train": 3
+ },
+ "modes": [
+  "oracle",
+  "oracle_tref",
+  "amortised",
+  "amortised_tonly",
+  "amortised_framesonly"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "train": {
+  "iters": 8000,
+  "systems_per_iter": 8,
+  "chains_per_iter": 126,
+  "lr": 0.002,
+  "z_dim": 4,
+  "hidden": 64,
+  "enc_width": 32,
+  "ctx_min": 64,
+  "ctx_max": 512,
+  "ctx_eval": 512
+ },
+ "eval": {
+  "sizes": [
+   32,
+   64,
+   128
+  ],
+  "offsets": [
+   -0.02,
+   -0.01,
+   0.0,
+   0.01,
+   0.02
+  ],
+  "chains": 192,
+  "burn": {
+   "32": 4000,
+   "64": 16000,
+   "128": 40000
+  },
+  "nrec": {
+   "32": 16000,
+   "64": 32000,
+   "128": 64000
+  },
+  "restrict": {
+   "64": {
+    "reps": 1,
+    "modes": [
+     "oracle",
+     "amortised",
+     "amortised_tonly",
+     "amortised_framesonly"
+    ]
+   },
+   "128": {
+    "targets": [
+     "J015",
+     "J025",
+     "J050",
+     "J075"
+    ],
+    "seeds": [
+     1
+    ],
+    "reps": 2,
+    "modes": [
+     "oracle",
+     "amortised",
+     "amortised_framesonly"
+    ]
+   }
+  }
+ },
+ "fss": {
+  "sizes": [
+   8,
+   16,
+   24
+  ],
+  "chains": 48,
+  "burn": 4000,
+  "nrec": 8000,
+  "method": "all",
+  "ladder": [
+   1,
+   4,
+   16,
+   64,
+   256
+  ],
+  "ladder_chains": 12,
+  "ladder_n_T": 5,
+  "ladder_burn": 200
+ },
+ "ctxcurve": {
+  "sizes": [
+   32,
+   64,
+   128,
+   256,
+   512
+  ],
+  "ridge": 0.001,
+  "targets": [
+   "J025",
+   "J050",
+   "J075"
+  ],
+  "seeds": [
+   1
+  ],
+  "roll_sizes": [
+   128
+  ],
+  "roll_offsets": [
+   0.0
+  ],
+  "chains": 96,
+  "burn": 40000,
+  "nrec": 64000,
+  "modes": [
+   "amortised"
+  ]
+ },
+ "m6": {
+  "f_rule": "rms_gap",
+  "eps_U4": 0.0001,
+  "eps_rms": 0.01,
+  "kappa": 0.25,
+  "amortised_rms_max": 0.05,
+  "min_frac": 0.8,
+  "splits": [
+   "interp"
+  ],
+  "sizes": [
+   32,
+   64
+  ],
+  "precondition": "oracle_relative",
+  "kappa_oracle": 2.0,
+  "eps_abs_oracle": 0.0004
+ }
+}

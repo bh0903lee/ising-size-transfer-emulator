@@ -1,0 +1,611 @@
+{
+ "cfg": "cfg_main.json",
+ "throughput": {
+  "emu": 7200000.0,
+  "truth": 2600000000.0,
+  "rel": {
+   "p2": 1.0,
+   "m3": 0.14,
+   "m3c4": 0.62
+  }
+ },
+ "n_jobs": 90,
+ "total_gpu_h": 31.75884551293448,
+ "by_kind": {
+  "kernel_rollout": 31.480560450370373,
+  "truth": 0.26681470030769233,
+  "tierB_small": 0.011470362256410252
+ },
+ "jobs": [
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r400",
+   "L": 128,
+   "method": "emu",
+   "gpu_h": 0.479762962962963
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r400",
+   "L": 128,
+   "method": "emu_s2",
+   "gpu_h": 0.479762962962963
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r400",
+   "L": 128,
+   "method": "emu_s3",
+   "gpu_h": 0.479762962962963
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r400",
+   "L": 128,
+   "method": "m3",
+   "gpu_h": 0.06716681481481482
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r400",
+   "L": 128,
+   "method": "m3c4",
+   "gpu_h": 0.29745303703703707
+  },
+  {
+   "kind": "truth",
+   "protocol": "kz_lin_r400",
+   "L": 128,
+   "gpu_h": 0.010628594871794872
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r400",
+   "L": 8,
+   "gpu_h": 4.151794871794872e-05
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r400",
+   "L": 16,
+   "gpu_h": 0.00016607179487179488
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r400",
+   "L": 24,
+   "gpu_h": 0.00037366153846153845
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r1000",
+   "L": 128,
+   "method": "emu",
+   "gpu_h": 0.5475555555555556
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r1000",
+   "L": 128,
+   "method": "emu_s2",
+   "gpu_h": 0.5475555555555556
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r1000",
+   "L": 128,
+   "method": "emu_s3",
+   "gpu_h": 0.5475555555555556
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r1000",
+   "L": 128,
+   "method": "m3",
+   "gpu_h": 0.07665777777777778
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r1000",
+   "L": 128,
+   "method": "m3c4",
+   "gpu_h": 0.3394844444444444
+  },
+  {
+   "kind": "truth",
+   "protocol": "kz_lin_r1000",
+   "L": 128,
+   "gpu_h": 0.01213046153846154
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r1000",
+   "L": 8,
+   "gpu_h": 4.738461538461539e-05
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r1000",
+   "L": 16,
+   "gpu_h": 0.00018953846153846156
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r1000",
+   "L": 24,
+   "gpu_h": 0.0004264615384615385
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r2500",
+   "L": 128,
+   "method": "emu",
+   "gpu_h": 0.7432154074074074
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r2500",
+   "L": 128,
+   "method": "emu_s2",
+   "gpu_h": 0.7432154074074074
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r2500",
+   "L": 128,
+   "method": "emu_s3",
+   "gpu_h": 0.7432154074074074
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r2500",
+   "L": 128,
+   "method": "m3",
+   "gpu_h": 0.10405015703703704
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r2500",
+   "L": 128,
+   "method": "m3c4",
+   "gpu_h": 0.4607935525925925
+  },
+  {
+   "kind": "truth",
+   "protocol": "kz_lin_r2500",
+   "L": 128,
+   "gpu_h": 0.016465079794871794
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r2500",
+   "L": 8,
+   "gpu_h": 6.431671794871794e-05
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r2500",
+   "L": 16,
+   "gpu_h": 0.0002572668717948718
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r2500",
+   "L": 24,
+   "gpu_h": 0.0005788504615384615
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r6000",
+   "L": 128,
+   "method": "emu",
+   "gpu_h": 1.1994074074074075
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r6000",
+   "L": 128,
+   "method": "emu_s2",
+   "gpu_h": 1.1994074074074075
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r6000",
+   "L": 128,
+   "method": "emu_s3",
+   "gpu_h": 1.1994074074074075
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r6000",
+   "L": 128,
+   "method": "m3",
+   "gpu_h": 0.16791703703703706
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "kz_lin_r6000",
+   "L": 128,
+   "method": "m3c4",
+   "gpu_h": 0.7436325925925925
+  },
+  {
+   "kind": "truth",
+   "protocol": "kz_lin_r6000",
+   "L": 128,
+   "gpu_h": 0.026571487179487176
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r6000",
+   "L": 8,
+   "gpu_h": 0.00010379487179487178
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r6000",
+   "L": 16,
+   "gpu_h": 0.00041517948717948713
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "kz_lin_r6000",
+   "L": 24,
+   "gpu_h": 0.0009341538461538462
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pow3",
+   "L": 128,
+   "method": "emu",
+   "gpu_h": 0.7405037037037038
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pow3",
+   "L": 128,
+   "method": "emu_s2",
+   "gpu_h": 0.7405037037037038
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pow3",
+   "L": 128,
+   "method": "emu_s3",
+   "gpu_h": 0.7405037037037038
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pow3",
+   "L": 128,
+   "method": "m3",
+   "gpu_h": 0.10367051851851852
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pow3",
+   "L": 128,
+   "method": "m3c4",
+   "gpu_h": 0.4591122962962963
+  },
+  {
+   "kind": "truth",
+   "protocol": "pow3",
+   "L": 128,
+   "gpu_h": 0.016405005128205127
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "pow3",
+   "L": 8,
+   "gpu_h": 6.408205128205128e-05
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "pow3",
+   "L": 16,
+   "gpu_h": 0.0002563282051282051
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "pow3",
+   "L": 24,
+   "gpu_h": 0.0005767384615384615
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pulse",
+   "L": 128,
+   "method": "emu",
+   "gpu_h": 0.6257777777777779
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pulse",
+   "L": 128,
+   "method": "emu_s2",
+   "gpu_h": 0.6257777777777779
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pulse",
+   "L": 128,
+   "method": "emu_s3",
+   "gpu_h": 0.6257777777777779
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pulse",
+   "L": 128,
+   "method": "m3",
+   "gpu_h": 0.08760888888888889
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "pulse",
+   "L": 128,
+   "method": "m3c4",
+   "gpu_h": 0.38798222222222223
+  },
+  {
+   "kind": "truth",
+   "protocol": "pulse",
+   "L": 128,
+   "gpu_h": 0.013863384615384614
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "pulse",
+   "L": 8,
+   "gpu_h": 5.415384615384615e-05
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "pulse",
+   "L": 16,
+   "gpu_h": 0.0002166153846153846
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "pulse",
+   "L": 24,
+   "gpu_h": 0.0004873846153846154
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hyst",
+   "L": 128,
+   "method": "emu",
+   "gpu_h": 1.7521777777777778
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hyst",
+   "L": 128,
+   "method": "emu_s2",
+   "gpu_h": 1.7521777777777778
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hyst",
+   "L": 128,
+   "method": "emu_s3",
+   "gpu_h": 1.7521777777777778
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hyst",
+   "L": 128,
+   "method": "m3",
+   "gpu_h": 0.2453048888888889
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hyst",
+   "L": 128,
+   "method": "m3c4",
+   "gpu_h": 1.086350222222222
+  },
+  {
+   "kind": "truth",
+   "protocol": "hyst",
+   "L": 128,
+   "gpu_h": 0.07763495384615385
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "hyst",
+   "L": 8,
+   "gpu_h": 0.00015163076923076923
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "hyst",
+   "L": 16,
+   "gpu_h": 0.0006065230769230769
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "hyst",
+   "L": 24,
+   "gpu_h": 0.001364676923076923
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hystslow",
+   "L": 128,
+   "method": "emu",
+   "gpu_h": 1.919051851851852
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hystslow",
+   "L": 128,
+   "method": "emu_s2",
+   "gpu_h": 1.919051851851852
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hystslow",
+   "L": 128,
+   "method": "emu_s3",
+   "gpu_h": 1.919051851851852
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hystslow",
+   "L": 128,
+   "method": "m3",
+   "gpu_h": 0.2686672592592593
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "hystslow",
+   "L": 128,
+   "method": "m3c4",
+   "gpu_h": 1.1898121481481483
+  },
+  {
+   "kind": "truth",
+   "protocol": "hystslow",
+   "L": 128,
+   "gpu_h": 0.08502875897435898
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "hystslow",
+   "L": 8,
+   "gpu_h": 0.00016607179487179488
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "hystslow",
+   "L": 16,
+   "gpu_h": 0.0006642871794871795
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "hystslow",
+   "L": 24,
+   "gpu_h": 0.0014946461538461538
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "slowramp",
+   "L": 64,
+   "method": "emu",
+   "gpu_h": 0.21902222222222223
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "slowramp",
+   "L": 64,
+   "method": "emu_s2",
+   "gpu_h": 0.21902222222222223
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "slowramp",
+   "L": 64,
+   "method": "emu_s3",
+   "gpu_h": 0.21902222222222223
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "slowramp",
+   "L": 64,
+   "method": "m3",
+   "gpu_h": 0.030663111111111113
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "slowramp",
+   "L": 64,
+   "method": "m3c4",
+   "gpu_h": 0.13579377777777776
+  },
+  {
+   "kind": "truth",
+   "protocol": "slowramp",
+   "L": 64,
+   "gpu_h": 0.0048521846153846155
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "slowramp",
+   "L": 8,
+   "gpu_h": 7.581538461538462e-05
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "slowramp",
+   "L": 16,
+   "gpu_h": 0.00030326153846153847
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "slowramp",
+   "L": 24,
+   "gpu_h": 0.0006823384615384615
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "smallpulse",
+   "L": 64,
+   "method": "emu",
+   "gpu_h": 0.14601481481481482
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "smallpulse",
+   "L": 64,
+   "method": "emu_s2",
+   "gpu_h": 0.14601481481481482
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "smallpulse",
+   "L": 64,
+   "method": "emu_s3",
+   "gpu_h": 0.14601481481481482
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "smallpulse",
+   "L": 64,
+   "method": "m3",
+   "gpu_h": 0.020442074074074078
+  },
+  {
+   "kind": "kernel_rollout",
+   "protocol": "smallpulse",
+   "L": 64,
+   "method": "m3c4",
+   "gpu_h": 0.09052918518518518
+  },
+  {
+   "kind": "truth",
+   "protocol": "smallpulse",
+   "L": 64,
+   "gpu_h": 0.0032347897435897437
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "smallpulse",
+   "L": 8,
+   "gpu_h": 5.0543589743589745e-05
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "smallpulse",
+   "L": 16,
+   "gpu_h": 0.00020217435897435898
+  },
+  {
+   "kind": "tierB_small",
+   "protocol": "smallpulse",
+   "L": 24,
+   "gpu_h": 0.0004548923076923077
+  }
+ ]
+}

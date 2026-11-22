@@ -1,0 +1,28 @@
+{
+ "schema": "h2h_truth_manifest_v1",
+ "lock_sha": "1135f6c1861c0602ee9d254abd0a213fd4d37f54674d363626450dc15aaeba3b",
+ "completed_utc": "2026-11-11 19:15:04 UTC",
+ "files": {
+  "truth/truth_P100_L128.npz": "44156458f225a3fbf1eb2e19812f952029060d7ad2955f16e161b9c51a67014b",
+  "truth/truth_P100_L256.npz": "0d1cac5e1b4ff7ec9079d659017f802acacb16348b05d0d4835387431dae1dd2",
+  "truth/truth_P100_L64.npz": "746cdd7ce92e7d09017dad157f20b052518428a63d3df8c11583d2c735680590",
+  "truth/truth_P1600_L128.npz": "8e4ed3042e42665df18fbda671b8d5cc78f42b8bc8f336844517701fd8f69c7b",
+  "truth/truth_P1600_L256.npz": "69d9715d0ccbb781c653dbcf25fe086d6e8530f987df253f11fa19d5cab530f5",
+  "truth/truth_P1600_L64.npz": "1a88f40b291134523889de380f5a01e5fddad907cce683ad9217fd9b6c19dc92",
+  "truth/truth_P200_L128.npz": "94ca514f95a4754e9ca416d8229f1fcad2f5727ef58f9cfed57e8954fef0c7a0",
+  "truth/truth_P200_L256.npz": "b4114ee0def69c55cef64c4b1c6e93ed30f603510ef3133bd1174c56692af303",
+  "truth/truth_P200_L64.npz": "241be68bd4fd22007c8b0ab142cf47b4d54b802393f39e715447620d0c9dfcdd",
+  "truth/truth_P3200_L128.npz": "72a34e721a257ce1087222da9110536e16b1b41a3148acbd74b27521dacc5f44",
+  "truth/truth_P3200_L256.npz": "f67b67ce46fbfd1ac2198401e6b86c4d4dcd1069326dab256f344a5942d5e20b",
+  "truth/truth_P3200_L64.npz": "d5a509e240968d215060d59cd466f63aea99dc616c8d6be88633a564332aea62",
+  "truth/truth_P400_L128.npz": "3ba08156315c75ae49df84b70a2c2862a22f70b54ad92271bb10a8c4e02cbfd0",
+  "truth/truth_P400_L256.npz": "b61f94da2c0761a29f1d7841d868010d844a21f6cafa9cf0fc5a84ea86ad5792",
+  "truth/truth_P400_L64.npz": "6d866a47c662d678543e443fa4affdf0ed70bcf0b07300d115732000cdb1896e",
+  "truth/truth_P6400_L128.npz": "715242c6779ebed6bff553c24dcabe0fda5eaa3920966f560d35013a0e8da55e",
+  "truth/truth_P6400_L256.npz": "e075e99d1c225202d3870be0701c69c3e330e404fd9ed506b44ccbd6fdcf1d7b",
+  "truth/truth_P6400_L64.npz": "fb94be6deafd99d1906403a296a27285f0d9d3d5a545df3c18d256bfa9909475",
+  "truth/truth_P800_L128.npz": "b3e17853a99fb0a2808c0cffe98dc2a24642f70125093caf3d8687277060696d",
+  "truth/truth_P800_L256.npz": "eb794f7bd7f299fe80684634d20d8a67d5a049567856eddc0615c4fc0daf9539",
+  "truth/truth_P800_L64.npz": "248e61e7eccace264aadb7d2b4a2247b54e01c1fa2f56f2c6bcc2fd1e370ce64"
+ }
+}

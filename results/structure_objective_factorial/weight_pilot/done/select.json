@@ -1,0 +1,29 @@
+{
+ "job": "select",
+ "kind": "select",
+ "host": "node1",
+ "gpu": "1",
+ "device": "NVIDIA RTX A6000",
+ "selection": {
+  "struct": "rf5_ar4_h1",
+  "arm": "nllm_r1_rho0.1",
+  "score": 0.23621282250227796,
+  "key": "rf5_ar4_h1|nllm_r1_rho0.1"
+ },
+ "excluded_failed_vals": [],
+ "key_hash": "73b9d17e51bd2ee1935ddbd345a1ce4b96e36e66c299c1247a714bf0b3e8dc24",
+ "wall_s": 0.009905576705932617,
+ "outputs": {
+  "select/selection.json": {
+   "size": 5948,
+   "sha256": "b8f3d09d000cf6cd44e991ae6e5fa0eec5aa91ede68b86c44f94fb61c07ad2c5",
+   "mtime": 1792126002.3478813,
+   "content": "809b9b79d9008385f439fd1605515b462f06bff5c5184f581979c6e043dd8101",
+   "diagnostic": false
+  }
+ },
+ "outputs_hash": "290ada7994afefc356e832b61817ac9be527e98c3b86d82356587bc8b4ac6725",
+ "spec_hash": "531761901791bc7af6fbf8b5c3222e58dcb63f4d81e5ca7c8ea057e502d8c4cc",
+ "parents": {},
+ "code_hash": "1cba7feebbe1d96cadf4da499aa9cecf5ecdb96ba8313bce841a64fa153ba816"
+}

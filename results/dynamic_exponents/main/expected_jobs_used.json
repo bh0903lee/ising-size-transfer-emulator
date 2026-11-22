@@ -1,0 +1,1721 @@
+{
+ "eq|truth|32": {
+  "file": "dz-eq_truth_L32.npz",
+  "line": "eq truth 0 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "truth",
+   "net_state_sha256": null,
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "truth",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'truth', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": null,
+  "error": null
+ },
+ "eq|truth|64": {
+  "file": "dz-eq_truth_L64.npz",
+  "line": "eq truth 0 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "truth",
+   "net_state_sha256": null,
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "truth",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'truth', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": null,
+  "error": null
+ },
+ "eq|truth|128": {
+  "file": "dz-eq_truth_L128.npz",
+  "line": "eq truth 0 128 192 96000 1507000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "truth",
+   "net_state_sha256": null,
+   "L": 128,
+   "chains": 192,
+   "burn_sw": 96000,
+   "nrec_sw": 1507000,
+   "rec_sw": 2,
+   "tag": "truth",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'truth', 128)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    753500,
+    192
+   ],
+   "E": [
+    753500,
+    192
+   ]
+  },
+  "model": null,
+  "error": null
+ },
+ "quench|truth|128": {
+  "file": "dz-q_truth_L128.npz",
+  "line": "quench truth 0 128 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "truth",
+   "net_state_sha256": null,
+   "L": 128,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "truth",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'truth', 128, 'b')",
+   "x0_label": "('dz-q-init', 128, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": null,
+  "error": null
+ },
+ "quench|truth|64": {
+  "file": "dz-q_truth_L64.npz",
+  "line": "quench truth 0 64 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "truth",
+   "net_state_sha256": null,
+   "L": 64,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "truth",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'truth', 64, 'b')",
+   "x0_label": "('dz-q-init', 64, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": null,
+  "error": null
+ },
+ "quench|truth|32": {
+  "file": "dz-q_truth_L32.npz",
+  "line": "quench truth 0 32 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "truth",
+   "net_state_sha256": null,
+   "L": 32,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "truth",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'truth', 32, 'b')",
+   "x0_label": "('dz-q-init', 32, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": null,
+  "error": null
+ },
+ "eq|C4r5_s1|128": {
+  "file": "dz-eq_C4r5_s1_L128.npz",
+  "line": "eq C4r5 1 128 192 96000 754000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "L": 128,
+   "chains": 192,
+   "burn_sw": 96000,
+   "nrec_sw": 754000,
+   "rec_sw": 2,
+   "tag": "C4r5_s1",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5_s1', 128)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    377000,
+    192
+   ],
+   "E": [
+    377000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 1,
+   "path": "<root>/pilot_output_structure/net_C4r5_s1.pt",
+   "file_sha256": "71bb4e8494211daa6e628e2c59a8659af6ef3d7e69bd3a4d958dc4a6d2f65cd9",
+   "state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5_s2|128": {
+  "file": "dz-eq_C4r5_s2_L128.npz",
+  "line": "eq C4r5 2 128 192 96000 754000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "L": 128,
+   "chains": 192,
+   "burn_sw": 96000,
+   "nrec_sw": 754000,
+   "rec_sw": 2,
+   "tag": "C4r5_s2",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5_s2', 128)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    377000,
+    192
+   ],
+   "E": [
+    377000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 2,
+   "path": "<root>/pilot_large_size/net_C4r5_s2.pt",
+   "file_sha256": "a154411fbf8f5f6e5206dfb376b074d93fb263f57852a45943a3a3426b9de77c",
+   "state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5_s3|128": {
+  "file": "dz-eq_C4r5_s3_L128.npz",
+  "line": "eq C4r5 3 128 192 96000 754000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "L": 128,
+   "chains": 192,
+   "burn_sw": 96000,
+   "nrec_sw": 754000,
+   "rec_sw": 2,
+   "tag": "C4r5_s3",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5_s3', 128)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    377000,
+    192
+   ],
+   "E": [
+    377000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 3,
+   "path": "<root>/pilot_large_size/net_C4r5_s3.pt",
+   "file_sha256": "480a4e0ad18bed02ff66ca0d62f9245e60b842d7720bde307f06c47a5da85951",
+   "state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "quench|C4r5_s1|128": {
+  "file": "dz-q_C4r5_s1_L128.npz",
+  "line": "quench C4r5 1 128 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "L": 128,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "C4r5_s1",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'C4r5_s1', 128, 'b')",
+   "x0_label": "('dz-q-init', 128, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 1,
+   "path": "<root>/pilot_output_structure/net_C4r5_s1.pt",
+   "file_sha256": "71bb4e8494211daa6e628e2c59a8659af6ef3d7e69bd3a4d958dc4a6d2f65cd9",
+   "state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "quench|C4r5_s2|128": {
+  "file": "dz-q_C4r5_s2_L128.npz",
+  "line": "quench C4r5 2 128 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "L": 128,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "C4r5_s2",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'C4r5_s2', 128, 'b')",
+   "x0_label": "('dz-q-init', 128, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 2,
+   "path": "<root>/pilot_large_size/net_C4r5_s2.pt",
+   "file_sha256": "a154411fbf8f5f6e5206dfb376b074d93fb263f57852a45943a3a3426b9de77c",
+   "state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "quench|C4r5_s3|128": {
+  "file": "dz-q_C4r5_s3_L128.npz",
+  "line": "quench C4r5 3 128 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "L": 128,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "C4r5_s3",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'C4r5_s3', 128, 'b')",
+   "x0_label": "('dz-q-init', 128, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 3,
+   "path": "<root>/pilot_large_size/net_C4r5_s3.pt",
+   "file_sha256": "480a4e0ad18bed02ff66ca0d62f9245e60b842d7720bde307f06c47a5da85951",
+   "state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5_s1|32": {
+  "file": "dz-eq_C4r5_s1_L32.npz",
+  "line": "eq C4r5 1 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "C4r5_s1",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5_s1', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 1,
+   "path": "<root>/pilot_output_structure/net_C4r5_s1.pt",
+   "file_sha256": "71bb4e8494211daa6e628e2c59a8659af6ef3d7e69bd3a4d958dc4a6d2f65cd9",
+   "state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5_s2|32": {
+  "file": "dz-eq_C4r5_s2_L32.npz",
+  "line": "eq C4r5 2 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "C4r5_s2",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5_s2', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 2,
+   "path": "<root>/pilot_large_size/net_C4r5_s2.pt",
+   "file_sha256": "a154411fbf8f5f6e5206dfb376b074d93fb263f57852a45943a3a3426b9de77c",
+   "state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5_s3|32": {
+  "file": "dz-eq_C4r5_s3_L32.npz",
+  "line": "eq C4r5 3 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "C4r5_s3",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5_s3', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 3,
+   "path": "<root>/pilot_large_size/net_C4r5_s3.pt",
+   "file_sha256": "480a4e0ad18bed02ff66ca0d62f9245e60b842d7720bde307f06c47a5da85951",
+   "state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5h2_s1|32": {
+  "file": "dz-eq_C4r5h2_s1_L32.npz",
+  "line": "eq C4r5h2 1 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "eb7f4e264ab6e51c1b0622d2c96c1321275effe0c244bfb96becbe455f53c9be",
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "C4r5h2_s1",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5h2_s1', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5h2",
+   "seed": 1,
+   "path": "<root>/pilot_output_structure/net_C4r5h2_s1.pt",
+   "file_sha256": "8ea4254f705cc555ad878b1335f87c9b642f330da35651e29741f05832bd131e",
+   "state_sha256": "eb7f4e264ab6e51c1b0622d2c96c1321275effe0c244bfb96becbe455f53c9be",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5h2_s2|32": {
+  "file": "dz-eq_C4r5h2_s2_L32.npz",
+  "line": "eq C4r5h2 2 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "5c60b995974bb52925ae83619c859f65b4624e2374cebf3bcfc7c1850a12a7f0",
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "C4r5h2_s2",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5h2_s2', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5h2",
+   "seed": 2,
+   "path": "<root>/dynamic_exponents/nets/net_C4r5h2_s2.pt",
+   "file_sha256": "141a4335b181436689cabf6b1229d96b75bbe1b6baad15026ab4d487510ebe83",
+   "state_sha256": "5c60b995974bb52925ae83619c859f65b4624e2374cebf3bcfc7c1850a12a7f0",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5h2_s3|32": {
+  "file": "dz-eq_C4r5h2_s3_L32.npz",
+  "line": "eq C4r5h2 3 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "dae9344e8496cdf5b3d13f906af2f4a9c370cec0451fafd4da4ee968873adad9",
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "C4r5h2_s3",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5h2_s3', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5h2",
+   "seed": 3,
+   "path": "<root>/dynamic_exponents/nets/net_C4r5h2_s3.pt",
+   "file_sha256": "52de59d154af7959dd4de93b75067d30015c16d84d795d19dfe5188cbb4b37ac",
+   "state_sha256": "dae9344e8496cdf5b3d13f906af2f4a9c370cec0451fafd4da4ee968873adad9",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5_s1|64": {
+  "file": "dz-eq_C4r5_s1_L64.npz",
+  "line": "eq C4r5 1 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "C4r5_s1",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5_s1', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 1,
+   "path": "<root>/pilot_output_structure/net_C4r5_s1.pt",
+   "file_sha256": "71bb4e8494211daa6e628e2c59a8659af6ef3d7e69bd3a4d958dc4a6d2f65cd9",
+   "state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5_s2|64": {
+  "file": "dz-eq_C4r5_s2_L64.npz",
+  "line": "eq C4r5 2 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "C4r5_s2",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5_s2', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 2,
+   "path": "<root>/pilot_large_size/net_C4r5_s2.pt",
+   "file_sha256": "a154411fbf8f5f6e5206dfb376b074d93fb263f57852a45943a3a3426b9de77c",
+   "state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5_s3|64": {
+  "file": "dz-eq_C4r5_s3_L64.npz",
+  "line": "eq C4r5 3 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "C4r5_s3",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5_s3', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 3,
+   "path": "<root>/pilot_large_size/net_C4r5_s3.pt",
+   "file_sha256": "480a4e0ad18bed02ff66ca0d62f9245e60b842d7720bde307f06c47a5da85951",
+   "state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5h2_s1|64": {
+  "file": "dz-eq_C4r5h2_s1_L64.npz",
+  "line": "eq C4r5h2 1 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "eb7f4e264ab6e51c1b0622d2c96c1321275effe0c244bfb96becbe455f53c9be",
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "C4r5h2_s1",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5h2_s1', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5h2",
+   "seed": 1,
+   "path": "<root>/pilot_output_structure/net_C4r5h2_s1.pt",
+   "file_sha256": "8ea4254f705cc555ad878b1335f87c9b642f330da35651e29741f05832bd131e",
+   "state_sha256": "eb7f4e264ab6e51c1b0622d2c96c1321275effe0c244bfb96becbe455f53c9be",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5h2_s2|64": {
+  "file": "dz-eq_C4r5h2_s2_L64.npz",
+  "line": "eq C4r5h2 2 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "5c60b995974bb52925ae83619c859f65b4624e2374cebf3bcfc7c1850a12a7f0",
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "C4r5h2_s2",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5h2_s2', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5h2",
+   "seed": 2,
+   "path": "<root>/dynamic_exponents/nets/net_C4r5h2_s2.pt",
+   "file_sha256": "141a4335b181436689cabf6b1229d96b75bbe1b6baad15026ab4d487510ebe83",
+   "state_sha256": "5c60b995974bb52925ae83619c859f65b4624e2374cebf3bcfc7c1850a12a7f0",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|C4r5h2_s3|64": {
+  "file": "dz-eq_C4r5h2_s3_L64.npz",
+  "line": "eq C4r5h2 3 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "dae9344e8496cdf5b3d13f906af2f4a9c370cec0451fafd4da4ee968873adad9",
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "C4r5h2_s3",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'C4r5h2_s3', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": {
+   "name": "C4r5h2",
+   "seed": 3,
+   "path": "<root>/dynamic_exponents/nets/net_C4r5h2_s3.pt",
+   "file_sha256": "52de59d154af7959dd4de93b75067d30015c16d84d795d19dfe5188cbb4b37ac",
+   "state_sha256": "dae9344e8496cdf5b3d13f906af2f4a9c370cec0451fafd4da4ee968873adad9",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "quench|C4r5_s1|64": {
+  "file": "dz-q_C4r5_s1_L64.npz",
+  "line": "quench C4r5 1 64 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "L": 64,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "C4r5_s1",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'C4r5_s1', 64, 'b')",
+   "x0_label": "('dz-q-init', 64, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 1,
+   "path": "<root>/pilot_output_structure/net_C4r5_s1.pt",
+   "file_sha256": "71bb4e8494211daa6e628e2c59a8659af6ef3d7e69bd3a4d958dc4a6d2f65cd9",
+   "state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "quench|C4r5_s2|64": {
+  "file": "dz-q_C4r5_s2_L64.npz",
+  "line": "quench C4r5 2 64 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "L": 64,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "C4r5_s2",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'C4r5_s2', 64, 'b')",
+   "x0_label": "('dz-q-init', 64, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 2,
+   "path": "<root>/pilot_large_size/net_C4r5_s2.pt",
+   "file_sha256": "a154411fbf8f5f6e5206dfb376b074d93fb263f57852a45943a3a3426b9de77c",
+   "state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "quench|C4r5_s3|64": {
+  "file": "dz-q_C4r5_s3_L64.npz",
+  "line": "quench C4r5 3 64 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "L": 64,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "C4r5_s3",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'C4r5_s3', 64, 'b')",
+   "x0_label": "('dz-q-init', 64, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 3,
+   "path": "<root>/pilot_large_size/net_C4r5_s3.pt",
+   "file_sha256": "480a4e0ad18bed02ff66ca0d62f9245e60b842d7720bde307f06c47a5da85951",
+   "state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "quench|C4r5_s1|32": {
+  "file": "dz-q_C4r5_s1_L32.npz",
+  "line": "quench C4r5 1 32 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "L": 32,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "C4r5_s1",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'C4r5_s1', 32, 'b')",
+   "x0_label": "('dz-q-init', 32, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 1,
+   "path": "<root>/pilot_output_structure/net_C4r5_s1.pt",
+   "file_sha256": "71bb4e8494211daa6e628e2c59a8659af6ef3d7e69bd3a4d958dc4a6d2f65cd9",
+   "state_sha256": "809058897de30f3a8aa2225b062b06f0f295a71719ddc07b3154514b05890898",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "quench|C4r5_s2|32": {
+  "file": "dz-q_C4r5_s2_L32.npz",
+  "line": "quench C4r5 2 32 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "L": 32,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "C4r5_s2",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'C4r5_s2', 32, 'b')",
+   "x0_label": "('dz-q-init', 32, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 2,
+   "path": "<root>/pilot_large_size/net_C4r5_s2.pt",
+   "file_sha256": "a154411fbf8f5f6e5206dfb376b074d93fb263f57852a45943a3a3426b9de77c",
+   "state_sha256": "213be8c09bc359415ed8c7f6da7e69f3e18347dd3623ed9f4598a7a5e2551371",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "quench|C4r5_s3|32": {
+  "file": "dz-q_C4r5_s3_L32.npz",
+  "line": "quench C4r5 3 32 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "L": 32,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "C4r5_s3",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'C4r5_s3', 32, 'b')",
+   "x0_label": "('dz-q-init', 32, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "C4r5",
+   "seed": 3,
+   "path": "<root>/pilot_large_size/net_C4r5_s3.pt",
+   "file_sha256": "480a4e0ad18bed02ff66ca0d62f9245e60b842d7720bde307f06c47a5da85951",
+   "state_sha256": "42049c2acd45f655339015b27af4df153823ad8bbb304e77efd4f9209075afb5",
+   "layer": "pilot"
+  },
+  "error": null
+ },
+ "eq|I5H1_s1|128": {
+  "file": "dz-eq_I5H1_s1_L128.npz",
+  "line": "eq I5H1 1 128 192 96000 754000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "L": 128,
+   "chains": 192,
+   "burn_sw": 96000,
+   "nrec_sw": 754000,
+   "rec_sw": 2,
+   "tag": "I5H1_s1",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'I5H1_s1', 128)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    377000,
+    192
+   ],
+   "E": [
+    377000,
+    192
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 1,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s1.pt",
+   "file_sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600",
+   "state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "eq|I5H1_s2|128": {
+  "file": "dz-eq_I5H1_s2_L128.npz",
+  "line": "eq I5H1 2 128 192 96000 754000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "L": 128,
+   "chains": 192,
+   "burn_sw": 96000,
+   "nrec_sw": 754000,
+   "rec_sw": 2,
+   "tag": "I5H1_s2",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'I5H1_s2', 128)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    377000,
+    192
+   ],
+   "E": [
+    377000,
+    192
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 2,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s2.pt",
+   "file_sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53",
+   "state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "eq|I5H1_s3|128": {
+  "file": "dz-eq_I5H1_s3_L128.npz",
+  "line": "eq I5H1 3 128 192 96000 754000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "L": 128,
+   "chains": 192,
+   "burn_sw": 96000,
+   "nrec_sw": 754000,
+   "rec_sw": 2,
+   "tag": "I5H1_s3",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'I5H1_s3', 128)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    377000,
+    192
+   ],
+   "E": [
+    377000,
+    192
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 3,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s3.pt",
+   "file_sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a",
+   "state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "quench|I5H1_s1|128": {
+  "file": "dz-q_I5H1_s1_L128.npz",
+  "line": "quench I5H1 1 128 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "L": 128,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "I5H1_s1",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'I5H1_s1', 128, 'b')",
+   "x0_label": "('dz-q-init', 128, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 1,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s1.pt",
+   "file_sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600",
+   "state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "quench|I5H1_s2|128": {
+  "file": "dz-q_I5H1_s2_L128.npz",
+  "line": "quench I5H1 2 128 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "L": 128,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "I5H1_s2",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'I5H1_s2', 128, 'b')",
+   "x0_label": "('dz-q-init', 128, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 2,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s2.pt",
+   "file_sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53",
+   "state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "quench|I5H1_s3|128": {
+  "file": "dz-q_I5H1_s3_L128.npz",
+  "line": "quench I5H1 3 128 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "L": 128,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "I5H1_s3",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'I5H1_s3', 128, 'b')",
+   "x0_label": "('dz-q-init', 128, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 3,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s3.pt",
+   "file_sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a",
+   "state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "eq|I5H1_s1|32": {
+  "file": "dz-eq_I5H1_s1_L32.npz",
+  "line": "eq I5H1 1 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "I5H1_s1",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'I5H1_s1', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 1,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s1.pt",
+   "file_sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600",
+   "state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "eq|I5H1_s2|32": {
+  "file": "dz-eq_I5H1_s2_L32.npz",
+  "line": "eq I5H1 2 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "I5H1_s2",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'I5H1_s2', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 2,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s2.pt",
+   "file_sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53",
+   "state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "eq|I5H1_s3|32": {
+  "file": "dz-eq_I5H1_s3_L32.npz",
+  "line": "eq I5H1 3 32 192 6000 72000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "L": 32,
+   "chains": 192,
+   "burn_sw": 6000,
+   "nrec_sw": 72000,
+   "rec_sw": 2,
+   "tag": "I5H1_s3",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'I5H1_s3', 32)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    36000,
+    192
+   ],
+   "E": [
+    36000,
+    192
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 3,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s3.pt",
+   "file_sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a",
+   "state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "eq|I5H1_s1|64": {
+  "file": "dz-eq_I5H1_s1_L64.npz",
+  "line": "eq I5H1 1 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "I5H1_s1",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'I5H1_s1', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 1,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s1.pt",
+   "file_sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600",
+   "state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "eq|I5H1_s2|64": {
+  "file": "dz-eq_I5H1_s2_L64.npz",
+  "line": "eq I5H1 2 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "I5H1_s2",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'I5H1_s2', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 2,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s2.pt",
+   "file_sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53",
+   "state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "eq|I5H1_s3|64": {
+  "file": "dz-eq_I5H1_s3_L64.npz",
+  "line": "eq I5H1 3 64 192 24000 120000",
+  "identity": {
+   "schema": "dz_eq_v2",
+   "kind": "emu",
+   "net_state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "L": 64,
+   "chains": 192,
+   "burn_sw": 24000,
+   "nrec_sw": 120000,
+   "rec_sw": 2,
+   "tag": "I5H1_s3",
+   "prefix": "dz-eq",
+   "rng_label": "('dz-eq', 'I5H1_s3', 64)",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    60000,
+    192
+   ],
+   "E": [
+    60000,
+    192
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 3,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s3.pt",
+   "file_sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a",
+   "state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "quench|I5H1_s1|64": {
+  "file": "dz-q_I5H1_s1_L64.npz",
+  "line": "quench I5H1 1 64 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "L": 64,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "I5H1_s1",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'I5H1_s1', 64, 'b')",
+   "x0_label": "('dz-q-init', 64, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 1,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s1.pt",
+   "file_sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600",
+   "state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "quench|I5H1_s2|64": {
+  "file": "dz-q_I5H1_s2_L64.npz",
+  "line": "quench I5H1 2 64 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "L": 64,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "I5H1_s2",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'I5H1_s2', 64, 'b')",
+   "x0_label": "('dz-q-init', 64, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 2,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s2.pt",
+   "file_sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53",
+   "state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "quench|I5H1_s3|64": {
+  "file": "dz-q_I5H1_s3_L64.npz",
+  "line": "quench I5H1 3 64 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "L": 64,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "I5H1_s3",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'I5H1_s3', 64, 'b')",
+   "x0_label": "('dz-q-init', 64, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 3,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s3.pt",
+   "file_sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a",
+   "state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "quench|I5H1_s1|32": {
+  "file": "dz-q_I5H1_s1_L32.npz",
+  "line": "quench I5H1 1 32 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "L": 32,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "I5H1_s1",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'I5H1_s1', 32, 'b')",
+   "x0_label": "('dz-q-init', 32, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 1,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s1.pt",
+   "file_sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600",
+   "state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "quench|I5H1_s2|32": {
+  "file": "dz-q_I5H1_s2_L32.npz",
+  "line": "quench I5H1 2 32 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "L": 32,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "I5H1_s2",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'I5H1_s2', 32, 'b')",
+   "x0_label": "('dz-q-init', 32, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 2,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s2.pt",
+   "file_sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53",
+   "state_sha256": "a79ea3383b81a7393d73f8134e4b617b55153a9792957bc4b472f3efd7bce2f2",
+   "layer": "i5"
+  },
+  "error": null
+ },
+ "quench|I5H1_s3|32": {
+  "file": "dz-q_I5H1_s3_L32.npz",
+  "line": "quench I5H1 3 32 6144 1024",
+  "identity": {
+   "schema": "dz_quench_v2",
+   "kind": "emu",
+   "net_state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "L": 32,
+   "chains": 6144,
+   "total_sw": 1024,
+   "rec_sw": 2,
+   "tag": "I5H1_s3",
+   "batch": 256,
+   "prefix": "dz-q",
+   "rng_label": "('dz-q', 'I5H1_s3', 32, 'b')",
+   "x0_label": "('dz-q-init', 32, 'b')",
+   "T": 2.269185314213022,
+   "device_type": "cuda"
+  },
+  "shapes": {
+   "A": [
+    513,
+    6144
+   ]
+  },
+  "model": {
+   "name": "I5H1",
+   "seed": 3,
+   "path": "<root>/matched_comparison/contract0/pred/net_emu_s3.pt",
+   "file_sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a",
+   "state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+   "layer": "i5"
+  },
+  "error": null
+ }
+}

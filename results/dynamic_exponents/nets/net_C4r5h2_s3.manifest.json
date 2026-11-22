@@ -1,0 +1,30 @@
+{
+ "variant": "C4r5h2",
+ "seed_requested": 3,
+ "iters": 4000,
+ "attempts": [
+  {
+   "seed": 3,
+   "val_nll": 0.9975752234458923,
+   "finite": true,
+   "train_s": 1968.3042719364166
+  }
+ ],
+ "data_sha256": {
+  "data_train.pt": "5d38771d934afe06be7d96e10cda6402a5f203a3895109c60667536be9fdb99f",
+  "data_val.pt": "d05993078355ce49fc63acf87ca007c7f87f6df4bf50c472ec17aad715b669dd"
+ },
+ "p2_sha256": "1488e794b4049ccd07f0909dd45600cfe5ada90bc671497eacc113290eac4126",
+ "rule": "non-finite val NLL or parameter -> seed+10 once; then failed",
+ "status": "ok",
+ "seed_used": 3,
+ "replaced": false,
+ "info": {
+  "val_nll": 0.9975752234458923,
+  "val_nll_se": 0.012405943037099833,
+  "val_nll_Tc": 0.8047690391540527,
+  "val_nll_Tc_se": 0.005490397568792105
+ },
+ "net_sha256": "52de59d154af7959dd4de93b75067d30015c16d84d795d19dfe5188cbb4b37ac",
+ "written_utc": "20261020T042252Z"
+}

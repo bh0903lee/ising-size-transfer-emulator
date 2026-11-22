@@ -1,0 +1,29 @@
+{
+ "job": "truth_P3200_L128",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P3200",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 3200,
+  "n_periods": 8,
+  "rec_every": 16,
+  "burn": 6000,
+  "window_start": 3
+ },
+ "family": "micro",
+ "rng_label": "('driven_xi', 'truth|1135f6c1861c0602', 'P3200', 128)",
+ "host": "node2",
+ "gpu": "6",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 320.16108202934265,
+ "checkpoint_lineage": [],
+ "sha256": "72a34e721a257ce1087222da9110536e16b1b41a3148acbd74b27521dacc5f44",
+ "token": "ea302a0325d54b3d8096c36d4f964d73",
+ "card": "node2:6",
+ "finished_utc": "2026-11-11 18:51:34",
+ "done_utc": "2026-11-11 18:51:35"
+}

@@ -1,0 +1,37 @@
+{
+ "job": "truth_P1600_L256",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P1600",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 1600,
+  "n_periods": 10,
+  "rec_every": 8,
+  "burn": 6000,
+  "window_start": 4
+ },
+ "family": "micro",
+ "rng_label": "('driven_xi', 'truth|1135f6c1861c0602', 'P1600', 256)",
+ "host": "node1",
+ "gpu": "5",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 946.4611811637878,
+ "checkpoint_lineage": [
+  {
+   "token": "fa4ca8ded0f34d2fb961a327f027320a",
+   "device": "NVIDIA RTX A6000",
+   "host": "node1",
+   "gpu": "5",
+   "k": 9000
+  }
+ ],
+ "sha256": "69d9715d0ccbb781c653dbcf25fe086d6e8530f987df253f11fa19d5cab530f5",
+ "token": "fa4ca8ded0f34d2fb961a327f027320a",
+ "card": "node1:5",
+ "finished_utc": "2026-11-11 19:01:49",
+ "done_utc": "2026-11-11 19:01:50"
+}

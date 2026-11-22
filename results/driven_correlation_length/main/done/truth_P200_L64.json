@@ -1,0 +1,29 @@
+{
+ "job": "truth_P200_L64",
+ "chains": 1320,
+ "burn": 6000,
+ "protocol": {
+  "name": "P200",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 200,
+  "n_periods": 24,
+  "rec_every": 2,
+  "burn": 6000,
+  "window_start": 8
+ },
+ "family": "micro",
+ "rng_label": "('driven_xi', 'truth|1135f6c1861c0602', 'P200', 64)",
+ "host": "node2",
+ "gpu": "4",
+ "cuda_device_order": "PCI_BUS_ID",
+ "device": "NVIDIA RTX A6000",
+ "seconds_this_attempt": 40.69506001472473,
+ "checkpoint_lineage": [],
+ "sha256": "241be68bd4fd22007c8b0ab142cf47b4d54b802393f39e715447620d0c9dfcdd",
+ "token": "fcfaf956c7424791915435e8b30a35a5",
+ "card": "node2:4",
+ "finished_utc": "2026-11-11 18:50:32",
+ "done_utc": "2026-11-11 18:50:32"
+}

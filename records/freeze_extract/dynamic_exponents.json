@@ -1,0 +1,83 @@
+{
+ "schema": "freeze_extract_v1",
+ "study": "dynamic_exponents",
+ "original_manifest": "freeze/dynamic_exponents/FREEZE_MANIFEST.json",
+ "original_manifest_sha256": "5faf86478819d870c94ddb2c4cc206ea75c8b478dff5a9f2f37ef91aff2acd84",
+ "frozen_utc": null,
+ "frozen_date": "2026-10-20",
+ "date_source": "free-text note of the original manifest",
+ "registration_sha256": [],
+ "config_sha256": [],
+ "code_sha256": [
+  {
+   "public_path": "isingemu/studies/dynamic_exponents/analyze_main.py",
+   "sha256": "93aced98fadf55137424f33f0422d4c33a07b2b89bc102aa77ec002efd02dbee"
+  },
+  {
+   "public_path": "isingemu/studies/dynamic_exponents/dz.py",
+   "sha256": "f6ba823f7fc483bca449f2a8c61f7059afd5a04f3e7f2fcffd45a7a91464940b"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "f6257e9b1918d302d85dc7f8c09aa234f87f5c66ad910a00679924d1be46dcbe"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "3d06e97c1407f0cf24604b81483446b433c08b059940cd3eb66f9412cae9a5c1"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "6bc15def6463c1691bc5841799ae14cc71d5274ab2011724d26254e164b53be3"
+  },
+  {
+   "public_path": "isingemu/lib/obs.py",
+   "sha256": "e123b34032f1a0c5fc47a49d32a8843b16a54eaec879bfd83533713feb8b17b3"
+  },
+  {
+   "public_path": "isingemu/lib/coarse_emulator.py",
+   "sha256": "1488e794b4049ccd07f0909dd45600cfe5ada90bc671497eacc113290eac4126"
+  }
+ ],
+ "other_sha256": [
+  {
+   "public_path": "not released",
+   "sha256": "105880f9b8ef37a2ef9a75f07e29f13084b0bcce6b2acde9931dda237caccd7f"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s1.pt",
+   "sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s2.pt",
+   "sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53"
+  },
+  {
+   "public_path": "data/matched_comparison/contract0/pred/net_emu_s3.pt",
+   "sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a"
+  },
+  {
+   "public_path": "data/pilot_output_structure/net_C4r5_s1.pt",
+   "sha256": "71bb4e8494211daa6e628e2c59a8659af6ef3d7e69bd3a4d958dc4a6d2f65cd9"
+  },
+  {
+   "public_path": "data/pilot_output_structure/net_C4r5h2_s1.pt",
+   "sha256": "8ea4254f705cc555ad878b1335f87c9b642f330da35651e29741f05832bd131e"
+  },
+  {
+   "public_path": "data/pilot_large_size/net_C4r5_s2.pt",
+   "sha256": "a154411fbf8f5f6e5206dfb376b074d93fb263f57852a45943a3a3426b9de77c"
+  },
+  {
+   "public_path": "data/pilot_large_size/net_C4r5_s3.pt",
+   "sha256": "480a4e0ad18bed02ff66ca0d62f9245e60b842d7720bde307f06c47a5da85951"
+  }
+ ],
+ "combined_hashes": [],
+ "registration_documents_archived": [
+  {
+   "archive_path": "registration/dynamic_exponents/PLAN.md",
+   "sha256": "26ca797bd530b18f8f335e3167ffb4a2e2fe45d38d16d9d6965527f53498349b"
+  }
+ ],
+ "notes": "English extract of the original freeze manifest. Code hashes refer to the original (unedited) files and cannot be checked against the released code; configuration hashes refer to the original configuration files archived under records/originals/; registration hashes refer to the documents archived under registration/ in record A."
+}

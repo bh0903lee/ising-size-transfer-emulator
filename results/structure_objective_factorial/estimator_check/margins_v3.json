@@ -1,0 +1,108 @@
+{
+ "n_seeds": 5,
+ "floors": {
+  "16": 0.0012440781476713407,
+  "32": 0.0020301573307369837,
+  "64": 0.0027155837987083943,
+  "128": 0.0031847494456451386
+ },
+ "margins": {
+  "delta_hist": 0.0027155837987083943,
+  "delta_slope": 0.0010615831485483796,
+  "delta_ni": 0.0015923747228225693
+ },
+ "mc_sd_P1": {
+  "16": 0.00026165447627484763,
+  "32": 0.0004217142519230237,
+  "64": 0.0005455871243492294,
+  "128": 0.0007591584836831799
+ },
+ "sd_proxies": {
+  "cell_L64": 0.0039,
+  "C4": 0.00257,
+  "contrast": 0.00223,
+  "slope": 0.00086
+ },
+ "pilot": {
+  "P1_C4r5": {
+   "L16": [
+    0.0012,
+    0.0057,
+    0.0022
+   ],
+   "L32": [
+    0.0043,
+    0.0069,
+    0.0044
+   ],
+   "L64": [
+    0.006,
+    0.0129,
+    0.0065
+   ],
+   "L128": [
+    0.01013,
+    0.01842,
+    0.01169
+   ]
+  },
+  "slope_L16_L64": [
+   0.0016,
+   0.0029,
+   0.0014
+  ],
+  "slope_L16_L128_floor_sub": [
+   0.00218,
+   0.00376,
+   0.0024
+  ],
+  "Tc_rel_m2_L128_pct": [
+   -5.03,
+   13.57,
+   9.25
+  ]
+ },
+ "note": "planning sensitivities with between-seed SD proxies; not measured 5-seed paired contrasts",
+ "alpha_0.05": {
+  "C4_true0": 0.33665,
+  "C4_true_half_delta": 0.204475,
+  "H3_true0": 0.36650209234340253,
+  "C5_true0": 0.7324201046434626,
+  "C5_true_pilot_mean_slope_0.0028": 7.873344032500056e-09,
+  "C5_true_pilot_L16_64_slope_0.0020": 8.21014367108075e-05,
+  "C1_sd_total": 0.002262074357937209,
+  "C1_power_vs_effect_sd": {
+   "0.5": 0.23899517090352954,
+   "1.0": 0.5797373588621889,
+   "1.5": 0.8619466212922706,
+   "2.0": 0.9748305663597384,
+   "3.0": 0.9998671376863398
+  },
+  "C1_effect_sd_for_80pct": 1.3594179588549469,
+  "C1_effect_abs_for_80pct": 0.0030751045064451154
+ },
+ "alpha_0.01": {
+  "C4_true0": 0.06899,
+  "C4_true_half_delta": 0.040275,
+  "H3_true0": 0.1109470372580966,
+  "C5_true0": 0.32969171712716877,
+  "C5_true_pilot_mean_slope_0.0028": 9.695449537778673e-10,
+  "C5_true_pilot_L16_64_slope_0.0020": 1.153332652357983e-05,
+  "C1_sd_total": 0.002262074357937209,
+  "C1_power_vs_effect_sd": {
+   "0.5": 0.06323228675512826,
+   "1.0": 0.21837627769090812,
+   "1.5": 0.4724327909053707,
+   "2.0": 0.7274948548970376,
+   "3.0": 0.9699891540686474
+  },
+  "C1_effect_sd_for_80pct": 2.180332412403139,
+  "C1_effect_abs_for_80pct": 0.004932074041876517
+ },
+ "C3_note": "F(6,24) with seed x ar:rf error; the pilot-2 effect (C4r5 vs C4 ~ 47x in P1 at L32) is far outside any plausible noise, so C3 is not power-limited; no numeric power computed (no seed-SD proxy for log P1).",
+ "delta_slope_vs_pilot": {
+  "delta_slope": 0.0010615831485483796,
+  "pilot_mean_slope_L16_L128": 0.00278,
+  "conclusion": "the best pilot model (C4r5) FAILS C5 as written; kept (not raised to fit the pilot), see prereg \u00a76/\u00a77"
+ }
+}

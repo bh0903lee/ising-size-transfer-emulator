@@ -1,0 +1,103 @@
+{
+ "schema": "h2h_lock_v2",
+ "created_utc": "2026-11-05 21:04:25 UTC",
+ "created_epoch": 1793912665.012043,
+ "note": "Potts replication of I9, MAIN (generated from cfg_proto_main_draft.json by finalize_cfg) | parent EQ lock 6d50298d0f70a12ab852312015ac8b5763b44c2ae7c9e8e8a7f4b17f982c2140",
+ "pred_globs": [
+  "pred/**"
+ ],
+ "predictions": {
+  "pred/classical_info.json": "cf930b94a82735903fd8581855a6aa80417913a6abdb15930fefb2b9e700d544",
+  "pred/emu_hyst_L128.npz": "27994f02bb1b13cf9c2dbe9973be21176484bf2b2edad413589504113442e690",
+  "pred/emu_hyst_L128.npz.sidecar.json": "ffd821e1dc4dfdf3e72d7817fae979564f9a1f62e7381338d1e00cde52d8720b",
+  "pred/emu_info.json": "1ed4b9cf082b0dc848de806827a75b8c9fefa1b4e60f42219a2ae6be13b6fc19",
+  "pred/emu_s2_hyst_L128.npz": "e5f1e67986e3262b63bc16f524ba3cd9426d4abf0084f009d22d54265cf209c5",
+  "pred/emu_s2_hyst_L128.npz.sidecar.json": "68e42524309579fc181ad589042abebefa418547ff3c524571b5f7d69249b7ff",
+  "pred/emu_s2_info.json": "95c624be964ca6a8d16a94b59a5d705b41c025ed4d3c61c654fa24cfa196d357",
+  "pred/emu_s3_hyst_L128.npz": "211a5796c635e520438e8a3a993e4b56e21092dffc7306f6ca4263e56fd55fb5",
+  "pred/emu_s3_hyst_L128.npz.sidecar.json": "ac03f51bd6e41159c63ee572ea92a45bc03a317e37bdb3ddc22c9fce90be83d5",
+  "pred/emu_s3_info.json": "f3805e982229a6c7f366cf36ccef8ad229c56bebda84890c661c29d8838420fb",
+  "pred/fss_t_hyst_L128.npz": "fc08fdd0f2d2832225a29d7402fd8af4af5c94eaa882315b6110d25717555395",
+  "pred/gpfss.json": "8cd82de57e79f436a9a4518d8ed37498fcd8b991da820011af897192f3769b06",
+  "pred/gpfss_input/tsm_protocol.npz": "fee5f99c166c13669e50d732d92e39f2c2965e3d449e822b868e65f44eb79a09",
+  "pred/relax_hyst_L128.npz": "ded0f45dcefa4744ff37cc48e287cdfc7dbf284b14f1aa94d8ecbe0efde46b17",
+  "pred/small_hyst_L16.npz": "0e7c20277da279e8489fcbad11291893406971cc875b8da0896401d61014ace0",
+  "pred/small_hyst_L24.npz": "b303ea07ec4d5ae2c482ce2b94bdff933e3aef7f4e9b75dba521eff48ced92e4",
+  "pred/small_hyst_L8.npz": "19c297becb79c9f32b263effb284ce7a570e5a91be87fcb4e895f2ba2b3ddc6c"
+ },
+ "code": {
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/potts_proto.py": "1063e6c8c983c25a1e94e1d9a8bcda0e5eb0ca6a951d2d5f4b48372f3453b3d8",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/potts_eq.py": "c73a35523f586ef8191396f092924dc013905fc90ddc6d250864a524e8982070",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/pottslib/__init__.py": "f2b7bd58b3a6e7006671d1ebc014ec40d984c807fc0bb2665f4f893aba803836",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/pottslib/contract.py": "933889961e9929eed3aafadbaa4adf396c6ededf561b62aa36fc2c0e1b89d632",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/pottslib/emu.py": "3891e3b5361f208cd9697aaa413eeed9e78b8f87639638823ab926510caeae1c",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/pottslib/guard.py": "ffadbfe1d77b80027414ea2f93a629196290eff2e0c51e1e846532536603166e",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/pottslib/protoreuse.py": "bd71b36e538c4855a4c50565b49c379a20c3bcb996fd86311e16b8e05e95848d",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/pottslib/rollout.py": "f66b1b61646b676260cce174324b2337dca6958dafdfee4a11241f52b5850faa",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/pottslib/runner.py": "7c88d977d5b4ce06850191180f6230538bc7fb57239cee0a2cbf155533ec8179",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/pottslib/select.py": "21c05f72b4ccd723f7f56d92bab026170b6ad02336595454e3d3026c4f53a340",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/pottslib/sim.py": "8a993e26bcda156755b4d93970cd18544ba6b537c416156c8e9f6736323e6c0e",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2h.py": "228e53fc1a08ccdb68e2c14867aeec441b05ca82740f002ae0f781290d7e113b",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/__init__.py": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/contract.py": "c84c42dd2297ab8885ea5b6a24efb0abcd794b4bcf57e824fc12777ddbd41ce5",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/dynscale.py": "47f06467af14e8564ec53753a9e4fd8155888996f292b4aae84593ab897aeabd",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/eqcurve.py": "b6815371efb91b4c2e01b77339bad8d98b558ee1c45fe287d1d980140b050bc7",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/fssw.py": "71fcdf3e435a630f8ddb7b495c759d2e25b5e59979aeaf2f7e80c9d9eee0ecbb",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/lock.py": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/rollout.py": "848a08829227ed084ec5356fe0fdb38ed22c67b42b6aa615c82b6757176d6837",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/score.py": "9f9f2e57a04f81b10905921a0bab0e49a9ad03f9d4450d124610c209d603d8f8",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/stationarity.py": "584276b85592a0d8cef9fb3ba75500b315781f49ed0e01054e66a792b8d19d10",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/headtohead/h2hlib/stats.py": "9272b30ec9af5d647f111abbf7236c9b1f6198bfae6f4cb046c33b28056ae754",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/audit_experiments/fss.py": "1905efc14e5a260c3242f899148ac17b8ff5f3a7fe97f472b66440d3f406288e",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/protocol/proto.py": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_eq/contract/contract.json": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_eq/LOCK.json": "6d50298d0f70a12ab852312015ac8b5763b44c2ae7c9e8e8a7f4b17f982c2140",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_eq/pred/net_emu_s1.pt": "9a730f4044945c0363e1cfc2ab9598fe93590d6e4a647fa205462faa6bb4ab11",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_eq/pred/net_emu_s1.manifest.json": "878eeae05d57222a8c6b05e7e893c12d6eb2dc9fd13f4a9ae45c2c616b26ff75",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_eq/pred/net_emu_s2.pt": "dcf20aa8d8761faaa5ffad689ef2ba65d42be3d1fa73aa7b830696b495500ddf",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_eq/pred/net_emu_s2.manifest.json": "b7c62dc4def2253d8ae2fac86d1f2c87e3ba90c77a6ed62d52fc942bea658d57",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_eq/pred/net_emu_s3.pt": "4b645e0209d193d2232e4dddd3d1e4e5015cbc236ffeebabf00674998e748729",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_eq/pred/net_emu_s3.manifest.json": "dd0f45262e7ff0ec4f573e1dfa5289412d9250d7218a114fbce0edd3a7af0052"
+ },
+ "config": {
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_proto/cfg_effective.json": "77ea58831a4c97f0bd758f39cf68794b56c11e8a7a2f8155e5823dbca4733335"
+ },
+ "truth_globs": [
+  "truth/**"
+ ],
+ "ledgers": [
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_proto/LOCK_LEDGER.txt",
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/LOCK_LEDGER_GLOBAL.txt"
+ ],
+ "artifacts": {
+  "/NASdata/bhlee/project/claude_space/P3_Critical_Dynamics/claude_next/potts/MAIN_OUT_eq/contract": {
+   "contract.json": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
+   "eq_fine_L16.pt": "711c474ba0946568ebeb996ea762d80f8f88fce8cc2a065e06a423ffd47e8254",
+   "eq_fine_L24.pt": "b0006ee70204b3b22676ce3073a7fe1b5cd8b02587f6407aa7a0c8b56390e1c1",
+   "eq_fine_L8.pt": "293f5f678487c3502e88dec911c76bf9ad8cb0e57fdc420cf47f3eee0698fa40",
+   "eq_wide_L16.pt": "b72b9554dfabd898f9fde3e1f58ead5c4f717d9a074288e60e720bd701f9a6ed",
+   "eq_wide_L24.pt": "f038095eb715d6dceaa7e4293411900469b21576499db12b39a068fb2ac8ef25",
+   "eq_wide_L8.pt": "6af9958efd731cc749ebda1e0d59cee9a8642e8c50d667415c175b6be678d88b",
+   "quench_L16.pt": "f686c78c2eacfd118a1e8264909d3661491ff66c84f92474be30141e5050aa0b",
+   "quench_L24.pt": "ab8a8dfca8b9f80febd6a127c75cd0d05610d0e8e9a990bd9eac7060a39cdd1c",
+   "quench_L8.pt": "95aab68779066a2990c91952a5f60a81cf295506918cdbe422859f4bd528df46"
+  }
+ },
+ "required": [
+  "pred/classical_info.json",
+  "pred/gpfss.json",
+  "pred/emu_info.json",
+  "pred/emu_s2_info.json",
+  "pred/emu_s3_info.json",
+  "pred/emu_hyst_L128.npz",
+  "pred/emu_s2_hyst_L128.npz",
+  "pred/emu_s3_hyst_L128.npz",
+  "pred/relax_hyst_L128.npz",
+  "pred/fss_t_hyst_L128.npz",
+  "pred/emu_hyst_L128.npz.sidecar.json",
+  "pred/emu_s2_hyst_L128.npz.sidecar.json",
+  "pred/emu_s3_hyst_L128.npz.sidecar.json"
+ ]
+}

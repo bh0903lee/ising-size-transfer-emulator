@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "physical_L": 24,
+  "coarse_L": 12,
+  "chains": 3,
+  "temperatures": [
+    2.1,
+    2.5
+  ],
+  "atol": 2e-05,
+  "rtol": 0.0002,
+  "cases": [
+    {
+      "T": 2.1,
+      "ar_stage": 0,
+      "max_abs_logits": 7.152557373046875e-07,
+      "max_abs_probabilities": 1.1920928955078125e-07,
+      "passed": true
+    },
+    {
+      "T": 2.1,
+      "ar_stage": 1,
+      "max_abs_logits": 5.364418029785156e-07,
+      "max_abs_probabilities": 1.1920928955078125e-07,
+      "passed": true
+    },
+    {
+      "T": 2.1,
+      "ar_stage": 2,
+      "max_abs_logits": 6.556510925292969e-07,
+      "max_abs_probabilities": 1.1920928955078125e-07,
+      "passed": true
+    },
+    {
+      "T": 2.1,
+      "ar_stage": 3,
+      "max_abs_logits": 5.960464477539062e-07,
+      "max_abs_probabilities": 1.4901161193847656e-07,
+      "passed": true
+    },
+    {
+      "T": 2.5,
+      "ar_stage": 0,
+      "max_abs_logits": 3.5762786865234375e-07,
+      "max_abs_probabilities": 1.1920928955078125e-07,
+      "passed": true
+    },
+    {
+      "T": 2.5,
+      "ar_stage": 1,
+      "max_abs_logits": 3.5762786865234375e-07,
+      "max_abs_probabilities": 1.1920928955078125e-07,
+      "passed": true
+    },
+    {
+      "T": 2.5,
+      "ar_stage": 2,
+      "max_abs_logits": 4.76837158203125e-07,
+      "max_abs_probabilities": 1.1920928955078125e-07,
+      "passed": true
+    },
+    {
+      "T": 2.5,
+      "ar_stage": 3,
+      "max_abs_logits": 5.960464477539062e-07,
+      "max_abs_probabilities": 1.7881393432617188e-07,
+      "passed": true
+    }
+  ],
+  "stochastic_trajectory_equivalence_claimed": false
+}

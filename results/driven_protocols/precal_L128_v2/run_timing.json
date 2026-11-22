@@ -1,0 +1,19 @@
+{
+ "precal_hyst_L128_r0": 194.28823900222778,
+ "precal_hyst_L128_r1": 214.7977135181427,
+ "precal_hyst_L128_r2": 235.2445719242096,
+ "precal_hyst_L128_r3": 237.47146344184875,
+ "precal_hyst_L128_r4": 353.87079906463623,
+ "precal_hyst_L128_r5": 475.8223867416382,
+ "precal_hyst_L128_r6": 534.5422723293304,
+ "precal_hyst_L128_r7": 533.1027595996857,
+ "precal_hyst_L128_r8": 536.9413681030273,
+ "precal_hyst_L128_r9": 546.732075214386,
+ "precal_hyst_L128_r10": 580.7220363616943,
+ "precal_hyst_L128_r11": 536.2754898071289,
+ "precal_hystslow_L128_r0": 588.1154346466064,
+ "precal_hystslow_L128_r1": 594.5505692958832,
+ "precal_hystslow_L128_r2": 594.4071869850159,
+ "precal_hystslow_L128_r3": 586.6491169929504,
+ "precal_hystslow_L128_r4": 593.8690102100372
+}

@@ -1,0 +1,53 @@
+{
+ "type": "param",
+ "source": "<root>/driven_protocols_j2/contract0/training/pred/net_m3.pt",
+ "manifest": "<root>/driven_protocols_j2/contract0/training/pred/net_m3.manifest.json",
+ "headline": true,
+ "contract_pure": true,
+ "provenance": {
+  "schema": "h2h_net_manifest_v1",
+  "method": "m3",
+  "type": "param",
+  "variant": null,
+  "ar": 1,
+  "contract_id": "fd53ad6a9c5e4d6083e32fc968e69d35823c6c1a13c3cfaa5e69ad20232ca343",
+  "contract_J2": 0.5,
+  "contract_sizes": [
+   8,
+   16,
+   24
+  ],
+  "contract_seed": 0,
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "seed": 1,
+  "lr": 0.05,
+  "iters": 2000,
+  "selection": {
+   "lr": 0.05,
+   "iters": 2000,
+   "val_nll": 0.9864078462123871,
+   "name": "cand_lr0.05_it2000"
+  },
+  "info_tier": "A (contract coarse frames + contract quench frames)",
+  "net_sha256": "f0c294712085cf1c89a99bba16a640a0f12c45baaf7d054838d0f263648f0f66",
+  "kernels_sha256": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff"
+ },
+ "sees": "A (contract coarse frames + contract quench frames)",
+ "train_on_quench": true,
+ "quench_fraction": 0.25,
+ "roll_s_kz_lin_r400_L128": 104.94966101646423,
+ "roll_s_kz_lin_r1000_L128": 119.19075393676758,
+ "roll_s_kz_lin_r2500_L128": 161.74422001838684,
+ "roll_s_kz_lin_r6000_L128": 260.9747452735901,
+ "roll_s_pow3_L128": 161.1479296684265,
+ "roll_s_pulse_L128": 136.2885618209839,
+ "roll_s_hyst_L128": 381.9099907875061,
+ "roll_s_hystslow_L128": 418.43901109695435,
+ "roll_s_slowramp_L64": 53.030354261398315,
+ "roll_s_smallpulse_L64": 35.346224308013916
+}

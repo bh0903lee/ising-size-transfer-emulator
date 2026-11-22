@@ -1,0 +1,34 @@
+{
+ "status": "EMULATOR_BETTER",
+ "point": -18.09331506724978,
+ "ci95": [
+  -18.39084724591525,
+  -17.79578288858431
+ ],
+ "units_better": 3,
+ "n_units": 3,
+ "rule": "EMULATOR_BETTER iff 95% upper < 0 and >= 2 of 3 model-seed units < 0 (driven protocols rule)",
+ "integrity": {
+  "ok": true,
+  "lock_sha256": "da8ab79ed248a2b3e8308a9c924cca6acf3e4fedd58e298ed06aa2557ea9667e"
+ },
+ "final_binding": {
+  "schema": "potts_final_decision_binding_v1",
+  "kind": "proto",
+  "score_sha256": "aafc390343a18d2866eebee8d9be8599d13e20fc533bb52549277c8566d69422",
+  "score_binding_sha256": "3a8d3c99e9ca255528da7b352cbf534a622ce2cd7c05555e83b4ff8c93cd1aac",
+  "lock_sha256": "da8ab79ed248a2b3e8308a9c924cca6acf3e4fedd58e298ed06aa2557ea9667e",
+  "truth_manifest_sha256": "787ff0d984df0ddf5df6f14ed8f4db1252c0a34794bd398d7df4845af6968113",
+  "truth_manifest_file_sha256": "787ff0d984df0ddf5df6f14ed8f4db1252c0a34794bd398d7df4845af6968113",
+  "cfg_sha256": "77ea58831a4c97f0bd758f39cf68794b56c11e8a7a2f8155e5823dbca4733335",
+  "scorer_sha256": {
+   "<root>/isingemu/studies/potts/potts_proto.py": "1063e6c8c983c25a1e94e1d9a8bcda0e5eb0ca6a951d2d5f4b48372f3453b3d8",
+   "<root>/isingemu/studies/potts/decide.py": "83b2857202c7b441b9ebfbd10fcc5bc7eb5ed0fb0db704a47a9359d0dacc4295",
+   "<root>/isingemu/studies/potts/pottslib/protoreuse.py": "bd71b36e538c4855a4c50565b49c379a20c3bcb996fd86311e16b8e05e95848d",
+   "<root>/isingemu/studies/driven_protocols/proto.py": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5",
+   "<root>/isingemu/lib/h2hlib/score.py": "9f9f2e57a04f81b10905921a0bab0e49a9ad03f9d4450d124610c209d603d8f8",
+   "<root>/isingemu/lib/h2hlib/lock.py": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f"
+  },
+  "decide_sha256": "83b2857202c7b441b9ebfbd10fcc5bc7eb5ed0fb0db704a47a9359d0dacc4295"
+ }
+}

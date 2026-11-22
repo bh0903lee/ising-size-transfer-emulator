@@ -1,0 +1,23 @@
+{
+ "rule": "tier B: lower E_a of {lea_fair, lea_xi} on the same T profile at L = max contract size, microscopic site-mode run with RNG label 'lea_validation'",
+ "geometries": {
+  "steep": {
+   "L_validation": 24,
+   "E_a_lea_fair": 0.07085945237275143,
+   "E_a_lea_xi": 0.07351199227550699,
+   "chosen": "lea_fair"
+  },
+  "gentle": {
+   "L_validation": 24,
+   "E_a_lea_fair": 0.06296431366606832,
+   "E_a_lea_xi": 0.039609976316074325,
+   "chosen": "lea_xi"
+  },
+  "clamp_nearTc": {
+   "L_validation": 24,
+   "E_a_lea_fair": 0.09545811029054792,
+   "E_a_lea_xi": 0.13289968095825114,
+   "chosen": "lea_fair"
+  }
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "schema": "freeze_extract_v1",
+ "study": "baseline_tdgl",
+ "original_manifest": "freeze/baseline_tdgl/FREEZE_MANIFEST.json",
+ "original_manifest_sha256": "ec946b1b3adc7400753b88351df28d5da6533e1d4a81c71346843d49a1c83d5f",
+ "frozen_utc": null,
+ "frozen_date": "2026-10-19",
+ "date_source": "free-text note of the original manifest",
+ "registration_sha256": [],
+ "config_sha256": [
+  {
+   "public_path": "records/originals/baseline_tdgl/configs/cfg_main.json",
+   "sha256": "ad166c7e9021ab707b21c0f15a0ac57e747eb5044e45ba189a1a8c6f73733054"
+  }
+ ],
+ "code_sha256": [
+  {
+   "public_path": "isingemu/studies/matched_comparison/h2h.py",
+   "sha256": "228e53fc1a08ccdb68e2c14867aeec441b05ca82740f002ae0f781290d7e113b"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/__init__.py",
+   "sha256": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/contract.py",
+   "sha256": "c84c42dd2297ab8885ea5b6a24efb0abcd794b4bcf57e824fc12777ddbd41ce5"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/dynscale.py",
+   "sha256": "47f06467af14e8564ec53753a9e4fd8155888996f292b4aae84593ab897aeabd"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/eqcurve.py",
+   "sha256": "b6815371efb91b4c2e01b77339bad8d98b558ee1c45fe287d1d980140b050bc7"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/fssw.py",
+   "sha256": "71fcdf3e435a630f8ddb7b495c759d2e25b5e59979aeaf2f7e80c9d9eee0ecbb"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/kernels.py",
+   "sha256": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/lock.py",
+   "sha256": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/rollout.py",
+   "sha256": "848a08829227ed084ec5356fe0fdb38ed22c67b42b6aa615c82b6757176d6837"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/score.py",
+   "sha256": "9f9f2e57a04f81b10905921a0bab0e49a9ad03f9d4450d124610c209d603d8f8"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/sim.py",
+   "sha256": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/stationarity.py",
+   "sha256": "584276b85592a0d8cef9fb3ba75500b315781f49ed0e01054e66a792b8d19d10"
+  },
+  {
+   "public_path": "isingemu/lib/h2hlib/stats.py",
+   "sha256": "9272b30ec9af5d647f111abbf7236c9b1f6198bfae6f4cb046c33b28056ae754"
+  },
+  {
+   "public_path": "isingemu/studies/temperature_gradient/inh.py",
+   "sha256": "848c7d1d66bb855fb9d911b3e1ebfc80d57838dfc5b67750739ace4f2ff22563"
+  },
+  {
+   "public_path": "isingemu/studies/driven_protocols/proto.py",
+   "sha256": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+  },
+  {
+   "public_path": "isingemu/studies/baseline_tdgl/tdgl_pipeline.py",
+   "sha256": "5b021c3fb4ea310e880f666ac231892ad4e763965a6c3fbd4122a20c6543ca88"
+  },
+  {
+   "public_path": "isingemu/studies/baseline_tdgl/fit.py",
+   "sha256": "8dac54ecd316f75c45005efd5edca3a92c53043e44ac8a4174d1b147a2cd132d"
+  },
+  {
+   "public_path": "not released",
+   "sha256": "c2a2f5b3922effb0f88336bc6bd768fa86a1a64b7aa32ae9ef21391afa18b7e7"
+  },
+  {
+   "public_path": "isingemu/studies/baseline_tdgl/tdgl.py",
+   "sha256": "2ff92fe1a439bc0c0761d8e9961eea612a6d922cfe73bee088acbfee9218c813"
+  }
+ ],
+ "other_sha256": [],
+ "combined_hashes": [],
+ "registration_documents_archived": [
+  {
+   "archive_path": "registration/baseline_tdgl/PLAN.md",
+   "sha256": "97c2ebb2f36117d48e165a63da12fa08a07d49f92f50d350fe6bb539144b637d"
+  }
+ ],
+ "notes": "English extract of the original freeze manifest. Code hashes refer to the original (unedited) files and cannot be checked against the released code; configuration hashes refer to the original configuration files archived under records/originals/; registration hashes refer to the documents archived under registration/ in record A."
+}

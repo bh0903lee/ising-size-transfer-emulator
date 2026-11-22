@@ -1,0 +1,9 @@
+{
+  "stage": "costprobe",
+  "elapsed_s": 59.655687998980284,
+  "execution_completed": true,
+  "scientific_success_not_implied": true,
+  "device": "cpu",
+  "threads": 1,
+  "contract_seed": 0
+}
