@@ -1,6 +1,6 @@
 {
  "description": "Expected manuscript values. script: values generated from result files (key -> value, format, display string as printed). typed: numbers typed in the manuscript text, with the verification route that recomputes them where one exists.",
- "manuscript_commit": "e34a1f196eae3d3a59abcad270b61124e96d7a9d",
+ "manuscript_commit": "fb7e83e44e189acfd6137718d11ba5599ef21cd5",
  "n_script_keys_total": 1800,
  "n_script_keys_used": 1126,
  "level2_keys": [
@@ -940,7 +940,6 @@
    "used": [
     "m0_abstract",
     "m1_introduction",
-    "m3_drive",
     "m7_discussion"
    ]
   },
@@ -1610,6 +1609,7 @@
    "kind": "result",
    "used": [
     "S6_followup",
+    "m2_setup",
     "m3_drive"
    ]
   },
@@ -2364,7 +2364,8 @@
    "kind": "result",
    "used": [
     "S6_followup",
-    "m3_drive"
+    "m3_drive",
+    "m7_discussion"
    ]
   },
   "xi.p200.s1624.hi": {
@@ -2392,7 +2393,8 @@
    "kind": "result",
    "used": [
     "S6_followup",
-    "m3_drive"
+    "m3_drive",
+    "m7_discussion"
    ]
   },
   "xi.p200.s64128.hi": {
@@ -2711,8 +2713,7 @@
    "display": "27.7",
    "kind": "result",
    "used": [
-    "S6_followup",
-    "m3_drive"
+    "S6_followup"
    ]
   },
   "xi.p6400.l128.xi": {
@@ -2721,8 +2722,7 @@
    "display": "31.6",
    "kind": "result",
    "used": [
-    "S6_followup",
-    "m3_drive"
+    "S6_followup"
    ]
   },
   "xi.p6400.l128.xi.hi": {
@@ -2731,8 +2731,7 @@
    "display": "34.6",
    "kind": "result",
    "used": [
-    "S6_followup",
-    "m3_drive"
+    "S6_followup"
    ]
   },
   "xi.p6400.l128.xi.lo": {
@@ -2741,8 +2740,7 @@
    "display": "29.3",
    "kind": "result",
    "used": [
-    "S6_followup",
-    "m3_drive"
+    "S6_followup"
    ]
   },
   "xi.p6400.l128.xi128": {
@@ -2751,8 +2749,7 @@
    "display": "0.247",
    "kind": "result",
    "used": [
-    "S6_followup",
-    "m3_drive"
+    "S6_followup"
    ]
   },
   "xi.p6400.l256.xi": {
@@ -5453,7 +5450,8 @@
    "kind": "result",
    "used": [
     "S6_followup",
-    "m5_mechanism"
+    "m5_mechanism",
+    "m7_discussion"
    ]
   },
   "factorial.h5.within": {
@@ -10511,7 +10509,7 @@
    "line": 21,
    "text": "0.023",
    "priority": 1,
-   "context": "initial transient and the cycle window (window-mean $m^2$ $0.023$--$0.025$); time-resolved FSS, extrapol",
+   "context": "initial transient and the cycle window (window-mean $m^2$ $0.023$--$0.025$); time-resolved finite-size s",
    "routes": [
     "typed.wm2.emu.min",
     "typed.xt.wm2.emu.min"
@@ -10523,7 +10521,7 @@
    "line": 21,
    "text": "0.025",
    "priority": 1,
-   "context": "transient and the cycle window (window-mean $m^2$ $0.023$--$0.025$); time-resolved FSS, extrapolated from",
+   "context": "transient and the cycle window (window-mean $m^2$ $0.023$--$0.025$); time-resolved finite-size scaling (t",
    "routes": [
     "typed.wm2.emu.max",
     "typed.xt.wm2.emu.max"
@@ -10546,7 +10544,7 @@
    "line": 22,
    "text": "0.023",
    "priority": 1,
-   "context": "(three model seeds, dashed) close to it (window-mean $m^2$ $0.023$--$0.031$); the relaxation model and th",
+   "context": "three model seeds, dashed) close to it (window-mean $m^2$ $0.023$--$0.031$); the relaxation model and th",
    "routes": [
     "typed.xt.wm2.emu_mpnn.min"
    ]
@@ -12023,7 +12021,7 @@
    ]
   },
   {
-   "id": "m3_drive:133:17",
+   "id": "m3_drive:133:15",
    "file": "m3_drive.tex",
    "line": 133,
    "text": "0.14",
@@ -12037,7 +12035,7 @@
    "line": 6,
    "text": "18",
    "priority": 1,
-   "context": "e $L=128$ grid points outside the \\GPFSS\\ declared support (18 points against 10). In equilibrium the",
+   "context": "e $L=128$ grid points outside the \\GPFSS\\ declared support (18 points against 10). On the common decla",
    "routes": [
     "typed.h2h.emu_s1.cells128"
    ]
@@ -12048,7 +12046,7 @@
    "line": 6,
    "text": "10",
    "priority": 1,
-   "context": "nts outside the \\GPFSS\\ declared support (18 points against 10). In equilibrium the emulator and \\GPFS",
+   "context": "nts outside the \\GPFSS\\ declared support (18 points against 10). On the common declared support, the 1",
    "routes": [
     "typed.h2h.gpfss.cells128"
    ]
@@ -12059,7 +12057,7 @@
    "line": 6,
    "text": "10",
    "priority": 1,
-   "context": "tary [ref]). On the common declared support, the 10 grid points at $L=128$, the paired cont",
+   "context": "(18 points against 10). On the common declared support, the 10 grid points at $L=128$, the paired cont",
    "routes": [
     "typed.h2h.gpfss.cells128"
    ]
@@ -12125,7 +12123,7 @@
    "line": 8,
    "text": "18",
    "priority": 1,
-   "context": "sts are also small ([ref]a,b). On its full grid of 18 points the emulator's contract-mean $E_",
+   "context": "re also small ([ref](a), (b)). On its full grid of 18 points the emulator's contract-mean $E_",
    "routes": [
     "typed.h2h.emu_s1.cells128"
    ]
@@ -12158,7 +12156,7 @@
    "line": 15,
    "text": "18",
    "priority": 1,
-   "context": "$L=64$ and $128$, evaluated on the common declared support (18--21 points at $L=64$, 10 at $L=128$); p",
+   "context": "_{m^2}$ at $L=64$ and $128$ on the common declared support (18--21 points at $L=64$, 10 at $L=128$); p",
    "routes": [
     "typed.h2h.gp.cells64.min"
    ]
@@ -12169,7 +12167,7 @@
    "line": 15,
    "text": "21",
    "priority": 1,
-   "context": "64$ and $128$, evaluated on the common declared support (18--21 points at $L=64$, 10 at $L=128$); posit",
+   "context": "^2}$ at $L=64$ and $128$ on the common declared support (18--21 points at $L=64$, 10 at $L=128$); posit",
    "routes": [
     "typed.h2h.gp.cells64.max"
    ]
@@ -12180,7 +12178,7 @@
    "line": 15,
    "text": "10",
    "priority": 1,
-   "context": "ed on the common declared support (18--21 points at $L=64$, 10 at $L=128$); positive values favour the",
+   "context": "8$ on the common declared support (18--21 points at $L=64$, 10 at $L=128$); positive values favour the",
    "routes": [
     "typed.h2h.gpfss.cells128"
    ]
@@ -12191,7 +12189,7 @@
    "line": 16,
    "text": "+0.002",
    "priority": 1,
-   "context": "\\textbf{b}~Same for $E_{\\Ufour}$ (means $+0.002$ and $+0.008$).",
+   "context": "(b)~Same for $E_{\\Ufour}$ (means $+0.002$ and $+0.008$).",
    "routes": [
     "typed.h2h.pair.E_U4_L64.mean"
    ]
@@ -12202,7 +12200,7 @@
    "line": 16,
    "text": "+0.008",
    "priority": 1,
-   "context": "\\textbf{b}~Same for $E_{\\Ufour}$ (means $+0.002$ and $+0.008$).",
+   "context": "(b)~Same for $E_{\\Ufour}$ (means $+0.002$ and $+0.008$).",
    "routes": [
     "typed.h2h.pair.E_U4_L128.mean"
    ]
@@ -12332,25 +12330,13 @@
    "line": 27,
    "text": "47",
    "priority": 1,
-   "context": "by only $0.3\\%$ in held-out NLL at $\\Tc$ but by a factor of 47 in rollout error. Accordingly, the lear",
+   "context": "by only $0.3\\%$ in held-out NLL at $\\Tc$ but by a factor of 47 in rollout error.",
    "unverified": "ratio of the rollout errors of the same two pilot structures (pilot bootstrap summary; no route)"
   },
   {
-   "id": "m7_discussion:4:3",
+   "id": "m7_discussion:27:0",
    "file": "m7_discussion.tex",
-   "line": 4,
-   "text": "15",
-   "priority": 1,
-   "context": "window-mean $m^2$ is smaller than at $L=24$ by a factor of 15. Time-resolved FSS and the relaxation m",
-   "routes": [
-    "typed.xt2.supp"
-   ],
-   "level": 2
-  },
-  {
-   "id": "m7_discussion:26:0",
-   "file": "m7_discussion.tex",
-   "line": 26,
+   "line": 27,
    "text": "26.6",
    "priority": 1,
    "context": "aims concerns speed: in our implementation the emulator was 26.6--33.8 times slower than the microscopic",
@@ -12359,9 +12345,9 @@
    ]
   },
   {
-   "id": "m7_discussion:26:1",
+   "id": "m7_discussion:27:1",
    "file": "m7_discussion.tex",
-   "line": 26,
+   "line": 27,
    "text": "33.8",
    "priority": 1,
    "context": "concerns speed: in our implementation the emulator was 26.6--33.8 times slower than the microscopic heat-",
@@ -12528,7 +12514,7 @@
    "line": 7,
    "text": "2",
    "priority": 2,
-   "context": "es is the nearest-neighbour (NN) model ($J_2=0$, exact $\\Tc=2/\\ln(1+\\sqrt2)\\approx2.26919$ [ref]",
+   "context": "the nearest-neighbour (NN) Ising model ($J_2=0$, exact $\\Tc=2/\\ln(1+\\sqrt2)\\approx2.26919$ [ref]",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -12798,7 +12784,7 @@
    "line": 63,
    "text": "24",
    "priority": 2,
-   "context": "scaling [ref] of the $L_0=24$ reference curves (precision experiment",
+   "context": "ng (FSS) [ref] of the $L_0=24$ reference curves (precision experiment",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -13140,7 +13126,7 @@
    "line": 13,
    "text": "16",
    "priority": 2,
-   "context": "per target. Binder-cumulant FSS: estimated exponents, $L_0=16$; classical surrogate: with the alignme",
+   "context": "ze scaling (Binder-cumulant FSS): estimated exponents, $L_0=16$; classical surrogate: with the alignme",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -14355,7 +14341,7 @@
    "line": 88,
    "text": "0.205",
    "priority": 2,
-   "context": "ts scale as a power of $L$ gave a precise exponent ($\\kappa=0.205$, SD over the 35 diagnostic units $0.02",
+   "context": "ts scale as a power of $L$ gave a precise exponent ($\\kappa=0.205$, standard deviation (SD) over the 35 d",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -14364,7 +14350,7 @@
    "line": 88,
    "text": "35",
    "priority": 2,
-   "context": "of $L$ gave a precise exponent ($\\kappa=0.205$, SD over the 35 diagnostic units $0.023$) but over-extr",
+   "context": "exponent ($\\kappa=0.205$, standard deviation (SD) over the 35 diagnostic units $0.023$) but over-extr",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -14373,7 +14359,7 @@
    "line": 88,
    "text": "0.023",
    "priority": 2,
-   "context": "exponent ($\\kappa=0.205$, SD over the 35 diagnostic units $0.023$) but over-extrapolated by about a fact",
+   "context": "205$, standard deviation (SD) over the 35 diagnostic units $0.023$) but over-extrapolated by about a fact",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -15696,7 +15682,7 @@
    "line": 147,
    "text": "52",
    "priority": 2,
-   "context": "d-out zoo: $71\\%\\to8\\%$, natural variants $0\\%$; \\Jt{0.5}: $52\\%\\to9\\%\\to2\\%$) ([ref]f). The c",
+   "context": "d-out zoo: $71\\%\\to8\\%$, natural variants $0\\%$; \\Jt{0.5}: $52\\%\\to9\\%\\to2\\%$) ([ref](f)). The",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -15759,7 +15745,7 @@
    "line": 149,
    "text": "0.851",
    "priority": 2,
-   "context": "=0.612$ $[0.312,0.804]$ against same-calibration values of $0.851$ and $0.836$ ([ref]e); for $\\So",
+   "context": "=0.612$ $[0.312,0.804]$ against same-calibration values of $0.851$ and $0.836$ ([ref](e)); for $\\",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -15768,7 +15754,7 @@
    "line": 149,
    "text": "0.836",
    "priority": 2,
-   "context": "312,0.804]$ against same-calibration values of $0.851$ and $0.836$ ([ref]e); for $\\Sone$ the corr",
+   "context": "312,0.804]$ against same-calibration values of $0.851$ and $0.836$ ([ref](e)); for $\\Sone$ the co",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -15948,7 +15934,7 @@
    "line": 154,
    "text": "1.0343",
    "priority": 1,
-   "context": "{0.5} (c, primary zoo); the $\\Sone$ axis is broken between $1.0343$ and $1.0344$ (no model lies between $1",
+   "context": ".5} ((c), primary zoo); the $\\Sone$ axis is broken between $1.0343$ and $1.0344$ (no model lies between $1",
    "unverified": "axis-break position of the figure (plotting detail between two model scores)"
   },
   {
@@ -15966,7 +15952,7 @@
    "line": 154,
    "text": "1.0342",
    "priority": 1,
-   "context": "roken between $1.0343$ and $1.0344$ (no model lies between $1.0342$ and $1.0345$). \\textbf{d} Errors of th",
+   "context": "roken between $1.0343$ and $1.0344$ (no model lies between $1.0342$ and $1.0345$). (d) Errors of the 16 he",
    "unverified": "axis-break position of the figure"
   },
   {
@@ -15975,7 +15961,7 @@
    "line": 154,
    "text": "1.0345",
    "priority": 1,
-   "context": "$1.0343$ and $1.0344$ (no model lies between $1.0342$ and $1.0345$). \\textbf{d} Errors of the 16 held-out",
+   "context": "$1.0343$ and $1.0344$ (no model lies between $1.0342$ and $1.0345$). (d) Errors of the 16 held-out natura",
    "unverified": "axis-break position of the figure"
   },
   {
@@ -16047,7 +16033,7 @@
    "line": 161,
    "text": "0.000",
    "priority": 2,
-   "context": "ation of $\\Eone$ across the two calibrations was $\\rho_{EE}=0.000$ $[-0.664,0.576]$ ([ref]d), the",
+   "context": "ation of $\\Eone$ across the two calibrations was $\\rho_{EE}=0.000$ $[-0.664,0.576]$ ([ref](d)), t",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -16056,7 +16042,7 @@
    "line": 161,
    "text": "-0.664",
    "priority": 2,
-   "context": "$\\Eone$ across the two calibrations was $\\rho_{EE}=0.000$ $[-0.664,0.576]$ ([ref]d), the moment es",
+   "context": "$\\Eone$ across the two calibrations was $\\rho_{EE}=0.000$ $[-0.664,0.576]$ ([ref](d)), the moment",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -16065,7 +16051,7 @@
    "line": 161,
    "text": "0.576",
    "priority": 2,
-   "context": "across the two calibrations was $\\rho_{EE}=0.000$ $[-0.664,0.576]$ ([ref]d), the moment estimate",
+   "context": "across the two calibrations was $\\rho_{EE}=0.000$ $[-0.664,0.576]$ ([ref](d)), the moment estima",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -16119,7 +16105,7 @@
    "line": 161,
    "text": "0.531",
    "priority": 2,
-   "context": "te $0.564$\\,pp$^2$, of which chain $0.033$ and calibration $0.531$\\,pp$^2$; [ref]g). The same-cal",
+   "context": "te $0.564$\\,pp$^2$, of which chain $0.033$ and calibration $0.531$\\,pp$^2$; [ref](g)). The same-c",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -16281,7 +16267,7 @@
    "line": 167,
    "text": "-1.54",
    "priority": 2,
-   "context": "$\\Eone$ of the top $k$ models (pp, recalibration data), is $-1.54/-1.28/-1.02$ for $k=1/3/5$ under the sa",
+   "context": "models (in percentage points, pp; recalibration data), is $-1.54/-1.28/-1.02$ for $k=1/3/5$ under the sa",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -17509,7 +17495,7 @@
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
-   "id": "S5_pilots:47:0",
+   "id": "S5_pilots:47:1",
    "file": "S5_pilots.tex",
    "line": 47,
    "text": "95",
@@ -18063,7 +18049,7 @@
    "line": 68,
    "text": "+9.3",
    "priority": 2,
-   "context": "5\\% or more in every seed (signed errors $-5.03$, $+13.6$, $+9.3\\%$; [ref], [ref]c",
+   "context": "5\\% or more in every seed (signed errors $-5.03$, $+13.6$, $+9.3\\%$; [ref], [ref](",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -19404,7 +19390,7 @@
    "line": 62,
    "text": "0.0039",
    "priority": 2,
-   "context": "rd deviations from the pilot AR4-RF5 seeds (within-cell SD $0.0039$ at $L=64$, pair-contrast SD $0.00223$,",
+   "context": "ilot seeds of AR4-RF5 (within-cell standard deviation, SD, $0.0039$ at $L=64$, pair-contrast SD $0.00223$,",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -19413,7 +19399,7 @@
    "line": 62,
    "text": "0.00223",
    "priority": 2,
-   "context": "seeds (within-cell SD $0.0039$ at $L=64$, pair-contrast SD $0.00223$, slope SD $0.00086$); planning values,",
+   "context": "andard deviation, SD, $0.0039$ at $L=64$, pair-contrast SD $0.00223$, slope SD $0.00086$); planning values,",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -19422,7 +19408,7 @@
    "line": 62,
    "text": "0.00086",
    "priority": 2,
-   "context": "D $0.0039$ at $L=64$, pair-contrast SD $0.00223$, slope SD $0.00086$); planning values, not confirmed power",
+   "context": ", $0.0039$ at $L=64$, pair-contrast SD $0.00223$, slope SD $0.00086$); planning values, not confirmed power",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -19782,7 +19768,7 @@
    "line": 90,
    "text": "4\\,191",
    "priority": 2,
-   "context": "The pre-run estimate was about 4\\,191 GPU job-hours at pilot throughput (stag",
+   "context": "The pre-run estimate was about 4\\,191 graphics processing unit (GPU) job-hour",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -19791,7 +19777,7 @@
    "line": 90,
    "text": "2\\,343",
    "priority": 2,
-   "context": "was about 4\\,191 GPU job-hours at pilot throughput (stage A 2\\,343, stage B 1\\,849). The measured cost was",
+   "context": "rocessing unit (GPU) job-hours at pilot throughput (stage A 2\\,343, stage B 1\\,849). The measured cost was",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -19899,7 +19885,7 @@
    "line": 98,
    "text": "3",
    "priority": 2,
-   "context": "fig:factA}c). With depth fixed at four hidden layers, RF\\,$=3$, 5 and 7 give \\nv{factorial.ctl.fd3}, \\nv{f.ct",
+   "context": "g:factA}(c)). With depth fixed at four hidden layers, RF\\,$=3$, 5 and 7 give \\nv{factorial.ctl.fd3}, \\nv{f.ct",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -19908,7 +19894,7 @@
    "line": 98,
    "text": "5",
    "priority": 2,
-   "context": "factA}c). With depth fixed at four hidden layers, RF\\,$=3$, 5 and 7 give \\nv{factorial.ctl.fd3}, \\nv{f.ctl.fd",
+   "context": "ctA}(c)). With depth fixed at four hidden layers, RF\\,$=3$, 5 and 7 give \\nv{factorial.ctl.fd3}, \\nv{f.ctl.fd",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -19917,7 +19903,7 @@
    "line": 98,
    "text": "7",
    "priority": 2,
-   "context": "c). With depth fixed at four hidden layers, RF\\,$=3$, 5 and 7 give \\nv{factorial.ctl.fd3}, \\nv{factorial.ctl.fd5} and",
+   "context": ")). With depth fixed at four hidden layers, RF\\,$=3$, 5 and 7 give \\nv{factorial.ctl.fd3}, \\nv{factorial.ctl.fd5} and",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -20250,7 +20236,7 @@
    "line": 121,
    "text": "4",
    "priority": 2,
-   "context": "rated errors at $L=128$ for the eight structures with AR\\,$=4$, without (NLL$_\\mathrm{m}$) and with (",
+   "context": "ht structures with four autoregressive output stages (AR\\,$=4$), information-matched likelihood arm w",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -20259,7 +20245,7 @@
    "line": 121,
    "text": "90",
    "priority": 2,
-   "context": "ith minus without $R$; negative values are reductions) with 90\\% $t$ interval (df 4), descriptive and",
+   "context": "ith minus without $R$; negative values are reductions) with 90\\% $t$ interval (4 degrees of freedom),",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -20520,7 +20506,7 @@
    "line": 167,
    "text": "95",
    "priority": 2,
-   "context": "ts over the same bootstrap resamples of the reference, with 95\\% intervals (point $\\pm1.96$ bootstrap",
+   "context": "ed supports over the same paired-bootstrap replicates, with 95\\% intervals (point $\\pm1.96$ bootstrap",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -20529,7 +20515,7 @@
    "line": 167,
    "text": "1.96",
    "priority": 2,
-   "context": "resamples of the reference, with 95\\% intervals (point $\\pm1.96$ bootstrap SD; coverage checked on an e",
+   "context": "paired-bootstrap replicates, with 95\\% intervals (point $\\pm1.96$ bootstrap SD; coverage checked on an e",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -20592,7 +20578,7 @@
    "line": 182,
    "text": "128",
    "priority": 2,
-   "context": "one information contract (NN; evaluation sizes $L=64$ and $128$). Errors are means over the three cont",
+   "context": "nearest-neighbour Ising model; evaluation sizes $L=64$ and $128$). Errors are means over the three cont",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -25224,7 +25210,7 @@
    "line": 74,
    "text": "0.81",
    "priority": 2,
-   "context": "ve favours $\\Stwo$. Per-model $\\Eone$ calibration-noise SD $0.81$ pp. (a) same calibration (mean of the",
+   "context": "o$. Per-model $\\Eone$ calibration-noise standard deviation $0.81$ percentage points. (a) same calibratio",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {
@@ -25377,7 +25363,7 @@
    "line": 90,
    "text": "95",
    "priority": 2,
-   "context": "\\caption{[ref]Worst-quartile detection AUC [95\\% CI] (post hoc): positives are the $\\l",
+   "context": "rea under the receiver operating characteristic curve, with 95\\% interval in brackets (post hoc): posi",
    "unverified": "supplementary number: checked at the aggregate level only (no recompute route)"
   },
   {

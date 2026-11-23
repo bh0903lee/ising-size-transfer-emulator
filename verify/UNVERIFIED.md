@@ -1,6 +1,6 @@
 # Numbers without a recompute route
 
-Manuscript snapshot `e34a1f19`. `python -m verify.verify_all --level 1|2` checks every other
+Manuscript snapshot `fb7e83e4`. `python -m verify.verify_all --level 1|2` checks every other
 number listed in `verify/expected_values.json`. This file lists, with the reason, every manuscript number that
 is not recomputed from released files. It is generated with the expected values; regenerate both after any
 manuscript change.
@@ -14,8 +14,8 @@ manuscript change.
 | ... recomputed at level 2 from per-chain extracts (record A) | 25 |
 | ... values quoted from planning documents written before the runs (not results) | 3 |
 | ... without route (listed below) | 45 |
-| Typed result numbers: abstract, main text, main-text tables, all figure captions | 179 |
-| ... with a recompute route | 170 |
+| Typed result numbers: abstract, main text, main-text tables, all figure captions | 178 |
+| ... with a recompute route | 169 |
 | ... without route (listed below) | 9 |
 | Typed numbers in supplementary text and tables (not parameters) | 1591 |
 | ... with a recompute route | 84 |
@@ -84,11 +84,11 @@ design values.
 | m3_drive.tex:19 | 15 | autocorrelation-time bias of the emulator at the critical temperature (per-size ratios are in the released dynamic-exponent results; the quoted range has no route) | a critical quench. Its autocorrelation time at $\Tc$ is 12--15\% too long (supplementary section~[ref] |
 | m3_drive.tex:133 | 0.14 | upper bound stated in words for the emulator loop-area error over the period scan; the per-period values are script-generated and checked | are thus larger than at period 200, but $/r/$ stays below $0.14$ while the period grows to \nv{cs.scan. |
 | m5_mechanism.tex:27 | 0.3 | relative held-out NLL difference of two pilot structures (pilot information files; no route) | ,$\ge5$. In the pilots, AR4-RF3 and AR4-RF5 differ by only $0.3\%$ in held-out NLL at $\Tc$ but by a fa |
-| m5_mechanism.tex:27 | 47 | ratio of the rollout errors of the same two pilot structures (pilot bootstrap summary; no route) | by only $0.3\%$ in held-out NLL at $\Tc$ but by a factor of 47 in rollout error. Accordingly, the lear |
-| S4_diagnostic.tex:154 | 1.0343 | axis-break position of the figure (plotting detail between two model scores) | {0.5} (c, primary zoo); the $\Sone$ axis is broken between $1.0343$ and $1.0344$ (no model lies between $1 |
+| m5_mechanism.tex:27 | 47 | ratio of the rollout errors of the same two pilot structures (pilot bootstrap summary; no route) | by only $0.3\%$ in held-out NLL at $\Tc$ but by a factor of 47 in rollout error. |
+| S4_diagnostic.tex:154 | 1.0343 | axis-break position of the figure (plotting detail between two model scores) | .5} ((c), primary zoo); the $\Sone$ axis is broken between $1.0343$ and $1.0344$ (no model lies between $1 |
 | S4_diagnostic.tex:154 | 1.0344 | axis-break position of the figure | mary zoo); the $\Sone$ axis is broken between $1.0343$ and $1.0344$ (no model lies between $1.0342$ and $1 |
-| S4_diagnostic.tex:154 | 1.0342 | axis-break position of the figure | roken between $1.0343$ and $1.0344$ (no model lies between $1.0342$ and $1.0345$). \textbf{d} Errors of th |
-| S4_diagnostic.tex:154 | 1.0345 | axis-break position of the figure | $1.0343$ and $1.0344$ (no model lies between $1.0342$ and $1.0345$). \textbf{d} Errors of the 16 held-out |
+| S4_diagnostic.tex:154 | 1.0342 | axis-break position of the figure | roken between $1.0343$ and $1.0344$ (no model lies between $1.0342$ and $1.0345$). (d) Errors of the 16 he |
+| S4_diagnostic.tex:154 | 1.0345 | axis-break position of the figure | $1.0343$ and $1.0344$ (no model lies between $1.0342$ and $1.0345$). (d) Errors of the 16 held-out natura |
 
 ## Supplementary numbers checked at the aggregate level only
 
