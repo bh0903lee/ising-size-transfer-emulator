@@ -1,0 +1,88 @@
+{
+ "schema": "h2h_lock_v2",
+ "created_utc": "2026-11-27 02:06:48 UTC",
+ "created_epoch": 1795745208.2774456,
+ "note": "{\"plan\": \"studies/driven_xi/PLAN.md r4\", \"plan_sha256\": \"fe2d32064fd0af41ab84505093e3f1327d3aa702e0e49f1c11b9a95dfe96beb1\", \"dropped\": {\"P\": [], \"emu_big\": false, \"total_gpu_h\": null, \"mpnn_jobs\": []}, \"net_sha256\": {\"emu_s1\": \"100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600\", \"emu_s2\": \"6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53\", \"emu_s3\": \"58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a\"}}",
+ "pred_globs": [
+  "pred/**"
+ ],
+ "predictions": {
+  "pred/DROPPED.json": "3a7b494a427834f49403ee80d31c152c3b311686581c84bb216838a2037e0de3",
+  "pred/base_P200_L128.npz": "3657b69fbef34840a42c3f390f28a3c924021f288c4b69cd8ef8b443dee25093",
+  "pred/base_P200_L256.npz": "bd65fc44b9f604c97c54b0348e636560a5644d453d6f9d81f0d1a7d34464458d",
+  "pred/base_P200_L64.npz": "5804aa540e90ea5559b510f31730b9e928980d5895bf844b26c1bd94fee41c64",
+  "pred/emu_s1_P200_L128.npz": "76da2339ee0d6a65e53301717b98cfdddfe21fb9dfacb99e57b9ace238f37129",
+  "pred/emu_s2_P200_L128.npz": "86d63e5b4600bfe7adb4e5af269c3e8115eb3317ac332761af0ee8bb19218fb6",
+  "pred/emu_s3_P200_L128.npz": "6ee2da448875318e323ed49ff7fa5bfe0f1b5a9965d7c29f6883b74f458b0faa",
+  "pred/small_P200_L16.npz": "490e38ee357b2e6ca98af3523b1592eee1ad111a2bb965f8a65f836a51e214d3",
+  "pred/small_P200_L24.npz": "9bd3f52a76d3c49b7b47907eb971bf8a99e05572f0259db1ee794befab0ee02b",
+  "pred/small_P200_L8.npz": "fdb98d94e11921950931bd039ca8beb25dd0240fec66901b36e955785e0fbb37"
+ },
+ "code": {
+  "shared/fss/fss.py": "1905efc14e5a260c3242f899148ac17b8ff5f3a7fe97f472b66440d3f406288e",
+  "shared/main/src/calib.py": "3fb103bee73ffdc88cb656848feb3f87aa4e8f5659b5f9fd656efa60fdd4ee3b",
+  "shared/main/src/jobs.py": "992a6787e6dca5793810c2f9f0bb372155754cafdb3d7913c3e188309ad9c6c6",
+  "shared/main/src/sim.py": "bee9fa4305c8c276fc2638f6bf5730f6d6db7c1c18b7a63da59d3351c513a485",
+  "studies/drive_sensitivity/cfg_amp015.json": "fe71fb524d175e75fa5e393be8dd34dc04fa213ef2971214ed75d91df6353caf",
+  "studies/headtohead/MAIN_OUT/s0/contract/contract.json": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+  "studies/headtohead/MAIN_OUT/s0/pred/net_emu_s1.manifest.json": "87c414cf62c9e4cd599daddd5de24b7dfbc85baa24d8fd34212943cdc86ee0ae",
+  "studies/headtohead/MAIN_OUT/s0/pred/net_emu_s1.pt": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600",
+  "studies/headtohead/MAIN_OUT/s0/pred/net_emu_s2.manifest.json": "11345394cca5a45f126aca3ec75ce5943f749165c2e9629bd24d7b293c27c97a",
+  "studies/headtohead/MAIN_OUT/s0/pred/net_emu_s2.pt": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53",
+  "studies/headtohead/MAIN_OUT/s0/pred/net_emu_s3.manifest.json": "10afaaf75895a29697d4b0e64e37cd4e51264189a471d66b8c1597c03c97ed06",
+  "studies/headtohead/MAIN_OUT/s0/pred/net_emu_s3.pt": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a",
+  "studies/driven_xi/PLAN.md": "fe2d32064fd0af41ab84505093e3f1327d3aa702e0e49f1c11b9a95dfe96beb1",
+  "studies/driven_xi/dxi.py": "d2fe30f833807cfcc34e170549ae07ddda6346728d9382454f5cae246f6726dc",
+  "studies/headtohead/h2h.py": "228e53fc1a08ccdb68e2c14867aeec441b05ca82740f002ae0f781290d7e113b",
+  "studies/headtohead/h2hlib/__init__.py": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc",
+  "studies/headtohead/h2hlib/contract.py": "c84c42dd2297ab8885ea5b6a24efb0abcd794b4bcf57e824fc12777ddbd41ce5",
+  "studies/headtohead/h2hlib/dynscale.py": "47f06467af14e8564ec53753a9e4fd8155888996f292b4aae84593ab897aeabd",
+  "studies/headtohead/h2hlib/eqcurve.py": "b6815371efb91b4c2e01b77339bad8d98b558ee1c45fe287d1d980140b050bc7",
+  "studies/headtohead/h2hlib/fssw.py": "71fcdf3e435a630f8ddb7b495c759d2e25b5e59979aeaf2f7e80c9d9eee0ecbb",
+  "studies/headtohead/h2hlib/kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+  "studies/headtohead/h2hlib/lock.py": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+  "studies/headtohead/h2hlib/rollout.py": "848a08829227ed084ec5356fe0fdb38ed22c67b42b6aa615c82b6757176d6837",
+  "studies/headtohead/h2hlib/score.py": "9f9f2e57a04f81b10905921a0bab0e49a9ad03f9d4450d124610c209d603d8f8",
+  "studies/headtohead/h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd",
+  "studies/headtohead/h2hlib/stationarity.py": "584276b85592a0d8cef9fb3ba75500b315781f49ed0e01054e66a792b8d19d10",
+  "studies/headtohead/h2hlib/stats.py": "9272b30ec9af5d647f111abbf7236c9b1f6198bfae6f4cb046c33b28056ae754",
+  "studies/inhomog/inh.py": "848c7d1d66bb855fb9d911b3e1ebfc80d57838dfc5b67750739ace4f2ff22563",
+  "studies/ml_baselines/mlb.py": "a978077e608937e18247f1998f4cc63918806ae494c33863b38b5e4f74007b72",
+  "studies/ml_baselines/mlblib/__init__.py": "d82259d415b9e2552b923c3492086319a864ac0e139e4343f2b7ff7ecb404a6b",
+  "studies/ml_baselines/mlblib/ckstate.py": "ccaeba8a3c018d819a7bc56ec8da1cc5f04ccc5e279f7a1d25ab6f87427d10e9",
+  "studies/ml_baselines/mlblib/models.py": "42f31a74c7b2699825701846aa062cb146ca36e274b92d9eb31d193c5e122c2f",
+  "studies/ml_baselines/mlblib/numerics.py": "a17dbdbfecbe3539b3144657bf0e2724c3bf7156c85603a33f023a120bf27d23",
+  "studies/ml_baselines/mlblib/ops.py": "364e8d38eaab4664c62bf77dbaf05324981ad1db7b5787ed3d6b001bd4490674",
+  "studies/ml_baselines/mlblib/resumable.py": "1cd6cbd078c8b94f874709a7b3dce0380558f879ca8069519d72e4d5ce957261",
+  "studies/ml_baselines/mlblib/roll_adapter.py": "03fab0ca50f87d9448e24dabcb1df1975f52f183a267ee07fcce8c79815c3be1",
+  "studies/ml_baselines/mlblib/serial.py": "c2231f79e34d183d306b30c886cbf2d6ccadb6032bfe7952cf8eec9b33bc0a65",
+  "studies/pilot2/p2.py": "1488e794b4049ccd07f0909dd45600cfe5ada90bc671497eacc113290eac4126",
+  "studies/protocol/proto.py": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5",
+  "shared/scale/src/b1/common.py": "fbf58c271d5cacaa39aa7a9c398152577901073e6c7a101fed0a5b8581a1c88f",
+  "shared/scale/src/b1/fits.py": "777447d10441629c6a59149062f8ca023da98e89b5df5e6f1d42df9d826f0f19",
+  "shared/scale/src/b1/quench.py": "7e8d6e828655fe1ea12343495e8861771142fcc7e16b06353d8ae141ea930544"
+ },
+ "config": {
+  "studies/drive_sensitivity/OUT_amp015/cfg_effective.json": "fe71fb524d175e75fa5e393be8dd34dc04fa213ef2971214ed75d91df6353caf"
+ },
+ "truth_globs": [
+  "truth/**"
+ ],
+ "ledgers": [
+  "studies/drive_sensitivity/OUT_amp015/LOCK_LEDGER.txt",
+  "studies/drive_sensitivity/LOCK_LEDGER_GLOBAL.txt"
+ ],
+ "artifacts": {},
+ "required": [
+  "pred/small_P200_L8.npz",
+  "pred/small_P200_L16.npz",
+  "pred/small_P200_L24.npz",
+  "pred/emu_s1_P200_L128.npz",
+  "pred/emu_s2_P200_L128.npz",
+  "pred/emu_s3_P200_L128.npz",
+  "pred/base_P200_L64.npz",
+  "pred/base_P200_L128.npz",
+  "pred/base_P200_L256.npz",
+  "pred/DROPPED.json"
+ ]
+}

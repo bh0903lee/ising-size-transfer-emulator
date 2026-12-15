@@ -1,0 +1,536 @@
+{
+ "protocols": {
+  "hyst_L128": {
+   "L": 128,
+   "window_r": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "window_phase": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "reference_stationary": true,
+   "reference_stationary_g1": true,
+   "stationary": {
+    "r0rf9_s1": true,
+    "emu": true,
+    "j0mpnn_s1": true,
+    "r0rf9_s2": true,
+    "emu_s2": true,
+    "j0mpnn_s2": true,
+    "r0rf9_s3": true,
+    "emu_s3": true,
+    "j0mpnn_s3": true
+   },
+   "verdict_source": {
+    "r0rf9_s1": "our score",
+    "emu": "our score",
+    "j0mpnn_s1": "G1 score",
+    "r0rf9_s2": "our score",
+    "emu_s2": "our score",
+    "j0mpnn_s2": "G1 score",
+    "r0rf9_s3": "our score",
+    "emu_s3": "our score",
+    "j0mpnn_s3": "G1 score"
+   },
+   "r": {
+    "r0rf9_s1": 0.005148887300779004,
+    "emu": -0.052557103306979824,
+    "j0mpnn_s1": -0.05698803492213855,
+    "r0rf9_s2": 0.01418700447878507,
+    "emu_s2": 0.08788282629369681,
+    "j0mpnn_s2": 0.03200119172581961,
+    "r0rf9_s3": -0.04136621563598941,
+    "emu_s3": 0.051246895631218425,
+    "j0mpnn_s3": -0.006923732382057568
+   },
+   "E_m2_phase": {
+    "r0rf9_s1": {
+     "point": 0.05531555789819266,
+     "ci95": [
+      0.027766538764974903,
+      0.08286457703141042
+     ],
+     "sd": 0.014055622006743753
+    },
+    "emu": {
+     "point": 0.030117583789216668,
+     "ci95": [
+      0.02332750384661592,
+      0.03690766373181741
+     ],
+     "sd": 0.003464326501326912
+    },
+    "j0mpnn_s1": {
+     "point": 0.05879364292885729,
+     "ci95": [
+      0.044462493684764376,
+      0.0731247921729502
+     ],
+     "sd": 0.007311810838822914
+    },
+    "r0rf9_s2": {
+     "point": 0.08078716532357849,
+     "ci95": [
+      0.05246266362514457,
+      0.10911166702201242
+     ],
+     "sd": 0.014451276376752004
+    },
+    "emu_s2": {
+     "point": 0.16198258941724736,
+     "ci95": [
+      0.13257188102419276,
+      0.19139329781030195
+     ],
+     "sd": 0.01500546346584419
+    },
+    "j0mpnn_s2": {
+     "point": 0.1632331044116338,
+     "ci95": [
+      0.1347183863058576,
+      0.19174782251741
+     ],
+     "sd": 0.01454832556417153
+    },
+    "r0rf9_s3": {
+     "point": 0.02626957678057054,
+     "ci95": [
+      0.01979854252227394,
+      0.03274061103886714
+     ],
+     "sd": 0.003301548090967653
+    },
+    "emu_s3": {
+     "point": 0.056386075771849925,
+     "ci95": [
+      0.02898431448768808,
+      0.08378783705601177
+     ],
+     "sd": 0.013980490451102981
+    },
+    "j0mpnn_s3": {
+     "point": 0.11564960810502534,
+     "ci95": [
+      0.08797634714754964,
+      0.14332286906250102
+     ],
+     "sd": 0.014119010692589641
+    }
+   },
+   "units": {
+    "r0rf9_s1": {
+     "D_r_emu": {
+      "point": -0.04740821600620082,
+      "ci95": [
+       -0.08462218211587486,
+       -0.010194249896526786
+      ],
+      "sd": 0.018986717402894916,
+      "ref_unit": "emu"
+     },
+     "D_Eph_emu": {
+      "point": 0.025197974108975993,
+      "ci95": [
+       -0.0020838629703693913,
+       0.052479811188321374
+      ],
+      "sd": 0.013919304632319074,
+      "ref_unit": "emu",
+      "class": "steady_state"
+     },
+     "D_r_mp7": {
+      "point": -0.05183914762135955,
+      "ci95": [
+       -0.08861051128292821,
+       -0.01506778395979088
+      ],
+      "sd": 0.018760899827330955,
+      "ref_unit": "j0mpnn_s1"
+     },
+     "D_Eph_mp7": {
+      "point": -0.0034780850306646294,
+      "ci95": [
+       -0.02831230411412947,
+       0.02135613405280021
+      ],
+      "sd": 0.012670519940543285,
+      "ref_unit": "j0mpnn_s1",
+      "class": "steady_state"
+     }
+    },
+    "r0rf9_s2": {
+     "D_r_emu": {
+      "point": -0.07369582181491174,
+      "ci95": [
+       -0.10605017693261752,
+       -0.04134146669720597
+      ],
+      "sd": 0.016507324039645804,
+      "ref_unit": "emu_s2"
+     },
+     "D_Eph_emu": {
+      "point": -0.08119542409366887,
+      "ci95": [
+       -0.11113336664776723,
+       -0.05125748153957051
+      ],
+      "sd": 0.015274460486784878,
+      "ref_unit": "emu_s2",
+      "class": "steady_state"
+     },
+     "D_r_mp7": {
+      "point": -0.01781418724703454,
+      "ci95": [
+       -0.04841813512860506,
+       0.012789760634535977
+      ],
+      "sd": 0.015614259123250264,
+      "ref_unit": "j0mpnn_s2"
+     },
+     "D_Eph_mp7": {
+      "point": -0.08244593908805531,
+      "ci95": [
+       -0.11307124175691535,
+       -0.051820636419195265
+      ],
+      "sd": 0.015625154422887776,
+      "ref_unit": "j0mpnn_s2",
+      "class": "steady_state"
+     }
+    },
+    "r0rf9_s3": {
+     "D_r_emu": {
+      "point": -0.009880679995229014,
+      "ci95": [
+       -0.0601393673115943,
+       0.04037800732113627
+      ],
+      "sd": 0.02564218740630882,
+      "ref_unit": "emu_s3"
+     },
+     "D_Eph_emu": {
+      "point": -0.030116498991279383,
+      "ci95": [
+       -0.058602628889613914,
+       -0.0016303690929448562
+      ],
+      "sd": 0.014533739744048228,
+      "ref_unit": "emu_s3",
+      "class": "steady_state"
+     },
+     "D_r_mp7": {
+      "point": 0.034442483253931844,
+      "ci95": [
+       0.004842156459631729,
+       0.06404281004823195
+      ],
+      "sd": 0.015102207548112303,
+      "ref_unit": "j0mpnn_s3"
+     },
+     "D_Eph_mp7": {
+      "point": -0.0893800313244548,
+      "ci95": [
+       -0.11783110554670945,
+       -0.06092895710220015
+      ],
+      "sd": 0.014515854195027881,
+      "ref_unit": "j0mpnn_s3",
+      "class": "steady_state"
+     }
+    }
+   },
+   "reference_verdict_agreement": true,
+   "mp7_phase_check": {
+    "checked": [
+     "j0mpnn_s1",
+     "j0mpnn_s2",
+     "j0mpnn_s3"
+    ],
+    "max_abs_dev": 0.0,
+    "note": null
+   }
+  }
+ },
+ "refs": {
+  "r0rf9_s1": {
+   "emu": "emu",
+   "mp7": "j0mpnn_s1"
+  },
+  "r0rf9_s2": {
+   "emu": "emu_s2",
+   "mp7": "j0mpnn_s2"
+  },
+  "r0rf9_s3": {
+   "emu": "emu_s3",
+   "mp7": "j0mpnn_s3"
+  }
+ },
+ "phase": {
+  "schema": "g1_phase_metrics_v1",
+  "definition": "(periodic protocols with a prespecified window_start; window W = cycles window_start .. n_periods-1):\n  m2(t)          chain mean of m^2 at every record time (Q methods relax / fss_t: their predicted m2(t))\n  c(phi)         proto.phase_curves(t, m2, p, W): mean over the window cycles at each record phase (frozen, unchanged)\n  E_m2_phase     mean over phases of |log c_method(phi) - log c_ref(phi)|   (the N8 / N9 / G2 / N17 definition)\n  E_m2_full_record = the score's proto.errors 'E_m2' = mean over ALL record times of |log m2_method(t) - log m2_ref(t)|\n  bootstrap      nboot replicates; per replicate ONE stratified resample of the reference chains shared by every method,\n                 and an independent stratified resample of each method's chains (h2hlib.score.strat_resample), as in the\n                 score; interval = point +- 1.96 SD\n  noise floor    mean E_m2_phase between two stratified halves of the reference chains (100 splits) x\n                 sqrt((1/B_method + 1/B_ref) / (4/B_ref))  (dxi floor_of; deterministic Q methods: B_method = infinity)\n  class          steady_state if the score's cycles report says the reference passed the periodic test on the window AND\n                 the method did; otherwise finite_window (the value is then a finite-time-window diagnostic)",
+  "score_file": "studies/rf_match_j2/OUT_a0/i9/score_i9.json",
+  "score_sha256": "d77f78b21b30b1eb771d8086b8f9d5e845f8c092937cbb8bb90cf26a134cd7f7",
+  "our_lock_sha256": "32989cf64b0667885704b0dd9b0c30966fb33c546a348bbe2ada80664b2dc661",
+  "external_lock_ok": true,
+  "protocols": {
+   "hyst_L128": {
+    "window_cycles": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "n_ref_chains": 1980,
+    "half_split": 0.015551212321338154,
+    "methods": {
+     "emu": {
+      "E_m2_phase": 0.030117583789216668,
+      "E_m2_phase_ci95": [
+       0.023009698269403973,
+       0.03722546930902936
+      ],
+      "E_m2_phase_sd": 0.003626472203986069,
+      "noise_floor": 0.01099636768809,
+      "multiple_of_floor": 2.738866564259812,
+      "E_m2_full_record": 0.06353121250867844,
+      "E_m2_full_record_score": 0.06353113800287247,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "emu_s2": {
+      "E_m2_phase": 0.16198258941724736,
+      "E_m2_phase_ci95": [
+       0.13294829436569006,
+       0.19101688446880466
+      ],
+      "E_m2_phase_sd": 0.014813415842631282,
+      "noise_floor": 0.01099636768809,
+      "multiple_of_floor": 14.730554125858147,
+      "E_m2_full_record": 0.21478188037872314,
+      "E_m2_full_record_score": 0.21478180587291718,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "emu_s3": {
+      "E_m2_phase": 0.056386075771849925,
+      "E_m2_phase_ci95": [
+       0.028858687432945652,
+       0.0839134641107542
+      ],
+      "E_m2_phase_sd": 0.014044585887196058,
+      "noise_floor": 0.01099636768809,
+      "multiple_of_floor": 5.1277001070927115,
+      "E_m2_full_record": 0.10023262351751328,
+      "E_m2_full_record_score": 0.1002325564622879,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "m3": {
+      "E_m2_phase": 3.2302544712495838,
+      "E_m2_phase_ci95": [
+       3.208404604056095,
+       3.2521043384430723
+      ],
+      "E_m2_phase_sd": 0.011147891425249171,
+      "noise_floor": 0.01099636768809,
+      "multiple_of_floor": 293.7564987707917,
+      "E_m2_full_record": 3.1248981952667236,
+      "E_m2_full_record_score": 3.124897003173828,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "m3c4": {
+      "E_m2_phase": 2.9277540876694537,
+      "E_m2_phase_ci95": [
+       2.906738562578719,
+       2.9487696127601883
+      ],
+      "E_m2_phase_sd": 0.01072220667894624,
+      "noise_floor": 0.01099636768809,
+      "multiple_of_floor": 266.2473801090209,
+      "E_m2_full_record": 2.8389246463775635,
+      "E_m2_full_record_score": 2.838923454284668,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "r0rf9_s1": {
+      "E_m2_phase": 0.05531555789819266,
+      "E_m2_phase_ci95": [
+       0.02738834272224402,
+       0.0832427730741413
+      ],
+      "E_m2_phase_sd": 0.014248579171402367,
+      "noise_floor": 0.01099636768809,
+      "multiple_of_floor": 5.030348153791193,
+      "E_m2_full_record": 0.08250397443771362,
+      "E_m2_full_record_score": 0.08250391483306885,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "r0rf9_s2": {
+      "E_m2_phase": 0.08078716532357849,
+      "E_m2_phase_ci95": [
+       0.05260406875083386,
+       0.10897026189632313
+      ],
+      "E_m2_phase_sd": 0.01437913090446155,
+      "noise_floor": 0.01099636768809,
+      "multiple_of_floor": 7.3467137163008704,
+      "E_m2_full_record": 0.13530504703521729,
+      "E_m2_full_record_score": 0.1353049874305725,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "r0rf9_s3": {
+      "E_m2_phase": 0.02626957678057054,
+      "E_m2_phase_ci95": [
+       0.01924746771721019,
+       0.03329168584393089
+      ],
+      "E_m2_phase_sd": 0.003582708705796097,
+      "noise_floor": 0.01099636768809,
+      "multiple_of_floor": 2.38893219340262,
+      "E_m2_full_record": 0.06721150875091553,
+      "E_m2_full_record_score": 0.06721144914627075,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "relax": {
+      "E_m2_phase": 2.885046888504882,
+      "E_m2_phase_ci95": [
+       2.865515587709268,
+       2.904578189300496
+      ],
+      "E_m2_phase_sd": 0.009964949385517398,
+      "noise_floor": 0.007775606160669077,
+      "multiple_of_floor": 371.03819675154807,
+      "E_m2_full_record": 2.7627737896205717,
+      "E_m2_full_record_score": 2.7627717903814446,
+      "n_chains": null,
+      "class": "steady_state"
+     },
+     "fss_t": {
+      "E_m2_phase": 1.9300053559882955,
+      "E_m2_phase_ci95": [
+       1.9104740551926813,
+       1.9495366567839096
+      ],
+      "E_m2_phase_sd": 0.009964949385517374,
+      "noise_floor": 0.007775606160669077,
+      "multiple_of_floor": 248.21284876164844,
+      "E_m2_full_record": 1.8387820277257554,
+      "E_m2_full_record_score": 1.8387800716006548,
+      "n_chains": null,
+      "class": "steady_state"
+     }
+    }
+   }
+  }
+ },
+ "score_frozen_point_gate": {
+  "n": 25,
+  "max_abs_diff": 0.0,
+  "tol": 1e-09,
+  "passed": true,
+  "reason": "ok"
+ },
+ "provenance": {
+  "inputs": {
+   "score_file": "studies/rf_match_j2/OUT_a0/i9/score_i9.json",
+   "score_sha256": "d77f78b21b30b1eb771d8086b8f9d5e845f8c092937cbb8bb90cf26a134cd7f7",
+   "our_lock_sha256": "32989cf64b0667885704b0dd9b0c30966fb33c546a348bbe2ada80664b2dc661",
+   "external_run": "studies/protocol_j2/I9_OUT_s0",
+   "external_lock_sha256": "a6ea052f59ed8bd3fcf0446b8922cfafb5104eaf4b7e19334b4c5a40b4e6af0d",
+   "truth_manifest_sha256": "41c2e165abf6d4a5f7bb0b5ed7b0788abeeca8d49253f2d71e7e177fe999f200",
+   "ref_base": "studies/backbone_j2_potts/OUT_j2_s0/i9",
+   "ref_score_sha256": "c4324c09790714bf4cda34d77dc06917555601aceeb00bd8bb7f017efff76304",
+   "ref_lock_sha256": "51a50d8012d66c0a2dde785f56612a4250d484a0689c5658922ecc5621f93619"
+  },
+  "truth_files": {
+   "studies/protocol_j2/I9_OUT_s0/truth/truth_hyst_L128.npz": "f9b1f87c301382476462933bd95daf910f3aa2ae1084925b73e58a85eaf9ac33"
+  },
+  "seed": 20261210,
+  "nboot": 1000,
+  "utc": "2026-12-12 11:08:45 UTC",
+  "python": "3.10.16",
+  "numpy": "1.26.4",
+  "contract": 0
+ },
+ "schema": "rf_match_post_v1",
+ "definition": "(fixed before any result; PLAN.md section 5). For every periodic protocol / size of our score:\n  units      u = <alias>_s<j> of this task; references with the SAME model seed j:\n               emu  = the AR4-RF5 emulator unit of the protocol run (emu, emu_s2, emu_s3)            ('ref_emu')\n               mp7  = the G1 radius-7 MPNN unit j<k>mpnn_s<j> (backbone_j2_potts/OUT_j2_s<k>/i9)      ('ref_mpnn7')\n  r          = A_method / A_ref - 1 on the score's pilot window (proto.cycle_areas; window-mean <m^2> loop area). Point\n               values must equal the score's rel_A_m (ours and emu: our score; mp7: G1's score), |diff| <= 1e-12.\n  point      every point value is computed on the unindexed chain arrays, as the score and G1 phase_metrics (r4).\n  stationary reference: our score's truth_test; method verdicts: our score (u, emu), G1's score (mp7). The G1 and our\n               truth verdicts are both recorded (agreement flag); r contrasts need our truth verdict.\n  D_r(u, ref)    = |r_u| - |r_ref|, available only if the reference chains and both methods are periodic-stationary on\n               the window (else 'not available'; the unit stays in the denominator).\n  E_m2_phase     = mean over phases of |log c_method(phi) - log c_ref(phi)|, c = phase curve on the fixed window\n               (cycles window_start .. n_periods - 1), G1 phase_metrics.curve / e_phase unchanged.\n  D_Eph(u, ref)  = E_m2_phase(u) - E_m2_phase(ref); class steady_state if the reference and both methods are\n               periodic-stationary on the window, else finite_window (always reported, with the class).\n  Sign convention: D > 0 means the NEW unit is FARTHER from the reference chains than the comparison unit.\n  bootstrap  nboot replicates, RandomState(SEED): per replicate ONE stratified resample of the reference chains shared by\n             all methods and an independent stratified resample of each rollout method's chains (h2hlib.score.\n             strat_resample); interval = point +- 1.96 SD (h2hlib.score.paired_ci).\n  phase      G1 phase_metrics.compute unchanged for our units (E_m2_phase with interval, noise floor, class).\n  mp7 check  the mp7 E_m2_phase points must equal G1's phase_metrics_v2.json values (|diff| <= 1e-12) when that file exists.",
+ "code_gate": {
+  "freeze_manifest_sha256": "ddc64f916715143480081d83acc27c98af25019863a32d7e189f6affe0a0dcd5"
+ },
+ "cfg_sha256": "fbb469746a6d59cf1976231a2e50230111ff7e9f630f7ef01c559761dd178402",
+ "task": {
+  "study": "rf_match_j2",
+  "arm": "a",
+  "contract": 0,
+  "stage": "p200",
+  "unit_alias": "r0rf9",
+  "expect_i5_run": "studies/protocol_j2/C_OUT/s0",
+  "expect_i9_run": "studies/protocol_j2/I9_OUT_s0",
+  "ref_emu": {
+   "units": {
+    "1": "emu",
+    "2": "emu_s2",
+    "3": "emu_s3"
+   },
+   "note": "AR4-RF5 emulator units of the protocol run (same model seed)"
+  },
+  "ref_mpnn7": {
+   "base": "../backbone_j2_potts/OUT_j2_s0/i9",
+   "alias": "j0mpnn",
+   "note": "G1 radius-7 MPNN units (same model seed), locked + scored"
+  },
+  "stage1_out": null,
+  "alias_note": "family key r0rf9 is this study's alias (unit names r0rf9_s<j> = RNG labels of the evaluation rollouts and file prefixes; unique under studies)"
+ },
+ "argv": [
+  "rf_post.py",
+  "--task",
+  "a0"
+ ]
+}

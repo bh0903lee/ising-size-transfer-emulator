@@ -1,0 +1,323 @@
+{
+ "status": "SMOKE",
+ "name": "N17 sgle_baseline smoke (PLAN.md r0): reduced data (every 8th chain) and budgets; fit diagnostics only",
+ "contract": "../headtohead/MAIN_OUT/s0/contract",
+ "emu_selection": "../headtohead/MAIN_OUT/s0/pred/emu_s1_selection.json",
+ "classical_info": "../headtohead/MAIN_OUT/s0/pred/classical_info.json",
+ "emu": {
+  "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s1.pt",
+  "variant": "C4r5"
+ },
+ "sizes": [
+  16,
+  24
+ ],
+ "val_frac": 0.25,
+ "split_seed": 20261020,
+ "subset_chain_stride": 8,
+ "lik": {
+  "pair_stride_eq": 100,
+  "pair_stride_q": 50,
+  "quench_max_t": 2500,
+  "w_q": 0.25,
+  "deg": 3,
+  "iters_em": 60,
+  "iters_mc": 40,
+  "iters_kcheck": 15,
+  "K": 8,
+  "K_check": 16,
+  "K_rel_tol": 0.02,
+  "chunk": 16,
+  "fit_kessler": true,
+  "gtol": 0.0001,
+  "gtol_note": "pre-specified convergence: max |gradient| of the quasi-NLL at the returned point (r2a M03)"
+ },
+ "static": {
+  "sim": {
+   "chains": 8,
+   "n_eq": 200,
+   "n_meas": 400
+  },
+  "scales": {
+   "lm2": 0.03,
+   "U4": 0.01
+  },
+  "n_sobol": 6,
+  "nm_maxfev": 20
+ },
+ "kinetic": {
+  "g0_range": [
+   0.3333333333333333,
+   3.0
+  ],
+  "n_g0": 81,
+  "n_g1": 81,
+  "quench_chains": 64,
+  "quench_nrec": 150,
+  "quench_extra_se": 0.05,
+  "tau_chains": 8,
+  "tau_n_eq": 200,
+  "tau_nrec": 400,
+  "tau_scale": 0.15,
+  "kmax": 2500,
+  "n_k": 40,
+  "g0_range_wide": [
+   0.1,
+   10.0
+  ],
+  "tau_min_blocks": 3.0
+ },
+ "hconv": {
+  "tol_quench": 0.03,
+  "tol_ltau": 0.1,
+  "max_halvings": 1,
+  "h_cap": 0.05
+ },
+ "gate": {
+  "rollout": {
+   "chains": 8,
+   "burn": 300,
+   "nrec": 600
+  },
+  "quench_chains": 64,
+  "tau": {
+   "chains": 8,
+   "burn": 300,
+   "nrec": 600,
+   "rel_max": 0.01
+  },
+  "thresholds": {
+   "E_U4": 0.02,
+   "E_m2": 0.05,
+   "E_q": 0.1,
+   "E_tau": 0.22314355
+  },
+  "n_boot": 50,
+  "min_acc": 0.9,
+  "n_boot_tau": 50
+ },
+ "cands": {
+  "A1": {
+   "order": 4,
+   "nnn": false
+  },
+  "A2": {
+   "order": 6,
+   "nnn": false
+  },
+  "A3": {
+   "order": 8,
+   "nnn": false
+  },
+  "A4": {
+   "order": null,
+   "nnn": true
+  },
+  "A5": {
+   "order": null,
+   "nnn": null,
+   "alpha2": true,
+   "from_selection": "pre",
+   "note": "the A1-A4 choice of selection_pre.json plus a quadratic a2 shift alpha2 u^2"
+  }
+ },
+ "eval": {
+  "L": 128,
+  "chains": 1320,
+  "truth_chains": 1320,
+  "burn": 6000,
+  "split": true,
+  "drive": {
+   "kind": "periodic",
+   "T_mid": 2.27,
+   "amp": 0.25
+  },
+  "periods": [
+   [
+    200,
+    48
+   ],
+   [
+    400,
+    32
+   ],
+   [
+    1600,
+    10
+   ]
+  ],
+  "window": {
+   "200": [
+    24,
+    2
+   ],
+   "400": [
+    16,
+    2
+   ],
+   "1600": [
+    4,
+    8
+   ]
+  },
+  "scoring": {
+   "nboot": 400,
+   "n_halfsplit": 100,
+   "boot_label": "driven_xi_boot",
+   "periodic": {
+    "min_cycles": 3,
+    "delta_cycle": 0.05,
+    "delta_window": 0.1,
+    "delta_phase": 0.15,
+    "area_floor": 0.005,
+    "nb": 200
+   },
+   "thresholds": {
+    "fs_xi_over_L": 0.25,
+    "fs_rhalf_over_L": 0.25,
+    "u4_disordered": 0.1,
+    "train_L": 24,
+    "target_L": 128,
+    "rf_micro": 10,
+    "xi_sigma": 2.0,
+    "min_defined_frac": 0.95,
+    "s_delta": 0.25
+   },
+   "big_L": 256,
+   "scoring_source": "copied unchanged from studies/driven_short_long/cfg_c0.json (N12, frozen)"
+  },
+  "references": [
+   {
+    "name": "fresh",
+    "kind": "fresh",
+    "required": true,
+    "note": "micro truth generated after LOCK (RNG label carries the lock sha); paired with the N12 / N8 emulator predictions, which are locked in LOCK.json before this truth exists (M6)",
+    "emu": {
+     "emu_s1": {
+      "200": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s1_P200_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      },
+      "400": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s1_P400_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      },
+      "1600": {
+       "path": "../driven_xi/OUT/pred/emu_s1_P1600_L128.npz",
+       "cfg": "../driven_xi/OUT/cfg_effective.json"
+      }
+     },
+     "emu_s2": {
+      "200": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s2_P200_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      },
+      "400": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s2_P400_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      },
+      "1600": {
+       "path": "../driven_xi/OUT/pred/emu_s2_P1600_L128.npz",
+       "cfg": "../driven_xi/OUT/cfg_effective.json"
+      }
+     },
+     "emu_s3": {
+      "200": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s3_P200_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      },
+      "400": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s3_P400_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      },
+      "1600": {
+       "path": "../driven_xi/OUT/pred/emu_s3_P1600_L128.npz",
+       "cfg": "../driven_xi/OUT/cfg_effective.json"
+      }
+     }
+    }
+   },
+   {
+    "name": "N12_c0",
+    "kind": "existing",
+    "required": true,
+    "dir": "../driven_short_long/OUT_c0",
+    "scoring_cfg": "cfg_effective.json",
+    "periods": [
+     200,
+     400
+    ],
+    "emu": {
+     "emu_s1": {
+      "200": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s1_P200_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      },
+      "400": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s1_P400_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      }
+     },
+     "emu_s2": {
+      "200": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s2_P200_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      },
+      "400": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s2_P400_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      }
+     },
+     "emu_s3": {
+      "200": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s3_P200_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      },
+      "400": {
+       "path": "../driven_short_long/OUT_c0/pred/emu_s3_P400_L128.npz",
+       "cfg": "../driven_short_long/OUT_c0/cfg_effective.json"
+      }
+     }
+    }
+   },
+   {
+    "name": "N8",
+    "kind": "existing",
+    "required": true,
+    "dir": "../driven_xi/OUT",
+    "scoring_cfg": "cfg_effective.json",
+    "periods": [
+     1600
+    ],
+    "emu": {
+     "emu_s1": {
+      "1600": {
+       "path": "../driven_xi/OUT/pred/emu_s1_P1600_L128.npz",
+       "cfg": "../driven_xi/OUT/cfg_effective.json"
+      }
+     },
+     "emu_s2": {
+      "1600": {
+       "path": "../driven_xi/OUT/pred/emu_s2_P1600_L128.npz",
+       "cfg": "../driven_xi/OUT/cfg_effective.json"
+      }
+     },
+     "emu_s3": {
+      "1600": {
+       "path": "../driven_xi/OUT/pred/emu_s3_P1600_L128.npz",
+       "cfg": "../driven_xi/OUT/cfg_effective.json"
+      }
+     }
+    }
+   }
+  ],
+  "rng_root": "sgle_baseline",
+  "budget": {
+   "est_budget_gpu_h": null,
+   "est_predict_gpu_h": null,
+   "precheck": true,
+   "note": "estimated budget (operator stop), audit 12-05 section 8: est_budget_gpu_h = estimated GPU-h of the WHOLE study (fits A1-A5, gates G1-G5 incl. emu_gate, the cost probe, L = 128 predictions, the fresh truth, and retries of card faults on other cards); est_predict_gpu_h = 1.5 x the GPU-measured projection of the predictions in cost.json. Neither is an automatic kill switch: predict only PRE-checks the measured projection against est_predict_gpu_h; the operator compares the actual cumulative GPU-h (stage logs, cards/done records) with est_budget_gpu_h and writes OUT/STOP when it is exceeded. No P / seed / reference is dropped for cost."
+  },
+  "rng_root_note": "smoke / tiny tests: the legacy label root (outputs unchanged by the 12-05 change)"
+ }
+}

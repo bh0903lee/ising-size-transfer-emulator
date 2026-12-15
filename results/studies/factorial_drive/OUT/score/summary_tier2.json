@@ -1,0 +1,104 @@
+{
+ "group": "tier2",
+ "lock": {
+  "ok": true,
+  "problems": [],
+  "lock_sha256": "91dcac0ab7379a94fd71d80c87c2c7c063b543ae3982c07252380564b6813182",
+  "group": "tier2"
+ },
+ "keys": {
+  "P1600_L128": {
+   "n_runs": 82,
+   "n_stationary": 82,
+   "reference_stationary": true,
+   "calibration": {
+    "primary_mean_over_seeds": {
+     "r": {
+      "mean_delta": -0.0011209640488104577,
+      "ci95": [
+       -0.025616775198959243,
+       0.023374847101338327
+      ],
+      "agree": true,
+      "n_seeds": 1
+     },
+     "m2_ratio": {
+      "mean_delta": -0.0035987412602367375,
+      "ci95": [
+       -0.027033531945859182,
+       0.019836049425385707
+      ],
+      "agree": true,
+      "n_seeds": 1
+     },
+     "E_m2_phase": {
+      "mean_delta": 0.008433865096883944,
+      "ci95": [
+       -0.009064275666251915,
+       0.025932005860019803
+      ],
+      "agree": true,
+      "n_seeds": 1
+     }
+    },
+    "per_seed": {
+     "emu_s1": {
+      "r": {
+       "own": -0.11925729772760385,
+       "file": -0.11813633367879339,
+       "delta": -0.0011209640488104577,
+       "delta_ci95": [
+        -0.025616775198959243,
+        0.023374847101338327
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.034741894339508486,
+       "agree_combined": true
+      },
+      "m2_ratio": {
+       "own": 0.8748183648538137,
+       "file": 0.8784171061140504,
+       "delta": -0.0035987412602367375,
+       "delta_ci95": [
+        -0.027033531945859182,
+        0.019836049425385707
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.032876103712428786,
+       "agree_combined": true
+      },
+      "E_m2_phase": {
+       "own": 0.1097704324097299,
+       "file": 0.10133656731284596,
+       "delta": 0.008433865096883944,
+       "delta_ci95": [
+        -0.009064275666251915,
+        0.025932005860019803
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.02404139186576424,
+       "agree_combined": true
+      },
+      "scorer_reproduction": {
+       "source": "N9 score.json",
+       "diffs": {
+        "r": -3.1086244689504383e-15,
+        "E_m2": 4.163336342344337e-17,
+        "m2_ratio": 0.0
+       },
+       "ok": true
+      },
+      "flag_single_paired_failure": false
+     }
+    },
+    "rule": "primary: mean over the hyst seeds of Delta = metric_own - metric_reffile (r, m2_ratio, E_m2_phase), paired on shared reference replicates, 95% interval must contain 0; a single per-seed paired failure that agrees on the combined criterion is reported and flagged, not re-run"
+   }
+  },
+  "P6400_L128": {
+   "n_runs": 80,
+   "n_stationary": 80,
+   "reference_stationary": true,
+   "calibration": null
+  }
+ }
+}

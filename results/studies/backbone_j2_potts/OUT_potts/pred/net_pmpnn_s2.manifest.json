@@ -1,0 +1,623 @@
+{
+ "schema": "pbb_net_manifest_v1",
+ "method": "pmpnn_s2",
+ "alias": "pmpnn",
+ "family": "mpnn",
+ "arch": {
+  "family": "mpnn",
+  "width": 32,
+  "steps": 7,
+  "compile": true,
+  "noise": 0.0
+ },
+ "centre": 0.9778878738769141,
+ "n_params": 48111,
+ "n_params_emulator": 49039,
+ "n_params_rel_emulator": 0.9810762862211709,
+ "radius": 7,
+ "seed": 2,
+ "contract_id": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
+ "train_settings": {
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "selection": {
+   "lr": [
+    0.001,
+    0.002,
+    0.005
+   ],
+   "iters": [
+    2000,
+    4000
+   ],
+   "eval_every": 1000,
+   "val_frac": 0.25,
+   "split_seed": 20261020,
+   "expand_on_edge": true,
+   "criterion": "rollout_val",
+   "rollout": {
+    "chains": 48,
+    "burn": 2000,
+    "nrec": 4000
+   }
+  },
+  "ref_method": "emu_s1",
+  "smoke_data_subsample": null,
+  "ref_variant": "AR4-RF5",
+  "ref_hidden": 64,
+  "ref_selection_unmodified": true
+ },
+ "chosen": {
+  "lr": 0.005,
+  "iters": 4000,
+  "val_nll": 1.3764206171035767,
+  "name": "cand_lr0.005_it4000",
+  "noise": 0.0
+ },
+ "net_sha256": "b1a7f0949e8e0e974706cf4097cd132f9543e3b85e25947031d3889663494a1a",
+ "state_shapes": {
+  "centre": [],
+  "inv_idx": [
+   6,
+   3
+  ],
+  "out_idx": [
+   6,
+   15
+  ],
+  "net.k.enc_ln_w": [
+   32
+  ],
+  "net.k.enc_ln_b": [
+   32
+  ],
+  "net.k.enc1.weight": [
+   32,
+   12,
+   1,
+   1
+  ],
+  "net.k.enc1.bias": [
+   32
+  ],
+  "net.k.enc2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.enc2.bias": [
+   32
+  ],
+  "net.k.proc.0.ln_w": [
+   32
+  ],
+  "net.k.proc.0.ln_b": [
+   32
+  ],
+  "net.k.proc.0.A.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.0.A.bias": [
+   32
+  ],
+  "net.k.proc.0.Bn.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.0.E.weight": [
+   32,
+   3
+  ],
+  "net.k.proc.0.W2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.0.W2.bias": [
+   32
+  ],
+  "net.k.proc.0.v1.weight": [
+   32,
+   64,
+   1,
+   1
+  ],
+  "net.k.proc.0.v1.bias": [
+   32
+  ],
+  "net.k.proc.0.v2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.0.v2.bias": [
+   32
+  ],
+  "net.k.proc.1.ln_w": [
+   32
+  ],
+  "net.k.proc.1.ln_b": [
+   32
+  ],
+  "net.k.proc.1.A.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.1.A.bias": [
+   32
+  ],
+  "net.k.proc.1.Bn.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.1.E.weight": [
+   32,
+   3
+  ],
+  "net.k.proc.1.W2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.1.W2.bias": [
+   32
+  ],
+  "net.k.proc.1.v1.weight": [
+   32,
+   64,
+   1,
+   1
+  ],
+  "net.k.proc.1.v1.bias": [
+   32
+  ],
+  "net.k.proc.1.v2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.1.v2.bias": [
+   32
+  ],
+  "net.k.proc.2.ln_w": [
+   32
+  ],
+  "net.k.proc.2.ln_b": [
+   32
+  ],
+  "net.k.proc.2.A.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.2.A.bias": [
+   32
+  ],
+  "net.k.proc.2.Bn.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.2.E.weight": [
+   32,
+   3
+  ],
+  "net.k.proc.2.W2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.2.W2.bias": [
+   32
+  ],
+  "net.k.proc.2.v1.weight": [
+   32,
+   64,
+   1,
+   1
+  ],
+  "net.k.proc.2.v1.bias": [
+   32
+  ],
+  "net.k.proc.2.v2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.2.v2.bias": [
+   32
+  ],
+  "net.k.proc.3.ln_w": [
+   32
+  ],
+  "net.k.proc.3.ln_b": [
+   32
+  ],
+  "net.k.proc.3.A.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.3.A.bias": [
+   32
+  ],
+  "net.k.proc.3.Bn.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.3.E.weight": [
+   32,
+   3
+  ],
+  "net.k.proc.3.W2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.3.W2.bias": [
+   32
+  ],
+  "net.k.proc.3.v1.weight": [
+   32,
+   64,
+   1,
+   1
+  ],
+  "net.k.proc.3.v1.bias": [
+   32
+  ],
+  "net.k.proc.3.v2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.3.v2.bias": [
+   32
+  ],
+  "net.k.proc.4.ln_w": [
+   32
+  ],
+  "net.k.proc.4.ln_b": [
+   32
+  ],
+  "net.k.proc.4.A.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.4.A.bias": [
+   32
+  ],
+  "net.k.proc.4.Bn.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.4.E.weight": [
+   32,
+   3
+  ],
+  "net.k.proc.4.W2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.4.W2.bias": [
+   32
+  ],
+  "net.k.proc.4.v1.weight": [
+   32,
+   64,
+   1,
+   1
+  ],
+  "net.k.proc.4.v1.bias": [
+   32
+  ],
+  "net.k.proc.4.v2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.4.v2.bias": [
+   32
+  ],
+  "net.k.proc.5.ln_w": [
+   32
+  ],
+  "net.k.proc.5.ln_b": [
+   32
+  ],
+  "net.k.proc.5.A.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.5.A.bias": [
+   32
+  ],
+  "net.k.proc.5.Bn.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.5.E.weight": [
+   32,
+   3
+  ],
+  "net.k.proc.5.W2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.5.W2.bias": [
+   32
+  ],
+  "net.k.proc.5.v1.weight": [
+   32,
+   64,
+   1,
+   1
+  ],
+  "net.k.proc.5.v1.bias": [
+   32
+  ],
+  "net.k.proc.5.v2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.5.v2.bias": [
+   32
+  ],
+  "net.k.proc.6.ln_w": [
+   32
+  ],
+  "net.k.proc.6.ln_b": [
+   32
+  ],
+  "net.k.proc.6.A.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.6.A.bias": [
+   32
+  ],
+  "net.k.proc.6.Bn.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.6.E.weight": [
+   32,
+   3
+  ],
+  "net.k.proc.6.W2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.6.W2.bias": [
+   32
+  ],
+  "net.k.proc.6.v1.weight": [
+   32,
+   64,
+   1,
+   1
+  ],
+  "net.k.proc.6.v1.bias": [
+   32
+  ],
+  "net.k.proc.6.v2.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.proc.6.v2.bias": [
+   32
+  ],
+  "net.k.dec.0.weight": [
+   32,
+   32,
+   1,
+   1
+  ],
+  "net.k.dec.0.bias": [
+   32
+  ],
+  "net.k.dec.2.weight": [
+   15,
+   32,
+   1,
+   1
+  ],
+  "net.k.dec.2.bias": [
+   15
+  ]
+ },
+ "backend": {
+  "device": "cuda",
+  "torch": "2.9.0+cu128",
+  "max_sites": null,
+  "train_ckpt_sites": 16384,
+  "compile": true,
+  "precision": "float32"
+ },
+ "build_identity": {
+  "schema": "pbb_build_v1",
+  "contract_id": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
+  "method": "pmpnn_s2",
+  "arch": {
+   "family": "mpnn",
+   "width": 32,
+   "steps": 7,
+   "compile": true
+  },
+  "seed": 2,
+  "centre": 0.9778878738769141,
+  "train_settings": {
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25,
+   "selection": {
+    "lr": [
+     0.001,
+     0.002,
+     0.005
+    ],
+    "iters": [
+     2000,
+     4000
+    ],
+    "eval_every": 1000,
+    "val_frac": 0.25,
+    "split_seed": 20261020,
+    "expand_on_edge": true,
+    "criterion": "rollout_val",
+    "rollout": {
+     "chains": 48,
+     "burn": 2000,
+     "nrec": 4000
+    }
+   },
+   "ref_method": "emu_s1",
+   "smoke_data_subsample": null,
+   "ref_variant": "AR4-RF5",
+   "ref_hidden": 64,
+   "ref_selection_unmodified": true
+  },
+  "noise_grid": [
+   0.0,
+   0.02
+  ],
+  "param_budget_rel": 0.25,
+  "ref_params": 49039,
+  "rule": "per noise level: pottslib.select.select_and_train (rollout_val, one edge expansion); overall: min rollout_val score, ties -> smaller noise",
+  "code": {
+   "backbone_j2_potts/pbb.py": "eae8c2b8df88e78822a4130691441aca662548fe59c3439da6286d0d549bbb65",
+   "backbone_j2_potts/bjplib/__init__.py": "170f8069f31512a64865d5f3275bc625fc796ca2c334a39ba0eba88a4b092504",
+   "backbone_j2_potts/bjplib/pmodels.py": "92825855f4fe59dc5fe77c9124db9c89e1ccc88304714b017627bccda7c194cf",
+   "backbone_j2_potts/bjplib/divergence.py": "be9e2bf2f30a5a1b20464f211f8042d3ad54b6e50d9d22b4be6ac2b852e1712f",
+   "ml_baselines/mlblib/models.py": "42f31a74c7b2699825701846aa062cb146ca36e274b92d9eb31d193c5e122c2f",
+   "potts/pottslib/__init__.py": "f2b7bd58b3a6e7006671d1ebc014ec40d984c807fc0bb2665f4f893aba803836",
+   "potts/pottslib/contract.py": "933889961e9929eed3aafadbaa4adf396c6ededf561b62aa36fc2c0e1b89d632",
+   "potts/pottslib/emu.py": "3891e3b5361f208cd9697aaa413eeed9e78b8f87639638823ab926510caeae1c",
+   "potts/pottslib/sim.py": "8a993e26bcda156755b4d93970cd18544ba6b537c416156c8e9f6736323e6c0e",
+   "potts/pottslib/select.py": "21c05f72b4ccd723f7f56d92bab026170b6ad02336595454e3d3026c4f53a340",
+   "potts/pottslib/rollout.py": "f66b1b61646b676260cce174324b2337dca6958dafdfee4a11241f52b5850faa",
+   "headtohead/h2hlib/__init__.py": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc",
+   "headtohead/h2hlib/kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+   "headtohead/h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd"
+  },
+  "backend": {
+   "device": "cuda",
+   "torch": "2.9.0+cu128",
+   "max_sites": null,
+   "train_ckpt_sites": 16384,
+   "compile": true,
+   "precision": "float32"
+  }
+ },
+ "build_identity_sha": "8249e51cd2a7f4e05f51741c64f57b04c66d189e0fbc76e94b960c7476415177",
+ "parents": {
+  "sel_pmpnn_s2/noise0/cand_lr0.001_it2000.json": "bb729d0ac29bfa7f563b403002b0c52b81b6e61287d3968942d31533b35d4e0e",
+  "sel_pmpnn_s2/noise0/cand_lr0.001_it2000.pt": "e8716a692972d6d99a8628c5497b71033133fedf5ec9e7c5adf22aca20c99481",
+  "sel_pmpnn_s2/noise0/cand_lr0.001_it2000.roll_48_2000_4000.json": "d5f6933ba9ab025b6c442a60b618f25c6984d67e0ae7293142a7ea384d92cb27",
+  "sel_pmpnn_s2/noise0/cand_lr0.001_it4000.json": "c03e2e517aa66d80b34fb643315c28897d7567bc802ecbf54933fdff49be138e",
+  "sel_pmpnn_s2/noise0/cand_lr0.001_it4000.pt": "fdda665fea64e86a104cde704f5b92452c5fe14f03aa438be4dcafef33d2216c",
+  "sel_pmpnn_s2/noise0/cand_lr0.001_it4000.roll_48_2000_4000.json": "54c27c2afcd9b7dea0c6082a61d859966bdb74c95661a42621114ccf7f0f627e",
+  "sel_pmpnn_s2/noise0/cand_lr0.002_it2000.json": "4a87dc71b85645c4629d53f6a5ef815cc7a1ca7841815333cb9602bb479310a8",
+  "sel_pmpnn_s2/noise0/cand_lr0.002_it2000.pt": "b1f73debfbe44603c12e737eab0f4919359fa74c31d2f76c28cfb01295b42d29",
+  "sel_pmpnn_s2/noise0/cand_lr0.002_it2000.roll_48_2000_4000.json": "55aed7967d372515dbe615dcede57366b3f54119bf7004646d47ff53d78e6cbf",
+  "sel_pmpnn_s2/noise0/cand_lr0.002_it4000.json": "4d6fb26df22940058767e40326a6cd8632be6e0d5ad62629bc068fab578d41ac",
+  "sel_pmpnn_s2/noise0/cand_lr0.002_it4000.pt": "0bfac52b23f7e74ae728f0fa586191921851f97a66070a6ab00efb5da9e59a37",
+  "sel_pmpnn_s2/noise0/cand_lr0.002_it4000.roll_48_2000_4000.json": "5feabca206cd24ef28794b96653abf1c28b2a72fce6dab064c392a3d3295320a",
+  "sel_pmpnn_s2/noise0/cand_lr0.005_it2000.json": "a575ec23c233498b5fb4aa270947c857391727a35d9d7938e222f38d7dffc9f7",
+  "sel_pmpnn_s2/noise0/cand_lr0.005_it2000.pt": "8e938cf9890032f06cf86dccb59b319c23f4d81bbfa064157470d70f0da38c57",
+  "sel_pmpnn_s2/noise0/cand_lr0.005_it2000.roll_48_2000_4000.json": "5494e06007a8c64e40098ee445c2a152ca7a0f11999a8173da349215878992fe",
+  "sel_pmpnn_s2/noise0/cand_lr0.005_it4000.json": "6da2a6d90119ce95837a23893cc5b588a03385a1dca8b7d0bfb5366bbe29f08f",
+  "sel_pmpnn_s2/noise0/cand_lr0.005_it4000.pt": "c119f1b5366681e3dddece43a4f2c2f7ac0ea8c5b2e122ada8e7eb39345b6b31",
+  "sel_pmpnn_s2/noise0/cand_lr0.005_it4000.roll_48_2000_4000.json": "87650aa42301f436bf469c16f6111192abbac367f90fe653927b0039d70ea445",
+  "sel_pmpnn_s2/noise0/cand_lr0.005_it8000.json": "ee334458242f4a61dfa53393b9792c4937d145fe4a4707f274afbb984d880170",
+  "sel_pmpnn_s2/noise0/cand_lr0.005_it8000.pt": "4a49a43a24ec33a2cd1ad3c68e39d7b1f11f5a72682cf94ea9885dac676c5906",
+  "sel_pmpnn_s2/noise0/cand_lr0.005_it8000.roll_48_2000_4000.json": "2ee6b5c1c845f473cc137ad24fd6f136a156d0e9bf46a8b26eaea6c75a01a541",
+  "sel_pmpnn_s2/noise0/cand_lr0.02_it4000.json": "46ef270e9f911fc4d66279f25d1094b727a5f6dfdec6ae13fc338911c74f0d5c",
+  "sel_pmpnn_s2/noise0/cand_lr0.02_it4000.pt": "b845e1735795a317fe5fbbbc8ed03e37bdca7eebd5ab4833f5422d0de76f6f53",
+  "sel_pmpnn_s2/noise0/cand_lr0.02_it4000.roll_48_2000_4000.json": "79bbd3ea02299b7ac6e680a6593a6f9fb340225149ecfc64da471417ebd9a7cf",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.001_it2000.json": "fef22a88cee06084f5872e39ce6840263be41b2d668435bfce567fea4c0e2119",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.001_it2000.pt": "8506f0f480ff9ef0308cfb36981724fe35aa44610ac0118c81313bbdb0a3c251",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.001_it2000.roll_48_2000_4000.json": "ad5389951a09c071c7c75c407df99335dee076a25d9e4e21e762869156f71ebe",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.001_it4000.json": "1af2459c84bd6dda3e85d52890049feb55c4f6b2580b922fcb99adf673310059",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.001_it4000.pt": "7ae22291ee3c0a133bdebd3e810b432c492d62c7082a0c795d0fc18d8c821529",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.001_it4000.roll_48_2000_4000.json": "49ee810e6520a517862d15a8b9b5c86f156884b8f64a99183a0154f260f39fa8",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.002_it2000.json": "713ae53330d62234ba526f036adcb92101198024f6891463efb60360d27b1d4c",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.002_it2000.pt": "62c3fb01d036cd9863cab5d4a61ff8d2f676f7726a289fb5b91df61e9bf32c3b",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.002_it2000.roll_48_2000_4000.json": "491c5a9e935fa26647181b81c3f2de6b019c649e4223fee8b58df1b55c67d375",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.002_it4000.json": "eaf5e2f57114cf854da9ccc5cf87960d91edb7a06a3294138dd9c15b0333cd97",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.002_it4000.pt": "662386aa57712f93a6399cf1c93207a11a15e45545c994506c4776339857d283",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.002_it4000.roll_48_2000_4000.json": "170b95489c8dfc9e97adeb2e1f091f42bf3ec7a856d3190353f001af75eeaef9",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.005_it2000.json": "fb6772645b809c4f31c865ff58afb2cad4b6dd8f2819cae7a32263d487665094",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.005_it2000.pt": "ac3b4914add52146b45939e01f5e20703a705ebce4dd2e4eabb58674ccd138b2",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.005_it2000.roll_48_2000_4000.json": "85eb83208d3fcc4296f8ac677660e06bbdf19d50a281f79b003efcd65655eb72",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.005_it4000.json": "a723c5bf18c07582bc3d56547d248c55589082c1d98524ca605d4c9b5fc4bd0d",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.005_it4000.pt": "47c5302a77bcc495304d1fdfce9149caf57b197ce8359f4532b2caf8e1a127ff",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.005_it4000.roll_48_2000_4000.json": "4219d9a5f44794c279680c0a31b17dfe41c4c101d280a9350b77998c7416ce12",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.005_it8000.json": "7f770be137cd085f3d7d9171f30ad6e61ef8bf52247d958e395d2666d13bd378",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.005_it8000.pt": "5e43f8d92cdc5ecf590538daedbedc3f29211f047b9483691a48cc2c63897268",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.005_it8000.roll_48_2000_4000.json": "946a67598cc2a461e237b189742edfbaee2a3b6a5a9587f3920dfe91f642166d",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.02_it4000.json": "75c879002c2fd580bcf103db822bb5c8a0b9214817b38bd81c1e94fae7d356dc",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.02_it4000.pt": "e9e251346fe451fb4674a1235333d2005926c525e631ef370d64e7e2e2266d35",
+  "sel_pmpnn_s2/noise0.02/cand_lr0.02_it4000.roll_48_2000_4000.json": "7606aec34138ee96fc16d591f92801ea5c27d67a5fe6752e157848b8c658836d"
+ },
+ "selection_sha256": "3349798d92d6fcf7de7726e54c6cd20a959859cedb433d33823cef112c8966a8",
+ "chosen_candidate": "sel_pmpnn_s2/noise0/cand_lr0.005_it4000.pt",
+ "state_digest": "01fd2658551eda464ebed74140c3999be13f10d5829bd218d93c966f7eb2d670",
+ "host": "node5",
+ "device": "cuda",
+ "created_utc": "2026-11-30 17:45:34 UTC",
+ "sees": "eq-run contract coarse frames (L in train_sizes) + quench frames if train_on_quench; no microscopic spins, no L > 24, no protocol data"
+}

@@ -1,0 +1,17 @@
+{
+ "direction": "nodeC -> NAS",
+ "host": "user@198.51.100.6",
+ "root": "/home/user/p3a5k",
+ "src": "studies/spatial_groups/SGR",
+ "dest": "studies/spatial_groups/SGR",
+ "n_files": 4,
+ "verified": true,
+ "failures": [],
+ "time": "20261209T062116",
+ "files": {
+  "fig_sgr.pdf": "70344ccee5c491cceee38720ef161fb2fd036f80b590676d1cfa4505da46f13d",
+  "fig_sgr.png": "ac45ae7950b4bee469c7c1649f3ca95551e85a409d3afe3c4767a74118caa3a7",
+  "sgr.json": "1c00ebbae473349c2e9ee55f0434a658f9ddb7db3bd83d674c9081c6744d5c3d",
+  "sgr.md": "4e4875ba7d5b2921cde419f9c1ef1af5d751177538ac8812b47acdd5ecade201"
+ }
+}

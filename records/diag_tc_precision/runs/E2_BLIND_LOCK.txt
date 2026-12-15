@@ -1,6 +1,0 @@
-# blind locks: GP-FSS predictions fitted on small data only, written before any held-out truth for these targets existed
-locked 2026-10-08 00:23:11 UTC
-tlarge_J025_L128.ckpt
-tlarge_J075_L128.ckpt
-861fdd329a234efac6f08c3d5b9c22589f0acf0b4fe6445990fe383be727041a  audit_experiments/runs/e2_J025_fit001.json
-3f22c8dd7d61cef4a04c72163e2b9bd8b5c7ec8056eb89dc6ffdf2c9c2e48a0c  audit_experiments/runs/e2_J075_fit001.json

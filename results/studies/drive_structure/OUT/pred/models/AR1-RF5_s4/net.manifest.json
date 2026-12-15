@@ -1,0 +1,121 @@
+{
+ "schema": "dstr_net_manifest_v3",
+ "method": "AR1-RF5_s4",
+ "key": "AR1-RF5",
+ "struct": "AR1-RF5",
+ "seed": 4,
+ "ar": 1,
+ "rf": 5,
+ "hist": 1,
+ "hidden": 64,
+ "rf_mode": "depth",
+ "depth": null,
+ "arch": {},
+ "type": "fmodel.FEmu+FieldEmu",
+ "contract_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+ "contract_J2": 0.0,
+ "contract_sizes": [
+  8,
+  16,
+  24
+ ],
+ "contract_seed": 0,
+ "train_sizes": [
+  16,
+  24
+ ],
+ "train_on_quench": true,
+ "quench_fraction": 0.25,
+ "selection_cfg": {
+  "lr": [
+   0.001,
+   0.002,
+   0.005
+  ],
+  "iters": [
+   2000,
+   4000
+  ],
+  "eval_every": 1000,
+  "val_frac": 0.25,
+  "expand_on_edge": true,
+  "criterion": "rollout_val",
+  "rollout": {
+   "chains": 48,
+   "burn": 2000,
+   "nrec": 4000
+  }
+ },
+ "recipe_sha256": "4f5ea873485e16fa49e78e4ac5834294dfbe162b4040a0fab34db02e83af56ac",
+ "split": [
+  {
+   "entry": 0,
+   "kind": "eq",
+   "n_train": 3456,
+   "n_val": 1152,
+   "overlap": 0,
+   "val_idx_sha256": "a35cb82bb39e9c19005b650cbffb08269ab83822d4fcb45b1e6f82a13acbd6bc"
+  },
+  {
+   "entry": 1,
+   "kind": "eq",
+   "n_train": 3456,
+   "n_val": 1152,
+   "overlap": 0,
+   "val_idx_sha256": "02b093147a049c8d23c86fe00dd25d92877bb3b5ec3505e4e742fb566e55b37a"
+  },
+  {
+   "entry": 2,
+   "kind": "quench",
+   "n_train": 768,
+   "n_val": 256,
+   "overlap": 0,
+   "val_idx_sha256": "3f8e52a5e8cfdb15d94f2adab73dbe3cc0a6103e63bbddceb558291faabe7289"
+  },
+  {
+   "entry": 3,
+   "kind": "quench",
+   "n_train": 768,
+   "n_val": 256,
+   "overlap": 0,
+   "val_idx_sha256": "48c8f9b37141dc905a83bf973129ed844cf4974d80f0f25f4c030e6a87a3fc07"
+  }
+ ],
+ "info_tier": "A (contract coarse frames + contract quench frames)",
+ "n_params": 42629,
+ "code_sha256": {
+  "kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+  "fmodel.py": "2c6df743552633a8f5f6c1c7c5103d8ed7da08df17f44d2366b51e08a3404df2",
+  "dstr.py": "1c148dcef5e93aadbe5eb743b1e3fccfa1c2a1fdd0b968ce56db8bcf40c388d6"
+ },
+ "lr": 0.00025,
+ "iters": 2000,
+ "selection_chosen": {
+  "lr": 0.00025,
+  "iters": 2000,
+  "val_nll": 0.8981761932373047,
+  "name": "cand_lr0.00025_it2000"
+ },
+ "selection_edge_flags": {
+  "initial": [
+   "lr_min"
+  ],
+  "expansion": [
+   [
+    0.00025,
+    2000
+   ]
+  ],
+  "final": [
+   "lr_min"
+  ]
+ },
+ "diverged_candidates": [],
+ "net_sha256": "7a9e7c106d36cc9dcc80b5f310b9ab5b8eb0c50dae60d77cdccd0e035433ae6d",
+ "selection_sha256": "ec2932399d4cf25c4f9e1968a8c0fa84835ce5103b994d6c319eee0ce6720829",
+ "chosen_weights": {
+  "file": "cand_lr0.00025_it2000.pt",
+  "sha256": "0b92298e4e6e0a01fc14aad1fc050d29bff374fe65af7c4bcddc6ee8c363ff3a",
+  "in": "own"
+ }
+}

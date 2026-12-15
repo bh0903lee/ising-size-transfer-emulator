@@ -1,0 +1,73 @@
+{
+ "lock_note": "I8 smoke v2 (after verifier review), not an experiment",
+ "contract": "../headtohead/smoke/contract",
+ "kernels": {
+  "emu": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/smoke/pred/net_emu.pt"
+  },
+  "m3": {
+   "type": "param",
+   "ar": 1,
+   "iters": 400,
+   "seed": 1,
+   "lr": 0.05,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25
+  },
+  "m3c4": {
+   "type": "param",
+   "ar": 4,
+   "iters": 400,
+   "seed": 1,
+   "lr": 0.05,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25
+  }
+ },
+ "geometries": [
+  {
+   "name": "steep",
+   "L": 48,
+   "T_lo": 1.8,
+   "T_hi": 2.8
+  },
+  {
+   "name": "gentle",
+   "L": 48,
+   "T_lo": 2.1,
+   "T_hi": 2.45
+  },
+  {
+   "name": "clamp_nearTc",
+   "L": 48,
+   "T_lo": 2.2,
+   "T_hi": 2.6,
+   "clamp": true
+  }
+ ],
+ "eval": {
+  "chains": 36,
+  "burn": 1000,
+  "nrec": 2000,
+  "hom_chains": 36
+ },
+ "truth_modes": [
+  "site",
+  "bond"
+ ],
+ "nboot": 100,
+ "gpfss_method": "all",
+ "truth_primary": "site",
+ "gpfss_relative_window": 0.25,
+ "gpfss_scan_points": 161
+}

@@ -1,0 +1,10 @@
+{
+ "schema": "h2h_truth_manifest_v1",
+ "lock_sha": "9b4d3be90bbca9a8eb9821be4de5a05c66ce792abe3eeb0073f4bce0096ca1b8",
+ "completed_utc": "2026-12-06 13:59:59 UTC",
+ "files": {
+  "truth/truth_P1600_L128.npz": "c6cc26831e52d1ceb0101b1f29a77b48cc664f76dd0962df042386c8bc40013f",
+  "truth/truth_P200_L128.npz": "c95e09acf659bbdf753f42f1e18ddb649396920b1ddb6b9d04508082a5a49aa3",
+  "truth/truth_P400_L128.npz": "a913789def43ee981585c9f2d184d8a64ef476648fe1e31834ce9713acfea485"
+ }
+}

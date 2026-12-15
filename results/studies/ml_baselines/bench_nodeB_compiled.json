@@ -1,0 +1,62 @@
+{
+ "device": "NVIDIA RTX A6000",
+ "note": "shared GPU (other jobs running): rates are contended lower bounds",
+ "step": {
+  "emu_C4r5": [
+   {
+    "B": 1320,
+    "l": 64,
+    "s_per_step": 1.5100813388824463,
+    "site_steps_per_s": 3580416.4059144706
+   },
+   {
+    "B": 5184,
+    "l": 32,
+    "s_per_step": 1.5073428630828858,
+    "site_steps_per_s": 3521704.4044929417
+   }
+  ],
+  "mpnn_compiled": [
+   {
+    "B": 1320,
+    "l": 64,
+    "s_per_step": 6.547781562805175,
+    "site_steps_per_s": 825733.1048905171
+   },
+   {
+    "B": 5184,
+    "l": 32,
+    "s_per_step": 5.795292520523072,
+    "site_steps_per_s": 915987.5849581572
+   }
+  ]
+ },
+ "train": {
+  "emu_C4r5": {
+   "B": 3456,
+   "l": 12,
+   "s_per_iter": 0.7086585362752279,
+   "peak_mem_GB": 6.841114112
+  },
+  "mpnn_compiled": {
+   "B": 3456,
+   "l": 12,
+   "s_per_iter": 4.167762994766235,
+   "peak_mem_GB": 8.327453184
+  }
+ },
+ "rel_cost_vs_emu": {
+  "emu_C4r5": [
+   1.0,
+   1.0
+  ],
+  "mpnn_compiled": [
+   4.336045611722438,
+   3.8447075728147726
+  ]
+ },
+ "rel_train_cost_vs_emu": {
+  "emu_C4r5": 1.0,
+  "mpnn_compiled": 5.88120058028563
+ }
+}

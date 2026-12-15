@@ -1,0 +1,215 @@
+{
+ "scope": "final",
+ "candidates": {
+  "A1": {
+   "V_eq": 0.2428021989762783,
+   "passed": false
+  },
+  "A2": {
+   "V_eq": 0.4277447611093521,
+   "passed": false
+  },
+  "A3": {
+   "V_eq": 0.1724864337593317,
+   "passed": false
+  },
+  "A4": {
+   "V_eq": 0.2097540982067585,
+   "passed": false
+  },
+  "A5": {
+   "V_eq": 0.17260252311825752,
+   "passed": false
+  }
+ },
+ "chosen": "A3",
+ "label": "failed gate (best attempted, minimum V_eq)",
+ "lineage": {
+  "schema": "n17_lineage_v1",
+  "cfg_sha256": "dbda75326168f6b67db5dbbf27ada9ef27b551396178d4bd231b4ab828fe02e9",
+  "code_sha256": "355bcec4dd2ef16b67cd91783342a60c8827e3ade85d91b717bbdf9806db89a3",
+  "freeze_manifest_sha256": "71718ee9b057c43d66ceee7edc2752fe699432dc1c0eddab508a3a2617d9bbb5",
+  "parents": {
+   "claude_next/sgle_baseline/MAIN_OUT/gate_A1.json": "2e67850504d9dde0483ef6d51ad38ad235eb3632fb12c76403964233da9aaae7",
+   "claude_next/sgle_baseline/MAIN_OUT/gate_A2.json": "bd37bb6947c5bbffa2a0d1cec061fd72c41c96441acd92b7e9810968aa2bfe2d",
+   "claude_next/sgle_baseline/MAIN_OUT/gate_A3.json": "9e28b4ea6c84deeb98db1f639de79a16282e38b732bd0cae3f3c57b32f2d1f29",
+   "claude_next/sgle_baseline/MAIN_OUT/gate_A4.json": "c2eab3e0b6157308129337f39a40032563c5f3c23a5138192d7ff14d436354de",
+   "claude_next/sgle_baseline/MAIN_OUT/gate_A5.json": "03f0748251506a56f076a77e5d6131cd1c8651adcb977d8293badf7c5e5bc8a7"
+  }
+ },
+ "convergence": {
+  "A1": {
+   "likelihood": {
+    "chosen": "L1_em",
+    "budget_limited": false,
+    "gtol": 0.0001,
+    "rule": "L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited"
+   },
+   "static": {
+    "nm_message": "Optimization terminated successfully.",
+    "n_evals": 330,
+    "maxfev": 300,
+    "budget_exhausted": true,
+    "at_edge": {
+     "alpha0": false,
+     "alpha1": false,
+     "logk": false,
+     "logs4": false
+    },
+    "n_evals_strata_disagree": 16
+   },
+   "kinetic": {
+    "at_edge": {
+     "g0": false,
+     "g1": false
+    },
+    "widened": false
+   },
+   "hconv": {
+    "ok": true,
+    "h_scale": 1.0
+   },
+   "note": "budget-limited or unresolved items limit the interpretation (PLAN 6, 10)"
+  },
+  "A2": {
+   "likelihood": {
+    "chosen": "L1_em",
+    "budget_limited": false,
+    "gtol": 0.0001,
+    "rule": "L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited"
+   },
+   "static": {
+    "nm_message": "Maximum number of function evaluations has been exceeded.",
+    "n_evals": 365,
+    "maxfev": 300,
+    "budget_exhausted": true,
+    "at_edge": {
+     "alpha0": false,
+     "alpha1": false,
+     "logk": false,
+     "logs4": false,
+     "z6": false
+    },
+    "n_evals_strata_disagree": 6
+   },
+   "kinetic": {
+    "at_edge": {
+     "g0": false,
+     "g1": false
+    },
+    "widened": true
+   },
+   "hconv": {
+    "ok": true,
+    "h_scale": 1.0
+   },
+   "note": "budget-limited or unresolved items limit the interpretation (PLAN 6, 10)"
+  },
+  "A3": {
+   "likelihood": {
+    "chosen": "L1_em",
+    "budget_limited": false,
+    "gtol": 0.0001,
+    "rule": "L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited"
+   },
+   "static": {
+    "nm_message": "Maximum number of function evaluations has been exceeded.",
+    "n_evals": 365,
+    "maxfev": 300,
+    "budget_exhausted": true,
+    "at_edge": {
+     "alpha0": false,
+     "alpha1": false,
+     "logk": false,
+     "logs4": false,
+     "a6": false,
+     "z8": true
+    },
+    "n_evals_strata_disagree": 18
+   },
+   "kinetic": {
+    "at_edge": {
+     "g0": false,
+     "g1": false
+    },
+    "widened": false
+   },
+   "hconv": {
+    "ok": true,
+    "h_scale": 1.0
+   },
+   "note": "budget-limited or unresolved items limit the interpretation (PLAN 6, 10)"
+  },
+  "A4": {
+   "likelihood": {
+    "chosen": "L1_em",
+    "budget_limited": false,
+    "gtol": 0.0001,
+    "rule": "L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited"
+   },
+   "static": {
+    "nm_message": "Maximum number of function evaluations has been exceeded.",
+    "n_evals": 365,
+    "maxfev": 300,
+    "budget_exhausted": true,
+    "at_edge": {
+     "alpha0": false,
+     "alpha1": false,
+     "logk": false,
+     "logs4": false,
+     "a6": false,
+     "z8": false
+    },
+    "n_evals_strata_disagree": 22
+   },
+   "kinetic": {
+    "at_edge": {
+     "g0": false,
+     "g1": false
+    },
+    "widened": true
+   },
+   "hconv": {
+    "ok": true,
+    "h_scale": 1.0
+   },
+   "note": "budget-limited or unresolved items limit the interpretation (PLAN 6, 10)"
+  },
+  "A5": {
+   "likelihood": {
+    "chosen": "L1_em",
+    "budget_limited": false,
+    "gtol": 0.0001,
+    "rule": "L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited"
+   },
+   "static": {
+    "nm_message": "Maximum number of function evaluations has been exceeded.",
+    "n_evals": 365,
+    "maxfev": 300,
+    "budget_exhausted": true,
+    "at_edge": {
+     "alpha0": false,
+     "alpha1": false,
+     "logk": false,
+     "logs4": false,
+     "a6": false,
+     "z8": false,
+     "alpha2": false
+    },
+    "n_evals_strata_disagree": 21
+   },
+   "kinetic": {
+    "at_edge": {
+     "g0": false,
+     "g1": false
+    },
+    "widened": false
+   },
+   "hconv": {
+    "ok": true,
+    "h_scale": 1.0
+   },
+   "note": "budget-limited or unresolved items limit the interpretation (PLAN 6, 10)"
+  }
+ }
+}

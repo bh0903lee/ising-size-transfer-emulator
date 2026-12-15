@@ -1,0 +1,17 @@
+{
+ "group": "tier2_big",
+ "lock": {
+  "ok": true,
+  "problems": [],
+  "lock_sha256": "a6cae8dc0754c47bedbdaf8654e2ea6e0bc872c8adc1e7cc17ea2a5475518537",
+  "group": "tier2_big"
+ },
+ "keys": {
+  "P1600_L256": {
+   "n_runs": 30,
+   "n_stationary": 30,
+   "reference_stationary": true,
+   "calibration": null
+  }
+ }
+}

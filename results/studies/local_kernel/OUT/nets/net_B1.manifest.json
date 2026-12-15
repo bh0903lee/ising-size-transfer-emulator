@@ -1,0 +1,88 @@
+{
+ "type": "lk",
+ "family": "B1",
+ "ar": 4,
+ "spec": [
+  [
+   "1",
+   1
+  ],
+  [
+   "c",
+   1
+  ],
+  [
+   "c^2",
+   1
+  ],
+  [
+   "c^3",
+   1
+  ],
+  [
+   "c^4",
+   1
+  ],
+  [
+   "m1",
+   1
+  ],
+  [
+   "m2",
+   1
+  ],
+  [
+   "m4",
+   1
+  ],
+  [
+   "m5",
+   1
+  ],
+  [
+   "m8",
+   1
+  ],
+  [
+   "m1^2",
+   1
+  ],
+  [
+   "m2^2",
+   1
+  ],
+  [
+   "c*m1",
+   1
+  ],
+  [
+   "vb1",
+   1
+  ],
+  [
+   "vb2",
+   1
+  ],
+  [
+   "vb5",
+   1
+  ]
+ ],
+ "lam": 1e-06,
+ "candidate": "B1_lam1e-06",
+ "n_params": 240,
+ "net_sha256": "02bf318ea5faf30a2655ee480d978f16759de887de815982389240ecc997faa5",
+ "contract_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+ "contract_J2": 0.0,
+ "train_sizes": [
+  16,
+  24
+ ],
+ "train_on_quench": true,
+ "quench_fraction": 0.25,
+ "info_tier": "contract equilibrium + quench frames (train chains of the frozen split)",
+ "fit_record": "sel/B1_lam1e-06.json",
+ "fit_sha256": "67764ce65ecdb889d08dc0c0d85347a371437d18a69b3878dd9f024a3ba8f275",
+ "gate_record": "sel/B1_lam1e-06.gate.json",
+ "gate_sha256": "9749190efdc8799b8bae277e28a36b58b2c5c843450dbaa68c25e2cfbe7d6538"
+}

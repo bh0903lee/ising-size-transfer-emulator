@@ -1,0 +1,198 @@
+{
+ "Tc_source": 2.2691853,
+ "method": "tdgl",
+ "require_ref_integrity": false,
+ "T_range_check": [
+  1.8,
+  3.0
+ ],
+ "gpu_mem_gb": 2,
+ "note": "POST-HOC EXPLORATORY baseline added after the I9 result; the frozen I9 decision is unchanged.",
+ "ref_dir": "../protocol/smoke_r5",
+ "contract": "../headtohead/MAIN_OUT/s0/contract",
+ "protocols": [
+  {
+   "name": "kz_lin",
+   "kind": "linear",
+   "T_start": 3.0,
+   "T_end": 1.8,
+   "ramp_sweeps": 400,
+   "hold_sweeps": 100,
+   "rec_every": 5
+  },
+  {
+   "name": "pow3",
+   "kind": "power",
+   "gamma": 3.0,
+   "T_start": 3.0,
+   "T_end": 1.8,
+   "ramp_sweeps": 400,
+   "hold_sweeps": 100,
+   "rec_every": 5
+  },
+  {
+   "name": "pulse",
+   "kind": "pulse",
+   "T_base": 2.0,
+   "T_pulse": 2.6,
+   "s_on": 100,
+   "width": 40,
+   "total_sweeps": 400,
+   "rec_every": 2
+  },
+  {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 2.27,
+   "amp": 0.25,
+   "period": 200,
+   "n_periods": 8,
+   "rec_every": 2,
+   "burn": 3000
+  },
+  {
+   "name": "slowramp",
+   "kind": "linear",
+   "T_start": 2.7,
+   "T_end": 2.5,
+   "ramp_sweeps": 2000,
+   "hold_sweeps": 200,
+   "rec_every": 10,
+   "sizes": [
+    32
+   ],
+   "note": "relax validation control: slow ramp in the disordered phase (quasi-static)"
+  },
+  {
+   "name": "smallpulse",
+   "kind": "pulse",
+   "T_base": 2.6,
+   "T_pulse": 2.65,
+   "s_on": 200,
+   "width": 100,
+   "total_sweeps": 800,
+   "rec_every": 4,
+   "sizes": [
+    32
+   ],
+   "note": "relax validation control: small pulse in the disordered phase (linear response)"
+  },
+  {
+   "name": "hystslow",
+   "kind": "periodic",
+   "T_mid": 2.27,
+   "amp": 0.25,
+   "period": 400,
+   "n_periods": 6,
+   "rec_every": 2,
+   "burn": 3000,
+   "sizes": [
+    32
+   ],
+   "note": "resolution sensitivity: same amplitude, half the driving frequency"
+  }
+ ],
+ "eval": {
+  "sizes": [
+   32
+  ],
+  "chains": 66,
+  "burn": 500
+ },
+ "fit": {
+  "jk_groups": 4,
+  "quench_blocks": 200,
+  "quench_points": 12,
+  "quench_chains": 24,
+  "box": {
+   "a0": [
+    -4.0,
+    12.0
+   ],
+   "a1": [
+    -8.0,
+    8.0
+   ],
+   "b": [
+    0.05,
+    12.0
+   ],
+   "K": [
+    0.1,
+    12.0
+   ]
+  },
+  "scales": {
+   "lm2": 0.05,
+   "U4": 0.03,
+   "ec": 0.03,
+   "q2": 0.03
+  },
+  "static_sim": {
+   "chains": 6,
+   "n_eq": 60,
+   "n_meas": 60,
+   "jk_groups": 3
+  },
+  "n_sobol": 4,
+  "sobol_seed": 20261019,
+  "nm_maxfev": 6,
+  "kinetic": {
+   "h_cap": 0.02,
+   "max_halvings": 0,
+   "pilot_s_max": 100.0,
+   "quench_nrec": 60,
+   "max_substeps": 20000,
+   "gamma_span": 3.0,
+   "gamma_grid": 21,
+   "g1_range": [
+    -4.0,
+    4.0
+   ],
+   "g1_grid": 21,
+   "tau_scale": 0.15,
+   "tau_chains": 6,
+   "tau_metro_eq": 60,
+   "tau_metro_meas": 20,
+   "tau_burn_rec": 10,
+   "tau_nrec": 60,
+   "fit_sizes_val": [
+    8,
+    16
+   ],
+   "heldout_size": 24,
+   "tie_rel": 0.05,
+   "int_tol_dyn": 0.03,
+   "tau_min_closed_frac": 0.5,
+   "tau_min_closed_note": "hard gate (Audit N2-01): model-closed tau cells >= this fraction of the data cells and >= 1 per size"
+  },
+  "scales_note": "lm2/U4 (order-parameter statistics, the scored observable) weighted tighter than the local observables ec/q2"
+ },
+ "score": {
+  "nboot": 50,
+  "seed": 20261019,
+  "ref_kernels": [
+   "emu",
+   "emu_s2",
+   "emu_s3",
+   "m3",
+   "m3c4"
+  ],
+  "primary": {
+   "protocol": "hyst",
+   "L": 32,
+   "metric": "A_m_rel",
+   "pair": [
+    "emu",
+    "tdgl"
+   ],
+   "note": "POST-HOC exploratory pair; not a pre-registered I9 comparison"
+  },
+  "equivalence_margin": 0.1,
+  "equivalence_margin_note": "Prespecified before any TDGL main result (2026-10-19, after the I9 result was public): one-sided inferiority margin (T1: ci95_lo(d) > -margin = TDGL inferiority limited to within the margin, better included; NOT an equivalence test; key name is historical) on d = |rel_emu| - |rel_tdgl| (hyst L128 A_m, common truth bootstrap); 0.10 = about the spread of |rel_A_m| over the three published emu seeds plus their CI half-width. PLAN.md section 6. delta = 0.10 and tau_min_closed_frac = 0.5 were set after the I9 result was public (exploratory rules)."
+ },
+ "lock_note": "SMOKE: plumbing only. Fit budgets are tiny; reference = I9 smoke_r5 (L32, not the I9 target); scores are not results.",
+ "predict_max_substeps_L128eq": 4000000.0,
+ "predict_max_note": "4e6 x 13.5 ms ~ 15 GPU-h on a shared A6000; above this the predict stage stops and reports (no automatic change)",
+ "run_mode": "smoke"
+}

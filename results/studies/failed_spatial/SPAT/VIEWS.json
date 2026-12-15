@@ -1,0 +1,34 @@
+{
+ "/home/user/p3a5k/studies/failed_spatial/VIEWS/failed_spatial__OUT": {
+  "source": "/home/user/p3a5k/studies/failed_spatial/OUT",
+  "roles": {
+   "emu_s11": "kern_s1",
+   "emu_s12": "kernc_s1",
+   "emu_s21": "dilres_s1",
+   "emu_s22": "dilres_s2",
+   "emu_s23": "dilres_s3",
+   "emu_s101": "emu_s1",
+   "emu_s102": "emu_s2",
+   "emu_s103": "emu_s3",
+   "emu_s104": "emu_s4",
+   "emu_s105": "emu_s5",
+   "emu_s106": "emu_s6",
+   "emu_s31": "lkBone_s1",
+   "emu_s32": "lkBtwo_s1",
+   "emu_s33": "lkBthree_s1",
+   "emu_s34": "lkBthreep_s1"
+  },
+  "families": {
+   "kern": "kernel-18",
+   "kernc": "kernel-22",
+   "dilres": "dilated-ResNet",
+   "emu": "AR4-RF5",
+   "lkBone": "N16-B1",
+   "lkBtwo": "N16-B2",
+   "lkBthree": "N16-B3",
+   "lkBthreep": "N16-B3p"
+  },
+  "reference_family": "AR4-RF5",
+  "note": "symbolic links to the source files; score.json: model keys renamed, seed_range dropped, numbers untouched"
+ }
+}

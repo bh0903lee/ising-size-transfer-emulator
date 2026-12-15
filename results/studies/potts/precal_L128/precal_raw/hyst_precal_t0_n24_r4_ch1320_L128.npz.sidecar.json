@@ -1,0 +1,60 @@
+{
+ "schema": "potts_guard_v1",
+ "file": "hyst_precal_t0_n24_r4_ch1320_L128.npz",
+ "identity": {
+  "schema": "potts_precal_run_v1",
+  "protocol": {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 0.995,
+   "amp": 0.1096,
+   "period": 200,
+   "n_periods": 24,
+   "rec_every": 2,
+   "burn": 6000,
+   "window_start": 8
+  },
+  "L": 128,
+  "chains": 1320,
+  "burn": 6000,
+  "rng": [
+   "protocol",
+   "precal|t0|n24|r4|ch1320",
+   "hyst",
+   128
+  ],
+  "code": {
+   "rollout.py": "f66b1b61646b676260cce174324b2337dca6958dafdfee4a11241f52b5850faa",
+   "sim.py": "8a993e26bcda156755b4d93970cd18544ba6b537c416156c8e9f6736323e6c0e",
+   "guard.py": "ffadbfe1d77b80027414ea2f93a629196290eff2e0c51e1e846532536603166e"
+  },
+  "device": "cuda",
+  "torch": "2.9.0+cu128"
+ },
+ "identity_sha": "a616c86b6df595c34997b5fb37d1b8d8153766368e721b0cfd835e5a48f422b1",
+ "sha256": "52b98e2c0235b1c7ada5aa22ea7bb8d70122a9e37f1222c91354503c7ea3404d",
+ "shapes": {
+  "t": [
+   1200
+  ],
+  "T": [
+   1200
+  ],
+  "m": [
+   1200,
+   1320
+  ],
+  "ec": [
+   1200,
+   1320
+  ]
+ },
+ "dtypes": {
+  "t": "int64",
+  "T": "float64",
+  "m": "float32",
+  "ec": "float32"
+ },
+ "written_utc": "2026-10-20 12:57:38 UTC",
+ "host": "nodeB"
+}

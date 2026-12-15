@@ -1,0 +1,64 @@
+{
+ "lock_note": "backbone_nn_c12: N3 MPNN on the NN contract 1 (studies/backbone_nn_c12/PLAN.md r1)",
+ "i5_runs": {
+  "1": "../headtohead/MAIN_OUT/s1"
+ },
+ "i9_run": "../protocol/REP_OUT_s1",
+ "i9_contract_seed": 1,
+ "ref_method": "emu_s1",
+ "contract_seeds": [
+  1
+ ],
+ "model_seeds": [
+  1,
+  2,
+  3
+ ],
+ "families": {
+  "n1mpnn": {
+   "family": "mpnn",
+   "width": 32,
+   "steps": 7,
+   "compile": true
+  }
+ },
+ "noise_grid": [
+  0.0,
+  0.02
+ ],
+ "nboot": 1000,
+ "nboot_i9": 1000,
+ "ledger": "../backbone_nn_c12/LOCK_LEDGER_GLOBAL.txt",
+ "exec": {
+  "fwd_chunk": {
+   "n1mpnn": 0
+  },
+  "ckpt_interval_s": 1200,
+  "device": "cuda"
+ },
+ "g1": {
+  "task": "nc1",
+  "plan": "studies/backbone_nn_c12/PLAN.md r1",
+  "expect_J2": 0.0,
+  "max_gpu_h": 493,
+  "est_gpu_h": 328.6,
+  "mem_GiB": {
+   "train_mpnn": 9,
+   "roll_mpnn": 7
+  },
+  "est_s": {
+   "select_mpnn": 6048,
+   "build_mpnn": 39924
+  },
+  "note": "block name kept for the reused G1 code (j2_mlb.py check_cfg reads expect_J2 / smoke; bq.plan_j2 reads mem_GiB / est_s / max_gpu_h). The NN contracts have J2 = 0.0 in contract.json."
+ },
+ "nc": {
+  "study": "backbone_nn_c12",
+  "contract": 1,
+  "expect_i5_run": "studies/headtohead/MAIN_OUT/s1",
+  "expect_i9_run": "studies/protocol/REP_OUT_s1",
+  "unit_alias": "n1mpnn",
+  "reference_note": "i5_runs = the run that holds the NN contract and the emulator (AR4-RF5, variant C4r5) training / selection settings (method ref_method); i9_run = the ten-protocol run whose emulator units (emu, emu_s2, emu_s3), classical baselines and reference our units are scored against (claim_scope.py DRIVE nn1 / nn2).",
+  "alias_note": "family key n1mpnn is an alias of the N3 family mpnn (the \"family\" field): unit names n1mpnn_s<j> (= RNG labels of the evaluation rollouts and file prefixes) are unique to this study and contract."
+ }
+}

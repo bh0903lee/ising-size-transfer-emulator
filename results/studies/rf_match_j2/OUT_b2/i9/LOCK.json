@@ -1,0 +1,102 @@
+{
+ "schema": "h2h_lock_v2",
+ "created_utc": "2026-12-11 20:59:36 UTC",
+ "created_epoch": 1797022776.113674,
+ "note": "ML baselines i9 (studies/ml_baselines; rf_match_j2 b2: arm b (r2mp2) on the J2 = 0.5 contract 2, stage p200 (studies/rf_match_j2/PLAN.md r3))",
+ "pred_globs": [
+  "pred/**"
+ ],
+ "predictions": {
+  "pred/external_state.json": "c0bc50f6fc7c7aa711d0ec64ab3d71992429e275971bbc2b93e552b5debcd23f",
+  "pred/r2mp2_s1_hyst_L128.npz": "674b407a8bbc57d41f4cbc3a11efc884bf861635791ee8bf7724105cb523005b",
+  "pred/r2mp2_s1_hyst_L128.npz.sidecar.json": "00bc657c63805a78267be473e2afbbbad2d1cf188353454ab468c311cda4490e",
+  "pred/r2mp2_s1_i9info_hyst.json": "1650032ee2557febb395e0e9ab08a6be273016a644788103d6a20d4bdb33fd76",
+  "pred/r2mp2_s2_hyst_L128.npz": "f424709f96a9018300c8c6f8a04603f6d93d444d2c65233d669e75df361dc87b",
+  "pred/r2mp2_s2_hyst_L128.npz.sidecar.json": "2d4200538d02aad13d6ea595a6f9ca0140c63bb4864b2ec21b0045060db8c862",
+  "pred/r2mp2_s2_i9info_hyst.json": "2e02a9465e6110dd503310c6975ee009a92806ab7866da392063aeaa16cfa684",
+  "pred/r2mp2_s3_hyst_L128.npz": "b1a4566a6c1fc39059628fe4198207d80664d0db201ed085ae4469e36f21ca82",
+  "pred/r2mp2_s3_hyst_L128.npz.sidecar.json": "3a5f8aabc010730a2ef56d72322204d79ada4e2ad881466e7e7ac2b187cc2e2a",
+  "pred/r2mp2_s3_i9info_hyst.json": "559489fef4e59c82372e1b61325f091d81700f8e271cff819ac05ccd525db4e9"
+ },
+ "code": {
+  "shared/fss/fss.py": "1905efc14e5a260c3242f899148ac17b8ff5f3a7fe97f472b66440d3f406288e",
+  "studies/backbone_j2_potts/bjplib/divergence.py": "be9e2bf2f30a5a1b20464f211f8042d3ad54b6e50d9d22b4be6ac2b852e1712f",
+  "studies/backbone_j2_potts/bjplib/truthguard.py": "f89a95fe69d988dc3227ad4a59391b5a45f6601f746fd9280c2da8c494310985",
+  "studies/backbone_j2_potts/j2_mlb.py": "a380a490004172cb4abdf045fe50184a129a4c47483a8c7f46064982363551bd",
+  "studies/factorial/fmodel.py": "2c6df743552633a8f5f6c1c7c5103d8ed7da08df17f44d2366b51e08a3404df2",
+  "studies/headtohead/h2h.py": "228e53fc1a08ccdb68e2c14867aeec441b05ca82740f002ae0f781290d7e113b",
+  "studies/headtohead/h2hlib/__init__.py": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc",
+  "studies/headtohead/h2hlib/contract.py": "c84c42dd2297ab8885ea5b6a24efb0abcd794b4bcf57e824fc12777ddbd41ce5",
+  "studies/headtohead/h2hlib/dynscale.py": "47f06467af14e8564ec53753a9e4fd8155888996f292b4aae84593ab897aeabd",
+  "studies/headtohead/h2hlib/eqcurve.py": "b6815371efb91b4c2e01b77339bad8d98b558ee1c45fe287d1d980140b050bc7",
+  "studies/headtohead/h2hlib/fssw.py": "71fcdf3e435a630f8ddb7b495c759d2e25b5e59979aeaf2f7e80c9d9eee0ecbb",
+  "studies/headtohead/h2hlib/kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+  "studies/headtohead/h2hlib/lock.py": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+  "studies/headtohead/h2hlib/rollout.py": "848a08829227ed084ec5356fe0fdb38ed22c67b42b6aa615c82b6757176d6837",
+  "studies/headtohead/h2hlib/score.py": "9f9f2e57a04f81b10905921a0bab0e49a9ad03f9d4450d124610c209d603d8f8",
+  "studies/headtohead/h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd",
+  "studies/headtohead/h2hlib/stationarity.py": "584276b85592a0d8cef9fb3ba75500b315781f49ed0e01054e66a792b8d19d10",
+  "studies/headtohead/h2hlib/stats.py": "9272b30ec9af5d647f111abbf7236c9b1f6198bfae6f4cb046c33b28056ae754",
+  "studies/inhomog/inh.py": "848c7d1d66bb855fb9d911b3e1ebfc80d57838dfc5b67750739ace4f2ff22563",
+  "studies/ml_baselines/mlb.py": "a978077e608937e18247f1998f4cc63918806ae494c33863b38b5e4f74007b72",
+  "studies/ml_baselines/mlblib/__init__.py": "d82259d415b9e2552b923c3492086319a864ac0e139e4343f2b7ff7ecb404a6b",
+  "studies/ml_baselines/mlblib/ckstate.py": "ccaeba8a3c018d819a7bc56ec8da1cc5f04ccc5e279f7a1d25ab6f87427d10e9",
+  "studies/ml_baselines/mlblib/models.py": "42f31a74c7b2699825701846aa062cb146ca36e274b92d9eb31d193c5e122c2f",
+  "studies/ml_baselines/mlblib/numerics.py": "a17dbdbfecbe3539b3144657bf0e2724c3bf7156c85603a33f023a120bf27d23",
+  "studies/ml_baselines/mlblib/ops.py": "364e8d38eaab4664c62bf77dbaf05324981ad1db7b5787ed3d6b001bd4490674",
+  "studies/ml_baselines/mlblib/resumable.py": "1cd6cbd078c8b94f874709a7b3dce0380558f879ca8069519d72e4d5ce957261",
+  "studies/ml_baselines/mlblib/roll_adapter.py": "03fab0ca50f87d9448e24dabcb1df1975f52f183a267ee07fcce8c79815c3be1",
+  "studies/ml_baselines/mlblib/serial.py": "c2231f79e34d183d306b30c886cbf2d6ccadb6032bfe7952cf8eec9b33bc0a65",
+  "studies/ml_baselines/runner.py": "05a4036bdb31397c7fea3cd833b1598a0a72bdd010b4fdb1f3899f598c9d2371",
+  "studies/pilot2/p2.py": "1488e794b4049ccd07f0909dd45600cfe5ada90bc671497eacc113290eac4126",
+  "studies/protocol/proto.py": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5",
+  "studies/protocol_j2/C_OUT/s2/contract/contract.json": "4582ed93c47079115dfc4e7149cb08f996c6b001f5fbfa7fd7951da0602f9aa6",
+  "studies/rf_match_j2/OUT_b2/s2/pred/net_r2mp2_s1.manifest.json": "5defecbcc9282d83c5d18622cae7dea4a18061c3f785f8bc0244bab547fec5d6",
+  "studies/rf_match_j2/OUT_b2/s2/pred/net_r2mp2_s1.pt": "0b5447780817929c52dff79e616a525c73cd7f50ea06cf925846b87327cbc136",
+  "studies/rf_match_j2/OUT_b2/s2/pred/net_r2mp2_s2.manifest.json": "43b220b09e7390245cbacb63c43f3c45fa29629888fdd6390a53f4aa4176f3fa",
+  "studies/rf_match_j2/OUT_b2/s2/pred/net_r2mp2_s2.pt": "23d68a7777e931aff0157443b024554f4e6b0401eb5fa3fc328b08ced0a06e07",
+  "studies/rf_match_j2/OUT_b2/s2/pred/net_r2mp2_s3.manifest.json": "2c6a3b926fcbe5e99e803b5f114ed9c878cd466f7278dcfe37a73b4e82981694",
+  "studies/rf_match_j2/OUT_b2/s2/pred/net_r2mp2_s3.pt": "d01e1475a0aa50c56d2755118d5f9d46bfbf720a7603cb9f7892c141400517bc",
+  "studies/rf_match_j2/OUT_b2/s2/pred/r2mp2_s1_selection.json": "b2d22ee98da29bdc1d8e941b89e89b012890ddcd3c47fcbae00ae72bc8632772",
+  "studies/rf_match_j2/OUT_b2/s2/pred/r2mp2_s2_selection.json": "5f9fad64d06e088b07f6260b7e86a2cc1da680038e28bb6ece93077c4a6882f4",
+  "studies/rf_match_j2/OUT_b2/s2/pred/r2mp2_s3_selection.json": "fec3ef3624cba6a63a55b0414e6a3eec36b51603dde155d204ae8e19a8e5cee1",
+  "studies/rf_match_j2/rf_mlb.py": "d22cc3bf0a9fdd87d2ac562415bb347f6b55611a80e55fb315a3bb1f48836e83",
+  "studies/rf_match_j2/rflib/__init__.py": "1c45323b29f41f0a8a3510bdac71963aeb9daaa29b834cd0227d7b6fab75db71",
+  "studies/rf_match_j2/rflib/femu.py": "ac954a1a2fb049b7d5deb5b7e53bfa22468aacb2f06239af5547b6caa608c1ef",
+  "studies/rf_match_j2/rflib/guard_extra.py": "5a98a49eeead9035a6939dccedb5d3b32dab355b25c8f523879803deac1512cf",
+  "shared/scale/src/b1/fits.py": "777447d10441629c6a59149062f8ca023da98e89b5df5e6f1d42df9d826f0f19"
+ },
+ "config": {
+  "studies/rf_match_j2/OUT_b2/cfg_effective.json": "05a4a3b9d649a659461a74364b0f048a178d27150d7bab49564a5ee064511756"
+ },
+ "truth_globs": [
+  "truth/**"
+ ],
+ "ledgers": [
+  "studies/rf_match_j2/OUT_b2/i9/LOCK_LEDGER.txt",
+  "studies/rf_match_j2/LOCK_LEDGER_GLOBAL.txt"
+ ],
+ "artifacts": {
+  "studies/protocol_j2/C_OUT/s2/contract": {
+   "contract.json": "4582ed93c47079115dfc4e7149cb08f996c6b001f5fbfa7fd7951da0602f9aa6",
+   "eq_fine_L16.pt": "ff0d54d09443b4273d0bffdce836cd870218302e7adcbce23928f8f314b115af",
+   "eq_fine_L24.pt": "54f7a29795f5a8ffc3a38e6db2dfabddeb04b64e087958eccf678358033c11f2",
+   "eq_fine_L8.pt": "4abd510c102f2b62c800c6f88f7493f292db1299b64d95e9db24bd2154917450",
+   "eq_wide_L16.pt": "f1f8fce6c475a03e603eeb88ef1f1abe4b10c34e27e2faefef1774b639008e1d",
+   "eq_wide_L24.pt": "07cb3a7c853465b58a02842688e33909597ca916b2b9ac590fbf15d4b1dea71b",
+   "eq_wide_L8.pt": "895e7513d66a9af7f5f9cc8d6f66ce7ed7eff5c5ddb4743681b3eb5d90b02996",
+   "quench_L16.pt": "5e3bfb128d0fbe915486d15fb3d357b5023a51b3f20b23f99155e71bf8b0bb61",
+   "quench_L24.pt": "9d0f5f5f00bcbf3861b3268a4e38a6b5a8c69898f493f33275d1fbc478881cc3",
+   "quench_L8.pt": "888f2c57a3fd35bea5df7f40b8863b3b5a799547da9a66620331f0dfb8611637"
+  }
+ },
+ "required": [
+  "pred/external_state.json",
+  "pred/r2mp2_s1_i9info_hyst.json",
+  "pred/r2mp2_s1_hyst_L128.npz",
+  "pred/r2mp2_s2_i9info_hyst.json",
+  "pred/r2mp2_s2_hyst_L128.npz",
+  "pred/r2mp2_s3_i9info_hyst.json",
+  "pred/r2mp2_s3_hyst_L128.npz"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "direction": "nodeC -> NAS",
+ "host": "user@198.51.100.6",
+ "root": "/home/user/p3a5k",
+ "src": "studies/colour_resample/OUT_SPAT",
+ "dest": "studies/colour_resample/OUT_SPAT",
+ "n_files": 8,
+ "verified": true,
+ "failures": [],
+ "time": "20261210T034929",
+ "files": {
+  "e3_short.json": "f583944e6023cd522e2beae2d0a69c882789c8b37ec265ae5b8bdec595c649ad",
+  "e3_short.md": "589433a67c6962333b4a71ad568ba91d6617868e7020c7ff3227f0b82852e900",
+  "fig_e3.pdf": "dc4e6c17203ca692fb03c28efe221928b3ca8e6340aa253e0eb44da579cfd8e7",
+  "fig_e3.png": "a1728ed43d71aabc8bf2c5ee4766fc9fc4fba2b5edec78031683dcd12645b6be",
+  "profiles.npz": "f91b9117dc09803d5b1dfc4d0b364a8beda7dd3585a8899f388241f4081862bd",
+  "sgr.json": "d48db5a0ab499f514ce45a0bc78f4b7fe77e5689c1574479667d6965feb061b9",
+  "sgr.md": "21917c44ce56e37d978b39543b70f1d3b155e147f3964e12e02893e24f9b0ca5",
+  "why_spatial.json": "0e43b518fa944d2831f06c7307def9f5e7bfba9e6fc62de5adf94bdb48199904"
+ }
+}

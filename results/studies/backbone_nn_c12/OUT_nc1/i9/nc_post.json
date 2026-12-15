@@ -1,0 +1,1319 @@
+{
+ "protocols": {
+  "kz_lin_r400_L128": {
+   "L": 128,
+   "kind": "linear",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.07167571038007736,
+     "emu_s2": 0.05299278721213341,
+     "emu_s3": 0.05972113460302353,
+     "n1mpnn_s1": 0.025250129401683807,
+     "n1mpnn_s2": 0.02556048147380352,
+     "n1mpnn_s3": 0.05579693987965584,
+     "fss_t": 1.7840332114355464
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": -0.046425580978393555,
+       "ci95": [
+        -0.09938629198146813,
+        0.006535130024681021
+       ],
+       "sd": 0.02702077091993601,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -1.7587830820338626,
+       "ci95": [
+        -1.8247213808711953,
+        -1.6928447831965299
+       ],
+       "sd": 0.033641989202720796
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": -0.027432305738329887,
+       "ci95": [
+        -0.08026534944635878,
+        0.025400737969699008
+       ],
+       "sd": 0.0269556345449127,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -1.7584727299617429,
+       "ci95": [
+        -1.8273248432708156,
+        -1.6896206166526702
+       ],
+       "sd": 0.03512862923932278
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": -0.003924194723367691,
+       "ci95": [
+        -0.05814950276122717,
+        0.05030111331449179
+       ],
+       "sd": 0.027665973488703817,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -1.7282362715558905,
+       "ci95": [
+        -1.815270220330616,
+        -1.6412023227811652
+       ],
+       "sd": 0.04440507590547207
+      }
+     }
+    }
+   }
+  },
+  "kz_lin_r1000_L128": {
+   "L": 128,
+   "kind": "linear",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.11853117495775223,
+     "emu_s2": 0.09556062519550323,
+     "emu_s3": 0.08802690356969833,
+     "n1mpnn_s1": 0.053101275116205215,
+     "n1mpnn_s2": 0.025553306564688683,
+     "n1mpnn_s3": 0.09062550216913223,
+     "fss_t": 1.5135059615497997
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": -0.06542989984154701,
+       "ci95": [
+        -0.11559638333221202,
+        -0.015263416350882006
+       ],
+       "sd": 0.02559514463809439,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -1.4604046864335944,
+       "ci95": [
+        -1.5252868931416816,
+        -1.3955224797255072
+       ],
+       "sd": 0.03310316668779963
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": -0.07000731863081455,
+       "ci95": [
+        -0.13020735284191295,
+        -0.009807284419716157
+       ],
+       "sd": 0.030714303168927752,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -1.487952654985111,
+       "ci95": [
+        -1.5401628056038765,
+        -1.4357425043663454
+       ],
+       "sd": 0.026637831948349715
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": 0.002598598599433899,
+       "ci95": [
+        -0.05201630455912211,
+        0.05721350175798991
+       ],
+       "sd": 0.027864746509467353,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -1.4228804593806674,
+       "ci95": [
+        -1.50798259962029,
+        -1.3377783191410448
+       ],
+       "sd": 0.043419459305929886
+      }
+     }
+    }
+   }
+  },
+  "kz_lin_r2500_L128": {
+   "L": 128,
+   "kind": "linear",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.0930696427822113,
+     "emu_s2": 0.04873337969183922,
+     "emu_s3": 0.06888078898191452,
+     "n1mpnn_s1": 0.04055113345384598,
+     "n1mpnn_s2": 0.040406484156847,
+     "n1mpnn_s3": 0.04936031997203827,
+     "fss_t": 1.2003218929578903
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": -0.052518509328365326,
+       "ci95": [
+        -0.1096922013058674,
+        0.004655182649136759
+       ],
+       "sd": 0.029170251008929636,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -1.1597707595040443,
+       "ci95": [
+        -1.1910843270097118,
+        -1.1284571919983768
+       ],
+       "sd": 0.015976309951871166
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": -0.008326895534992218,
+       "ci95": [
+        -0.06464967242294045,
+        0.047995881352956016
+       ],
+       "sd": 0.028736110657116447,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -1.1599154088010433,
+       "ci95": [
+        -1.1900104008136556,
+        -1.129820416788431
+       ],
+       "sd": 0.01535458776153693
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": -0.01952046900987625,
+       "ci95": [
+        -0.05995442716744431,
+        0.02091348914769181
+       ],
+       "sd": 0.020629570488555134,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -1.150961572985852,
+       "ci95": [
+        -1.2168374022901685,
+        -1.0850857436815355
+       ],
+       "sd": 0.033610116991998236
+      }
+     }
+    }
+   }
+  },
+  "kz_lin_r6000_L128": {
+   "L": 128,
+   "kind": "linear",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.10653430223464966,
+     "emu_s2": 0.07590388506650925,
+     "emu_s3": 0.0783904418349266,
+     "n1mpnn_s1": 0.04875548183917999,
+     "n1mpnn_s2": 0.028610937297344208,
+     "n1mpnn_s3": 0.06870867311954498,
+     "fss_t": 0.8221237722855717
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": -0.057778820395469666,
+       "ci95": [
+        -0.09188505945639883,
+        -0.023672581334540505
+       ],
+       "sd": 0.01740114237802508,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -0.7733682904463917,
+       "ci95": [
+        -0.8067394840264445,
+        -0.7399970968663389
+       ],
+       "sd": 0.01702611917349631
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": -0.04729294776916504,
+       "ci95": [
+        -0.08130160662723035,
+        -0.013284288911099736
+       ],
+       "sd": 0.0173513565602374,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -0.7935128349882274,
+       "ci95": [
+        -0.8246017252726804,
+        -0.7624239447037745
+       ],
+       "sd": 0.01586167871655762
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": -0.009681768715381622,
+       "ci95": [
+        -0.04312277427600829,
+        0.023759236845245044
+       ],
+       "sd": 0.017061737530931972,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -0.7534150991660267,
+       "ci95": [
+        -0.8043387699945947,
+        -0.7024914283374586
+       ],
+       "sd": 0.025981464708453094
+      }
+     }
+    }
+   }
+  },
+  "pow3_L128": {
+   "L": 128,
+   "kind": "power",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.06348200887441635,
+     "emu_s2": 0.06281730532646179,
+     "emu_s3": 0.05406518280506134,
+     "n1mpnn_s1": 0.05080702528357506,
+     "n1mpnn_s2": 0.04999174177646637,
+     "n1mpnn_s3": 0.037604574114084244,
+     "fss_t": 0.9154989382480995
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": -0.012674983590841293,
+       "ci95": [
+        -0.04154238304123696,
+        0.016192415859554377
+       ],
+       "sd": 0.014728265025712077,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -0.8646919129645244,
+       "ci95": [
+        -0.8930416758169948,
+        -0.836342150112054
+       ],
+       "sd": 0.014464164720648138
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": -0.012825563549995422,
+       "ci95": [
+        -0.061451938311378476,
+        0.03580081121138763
+       ],
+       "sd": 0.02480937487825666,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -0.8655071964716331,
+       "ci95": [
+        -0.8854940365788746,
+        -0.8455203563643916
+       ],
+       "sd": 0.010197367401653841
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": -0.016460608690977097,
+       "ci95": [
+        -0.04616195885246366,
+        0.013240741470509469
+       ],
+       "sd": 0.015153750082391105,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -0.8778943641340152,
+       "ci95": [
+        -0.9131412914749366,
+        -0.8426474367930938
+       ],
+       "sd": 0.01798312619434764
+      }
+     }
+    }
+   }
+  },
+  "pulse_L128": {
+   "L": 128,
+   "kind": "pulse",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.16247929632663727,
+     "emu_s2": 0.11512131989002228,
+     "emu_s3": 0.11866839230060577,
+     "n1mpnn_s1": 0.12912292778491974,
+     "n1mpnn_s2": 0.052282433956861496,
+     "n1mpnn_s3": 0.09698489308357239,
+     "fss_t": 1.3218496796748527
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": -0.03335636854171753,
+       "ci95": [
+        -0.09317441715860267,
+        0.026461680075167603
+       ],
+       "sd": 0.03051941255963527,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -1.192726751889933,
+       "ci95": [
+        -1.2859752751191913,
+        -1.0994782286606746
+       ],
+       "sd": 0.047575777157784854
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": -0.06283888593316078,
+       "ci95": [
+        -0.11946126889013581,
+        -0.006216502976185763
+       ],
+       "sd": 0.028888970896415827,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -1.2695672457179912,
+       "ci95": [
+        -1.3445640030974486,
+        -1.1945704883385337
+       ],
+       "sd": 0.038263651724213026
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": -0.021683499217033386,
+       "ci95": [
+        -0.07693238276452632,
+        0.03356538433045956
+       ],
+       "sd": 0.028188205891578035,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -1.2248647865912803,
+       "ci95": [
+        -1.3137080838938413,
+        -1.1360214892887193
+       ],
+       "sd": 0.04532821290946994
+      }
+     }
+    }
+   }
+  },
+  "hyst_L128": {
+   "L": 128,
+   "kind": "periodic",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.07104644924402237,
+     "emu_s2": 0.038813598453998566,
+     "emu_s3": 0.0841938778758049,
+     "n1mpnn_s1": 0.26027292013168335,
+     "n1mpnn_s2": 0.2713914215564728,
+     "n1mpnn_s3": 0.06308113783597946,
+     "fss_t": 1.6895539353336997
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": 0.18922647088766098,
+       "ci95": [
+        0.1541369151611718,
+        0.22431602661415015
+       ],
+       "sd": 0.017902834554331212,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -1.4292810152020163,
+       "ci95": [
+        -1.4561923236402468,
+        -1.402369706763786
+       ],
+       "sd": 0.013730259407260383
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": 0.2325778231024742,
+       "ci95": [
+        0.19470070659708238,
+        0.27045493960786604
+       ],
+       "sd": 0.01932505944152645,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -1.418162513777227,
+       "ci95": [
+        -1.4435439715081628,
+        -1.392781056046291
+       ],
+       "sd": 0.012949723332110216
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": -0.02111274003982544,
+       "ci95": [
+        -0.042632467153936565,
+        0.00040698707428568626
+       ],
+       "sd": 0.01097945260924037,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -1.6264727974977202,
+       "ci95": [
+        -1.6524263735983107,
+        -1.6005192213971298
+       ],
+       "sd": 0.013241620459484958
+      }
+     }
+    }
+   },
+   "loop_area": {
+    "window": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "reference_stationary": false,
+    "comparison": "not available: scored truth fails on the pilot window",
+    "units": {
+     "n1mpnn_s1": {
+      "D_r_emu": {
+       "point": null,
+       "status": "not available: reference not periodic-stationary on the window",
+       "emulator_unit": "emu"
+      },
+      "D_r_fss": {
+       "point": null,
+       "status": "not available: reference not periodic-stationary on the window"
+      }
+     },
+     "n1mpnn_s2": {
+      "D_r_emu": {
+       "point": null,
+       "status": "not available: reference not periodic-stationary on the window",
+       "emulator_unit": "emu_s2"
+      },
+      "D_r_fss": {
+       "point": null,
+       "status": "not available: reference not periodic-stationary on the window"
+      }
+     },
+     "n1mpnn_s3": {
+      "D_r_emu": {
+       "point": null,
+       "status": "not available: reference not periodic-stationary on the window",
+       "emulator_unit": "emu_s3"
+      },
+      "D_r_fss": {
+       "point": null,
+       "status": "not available: reference not periodic-stationary on the window"
+      }
+     }
+    },
+    "official_primaries": {
+     "n1mpnn_s1": {
+      "spec": {
+       "protocol": "hyst",
+       "L": 128,
+       "metric": "A_m_rel",
+       "pair": [
+        "n1mpnn_s1",
+        "emu"
+       ],
+       "note": "headline = (b)-selected checkpoint of seed 1; distribution over replication_methods"
+      },
+      "status": "not available (no stationary window, or a primary method is not periodic-stationary)"
+     },
+     "n1mpnn_s2": {
+      "spec": {
+       "protocol": "hyst",
+       "L": 128,
+       "metric": "A_m_rel",
+       "pair": [
+        "n1mpnn_s2",
+        "emu_s2"
+       ],
+       "note": "headline = (b)-selected checkpoint of seed 1; distribution over replication_methods"
+      },
+      "status": "not available (no stationary window, or a primary method is not periodic-stationary)"
+     },
+     "n1mpnn_s3": {
+      "spec": {
+       "protocol": "hyst",
+       "L": 128,
+       "metric": "A_m_rel",
+       "pair": [
+        "n1mpnn_s3",
+        "emu_s3"
+       ],
+       "note": "headline = (b)-selected checkpoint of seed 1; distribution over replication_methods"
+      },
+      "status": "not available (no stationary window, or a primary method is not periodic-stationary)"
+     }
+    }
+   }
+  },
+  "hystslow_L128": {
+   "L": 128,
+   "kind": "periodic",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.0852312371134758,
+     "emu_s2": 0.06302665919065475,
+     "emu_s3": 0.07540705054998398,
+     "n1mpnn_s1": 0.12338443845510483,
+     "n1mpnn_s2": 0.16266398131847382,
+     "n1mpnn_s3": 0.06913179159164429,
+     "fss_t": 1.8792961873992768
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": 0.03815320134162903,
+       "ci95": [
+        0.016254719968929136,
+        0.060051682714328924
+       ],
+       "sd": 0.011172694577908109,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -1.755911748944172,
+       "ci95": [
+        -1.773818904086635,
+        -1.738004593801709
+       ],
+       "sd": 0.009136303644113752
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": 0.09963732212781906,
+       "ci95": [
+        0.06871432246503298,
+        0.13056032179060514
+       ],
+       "sd": 0.015777040644278616,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -1.716632206080803,
+       "ci95": [
+        -1.7357084246631052,
+        -1.697555987498501
+       ],
+       "sd": 0.009732764582807163
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": -0.006275258958339691,
+       "ci95": [
+        -0.024274721704920066,
+        0.011724203788240684
+       ],
+       "sd": 0.00918339936050019,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -1.8101643958076326,
+       "ci95": [
+        -1.832028312343132,
+        -1.788300479272133
+       ],
+       "sd": 0.0111550594568875
+      }
+     }
+    }
+   },
+   "loop_area": {
+    "window": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "reference_stationary": true,
+    "comparison": "periodic-stationary comparison on the pilot window",
+    "units": {
+     "n1mpnn_s1": {
+      "D_r_emu": {
+       "point": null,
+       "status": "not available: not periodic-stationary on the window: ['emu']",
+       "emulator_unit": "emu"
+      },
+      "D_r_fss": {
+       "point": -10.557423822454199,
+       "ci95": [
+        -10.878394867058953,
+        -10.236452777849445
+       ],
+       "sd": 0.1637607370432414
+      }
+     },
+     "n1mpnn_s2": {
+      "D_r_emu": {
+       "point": 0.016536659323925007,
+       "ci95": [
+        -0.047990851734541984,
+        0.081064170382392
+       ],
+       "sd": 0.032922199519626015,
+       "emulator_unit": "emu_s2"
+      },
+      "D_r_fss": {
+       "point": -10.484598124484036,
+       "ci95": [
+        -10.754702198878606,
+        -10.214494050089465
+       ],
+       "sd": 0.13780820122171936
+      }
+     },
+     "n1mpnn_s3": {
+      "D_r_emu": {
+       "point": -0.03808553008903781,
+       "ci95": [
+        -0.07344869517201358,
+        -0.002722365006062044
+       ],
+       "sd": 0.018042431164783556,
+       "emulator_unit": "emu_s3"
+      },
+      "D_r_fss": {
+       "point": -10.548726036127482,
+       "ci95": [
+        -10.870971976749047,
+        -10.226480095505917
+       ],
+       "sd": 0.16441119419467617
+      }
+     }
+    },
+    "r": {
+     "emu_s2": -0.0867333033168548,
+     "emu_s3": -0.07722758108637173,
+     "n1mpnn_s1": -0.030444264670617893,
+     "n1mpnn_s2": 0.10326996264077981,
+     "n1mpnn_s3": -0.03914205099733392,
+     "fss_t": 10.587868087124816
+    },
+    "stationary": {
+     "emu": false,
+     "emu_s2": true,
+     "emu_s3": true,
+     "n1mpnn_s1": true,
+     "n1mpnn_s2": true,
+     "n1mpnn_s3": true,
+     "fss_t": true
+    }
+   }
+  },
+  "slowramp_L64": {
+   "L": 64,
+   "kind": "linear",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.044526487588882446,
+     "emu_s2": 0.04712873324751854,
+     "emu_s3": 0.04167810082435608,
+     "n1mpnn_s1": 0.050944529473781586,
+     "n1mpnn_s2": 0.04509788379073143,
+     "n1mpnn_s3": 0.04489504545927048,
+     "fss_t": 0.4887880803470215
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": 0.006418041884899139,
+       "ci95": [
+        -0.0035210268132963175,
+        0.016357110583094595
+       ],
+       "sd": 0.005070953417446662,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -0.4378435508732399,
+       "ci95": [
+        -0.4490707846597936,
+        -0.4266163170866862
+       ],
+       "sd": 0.00572818050334372
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": -0.0020308494567871094,
+       "ci95": [
+        -0.012156191506115771,
+        0.008094492592541552
+       ],
+       "sd": 0.005165990841494215,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -0.44369019655629005,
+       "ci95": [
+        -0.45541005706833626,
+        -0.43197033604424384
+       ],
+       "sd": 0.005979520669411345
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": 0.003216944634914398,
+       "ci95": [
+        -0.007129606423231641,
+        0.013563495693060437
+       ],
+       "sd": 0.0052788525806867544,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -0.443893034887751,
+       "ci95": [
+        -0.4567994286139689,
+        -0.4309866411615331
+       ],
+       "sd": 0.006584894758274424
+      }
+     }
+    }
+   }
+  },
+  "smallpulse_L64": {
+   "L": 64,
+   "kind": "pulse",
+   "e_m2": {
+    "E_m2": {
+     "emu": 0.0414106510579586,
+     "emu_s2": 0.03965442627668381,
+     "emu_s3": 0.04129810258746147,
+     "n1mpnn_s1": 0.04513722285628319,
+     "n1mpnn_s2": 0.0509595051407814,
+     "n1mpnn_s3": 0.03861919790506363,
+     "fss_t": 0.4583222107863958
+    },
+    "E_m2_point_max_abs_dev_from_score": 0.0,
+    "units": {
+     "n1mpnn_s1": {
+      "D_E_emu": {
+       "point": 0.003726571798324585,
+       "ci95": [
+        -0.008773759038906157,
+        0.016226902635555325
+       ],
+       "sd": 0.006377719814913644,
+       "emulator_unit": "emu"
+      },
+      "D_E_fss": {
+       "point": -0.4131849879301126,
+       "ci95": [
+        -0.4268872489041811,
+        -0.3994827269560441
+       ],
+       "sd": 0.006990949476565581
+      }
+     },
+     "n1mpnn_s2": {
+      "D_E_emu": {
+       "point": 0.011305078864097595,
+       "ci95": [
+        -0.0008896539153918429,
+        0.023499811643587033
+       ],
+       "sd": 0.00622180243851502,
+       "emulator_unit": "emu_s2"
+      },
+      "D_E_fss": {
+       "point": -0.4073627056456144,
+       "ci95": [
+        -0.4200995335269288,
+        -0.39462587776429997
+       ],
+       "sd": 0.006498381572099197
+      }
+     },
+     "n1mpnn_s3": {
+      "D_E_emu": {
+       "point": -0.0026789046823978424,
+       "ci95": [
+        -0.01435211901085076,
+        0.008994309646055075
+       ],
+       "sd": 0.005955721596149447,
+       "emulator_unit": "emu_s3"
+      },
+      "D_E_fss": {
+       "point": -0.41970301288133216,
+       "ci95": [
+        -0.43422005263602076,
+        -0.40518597312664356
+       ],
+       "sd": 0.007406652936065611
+      }
+     }
+    }
+   }
+  }
+ },
+ "phase": {
+  "schema": "g1_phase_metrics_v1",
+  "definition": "(periodic protocols with a prespecified window_start; window W = cycles window_start .. n_periods-1):\n  m2(t)          chain mean of m^2 at every record time (Q methods relax / fss_t: their predicted m2(t))\n  c(phi)         proto.phase_curves(t, m2, p, W): mean over the window cycles at each record phase (frozen, unchanged)\n  E_m2_phase     mean over phases of |log c_method(phi) - log c_ref(phi)|   (the N8 / N9 / G2 / N17 definition)\n  E_m2_full_record = the score's proto.errors 'E_m2' = mean over ALL record times of |log m2_method(t) - log m2_ref(t)|\n  bootstrap      nboot replicates; per replicate ONE stratified resample of the reference chains shared by every method,\n                 and an independent stratified resample of each method's chains (h2hlib.score.strat_resample), as in the\n                 score; interval = point +- 1.96 SD\n  noise floor    mean E_m2_phase between two stratified halves of the reference chains (100 splits) x\n                 sqrt((1/B_method + 1/B_ref) / (4/B_ref))  (dxi floor_of; deterministic Q methods: B_method = infinity)\n  class          steady_state if the score's cycles report says the reference passed the periodic test on the window AND\n                 the method did; otherwise finite_window (the value is then a finite-time-window diagnostic)",
+  "score_file": "studies/backbone_nn_c12/OUT_nc1/i9/score_i9.json",
+  "score_sha256": "2df0d98de4f85a6126cd2597cb0d7a9c837673f1e795ef0aa462a54592c7ec7c",
+  "our_lock_sha256": "d4ba86d11117ed54c9cc72e3032428040c96ed0c5df3cd96a594e1d2e9b91b29",
+  "external_lock_ok": true,
+  "protocols": {
+   "hyst_L128": {
+    "window_cycles": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "n_ref_chains": 1320,
+    "half_split": 0.0216592781875271,
+    "methods": {
+     "emu": {
+      "E_m2_phase": 0.03809323298943614,
+      "E_m2_phase_ci95": [
+       0.024708022224377242,
+       0.05147844375449504
+      ],
+      "E_m2_phase_sd": 0.0068291891658463786,
+      "noise_floor": 0.015315422482006286,
+      "multiple_of_floor": 2.4872466322225812,
+      "E_m2_full_record": 0.07104643434286118,
+      "E_m2_full_record_score": 0.07104644924402237,
+      "n_chains": 1320,
+      "class": "finite_window"
+     },
+     "emu_s2": {
+      "E_m2_phase": 0.02982192483066953,
+      "E_m2_phase_ci95": [
+       0.011041891157846675,
+       0.04860195850349239
+      ],
+      "E_m2_phase_sd": 0.009581649833072884,
+      "noise_floor": 0.015315422482006286,
+      "multiple_of_floor": 1.9471826432281953,
+      "E_m2_full_record": 0.038813598453998566,
+      "E_m2_full_record_score": 0.038813598453998566,
+      "n_chains": 1320,
+      "class": "finite_window"
+     },
+     "emu_s3": {
+      "E_m2_phase": 0.0364585899092694,
+      "E_m2_phase_ci95": [
+       0.020442590770221862,
+       0.05247458904831694
+      ],
+      "E_m2_phase_sd": 0.008171428132167112,
+      "noise_floor": 0.015315422482006286,
+      "multiple_of_floor": 2.380514801475683,
+      "E_m2_full_record": 0.0841938704252243,
+      "E_m2_full_record_score": 0.0841938778758049,
+      "n_chains": 1320,
+      "class": "finite_window"
+     },
+     "m3": {
+      "E_m2_phase": 3.2755586701042683,
+      "E_m2_phase_ci95": [
+       3.2443232144002483,
+       3.3067941258082882
+      ],
+      "E_m2_phase_sd": 0.015936456991846818,
+      "noise_floor": 0.015315422482006286,
+      "multiple_of_floor": 213.8732166189109,
+      "E_m2_full_record": 3.1109085083007812,
+      "E_m2_full_record_score": 3.110907793045044,
+      "n_chains": 1320,
+      "class": "finite_window"
+     },
+     "m3c4": {
+      "E_m2_phase": 3.0023951883646673,
+      "E_m2_phase_ci95": [
+       2.9717254547759855,
+       3.033064921953349
+      ],
+      "E_m2_phase_sd": 0.015647823259531523,
+      "noise_floor": 0.015315422482006286,
+      "multiple_of_floor": 196.03737290904692,
+      "E_m2_full_record": 2.84004282951355,
+      "E_m2_full_record_score": 2.8400416374206543,
+      "n_chains": 1320,
+      "class": "finite_window"
+     },
+     "n1mpnn_s1": {
+      "E_m2_phase": 0.18122710394921804,
+      "E_m2_phase_ci95": [
+       0.13677025958625053,
+       0.22568394831218555
+      ],
+      "E_m2_phase_sd": 0.022682063450493627,
+      "noise_floor": 0.015315422482006286,
+      "multiple_of_floor": 11.832981046532495,
+      "E_m2_full_record": 0.2602730095386505,
+      "E_m2_full_record_score": 0.26027292013168335,
+      "n_chains": 1320,
+      "class": "finite_window"
+     },
+     "n1mpnn_s2": {
+      "E_m2_phase": 0.19014380444043819,
+      "E_m2_phase_ci95": [
+       0.14522122602173126,
+       0.2350663828591451
+      ],
+      "E_m2_phase_sd": 0.022919682866687212,
+      "noise_floor": 0.015315422482006286,
+      "multiple_of_floor": 12.415185063541895,
+      "E_m2_full_record": 0.27139148116111755,
+      "E_m2_full_record_score": 0.2713914215564728,
+      "n_chains": 1320,
+      "class": "finite_window"
+     },
+     "n1mpnn_s3": {
+      "E_m2_phase": 0.02559986013871318,
+      "E_m2_phase_ci95": [
+       0.011184875906851285,
+       0.04001484437057507
+      ],
+      "E_m2_phase_sd": 0.007354583791766272,
+      "noise_floor": 0.015315422482006286,
+      "multiple_of_floor": 1.6715085835072343,
+      "E_m2_full_record": 0.06308111548423767,
+      "E_m2_full_record_score": 0.06308113783597946,
+      "n_chains": 1320,
+      "class": "finite_window"
+     },
+     "relax": {
+      "E_m2_phase": 2.4399515479148577,
+      "E_m2_phase_ci95": [
+       2.4105633039284293,
+       2.469339791901286
+      ],
+      "E_m2_phase_sd": 0.014994002033891974,
+      "noise_floor": 0.01082963909376355,
+      "multiple_of_floor": 225.30312661295883,
+      "E_m2_full_record": 2.271838915413688,
+      "E_m2_full_record_score": 2.2718375686467396,
+      "n_chains": null,
+      "class": "finite_window"
+     },
+     "fss_t": {
+      "E_m2_phase": 1.8373797832743954,
+      "E_m2_phase_ci95": [
+       1.807991539287967,
+       1.8667680272608238
+      ],
+      "E_m2_phase_sd": 0.014994002033891982,
+      "noise_floor": 0.01082963909376355,
+      "multiple_of_floor": 169.6621436195861,
+      "E_m2_full_record": 1.689555269782355,
+      "E_m2_full_record_score": 1.6895539353336997,
+      "n_chains": null,
+      "class": "finite_window"
+     }
+    }
+   },
+   "hystslow_L128": {
+    "window_cycles": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "n_ref_chains": 1320,
+    "half_split": 0.021008927772798048,
+    "methods": {
+     "emu": {
+      "E_m2_phase": 0.062449114954896585,
+      "E_m2_phase_ci95": [
+       0.04550235596073798,
+       0.0793958739490552
+      ],
+      "E_m2_phase_sd": 0.008646305609264597,
+      "noise_floor": 0.01485555529360389,
+      "multiple_of_floor": 4.2037550075145464,
+      "E_m2_full_record": 0.08523120731115341,
+      "E_m2_full_record_score": 0.0852312371134758,
+      "n_chains": 1320,
+      "class": "finite_window"
+     },
+     "emu_s2": {
+      "E_m2_phase": 0.05458888135938388,
+      "E_m2_phase_ci95": [
+       0.03761228145403033,
+       0.07156548126473744
+      ],
+      "E_m2_phase_sd": 0.008661530563955893,
+      "noise_floor": 0.01485555529360389,
+      "multiple_of_floor": 3.6746442849488976,
+      "E_m2_full_record": 0.06302663683891296,
+      "E_m2_full_record_score": 0.06302665919065475,
+      "n_chains": 1320,
+      "class": "steady_state"
+     },
+     "emu_s3": {
+      "E_m2_phase": 0.05329884619185485,
+      "E_m2_phase_ci95": [
+       0.04163618599978587,
+       0.06496150638392383
+      ],
+      "E_m2_phase_sd": 0.005950336832688253,
+      "noise_floor": 0.01485555529360389,
+      "multiple_of_floor": 3.587805715670746,
+      "E_m2_full_record": 0.07540697604417801,
+      "E_m2_full_record_score": 0.07540705054998398,
+      "n_chains": 1320,
+      "class": "steady_state"
+     },
+     "m3": {
+      "E_m2_phase": 3.3125541246668138,
+      "E_m2_phase_ci95": [
+       3.287378968025906,
+       3.3377292813077215
+      ],
+      "E_m2_phase_sd": 0.01284446767393258,
+      "noise_floor": 0.01485555529360389,
+      "multiple_of_floor": 222.98420080554277,
+      "E_m2_full_record": 3.226377248764038,
+      "E_m2_full_record_score": 3.226376533508301,
+      "n_chains": 1320,
+      "class": "steady_state"
+     },
+     "m3c4": {
+      "E_m2_phase": 2.7856835790784102,
+      "E_m2_phase_ci95": [
+       2.7595841314812186,
+       2.811783026675602
+      ],
+      "E_m2_phase_sd": 0.013316044692444684,
+      "noise_floor": 0.01485555529360389,
+      "multiple_of_floor": 187.51797048460355,
+      "E_m2_full_record": 2.73258113861084,
+      "E_m2_full_record_score": 2.7325806617736816,
+      "n_chains": 1320,
+      "class": "steady_state"
+     },
+     "n1mpnn_s1": {
+      "E_m2_phase": 0.0594730947946481,
+      "E_m2_phase_ci95": [
+       0.04293466086386406,
+       0.07601152872543214
+      ],
+      "E_m2_phase_sd": 0.008437976495297981,
+      "noise_floor": 0.01485555529360389,
+      "multiple_of_floor": 4.0034245519085,
+      "E_m2_full_record": 0.12338437885046005,
+      "E_m2_full_record_score": 0.12338443845510483,
+      "n_chains": 1320,
+      "class": "steady_state"
+     },
+     "n1mpnn_s2": {
+      "E_m2_phase": 0.11963422113056545,
+      "E_m2_phase_ci95": [
+       0.08605182740422182,
+       0.15321661485690907
+      ],
+      "E_m2_phase_sd": 0.017133874350175316,
+      "noise_floor": 0.01485555529360389,
+      "multiple_of_floor": 8.053163868069904,
+      "E_m2_full_record": 0.16266389191150665,
+      "E_m2_full_record_score": 0.16266398131847382,
+      "n_chains": 1320,
+      "class": "steady_state"
+     },
+     "n1mpnn_s3": {
+      "E_m2_phase": 0.044306930325966665,
+      "E_m2_phase_ci95": [
+       0.03178426468415445,
+       0.05682959596777888
+      ],
+      "E_m2_phase_sd": 0.00638911512337358,
+      "noise_floor": 0.01485555529360389,
+      "multiple_of_floor": 2.982515930928759,
+      "E_m2_full_record": 0.06913171708583832,
+      "E_m2_full_record_score": 0.06913179159164429,
+      "n_chains": 1320,
+      "class": "steady_state"
+     },
+     "relax": {
+      "E_m2_phase": 2.064156926204469,
+      "E_m2_phase_ci95": [
+       2.0420618991864616,
+       2.086251953222476
+      ],
+      "E_m2_phase_sd": 0.011272972968371086,
+      "noise_floor": 0.010504463886399024,
+      "multiple_of_floor": 196.50283427382706,
+      "E_m2_full_record": 1.9820578252852277,
+      "E_m2_full_record_score": 1.982056679385932,
+      "n_chains": null,
+      "class": "steady_state"
+     },
+     "fss_t": {
+      "E_m2_phase": 1.9453670040281597,
+      "E_m2_phase_ci95": [
+       1.9232719770101523,
+       1.967462031046167
+      ],
+      "E_m2_phase_sd": 0.011272972968371065,
+      "noise_floor": 0.010504463886399024,
+      "multiple_of_floor": 185.19431596570894,
+      "E_m2_full_record": 1.8792973513289777,
+      "E_m2_full_record_score": 1.8792961873992768,
+      "n_chains": null,
+      "class": "steady_state"
+     }
+    }
+   }
+  }
+ },
+ "score_frozen_point_gate": {
+  "n": 240,
+  "max_abs_diff": 0.0,
+  "tol": 1e-09,
+  "passed": true,
+  "reason": "ok"
+ },
+ "provenance": {
+  "inputs": {
+   "score_file": "studies/backbone_nn_c12/OUT_nc1/i9/score_i9.json",
+   "score_sha256": "2df0d98de4f85a6126cd2597cb0d7a9c837673f1e795ef0aa462a54592c7ec7c",
+   "our_lock_sha256": "d4ba86d11117ed54c9cc72e3032428040c96ed0c5df3cd96a594e1d2e9b91b29",
+   "external_run": "studies/protocol/REP_OUT_s1",
+   "external_lock_sha256": "34d1f5250d3399aafb72cdd7ef97044f02808b010e4e4728b5f0203ce4af67fe",
+   "truth_manifest_sha256": "8fc5067ba74e71e69927167be95c13fe4a7ab12d04d27615c3e29e143a7ca661"
+  },
+  "truth_files": {
+   "studies/protocol/REP_OUT_s1/truth/truth_kz_lin_r400_L128.npz": "2117f53ea7dfa45d9aedcc56cd21c763bbbe72350baf895c5d1f44d0fd513fa8",
+   "studies/protocol/REP_OUT_s1/truth/truth_kz_lin_r1000_L128.npz": "726384532ae00b932a769dc756399102a490c789be36308c4e0903bae69f16f5",
+   "studies/protocol/REP_OUT_s1/truth/truth_kz_lin_r2500_L128.npz": "fd66f42d74367556a52bb4b0254a96feecd9f6f4d4234cf2fd3ab7d50beeacca",
+   "studies/protocol/REP_OUT_s1/truth/truth_kz_lin_r6000_L128.npz": "bbba293b9a93331298288ab73f4f13e8aeff0830e63c90fefc48a28352218806",
+   "studies/protocol/REP_OUT_s1/truth/truth_pow3_L128.npz": "897b96214dce06e4a2979b2a77ffd2daa6a17f6973eb53a84b43bddbc87367d3",
+   "studies/protocol/REP_OUT_s1/truth/truth_pulse_L128.npz": "4fdc280ab8e60deeeef96c1f0f5345905c7e09c7933ea5c3a6f32fabbe83fcb5",
+   "studies/protocol/REP_OUT_s1/truth/truth_hyst_L128.npz": "8b54e744135371778f045bd5d4bb012d7fbf1af376c88d6d817f475693bb8517",
+   "studies/protocol/REP_OUT_s1/truth/truth_hystslow_L128.npz": "30cf3734cf9ff180fa647e08170fe9c9e9f6b2ed183c00d40157940ac8b39342",
+   "studies/protocol/REP_OUT_s1/truth/truth_slowramp_L64.npz": "1a58648d1994b6058508f49d91795b5222002c3bec0231897ae2c9606806930b",
+   "studies/protocol/REP_OUT_s1/truth/truth_smallpulse_L64.npz": "5cb062b24c78b6aafa503b1066c095a02f59b89261e7b49e3e264c3c065c45d8"
+  },
+  "seed": 20261209,
+  "nboot": 1000,
+  "utc": "2026-12-10 23:53:59 UTC",
+  "python": "3.10.16",
+  "numpy": "1.26.4"
+ },
+ "schema": "nc12_post_v1",
+ "definition": "(definitions fixed before any result; PLAN.md section 5):\n  E_m2 paired contrasts, every protocol and size of the score (all ten protocols):\n     E_m2 = proto.errors 'E_m2' (mean over ALL record times of |log m2_method(t) - log m2_ref(t)|; = E_m2_full_record,\n     the estimand of main-text tab:protocol). Point values must equal the score's summary points (|diff| <= 1e-12).\n     D_E_emu(u)  = E_m2(u) - E_m2(emulator unit with the same model seed: emu, emu_s2, emu_s3)   (negative: MPNN closer)\n     D_E_fss(u)  = E_m2(u) - E_m2(fss_t)                                                         (fss_t deterministic)\n     bootstrap nboot replicates, RandomState(SEED): per replicate ONE stratified resample of the reference chains shared\n     by all methods, an independent stratified resample of each rollout method's chains (h2hlib.score.strat_resample);\n     interval = point +- 1.96 SD (h2hlib.score.paired_ci), as in the score.\n  Loop-area paired contrasts, every periodic protocol (hyst P = 200, hystslow P = 400; L = 128):\n     window W, reference test and method stationarity are READ from the score's cycles report (not re-tested);\n     r = A_method / A_ref - 1 (window-mean <m^2> loop area, proto.cycle_areas); point must equal the score's rel_A_m.\n     D_r_emu(u) = |r_u| - |r_emu(same seed)|, D_r_fss(u) = |r_u| - |r_fss_t|, on the same reference resamples; available\n     only if the reference and both methods are periodic-stationary on W (else 'not available', unit stays in the\n     denominator). On hyst the official D_r_emu is the score's primaries '<u>_vs_<emu>' (frozen mlb); the value here\n     has the same point and a different resample stream (diagnostic cross-check).\n  E_m2_phase (periodic protocols): G1 phase_metrics.compute unchanged (phase curve on the fixed window, bootstrap, noise\n     floor, class steady_state / finite_window), written into this result instead of phase_metrics.json.",
+ "code_gate": {
+  "freeze_manifest_sha256": "f74816e6c2f6ee05707c5e451144743b3d3b1f942f07832c23183857cbd2d961"
+ },
+ "cfg_sha256": "e522b1603dd16730e8e1f27b8aa378e3814e8dedfb4ccc21486bdba4061c3901",
+ "argv": [
+  "nc_post.py",
+  "--task",
+  "nc1"
+ ]
+}

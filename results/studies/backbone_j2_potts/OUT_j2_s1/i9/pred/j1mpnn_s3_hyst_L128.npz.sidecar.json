@@ -1,0 +1,165 @@
+{
+ "schema": "mlb_sidecar_v1",
+ "file": "j1mpnn_s3_hyst_L128.npz",
+ "sha256": "499cc369cde57c8895534672a133700e2cd6cacec06f2365868f55db441d37ea",
+ "identity_sha": "224e448d9fc562519acf47fa3cd4ee9fde9810fda0c1b2e7e3f7f513cf4ec0ce",
+ "identity": {
+  "schema": "mlb_roll_v3",
+  "task": "i9",
+  "method": "j1mpnn_s3",
+  "protocol": {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 3.809027,
+   "amp": 0.419496,
+   "period": 200,
+   "n_periods": 24,
+   "rec_every": 2,
+   "burn": 6000,
+   "window_start": 8
+  },
+  "L": 128,
+  "chains": 1980,
+  "burn": 6000,
+  "rng": [
+   "protocol",
+   "j1mpnn_s3",
+   "hyst",
+   128
+  ],
+  "net": {
+   "net_sha256": "78f7e58c1b44a7c325919e1ea89d8dbd3f8b495512928d78d6094eab72578dac",
+   "build_identity_sha": "a61e44f587b9888ce3e29ee4dcc9d6ab2a266939885ba49d930ff8ffacbcff50"
+  },
+  "contract_seed": 1,
+  "contract": {
+   "contract_id": "662ccb7169968fe0efac9171264f8cff7b1a613bb088964013bf51183c73b06b",
+   "files": [
+    "contract.json",
+    "eq_fine_L16.pt",
+    "eq_fine_L24.pt",
+    "eq_fine_L8.pt",
+    "eq_wide_L16.pt",
+    "eq_wide_L24.pt",
+    "eq_wide_L8.pt",
+    "quench_L16.pt",
+    "quench_L24.pt",
+    "quench_L8.pt"
+   ]
+  },
+  "eval_override": false,
+  "code": "225af36d67f7cf544c7b040aba564dbc842bde343f465ccf5683e35ae6cc0a3c",
+  "backend": {
+   "fwd_chunk": 0,
+   "device": "cuda",
+   "torch": "2.9.0+cu128",
+   "runtime": {
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true,
+    "float32_matmul_precision": "highest",
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "deterministic_algorithms": false,
+    "default_dtype": "torch.float32"
+   }
+  }
+ },
+ "arrays": {
+  "t": {
+   "shape": [
+    1200
+   ],
+   "dtype": "int64",
+   "n_finite": 1200
+  },
+  "T": {
+   "shape": [
+    1200
+   ],
+   "dtype": "float64",
+   "n_finite": 1200
+  },
+  "m": {
+   "shape": [
+    1200,
+    1980
+   ],
+   "dtype": "float32",
+   "n_finite": 2376000
+  },
+  "ec": {
+   "shape": [
+    1200,
+    1980
+   ],
+   "dtype": "float32",
+   "n_finite": 2376000
+  }
+ },
+ "written_utc": "2026-11-29 03:53:23 UTC",
+ "host": "nodeA",
+ "run": {
+  "elapsed_s": 26770.753909293562,
+  "steps_total": 8400,
+  "steps_run_this_segment": 8400,
+  "resumed_from": 0,
+  "segments": [
+   {
+    "start": 0,
+    "utc": "2026-11-28 20:27:09 UTC",
+    "host": "nodeA",
+    "env": {
+     "dev": "cuda",
+     "torch": "2.9.0+cu128",
+     "host": "nodeA",
+     "runtime": {
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true,
+      "float32_matmul_precision": "highest",
+      "cudnn_deterministic": false,
+      "cudnn_benchmark": false,
+      "deterministic_algorithms": false,
+      "default_dtype": "torch.float32"
+     },
+     "gpu": "NVIDIA RTX A5000",
+     "cuda": "12.8",
+     "cudnn": 91002
+    }
+   }
+  ]
+ },
+ "ckpt": {
+  "ckpt_io_s": 6.060826003551483,
+  "ckpt_n_saves": 23,
+  "ckpt_bytes": 51462101,
+  "ckpt_interval_s": 1200.0,
+  "ckpt_every_steps": null,
+  "events": []
+ },
+ "env": {
+  "dev": "cuda",
+  "torch": "2.9.0+cu128",
+  "host": "nodeA",
+  "runtime": {
+   "matmul_allow_tf32": false,
+   "cudnn_allow_tf32": true,
+   "float32_matmul_precision": "highest",
+   "cudnn_deterministic": false,
+   "cudnn_benchmark": false,
+   "deterministic_algorithms": false,
+   "default_dtype": "torch.float32"
+  },
+  "gpu": "NVIDIA RTX A5000",
+  "cuda": "12.8",
+  "cudnn": 91002
+ },
+ "runtime_declared": {
+  "matmul_allow_tf32": false,
+  "cudnn_allow_tf32": true,
+  "float32_matmul_precision": "highest",
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": false,
+  "deterministic_algorithms": false,
+  "default_dtype": "torch.float32"
+ }
+}

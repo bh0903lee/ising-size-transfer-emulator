@@ -1,0 +1,138 @@
+{
+ "lock_note": "protocol smoke r4 (after round-3 verification), not an experiment",
+ "contract": "../headtohead/smoke_r4/contract",
+ "kernels": {
+  "emu": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/smoke_r4/pred/net_emu.pt"
+  },
+  "m3": {
+   "type": "param",
+   "ar": 1,
+   "net": "../headtohead/smoke_r4/pred/net_m3.pt"
+  },
+  "m3c4": {
+   "type": "param",
+   "ar": 4,
+   "net": "../headtohead/smoke_r4/pred/net_m3c4.pt"
+  }
+ },
+ "protocols": [
+  {
+   "name": "kz_lin",
+   "kind": "linear",
+   "T_start": 3.0,
+   "T_end": 1.8,
+   "ramp_sweeps": 400,
+   "hold_sweeps": 100,
+   "rec_every": 5
+  },
+  {
+   "name": "pow3",
+   "kind": "power",
+   "gamma": 3.0,
+   "T_start": 3.0,
+   "T_end": 1.8,
+   "ramp_sweeps": 400,
+   "hold_sweeps": 100,
+   "rec_every": 5
+  },
+  {
+   "name": "pulse",
+   "kind": "pulse",
+   "T_base": 2.0,
+   "T_pulse": 2.6,
+   "s_on": 100,
+   "width": 40,
+   "total_sweeps": 400,
+   "rec_every": 2
+  },
+  {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 2.27,
+   "amp": 0.25,
+   "period": 200,
+   "n_periods": 8,
+   "rec_every": 2,
+   "burn": 3000
+  },
+  {
+   "name": "slowramp",
+   "kind": "linear",
+   "T_start": 2.7,
+   "T_end": 2.5,
+   "ramp_sweeps": 2000,
+   "hold_sweeps": 200,
+   "rec_every": 10,
+   "sizes": [
+    32
+   ],
+   "note": "relax validation control: slow ramp in the disordered phase (quasi-static)"
+  },
+  {
+   "name": "smallpulse",
+   "kind": "pulse",
+   "T_base": 2.6,
+   "T_pulse": 2.65,
+   "s_on": 200,
+   "width": 100,
+   "total_sweeps": 800,
+   "rec_every": 4,
+   "sizes": [
+    32
+   ],
+   "note": "relax validation control: small pulse in the disordered phase (linear response)"
+  },
+  {
+   "name": "hystslow",
+   "kind": "periodic",
+   "T_mid": 2.27,
+   "amp": 0.25,
+   "period": 400,
+   "n_periods": 6,
+   "rec_every": 2,
+   "burn": 3000,
+   "sizes": [
+    32
+   ],
+   "note": "resolution sensitivity: same amplitude, half the driving frequency"
+  }
+ ],
+ "eval": {
+  "sizes": [
+   32,
+   48
+  ],
+  "chains": 66,
+  "burn": 500
+ },
+ "tierB": {
+  "chains": 66
+ },
+ "nboot": 100,
+ "gpfss_method": "all",
+ "gpfss_grid_points": 61,
+ "gpfss_relative_window": 0.25,
+ "gpfss_scan_points": 161,
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "primary": {
+  "protocol": "hyst",
+  "L": 48,
+  "metric": "A_m_rel",
+  "pair": [
+   "emu",
+   "fss_t"
+  ],
+  "note": "prespecified before the r3 run"
+ },
+ "periodic_note": "delta_phase 0.15 re-derived from calib_periodic_r4.md (exact stationary nulls from smoke_r3b pilots): with the unbiased U-statistic, x10 chains (660) pass >= 0.88 at L32 and L48; at 0.10 L48 needs ~x30. Smoke keeps 66 chains, so no window is expected."
+}

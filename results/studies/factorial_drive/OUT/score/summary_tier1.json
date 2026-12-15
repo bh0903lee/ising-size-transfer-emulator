@@ -1,0 +1,191 @@
+{
+ "group": "tier1",
+ "lock": {
+  "ok": true,
+  "problems": [],
+  "lock_sha256": "b348ada47d5d254917ee6bf6edfd862e284e705f4ab998cb62043df99e2336db",
+  "group": "tier1"
+ },
+ "keys": {
+  "hyst_L128": {
+   "n_runs": 521,
+   "n_stationary": 329,
+   "reference_stationary": true,
+   "calibration": {
+    "primary_mean_over_seeds": {
+     "r": {
+      "mean_delta": -0.0017970599716526554,
+      "ci95": [
+       -0.02606733822823079,
+       0.022473218284925482
+      ],
+      "agree": true,
+      "n_seeds": 3
+     },
+     "m2_ratio": {
+      "mean_delta": -0.0019381643710655687,
+      "ci95": [
+       -0.02626928972269662,
+       0.02239296098056548
+      ],
+      "agree": true,
+      "n_seeds": 3
+     },
+     "E_m2_phase": {
+      "mean_delta": 0.0007715819562757048,
+      "ci95": [
+       -0.015064782323410165,
+       0.016607946235961575
+      ],
+      "agree": true,
+      "n_seeds": 3
+     }
+    },
+    "per_seed": {
+     "emu_s1": {
+      "r": {
+       "own": -0.02922145773704543,
+       "file": -0.029957546818961345,
+       "delta": 0.0007360890819159138,
+       "delta_ci95": [
+        -0.042305902172305176,
+        0.043778080336137004
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.059330871912762595,
+       "agree_combined": true
+      },
+      "m2_ratio": {
+       "own": 1.0336931227888666,
+       "file": 1.03270344920565,
+       "delta": 0.0009896735832166659,
+       "delta_ci95": [
+        -0.04321454720093333,
+        0.04519389436736666
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.061286464519051786,
+       "agree_combined": true
+      },
+      "E_m2_phase": {
+       "own": 0.05147205113007733,
+       "file": 0.05067679587235208,
+       "delta": 0.0007952552577252456,
+       "delta_ci95": [
+        -0.03132746636177184,
+        0.03291797687722233
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.043131369015125993,
+       "agree_combined": true
+      },
+      "scorer_reproduction": {
+       "source": "I9 score.json",
+       "diff_r": 0.0,
+       "diff_r_e": 0.0,
+       "ok": true
+      },
+      "flag_single_paired_failure": false
+     },
+     "emu_s2": {
+      "r": {
+       "own": -0.05561452496279773,
+       "file": -0.053832938749593495,
+       "delta": -0.0017815862132042337,
+       "delta_ci95": [
+        -0.04317531730584166,
+        0.039612144879433195
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.05786083048472176,
+       "agree_combined": true
+      },
+      "m2_ratio": {
+       "own": 0.9828453012272595,
+       "file": 0.9872590355388191,
+       "delta": -0.004413734311559558,
+       "delta_ci95": [
+        -0.045971430817582405,
+        0.03714396219446329
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.05803443577664553,
+       "agree_combined": true
+      },
+      "E_m2_phase": {
+       "own": 0.030221950655626505,
+       "file": 0.03012337644745534,
+       "delta": 9.857420817116491e-05,
+       "delta_ci95": [
+        -0.014252506347072867,
+        0.014449654763415197
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.01685713810969604,
+       "agree_combined": true
+      },
+      "scorer_reproduction": {
+       "source": "I9 score.json",
+       "diff_r": 0.0,
+       "diff_r_e": 0.0,
+       "ok": true
+      },
+      "flag_single_paired_failure": false
+     },
+     "emu_s3": {
+      "r": {
+       "own": -0.08700706772149447,
+       "file": -0.08266138493782482,
+       "delta": -0.0043456827836696466,
+       "delta_ci95": [
+        -0.04445373750190118,
+        0.03576237193456189
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.055633974005245924,
+       "agree_combined": true
+      },
+      "m2_ratio": {
+       "own": 0.9490361808337675,
+       "file": 0.9514266132186213,
+       "delta": -0.0023904323848538134,
+       "delta_ci95": [
+        -0.04284535924124195,
+        0.03806449447153432
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.055621839105860466,
+       "agree_combined": true
+      },
+      "E_m2_phase": {
+       "own": 0.041564151399704014,
+       "file": 0.04014323499677331,
+       "delta": 0.001420916402930704,
+       "delta_ci95": [
+        -0.031116209206018805,
+        0.03395804201188021
+       ],
+       "agree_paired": true,
+       "combined_halfwidth": 0.04426657180969473,
+       "agree_combined": true
+      },
+      "scorer_reproduction": {
+       "source": "I9 score.json",
+       "diff_r": 0.0,
+       "diff_r_e": 0.0,
+       "ok": true
+      },
+      "flag_single_paired_failure": false
+     }
+    },
+    "rule": "primary: mean over the hyst seeds of Delta = metric_own - metric_reffile (r, m2_ratio, E_m2_phase), paired on shared reference replicates, 95% interval must contain 0; a single per-seed paired failure that agrees on the combined criterion is reported and flagged, not re-run"
+   }
+  },
+  "hystslow_L128": {
+   "n_runs": 515,
+   "n_stationary": 394,
+   "reference_stationary": true,
+   "calibration": null
+  }
+ }
+}

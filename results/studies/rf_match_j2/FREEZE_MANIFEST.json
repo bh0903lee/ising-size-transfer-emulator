@@ -1,0 +1,92 @@
+{
+ "study": "rf_match_j2 (receptive radius: emulator AR4-RF9 and MPNN radius 2 on the J2 = 0.5 data sets 0-2)",
+ "frozen_utc": "2026-12-10 02:10:21 UTC",
+ "plan": "claude_next/rf_match_j2/PLAN.md",
+ "files": {
+  "claude_next/backbone_j2_potts/ANALYSIS_MANIFEST.json": "8ece7d703254408c776368e2dbbb9d2951c3b6e7816c71b17076d8e48956a715",
+  "claude_next/backbone_j2_potts/FREEZE_MANIFEST.json": "4c33cc74d97171802f95af5fa069cc786a7288d0a5332b991316ef4131d30943",
+  "claude_next/backbone_j2_potts/bjplib/__init__.py": "170f8069f31512a64865d5f3275bc625fc796ca2c334a39ba0eba88a4b092504",
+  "claude_next/backbone_j2_potts/bjplib/divergence.py": "be9e2bf2f30a5a1b20464f211f8042d3ad54b6e50d9d22b4be6ac2b852e1712f",
+  "claude_next/backbone_j2_potts/bjplib/jq.py": "f1d3c129adeb3d0cada5cd9fc8261dde5b32b03b1d3e727fdca2788785f2aaa6",
+  "claude_next/backbone_j2_potts/bjplib/truthguard.py": "f89a95fe69d988dc3227ad4a59391b5a45f6601f746fd9280c2da8c494310985",
+  "claude_next/backbone_j2_potts/bq.py": "0f5ea2f067f357bf6176a6f45b0efea4c2bfad7707428998fa4b78f2232dbd42",
+  "claude_next/backbone_j2_potts/j2_mlb.py": "a380a490004172cb4abdf045fe50184a129a4c47483a8c7f46064982363551bd",
+  "claude_next/backbone_j2_potts/phase_metrics.py": "b939d7afd01524b00b10c43aa070c901c575f454c2e2bfc1c60e6782a36962a9",
+  "claude_next/factorial/FREEZE_MANIFEST.json": "953dc6cddd8cd4af3bcab809f4fd2ec4968874308cd743269b2297b581e795b2",
+  "claude_next/factorial/fmodel.py": "2c6df743552633a8f5f6c1c7c5103d8ed7da08df17f44d2366b51e08a3404df2",
+  "claude_next/headtohead/FREEZE_MANIFEST.json": "9d1ec356702569dd5b048f0bfddf0860da3f5c59a6891660a622a5188018f439",
+  "claude_next/ml_baselines/FREEZE_MANIFEST.json": "fbbacdfe84f854cc833b5b30847847b1b8257a0f74976145113d3c820957bd6c",
+  "claude_next/ml_baselines/mlb.py": "a978077e608937e18247f1998f4cc63918806ae494c33863b38b5e4f74007b72",
+  "claude_next/ml_baselines/mlblib/models.py": "42f31a74c7b2699825701846aa062cb146ca36e274b92d9eb31d193c5e122c2f",
+  "claude_next/protocol/FREEZE_MANIFEST.json": "e41bb573cfa0451788c5801341f5b5ce60b0a14a7613b0eb1899fae8d10cdd78",
+  "claude_next/rf_match_j2/PLAN.md": "a120addecd54fc2285951d301bf1bcf4615d7ba02d74fb5f2650d87c2e105e65",
+  "claude_next/rf_match_j2/cards_nas.json": "41cde2c1b82a43ef73f50c9253b758f4a4de17c3ebc9ca8e8d7aa8a179457a14",
+  "claude_next/rf_match_j2/cfg_a0.json": "663c938537bbe043b8a339a9e061ec8b6f1f0f4f1004fc9faceca102892be391",
+  "claude_next/rf_match_j2/cfg_a0_p400.json": "cacfe7a2846213b3dc68da2014ae347181b7c3e04cc23e2bf15df8434a60c62a",
+  "claude_next/rf_match_j2/cfg_a1.json": "c2689ca1faecb68487427f31a0d1e8e8b66ef6630773856f5fb21555c8e3d220",
+  "claude_next/rf_match_j2/cfg_a1_p400.json": "f88e2ae43d447a0ceb1611e7b00dcb2b4a5d56e712afe5d6aee317a9545f8024",
+  "claude_next/rf_match_j2/cfg_a2.json": "24c5f2067dfba91208fbb9f0982d1169db7f37452ef4d19ef1ad4fb643a03d55",
+  "claude_next/rf_match_j2/cfg_a2_p400.json": "07ad088c947215392fd2ede104492652d1a992dd467f4c92e716e43cd78c51bb",
+  "claude_next/rf_match_j2/cfg_ap0.json": "a11fec3d29ada7d668fb1421a74242a8b4fb731189739facc11d223eb36e2a4e",
+  "claude_next/rf_match_j2/cfg_ap0_p400.json": "3aefb2f1155e6b451ee022726e68e7212210df3bdbbfb5d40acf30c2a30c085a",
+  "claude_next/rf_match_j2/cfg_ap1.json": "4a4f7379d4b4d7a10405a851a15d69ca414c8e246a69c939c44128cea9fe6385",
+  "claude_next/rf_match_j2/cfg_ap1_p400.json": "b28131a8ce3d3b92bf0639f1a2e7f717c1bf18a36845bb0b1071284e1d8d0e04",
+  "claude_next/rf_match_j2/cfg_ap2.json": "b996c67d6566352c9f442620463c33f8f8371b02fdab8c7f7cc003eda41281e0",
+  "claude_next/rf_match_j2/cfg_ap2_p400.json": "ba8cbf2e181221415e5443e9f04e8b250c12b5ff14ad868dc2f6ac64a9bb8ed5",
+  "claude_next/rf_match_j2/cfg_b0.json": "dde4358e24eab211609b2e748bdd174b9e621f719a9327860203da13ef671c57",
+  "claude_next/rf_match_j2/cfg_b0_p400.json": "882ccb1e7583bd032149bebd1d24ed548cd02f888feaf3b9989809a47834df1e",
+  "claude_next/rf_match_j2/cfg_b1.json": "a6b4702b6edf9adc49264d251f6f53e677125c5a6a1cde723cf5f12e8fb3f8ba",
+  "claude_next/rf_match_j2/cfg_b1_p400.json": "38d0ae2d6f11f92febf5b90581e10c7c118de05635ebccdf853b4afd4666dbfc",
+  "claude_next/rf_match_j2/cfg_b2.json": "95c2b468b0c83a48efe421c7db152260ce8157836072d689ea3ba7a32474a561",
+  "claude_next/rf_match_j2/cfg_b2_p400.json": "d0357da778d545c5081d08b1ab7d56da0442b00a675e1df34d3c907718d71bfc",
+  "claude_next/rf_match_j2/launch_cards.sh": "398be00383f5a92b70baf1b24a88e814fb3e93953c0e9e1a5ffe3570f3b86b87",
+  "claude_next/rf_match_j2/make_cfgs.py": "3b79181bacb49af4dd8f821602faf85dcb4b163d177a5c85b98e94d0fb4778d4",
+  "claude_next/rf_match_j2/rf_freeze.py": "f4fb3cb4952012c2b5641900bedf272447df59ee135b36f2c3c605d03b159722",
+  "claude_next/rf_match_j2/rf_mem_probe.py": "b773c30f8013a085eb8432ea126a99cc0e0abfd07d0378e9d0d40483b7121c72",
+  "claude_next/rf_match_j2/rf_mlb.py": "d22cc3bf0a9fdd87d2ac562415bb347f6b55611a80e55fb315a3bb1f48836e83",
+  "claude_next/rf_match_j2/rf_post.py": "d2aeccc77908077237d3163310cf00766a4530853f50e2aa4ef8cfea14aff854",
+  "claude_next/rf_match_j2/rf_summary.py": "5932b01993b0645df957fa6e4928c29e76c6258c10c3a0463326b8ee230b9353",
+  "claude_next/rf_match_j2/rflib/__init__.py": "1c45323b29f41f0a8a3510bdac71963aeb9daaa29b834cd0227d7b6fab75db71",
+  "claude_next/rf_match_j2/rflib/femu.py": "ac954a1a2fb049b7d5deb5b7e53bfa22468aacb2f06239af5547b6caa608c1ef",
+  "claude_next/rf_match_j2/rflib/guard_extra.py": "5a98a49eeead9035a6939dccedb5d3b32dab355b25c8f523879803deac1512cf",
+  "claude_next/rf_match_j2/rq.py": "d17749b9e092779ca704d8fdcbb755b6593bf167e00f99f70249654bcc6dc34b",
+  "claude_next/rf_match_j2/run_rf.sh": "e9f26fdabed3f3be82ea195cbdddbe2124fcc40a616b6860c767c09290a90958",
+  "claude_next/rf_match_j2/tests/test_rf.py": "4916d094620768c7561cf31e81aa5ac4dd7610c6b07b85180ef4b51fd44fe05b"
+ },
+ "amendments": [
+  {
+   "utc": "2026-12-12 10:49:02 UTC",
+   "reason": "r4 2026-12-12: rf_post point estimates on unindexed arrays (bit-identical to score rel_A_m and G1 phase_metrics_v2 E_m2_phase); amend refused once rf_post results exist (audit MAJOR-1); see review/RFPOST_DIAG_20261212/DIAG.md, FIX.md, AUDIT.md",
+   "previous_manifest_sha256": "c453a5f661ba778db0214737793fe49710d6b77add1c1118f0b85f49244a8e2d",
+   "changed": {
+    "claude_next/rf_match_j2/PLAN.md": {
+     "old": "fe895feec5e064cf646a53513725942430403b5aae392b2627fcc09a67a7a31a",
+     "new": "a120addecd54fc2285951d301bf1bcf4615d7ba02d74fb5f2650d87c2e105e65"
+    },
+    "claude_next/rf_match_j2/rf_freeze.py": {
+     "old": "d18472859dc4f40137a700d70ef036f8d8d97d9e6bec378de86bbbde6314b924",
+     "new": "f4fb3cb4952012c2b5641900bedf272447df59ee135b36f2c3c605d03b159722"
+    },
+    "claude_next/rf_match_j2/rf_post.py": {
+     "old": "3c73a086de6426bba37b16e1eca00c9c67dc38ff308d4a1ba4b907f3f6add635",
+     "new": "d2aeccc77908077237d3163310cf00766a4530853f50e2aa4ef8cfea14aff854"
+    },
+    "claude_next/rf_match_j2/tests/test_rf.py": {
+     "old": "48a3e398daa7e181b3239b81a19b4cc7a3681d870489eeae993505e0dd5b1d8a",
+     "new": "4916d094620768c7561cf31e81aa5ac4dd7610c6b07b85180ef4b51fd44fe05b"
+    }
+   },
+   "outputs_present": [
+    "OUT_a0",
+    "OUT_a1",
+    "OUT_a2",
+    "OUT_ap0",
+    "OUT_ap1",
+    "OUT_ap2",
+    "OUT_b0",
+    "OUT_b1",
+    "OUT_b2"
+   ]
+  }
+ ]
+}

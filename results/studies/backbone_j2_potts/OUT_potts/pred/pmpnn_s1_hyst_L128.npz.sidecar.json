@@ -1,0 +1,139 @@
+{
+ "schema": "potts_guard_v1",
+ "file": "pmpnn_s1_hyst_L128.npz",
+ "identity": {
+  "schema": "pbb_roll_v1",
+  "method": "pmpnn_s1",
+  "net_sha256": "99487e141ca138fde02e0494d860492a9e9ece4cbeab3d7c76fba2742a4279ab",
+  "net_manifest_sha256": "137f5506dfd1362e1aa8da96ea3eb72eda0e7ad9265c8be8a552f10488a7402f",
+  "contract_id": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
+  "protocol": {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 0.995,
+   "amp": 0.1096,
+   "period": 200,
+   "n_periods": 24,
+   "rec_every": 2,
+   "burn": 6000,
+   "window_start": 8
+  },
+  "L": 128,
+  "chains": 1320,
+  "burn": 6000,
+  "rng": [
+   "protocol",
+   "pmpnn_s1",
+   "hyst",
+   128
+  ],
+  "eval_override": false,
+  "code": {
+   "backbone_j2_potts/pbb.py": "eae8c2b8df88e78822a4130691441aca662548fe59c3439da6286d0d549bbb65",
+   "backbone_j2_potts/bjplib/__init__.py": "170f8069f31512a64865d5f3275bc625fc796ca2c334a39ba0eba88a4b092504",
+   "backbone_j2_potts/bjplib/pmodels.py": "92825855f4fe59dc5fe77c9124db9c89e1ccc88304714b017627bccda7c194cf",
+   "backbone_j2_potts/bjplib/divergence.py": "be9e2bf2f30a5a1b20464f211f8042d3ad54b6e50d9d22b4be6ac2b852e1712f",
+   "ml_baselines/mlblib/models.py": "42f31a74c7b2699825701846aa062cb146ca36e274b92d9eb31d193c5e122c2f",
+   "potts/pottslib/__init__.py": "f2b7bd58b3a6e7006671d1ebc014ec40d984c807fc0bb2665f4f893aba803836",
+   "potts/pottslib/contract.py": "933889961e9929eed3aafadbaa4adf396c6ededf561b62aa36fc2c0e1b89d632",
+   "potts/pottslib/emu.py": "3891e3b5361f208cd9697aaa413eeed9e78b8f87639638823ab926510caeae1c",
+   "potts/pottslib/sim.py": "8a993e26bcda156755b4d93970cd18544ba6b537c416156c8e9f6736323e6c0e",
+   "potts/pottslib/select.py": "21c05f72b4ccd723f7f56d92bab026170b6ad02336595454e3d3026c4f53a340",
+   "potts/pottslib/rollout.py": "f66b1b61646b676260cce174324b2337dca6958dafdfee4a11241f52b5850faa",
+   "headtohead/h2hlib/__init__.py": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc",
+   "headtohead/h2hlib/kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+   "headtohead/h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd",
+   "potts/pottslib/guard.py": "ffadbfe1d77b80027414ea2f93a629196290eff2e0c51e1e846532536603166e",
+   "potts/pottslib/protoreuse.py": "bd71b36e538c4855a4c50565b49c379a20c3bcb996fd86311e16b8e05e95848d",
+   "protocol/proto.py": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+  },
+  "backend": {
+   "device": "cuda",
+   "torch": "2.9.0+cu128",
+   "max_sites": null,
+   "train_ckpt_sites": 16384,
+   "compile": true,
+   "precision": "float32"
+  }
+ },
+ "identity_sha": "f853f9f4505e3cd08c22edab11cf19bf2b1ef9413aa9d7e4e77b931179e9946f",
+ "sha256": "6259b4f0ce3aab54acdfa152c53d2e784ce8ba5bb41b5c24cdd67935a22729ad",
+ "shapes": {
+  "t": [
+   1200
+  ],
+  "T": [
+   1200
+  ],
+  "m": [
+   1200,
+   1320
+  ],
+  "ec": [
+   1200,
+   1320
+  ]
+ },
+ "dtypes": {
+  "t": "int64",
+  "T": "float64",
+  "m": "float32",
+  "ec": "float32"
+ },
+ "written_utc": "2026-11-30 13:59:27 UTC",
+ "host": "node6",
+ "wall_s": 44051.03546452522,
+ "checkpoint_saves": [
+  171,
+  343,
+  515,
+  687,
+  859,
+  1031,
+  1203,
+  1375,
+  1547,
+  1719,
+  1891,
+  2063,
+  2235,
+  2407,
+  2579,
+  2751,
+  2923,
+  3095,
+  3267,
+  3439,
+  3611,
+  3783,
+  3955,
+  4127,
+  4299,
+  4471,
+  4643,
+  4815,
+  4987,
+  5159,
+  5331,
+  5503,
+  5675,
+  5847,
+  6019,
+  6191,
+  6363,
+  6535,
+  6707,
+  6879,
+  7051,
+  7223,
+  7395,
+  7567,
+  7739,
+  7911,
+  8083,
+  8255
+ ],
+ "device": "cuda",
+ "torch": "2.9.0+cu128",
+ "card": "nodeE:198.51.100.6:gpu3:GPU-f29e631e-4e62-6a88-2335-a1ac7bcc2ef5"
+}

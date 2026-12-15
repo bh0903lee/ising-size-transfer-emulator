@@ -1,0 +1,49 @@
+{
+ "stage": "done",
+ "jobs": {
+  "train": {
+   "done": 48,
+   "total": 48,
+   "failed": []
+  },
+  "hires": {
+   "done": 38,
+   "total": 38,
+   "failed": []
+  },
+  "emu": {
+   "done": 114,
+   "total": 114,
+   "failed": []
+  },
+  "small": {
+   "done": 9,
+   "total": 9,
+   "failed": []
+  },
+  "truth": {
+   "done": 3,
+   "total": 3,
+   "failed": []
+  }
+ },
+ "jobs_done": 212,
+ "jobs_total": 212,
+ "running": [],
+ "conflicts": {
+  "n": 0,
+  "fatal": []
+ },
+ "extension": {
+  "AR4-RF5": true,
+  "AR4-RF7": true,
+  "AR4-RF9": false,
+  "AR4-RF5-H2": true,
+  "AR4-RF9-H2": false
+ },
+ "host": "nodeB",
+ "pid": 3769098,
+ "updated_utc": "2026-12-05 01:20:15",
+ "updated_epoch": 1796433615.90735,
+ "started_epoch": 1796082284.7471957
+}

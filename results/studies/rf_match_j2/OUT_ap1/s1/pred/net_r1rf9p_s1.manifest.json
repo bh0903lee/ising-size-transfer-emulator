@@ -1,0 +1,211 @@
+{
+ "schema": "mlb_net_manifest_v2",
+ "method": "r1rf9p_s1",
+ "family": "r1rf9p",
+ "arch": {
+  "family": "femu",
+  "rf": 9,
+  "ar": 4,
+  "hist": 1,
+  "hidden": 40,
+  "rf_mode": "depth",
+  "noise": 0.0
+ },
+ "n_params": 48085,
+ "n_params_rel_c4r5": 1.043398068785939,
+ "seed": 1,
+ "contract_id": "662ccb7169968fe0efac9171264f8cff7b1a613bb088964013bf51183c73b06b",
+ "contract_J2": 0.5,
+ "contract_sizes": [
+  8,
+  16,
+  24
+ ],
+ "contract_seed": 1,
+ "train_settings": {
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "selection": {
+   "lr": [
+    0.001,
+    0.002,
+    0.005
+   ],
+   "iters": [
+    2000,
+    4000
+   ],
+   "eval_every": 1000,
+   "val_frac": 0.25,
+   "expand_on_edge": true,
+   "criterion": "rollout_val",
+   "rollout": {
+    "chains": 48,
+    "burn": 2000,
+    "nrec": 4000
+   }
+  },
+  "ref_method": "emu_s1",
+  "ref_selection_unmodified": true
+ },
+ "chosen": {
+  "lr": 0.005,
+  "iters": 2000,
+  "val_nll": 0.9471478909254074,
+  "name": "cand_lr0.005_it2000",
+  "noise": 0.0
+ },
+ "net_sha256": "a0779dd721216fa9d186ee22fae8789c8eed26cbdf2c80be8da9cb7be369f626",
+ "models_sha256": "42f31a74c7b2699825701846aa062cb146ca36e274b92d9eb31d193c5e122c2f",
+ "split_manifest_sha": "044acdfcc583169ee84cea368d6244ca2dd3fef17cc9518d4ebb641d87af53b9",
+ "backend": {
+  "fwd_chunk": 0,
+  "device": "cuda",
+  "torch": "2.9.0+cu128",
+  "runtime": {
+   "matmul_allow_tf32": false,
+   "cudnn_allow_tf32": true,
+   "float32_matmul_precision": "highest",
+   "cudnn_deterministic": false,
+   "cudnn_benchmark": false,
+   "deterministic_algorithms": false,
+   "default_dtype": "torch.float32"
+  }
+ },
+ "info_tier": "A (contract coarse frames + contract quench frames)",
+ "build_identity_sha": "d03a7426a4bec977414b3c19bdf2b9b14a11859d0d489234e5a419b7f3093327",
+ "build_identity": {
+  "schema": "mlb_build_v2",
+  "contract": {
+   "contract_id": "662ccb7169968fe0efac9171264f8cff7b1a613bb088964013bf51183c73b06b",
+   "files": [
+    "contract.json",
+    "eq_fine_L16.pt",
+    "eq_fine_L24.pt",
+    "eq_fine_L8.pt",
+    "eq_wide_L16.pt",
+    "eq_wide_L24.pt",
+    "eq_wide_L8.pt",
+    "quench_L16.pt",
+    "quench_L24.pt",
+    "quench_L8.pt"
+   ]
+  },
+  "contract_seed": 1,
+  "method": "r1rf9p_s1",
+  "arch": {
+   "family": "femu",
+   "rf": 9,
+   "ar": 4,
+   "hist": 1,
+   "hidden": 40,
+   "rf_mode": "depth"
+  },
+  "seed": 1,
+  "train_settings": {
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25,
+   "selection": {
+    "lr": [
+     0.001,
+     0.002,
+     0.005
+    ],
+    "iters": [
+     2000,
+     4000
+    ],
+    "eval_every": 1000,
+    "val_frac": 0.25,
+    "expand_on_edge": true,
+    "criterion": "rollout_val",
+    "rollout": {
+     "chains": 48,
+     "burn": 2000,
+     "nrec": 4000
+    }
+   },
+   "ref_method": "emu_s1",
+   "ref_selection_unmodified": true
+  },
+  "noise_grid": [
+   0.0
+  ],
+  "rule": "per noise: frozen select_and_train (rollout_val, one edge expansion); overall min rollout_val, ties -> smaller noise",
+  "code": "fa7561eccf00292f01fc94bd94a0d2cc1f1eaec27d677ad96ef08236c4103ce4",
+  "backend": {
+   "fwd_chunk": 0,
+   "device": "cuda",
+   "torch": "2.9.0+cu128",
+   "runtime": {
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true,
+    "float32_matmul_precision": "highest",
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "deterministic_algorithms": false,
+    "default_dtype": "torch.float32"
+   }
+  }
+ },
+ "parents": {
+  "sel_r1rf9p_s1/noise0/cand_lr0.001_it2000.json": "54444e26c00a40f0c2d820e6d2192d6921861e4673218d8631364098c06abfb4",
+  "sel_r1rf9p_s1/noise0/cand_lr0.001_it2000.pt": "b6338917e53a5f433da12551a2dfd3287f41c821ffdae54c6217460d3bfe9496",
+  "sel_r1rf9p_s1/noise0/cand_lr0.001_it2000.roll_48_2000_4000.json": "93bf7203743dfd840fe22ce8b94eaafa38984b506b8d9edb466aa3c6afc35187",
+  "sel_r1rf9p_s1/noise0/cand_lr0.001_it4000.json": "4a97b319d93c43123c6b8aa9a30426000ed5a0c34eb0a7a0b3f345eb672b0450",
+  "sel_r1rf9p_s1/noise0/cand_lr0.001_it4000.pt": "c9c5d09a694d8751a4f8114eeedf8da8745783b8b2a5f8790d6db0d07e9f7b97",
+  "sel_r1rf9p_s1/noise0/cand_lr0.001_it4000.roll_48_2000_4000.json": "d8f567f2d1cded01d6efc185cec291aaded91c82ffc85374de77b5a03965095e",
+  "sel_r1rf9p_s1/noise0/cand_lr0.002_it2000.json": "bca3939ec6408d58f590e22babb834cafae6350ad9660009dce30475b5e0d3ec",
+  "sel_r1rf9p_s1/noise0/cand_lr0.002_it2000.pt": "0892db62420fccc597170654a4799d8d9332a92af8f69c114b6c4cd2b3cf7cad",
+  "sel_r1rf9p_s1/noise0/cand_lr0.002_it2000.roll_48_2000_4000.json": "e21a583e83b9d968f6de100dd565791f6c351d88acc50c7ebb196a13fe36ac49",
+  "sel_r1rf9p_s1/noise0/cand_lr0.002_it4000.json": "fde83622673b4f83e66160a9131fd0daa7f55d5003146889e7f19e10b3158353",
+  "sel_r1rf9p_s1/noise0/cand_lr0.002_it4000.pt": "b242f7b5b1696aac81d3731aa0865b42bbdb1140d78b0168d249c4b471460457",
+  "sel_r1rf9p_s1/noise0/cand_lr0.002_it4000.roll_48_2000_4000.json": "14a3ab149bdf0098d79be77a06d26f5a6607de17da08c8cb70f9a277c50b017a",
+  "sel_r1rf9p_s1/noise0/cand_lr0.005_it2000.json": "9b1bb0a6b6106417f691da385d0710353b31e92f4afa27f0c410601e5c5a6f75",
+  "sel_r1rf9p_s1/noise0/cand_lr0.005_it2000.pt": "76cbed8055388631c466474c665c24d77608ba0934a840e870f6a12c70732f6f",
+  "sel_r1rf9p_s1/noise0/cand_lr0.005_it2000.roll_48_2000_4000.json": "011cb45b59cce839c58c9e71b9e40ae52d5369164fc7bfb580e35230e5c13290",
+  "sel_r1rf9p_s1/noise0/cand_lr0.005_it4000.json": "bbb72bdc04c8c86bfedb38f46c4cb110acfd8a2c046dddd9789f680f440bb2ab",
+  "sel_r1rf9p_s1/noise0/cand_lr0.005_it4000.pt": "6eb9b2c9ff0f68bc291af7bda2c938907bfffb15097e52e3eadbf601bd73e9b0",
+  "sel_r1rf9p_s1/noise0/cand_lr0.005_it4000.roll_48_2000_4000.json": "1d7ccb6aaa22a6a9810d923401d1aefb7d522c7820d8a66386f45fc8bd1e541b",
+  "sel_r1rf9p_s1/noise0/cand_lr0.02_it2000.json": "642be329bad6328b700fa10c4a865d416bcdb741471082f47c896aff38db9f49",
+  "sel_r1rf9p_s1/noise0/cand_lr0.02_it2000.pt": "614f39fa0b933aa97c3481ad18e85e22a8895f0bb512d84e56d1cb9339f58d31",
+  "sel_r1rf9p_s1/noise0/cand_lr0.02_it2000.roll_48_2000_4000.json": "b67c0131146d136f472b90d22a726e7ea3bf4efde28380748fa9d284b7f65692"
+ },
+ "selection_sha256": "1a55dd27bfa8f187c35a73a129c1e3e5a656b5a0e443b645c4af777f98819a99",
+ "chosen_candidate": "sel_r1rf9p_s1/noise0/cand_lr0.005_it2000.pt",
+ "state_digest": "07d362d7128b7eb43d37f11ca2af951eac2186fdcdd694bf73fb7a979c8483ba",
+ "env": {
+  "dev": "cuda",
+  "torch": "2.9.0+cu128",
+  "host": "nodeB",
+  "runtime": {
+   "matmul_allow_tf32": false,
+   "cudnn_allow_tf32": true,
+   "float32_matmul_precision": "highest",
+   "cudnn_deterministic": false,
+   "cudnn_benchmark": false,
+   "deterministic_algorithms": false,
+   "default_dtype": "torch.float32"
+  },
+  "gpu": "NVIDIA RTX A6000",
+  "cuda": "12.8",
+  "cudnn": 91002
+ },
+ "runtime_declared": {
+  "matmul_allow_tf32": false,
+  "cudnn_allow_tf32": true,
+  "float32_matmul_precision": "highest",
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": false,
+  "deterministic_algorithms": false,
+  "default_dtype": "torch.float32"
+ }
+}

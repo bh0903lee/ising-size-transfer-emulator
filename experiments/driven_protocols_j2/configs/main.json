@@ -1,5 +1,0 @@
-{
- "contract_seeds": [0, 1, 2],
- "training": "contract.json",
- "protocols": {"0": "protocols_contract0.json", "1": "protocols_contract1.json", "2": "protocols_contract2.json"}
-}

@@ -1,0 +1,160 @@
+{
+ "name": "stage_order (studies/stage_order/PLAN.md): AR4-RF5 with stage order 1243 / 1423, N13 recipe, runner and data set 0 reference",
+ "plan": "studies/stage_order/PLAN.md",
+ "rng_root": "drive_structure_n13",
+ "J2": 0.0,
+ "contract": "../headtohead/MAIN_OUT/s0/contract",
+ "contract_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+ "structures": {
+  "AR4-RF5": {
+   "ar": 4,
+   "rf": 5,
+   "hist": 1
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "existing": {},
+ "arms": {
+  "AR4-RF5-o1243": {
+   "struct": "AR4-RF5",
+   "order": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "note": "type B (E-E-E): stage ranks sample colour labels 0, 1, 3, 2 (plan notation 1243); one-hot = rank; otherwise the N13 AR4-RF5-retrain recipe, seeds 1-3"
+  },
+  "AR4-RF5-o1423": {
+   "struct": "AR4-RF5",
+   "order": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "note": "type C (D-E-D): stage ranks sample colour labels 0, 3, 1, 2 (plan notation 1423); one-hot = rank; otherwise the N13 AR4-RF5-retrain recipe, seeds 1-3"
+  }
+ },
+ "train": {
+  "recipe_ref": "../headtohead/MAIN_OUT/s0/cfg_effective.json",
+  "recipe_ref_method": "emu_s1",
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "selection": {
+   "lr": [
+    0.001,
+    0.002,
+    0.005
+   ],
+   "iters": [
+    2000,
+    4000
+   ],
+   "eval_every": 1000,
+   "val_frac": 0.25,
+   "expand_on_edge": true,
+   "criterion": "rollout_val",
+   "rollout": {
+    "chains": 48,
+    "burn": 2000,
+    "nrec": 4000
+   }
+  },
+  "note": "identical to the I5 emu_s{1,2,3} recipe except type/variant and seed (checked by dstr.recipe_check); the per-model seed is the model seed"
+ },
+ "drive": {
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25
+ },
+ "periods": [
+  {
+   "P": 200,
+   "n": 48,
+   "window_start": 24,
+   "rec_every": 2
+  },
+  {
+   "P": 400,
+   "n": 32,
+   "window_start": 16,
+   "rec_every": 2
+  },
+  {
+   "P": 1600,
+   "n": 20,
+   "window_start": 10,
+   "rec_every": 8
+  }
+ ],
+ "burn": 6000,
+ "chains": 1320,
+ "L": 128,
+ "fft_chunk": 256,
+ "nboot": 400,
+ "n_halfsplit": 100,
+ "boot_label": "drive_structure_boot",
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "thresholds": {
+  "u4_disordered": 0.1
+ },
+ "jobs": {
+  "retries": 2,
+  "ckpt_min_s": 600,
+  "seg_max": 1000,
+  "stale_s": 1800,
+  "heartbeat_s": 60,
+  "poll_s": 30,
+  "min_free_gb": 16,
+  "stall_min_s": 7200,
+  "stall_factor": 3,
+  "status_stale_s": 1800,
+  "exclusive_card": true,
+  "owner_read_misses": 3,
+  "quarantine_jobs": 2
+ },
+ "stage_order": {
+  "reference": {
+   "n13_out": "../drive_structure/OUT",
+   "A": "AR4-RF5-retrain",
+   "AR1": "AR1-RF5",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "note": "N13 data set 0 run, read only: its truth (no new truth is generated), the A units (AR4-RF5-retrain, order 1234) and the AR1-RF5 units of seeds 1-3, and the A nets for the rank-resolved NLL"
+  },
+  "gap_metrics": [
+   "E_m2_phase",
+   "abs_r"
+  ],
+  "aniso_k": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "nll": {
+   "stride": 3
+  }
+ },
+ "_paths_note": "contract and train.recipe_ref resolve from studies/drive_structure (dstr.HERE, as in N13); stage_order.reference.n13_out resolves from studies/stage_order",
+ "_rng_note": "rng_root is N13's: a driven run's RNG label is (rng_root, '<key>_s<seed>', 'P<P>', L) as in N13; only the model key differs. Training and selection RNG are keyed by the model seed only, so init weights, minibatch order and selection rollouts pair with N13 seed s"
+}

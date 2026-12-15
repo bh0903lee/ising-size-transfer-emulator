@@ -1,0 +1,1674 @@
+{
+ "tool": "claude_next/driven_addons/eligibility.py",
+ "tool_sha256": "f1128e9a6705fae89165ceb4da22a24c40dbf3202e3af6809deaf0e995d4425d",
+ "created_utc": "2026-11-28 00:52:03",
+ "experiment": "N15",
+ "source": {
+  "out": "drive_sensitivity/OUT_mid225",
+  "score": "drive_sensitivity/OUT_mid225/score.json",
+  "score_sha256": "476e9f7e74ecd9c3907a0c0c1fffa6529cf69bb8eeb154695595242690a38ee0",
+  "scorer_sha256": "d2fe30f833807cfcc34e170549ae07ddda6346728d9382454f5cae246f6726dc",
+  "lock_sha256": "6a60e96e4522d13a5de7ab975f86e7fdcf4cca9d34b51e3dd11e7d980207686a"
+ },
+ "stationarity_source": "recomputed with dxi.stationarity from the recorded npz (and compared with score.json)",
+ "rule": "eligible = reference stationary AND model stationary (paired: AND baseline curve stationary_m); small-system inputs listed, not part of the rule",
+ "recheck": [
+  {
+   "kind": "truth",
+   "P": "200",
+   "key": "64",
+   "file": "truth/truth_P200_L64.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "truth",
+   "P": "200",
+   "key": "128",
+   "file": "truth/truth_P200_L128.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "truth",
+   "P": "200",
+   "key": "256",
+   "file": "truth/truth_P200_L256.npz",
+   "recorded": false,
+   "recomputed": false,
+   "identical": true
+  },
+  {
+   "kind": "model",
+   "P": "200",
+   "key": "emu_s1_L128",
+   "file": "pred/emu_s1_P200_L128.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "model",
+   "P": "200",
+   "key": "emu_s2_L128",
+   "file": "pred/emu_s2_P200_L128.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "model",
+   "P": "200",
+   "key": "emu_s3_L128",
+   "file": "pred/emu_s3_P200_L128.npz",
+   "recorded": false,
+   "recomputed": false,
+   "identical": true
+  },
+  {
+   "kind": "small",
+   "P": "200",
+   "key": "8",
+   "file": "pred/small_P200_L8.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "small",
+   "P": "200",
+   "key": "16",
+   "file": "pred/small_P200_L16.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "small",
+   "P": "200",
+   "key": "24",
+   "file": "pred/small_P200_L24.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  }
+ ],
+ "analysis_class": "steady_state_comparison",
+ "P": {
+  "200": {
+   "reference": {
+    "64": {
+     "stationary": true,
+     "failed_checks": [],
+     "reason": null
+    },
+    "128": {
+     "stationary": true,
+     "failed_checks": [],
+     "reason": null
+    },
+    "256": {
+     "stationary": false,
+     "failed_checks": [
+      "phase_change_m"
+     ],
+     "reason": null
+    }
+   },
+   "models": {
+    "emu_s1_L128": {
+     "run": "emu_s1_L128",
+     "L": 128,
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "model_failed_checks": [],
+     "reference_failed_checks": [],
+     "eligible": true,
+     "stationary_both": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "existing_table_B_window": "periodic-stationary",
+     "raw": {
+      "r": {
+       "point": -0.04619319343438322,
+       "sd": 0.01996997108417123,
+       "ci95": [
+        -0.08533433675935882,
+        -0.007052050109407612
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_m2": {
+       "point": 0.042704832065867226,
+       "sd": 0.013915213963333643,
+       "ci95": [
+        0.015431012697733285,
+        0.06997865143400117
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_xi": {
+       "point": 0.03354265978768023,
+       "sd": 0.01583548773074837,
+       "ci95": [
+        0.002505103835413424,
+        0.06458021573994703
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "n_phase": 9
+      },
+      "xi_ratio": {
+       "point": 1.0299263340160092,
+       "sd": 0.017437910160200305,
+       "ci95": [
+        0.9957480301020166,
+        1.0641046379300019
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "pred_state_at_phase": "valid"
+      },
+      "m2_ratio": {
+       "point": 1.026585094432391,
+       "sd": 0.021335163410163154,
+       "ci95": [
+        0.9847681741484713,
+        1.068402014716311
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      }
+     },
+     "status_change": false
+    },
+    "emu_s2_L128": {
+     "run": "emu_s2_L128",
+     "L": 128,
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "model_failed_checks": [],
+     "reference_failed_checks": [],
+     "eligible": true,
+     "stationary_both": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "existing_table_B_window": "periodic-stationary",
+     "raw": {
+      "r": {
+       "point": -0.031537626213059444,
+       "sd": 0.018890487138741894,
+       "ci95": [
+        -0.06856298100499356,
+        0.005487728578874668
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_m2": {
+       "point": 0.03126420071614469,
+       "sd": 0.012092736743753453,
+       "ci95": [
+        0.007562436698387923,
+        0.05496596473390146
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_xi": {
+       "point": 0.043012854800013836,
+       "sd": 0.01603252307731409,
+       "ci95": [
+        0.011589109568478223,
+        0.07443660003154945
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "n_phase": 9
+      },
+      "xi_ratio": {
+       "point": 1.0453619902718982,
+       "sd": 0.018395354548690894,
+       "ci95": [
+        1.009307095356464,
+        1.0814168851873325
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "pred_state_at_phase": "valid"
+      },
+      "m2_ratio": {
+       "point": 1.0185924060488307,
+       "sd": 0.019464528797914354,
+       "ci95": [
+        0.9804419296049186,
+        1.056742882492743
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      }
+     },
+     "status_change": false
+    },
+    "emu_s3_L128": {
+     "run": "emu_s3_L128",
+     "L": 128,
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": false,
+     "model_failed_checks": [
+      "phase_change_m"
+     ],
+     "reference_failed_checks": [],
+     "eligible": false,
+     "stationary_both": false,
+     "failed_sides": [
+      "model"
+     ],
+     "class": "finite_window",
+     "existing_table_B_window": "finite-time window response",
+     "raw": {
+      "r": {
+       "point": -0.10240550436978346,
+       "sd": 0.01908967661681625,
+       "ci95": [
+        -0.13982127053874333,
+        -0.06498973820082361
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_m2": {
+       "point": 0.04605504845191781,
+       "sd": 0.015352483625189862,
+       "ci95": [
+        0.01596418054654568,
+        0.07614591635728994
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_xi": {
+       "point": 0.011411049402696636,
+       "sd": 0.01102728020459361,
+       "ci95": [
+        -0.010202419798306838,
+        0.033024518603700107
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "n_phase": 9
+      },
+      "xi_ratio": {
+       "point": 0.9802386305653427,
+       "sd": 0.016609663815926913,
+       "ci95": [
+        0.9476836894861259,
+        1.0127935716445595
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "pred_state_at_phase": "valid"
+      },
+      "m2_ratio": {
+       "point": 0.9444182812497481,
+       "sd": 0.019580637932061423,
+       "ci95": [
+        0.9060402309029078,
+        0.9827963315965885
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      }
+     },
+     "status_change": false
+    }
+   },
+   "seed_summary": {
+    "emu": {
+     "128": {
+      "raw_all_seeds": {
+       "n": 3,
+       "runs": [
+        "emu_s1_L128",
+        "emu_s2_L128",
+        "emu_s3_L128"
+       ],
+       "range": {
+        "r": [
+         -0.10240550436978346,
+         -0.031537626213059444
+        ],
+        "E_m2": [
+         0.03126420071614469,
+         0.04605504845191781
+        ],
+        "E_xi": [
+         0.011411049402696636,
+         0.043012854800013836
+        ],
+        "xi_ratio": [
+         0.9802386305653427,
+         1.0453619902718982
+        ],
+        "m2_ratio": [
+         0.9444182812497481,
+         1.026585094432391
+        ]
+       }
+      },
+      "steady_state": {
+       "n": 2,
+       "runs": [
+        "emu_s1_L128",
+        "emu_s2_L128"
+       ],
+       "range": {
+        "r": [
+         -0.04619319343438322,
+         -0.031537626213059444
+        ],
+        "E_m2": [
+         0.03126420071614469,
+         0.042704832065867226
+        ],
+        "E_xi": [
+         0.03354265978768023,
+         0.043012854800013836
+        ],
+        "xi_ratio": [
+         1.0299263340160092,
+         1.0453619902718982
+        ],
+        "m2_ratio": [
+         1.0185924060488307,
+         1.026585094432391
+        ]
+       }
+      },
+      "finite_window": {
+       "n": 1,
+       "runs": [
+        "emu_s3_L128"
+       ],
+       "range": {
+        "r": [
+         -0.10240550436978346,
+         -0.10240550436978346
+        ],
+        "E_m2": [
+         0.04605504845191781,
+         0.04605504845191781
+        ],
+        "E_xi": [
+         0.011411049402696636,
+         0.011411049402696636
+        ],
+        "xi_ratio": [
+         0.9802386305653427,
+         0.9802386305653427
+        ],
+        "m2_ratio": [
+         0.9444182812497481,
+         0.9444182812497481
+        ]
+       }
+      },
+      "changed_vs_raw": true
+     }
+    }
+   },
+   "baselines": {
+    "64": {
+     "fss_t": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": 2.203459451041591,
+        "sd": 0.03251254005698355,
+        "ci95": [
+         2.1397348725299032,
+         2.2671840295532784
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.7707031650191385,
+        "sd": 0.010111881212089205,
+        "ci95": [
+         0.7508838778434437,
+         0.7905224521948333
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 2.429880938228122,
+        "sd": 0.024152639452856152,
+        "ci95": [
+         2.382541764900524,
+         2.47722011155572
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "sa": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": -0.6203694440203326,
+        "sd": 0.003805304926272752,
+        "ci95": [
+         -0.6278278416758272,
+         -0.612911046364838
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.7381206418166849,
+        "sd": 0.00966184737799263,
+        "ci95": [
+         0.7191834209558193,
+         0.7570578626775505
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 0.472891925055954,
+        "sd": 0.004547361199872998,
+        "ci95": [
+         0.46397909710420293,
+         0.4818047530077051
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "two": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": 1.875671300763131,
+        "sd": 0.028696611691370864,
+        "ci95": [
+         1.819425941848044,
+         1.9319166596782178
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 1.2330576662535462,
+        "sd": 0.009502636790953832,
+        "ci95": [
+         1.2144324981432766,
+         1.2516828343638158
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 3.4699061635401307,
+        "sd": 0.032776367415087236,
+        "ci95": [
+         3.40566448340656,
+         3.5341478436737015
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "cross": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": 0.6703197152439104,
+        "sd": 0.021209656591488157,
+        "ci95": [
+         0.6287487883245937,
+         0.7118906421632272
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.23179731897287503,
+        "sd": 0.0028978527096594512,
+        "ci95": [
+         0.2261175276619425,
+         0.23747711028380755
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 1.0931268668453067,
+        "sd": 0.012308872218745702,
+        "ci95": [
+         1.069001477296565,
+         1.1172522563940483
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     }
+    },
+    "128": {
+     "fss_t": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": 10.594400240137855,
+        "sd": 0.16207514459552871,
+        "ci95": [
+         10.27673295673062,
+         10.91206752354509
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 1.7381121807885638,
+        "sd": 0.013559661885397227,
+        "ci95": [
+         1.7115352434931852,
+         1.7646891180839424
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 7.135962971380988,
+        "sd": 0.09546018500445108,
+        "ci95": [
+         6.948861008772264,
+         7.323064933989713
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "sa": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": -0.6511381201403796,
+        "sd": 0.004812841760282061,
+        "ci95": [
+         -0.6605712899905325,
+         -0.6417049502902268
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.8189459701603761,
+        "sd": 0.012746979983454905,
+        "ci95": [
+         0.7939618893928044,
+         0.8439300509279477
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 0.4363263943055427,
+        "sd": 0.005576611902642302,
+        "ci95": [
+         0.4253962349763638,
+         0.4472565536347216
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "two": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": 9.674563022764316,
+        "sd": 0.14528109102295955,
+        "ci95": [
+         9.389812084359315,
+         9.959313961169316
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 2.528586715784938,
+        "sd": 0.012650451634181423,
+        "ci95": [
+         2.5037918305819424,
+         2.553381600987934
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 12.718796247113827,
+        "sd": 0.1611518184007912,
+        "ci95": [
+         12.402938683048276,
+         13.034653811179378
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "cross": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": 1.139115242617207,
+        "sd": 0.037027505071677756,
+        "ci95": [
+         1.0665413326767186,
+         1.2116891525576956
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.30606945795633933,
+        "sd": 0.003461950034926945,
+        "ci95": [
+         0.2992840358878825,
+         0.31285488002479617
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 1.2369738003524648,
+        "sd": 0.018496317511388707,
+        "ci95": [
+         1.200721018030143,
+         1.2732265826747866
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     }
+    },
+    "256": {
+     "fss_t": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": 43.010310301821384,
+        "sd": 0.7150419010210749,
+        "ci95": [
+         41.60882817582008,
+         44.41179242782269
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 2.8005161491610537,
+        "sd": 0.01675764650823118,
+        "ci95": [
+         2.7676711620049206,
+         2.833361136317187
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 23.37705165360768,
+        "sd": 0.3816367855280127,
+        "ci95": [
+         22.629043553972775,
+         24.125059753242585
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "sa": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": -0.6479033613051335,
+        "sd": 0.00542589078238163,
+        "ci95": [
+         -0.6585381072386015,
+         -0.6372686153716655
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.8049264550591232,
+        "sd": 0.015008959591674162,
+        "ci95": [
+         0.7755088942594418,
+         0.8343440158588046
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 0.442053147949298,
+        "sd": 0.0066250847937767855,
+        "ci95": [
+         0.42906798175349553,
+         0.4550383141451005
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "two": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": 42.199288652464645,
+        "sd": 0.6538617195533134,
+        "ci95": [
+         40.91771968214015,
+         43.48085762278914
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 3.9263907688475665,
+        "sd": 0.014839259803404255,
+        "ci95": [
+         3.8973058196328942,
+         3.955475718062239
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 51.4541573647893,
+        "sd": 0.7623887679981977,
+        "ci95": [
+         49.95987537951284,
+         52.94843935006577
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "cross": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": 1.3790456792109071,
+        "sd": 0.048102186228280434,
+        "ci95": [
+         1.2847653942034776,
+         1.4733259642183367
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.32910767999056034,
+        "sd": 0.0040668931285963526,
+        "ci95": [
+         0.3211365694585115,
+         0.3370787905226092
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 1.3320055313953099,
+        "sd": 0.023873897155405,
+        "ci95": [
+         1.2852126929707162,
+         1.3787983698199036
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     }
+    }
+   },
+   "small": {
+    "8": {
+     "stationary": true,
+     "failed_checks": []
+    },
+    "16": {
+     "stationary": true,
+     "failed_checks": []
+    },
+    "24": {
+     "stationary": true,
+     "failed_checks": []
+    }
+   },
+   "paired": [
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "fss_t",
+     "model": "emu_s1_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "dE_m2": {
+      "point": 1.6954073487226966,
+      "sd": 0.013865020394813611,
+      "ci95": [
+       1.668231908748862,
+       1.7225827886965313
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 10.548207046703471,
+      "sd": 0.17398596547085018,
+      "ci95": [
+       10.207194554380605,
+       10.889219539026337
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": false,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "fss_t",
+     "model": "emu_s2_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "dE_m2": {
+      "point": 1.706847980072419,
+      "sd": 0.012974289371655795,
+      "ci95": [
+       1.6814183729039736,
+       1.7322775872408644
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 10.562862613924795,
+      "sd": 0.1732885476146415,
+      "ci95": [
+       10.223217060600097,
+       10.902508167249492
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": false,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "fss_t",
+     "model": "emu_s3_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": false,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "model"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.692057132336646,
+      "sd": 0.025464955112452902,
+      "ci95": [
+       1.6421458203162382,
+       1.7419684443570538
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 10.49199473576807,
+      "sd": 0.17427745953494927,
+      "ci95": [
+       10.15041091507957,
+       10.83357855645657
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "sa",
+     "model": "emu_s1_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "dE_m2": {
+      "point": 0.7762411380945089,
+      "sd": 0.023413698470477116,
+      "ci95": [
+       0.7303502890923738,
+       0.822131987096644
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 0.6049449267059964,
+      "sd": 0.017277370314195045,
+      "ci95": [
+       0.5710812808901742,
+       0.6388085725218187
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": false,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "sa",
+     "model": "emu_s2_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "dE_m2": {
+      "point": 0.7876817694442314,
+      "sd": 0.021874432547647284,
+      "ci95": [
+       0.7448078816508428,
+       0.83055565723762
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 0.6196004939273202,
+      "sd": 0.015410205382160924,
+      "ci95": [
+       0.5893964913782848,
+       0.6498044964763556
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": false,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "sa",
+     "model": "emu_s3_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": false,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "model"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 0.7728909217084583,
+      "sd": 0.012394398738316381,
+      "ci95": [
+       0.7485979001813582,
+       0.7971839432355584
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 0.5487326157705962,
+      "sd": 0.01641796418276256,
+      "ci95": [
+       0.5165534059723815,
+       0.5809118255688108
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "two",
+     "model": "emu_s1_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "dE_m2": {
+      "point": 2.485881883719071,
+      "sd": 0.0126511795854749,
+      "ci95": [
+       2.46108557173154,
+       2.5106781957066016
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 9.628369829329932,
+      "sd": 0.15767044605000397,
+      "ci95": [
+       9.319335755071924,
+       9.93740390358794
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": false,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "two",
+     "model": "emu_s2_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "dE_m2": {
+      "point": 2.4973225150687934,
+      "sd": 0.011629979812357683,
+      "ci95": [
+       2.4745277546365725,
+       2.5201172755010144
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 9.643025396551256,
+      "sd": 0.15701796184386677,
+      "ci95": [
+       9.335270191337276,
+       9.950780601765235
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": false,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "two",
+     "model": "emu_s3_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": false,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "model"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 2.48253166733302,
+      "sd": 0.02542837426000065,
+      "ci95": [
+       2.432692053783419,
+       2.5323712808826215
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 9.572157518394532,
+      "sd": 0.15816816585526217,
+      "ci95": [
+       9.262147913318218,
+       9.882167123470845
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "cross",
+     "model": "emu_s1_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "dE_m2": {
+      "point": 0.2633646258904721,
+      "sd": 0.01431082783848564,
+      "ci95": [
+       0.23531540332704026,
+       0.29141384845390395
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 1.0929220491828238,
+      "sd": 0.04907387067681973,
+      "ci95": [
+       0.9967372626562571,
+       1.1891068357093904
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": false,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "cross",
+     "model": "emu_s2_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": true,
+     "failed_sides": [],
+     "class": "steady_state",
+     "dE_m2": {
+      "point": 0.27480525724019467,
+      "sd": 0.012538516846422758,
+      "ci95": [
+       0.2502297642212061,
+       0.29938075025918326
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 1.1075776164041478,
+      "sd": 0.04806492925019596,
+      "ci95": [
+       1.0133703550737636,
+       1.201784877734532
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": false,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "cross",
+     "model": "emu_s3_L128",
+     "family": "emu",
+     "reference_stationary": true,
+     "model_stationary": false,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "model"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 0.2600144095044215,
+      "sd": 0.015490975258956948,
+      "ci95": [
+       0.2296520979968659,
+       0.29037672101197715
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.016990749098046206,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 1.0367097382474237,
+      "sd": 0.04853509138560054,
+      "ci95": [
+       0.9415809591316466,
+       1.1318385173632008
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.01683270075838285,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": false
+    }
+   ],
+   "paired_summary": {
+    "steady_state": {
+     "fss_t": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 2
+        },
+        "d_abs_r": {
+         "baseline worse": 2
+        }
+       }
+      }
+     },
+     "sa": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 2
+        },
+        "d_abs_r": {
+         "baseline worse": 2
+        }
+       }
+      }
+     },
+     "two": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 2
+        },
+        "d_abs_r": {
+         "baseline worse": 2
+        }
+       }
+      }
+     },
+     "cross": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 2
+        },
+        "d_abs_r": {
+         "baseline worse": 2
+        }
+       }
+      }
+     }
+    },
+    "finite_window": {
+     "fss_t": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 1
+        },
+        "d_abs_r": {
+         "baseline worse": 1
+        }
+       }
+      }
+     },
+     "sa": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 1
+        },
+        "d_abs_r": {
+         "baseline worse": 1
+        }
+       }
+      }
+     },
+     "two": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 1
+        },
+        "d_abs_r": {
+         "baseline worse": 1
+        }
+       }
+      }
+     },
+     "cross": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 1
+        },
+        "d_abs_r": {
+         "baseline worse": 1
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "status_changes": [
+  {
+   "kind": "seed range",
+   "P": "200",
+   "family": "emu",
+   "L": 128,
+   "existing": "range over 3 seeds",
+   "now": "2 eligible, 1 finite-window",
+   "finite_window_runs": [
+    "emu_s3_L128"
+   ]
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "fss_t",
+   "model": "emu_s3_L128",
+   "failed_sides": [
+    "model"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": false
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "sa",
+   "model": "emu_s3_L128",
+   "failed_sides": [
+    "model"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": false
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "two",
+   "model": "emu_s3_L128",
+   "failed_sides": [
+    "model"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": false
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "cross",
+   "model": "emu_s3_L128",
+   "failed_sides": [
+    "model"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": false
+  }
+ ],
+ "reference_failures": [
+  {
+   "P": "200",
+   "L": 256,
+   "failed_checks": [
+    "phase_change_m"
+   ],
+   "reason": null
+  }
+ ],
+ "status_change_counts": {
+  "model_units": 0,
+  "seed_ranges": 1,
+  "paired": 4,
+  "paired_hidden_reference_or_baseline_only": 0,
+  "n_model_units": 3,
+  "n_paired": 12
+ }
+}

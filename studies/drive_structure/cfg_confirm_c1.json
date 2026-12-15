@@ -1,0 +1,308 @@
+{
+ "name": "N13 drive_structure confirmation stage, contract 1 (studies/drive_structure/PLAN.md r2c)",
+ "plan": "studies/drive_structure/PLAN.md r2c",
+ "rng_root": "drive_structure_n13_c1",
+ "J2": 0.0,
+ "contract": "../headtohead/MAIN_OUT/s1/contract",
+ "contract_id": "ca247fa22c1508dbd580c112cadc4570fc6e639bda524e797b2e7c98d36d5cab",
+ "structures": {
+  "AR4-RF5": {
+   "ar": 4,
+   "rf": 5,
+   "hist": 1
+  },
+  "AR4-RF7": {
+   "ar": 4,
+   "rf": 7,
+   "hist": 1
+  },
+  "AR4-RF9": {
+   "ar": 4,
+   "rf": 9,
+   "hist": 1
+  },
+  "AR4-RF5-H2": {
+   "ar": 4,
+   "rf": 5,
+   "hist": 2
+  },
+  "AR4-RF9-H2": {
+   "ar": 4,
+   "rf": 9,
+   "hist": 2
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "existing": {},
+ "train": {
+  "recipe_ref": "../headtohead/MAIN_OUT/s0/cfg_effective.json",
+  "recipe_ref_method": "emu_s1",
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "selection": {
+   "lr": [
+    0.001,
+    0.002,
+    0.005
+   ],
+   "iters": [
+    2000,
+    4000
+   ],
+   "eval_every": 1000,
+   "val_frac": 0.25,
+   "expand_on_edge": true,
+   "criterion": "rollout_val",
+   "rollout": {
+    "chains": 48,
+    "burn": 2000,
+    "nrec": 4000
+   }
+  },
+  "note": "identical to the I5 emu_s{1,2,3} recipe except type/variant and seed (checked by dstr.recipe_check); the per-model seed is the model seed"
+ },
+ "drive": {
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25
+ },
+ "periods": [
+  {
+   "P": 200,
+   "n": 48,
+   "window_start": 24,
+   "rec_every": 2
+  },
+  {
+   "P": 400,
+   "n": 32,
+   "window_start": 16,
+   "rec_every": 2
+  },
+  {
+   "P": 1600,
+   "n": 20,
+   "window_start": 10,
+   "rec_every": 8
+  }
+ ],
+ "burn": 6000,
+ "chains": 1320,
+ "L": 128,
+ "fft_chunk": 256,
+ "nboot": 400,
+ "n_halfsplit": 100,
+ "boot_label": "drive_structure_boot",
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "thresholds": {
+  "u4_disordered": 0.1
+ },
+ "contrasts": {
+  "metrics": [
+   "abs_r",
+   "E_m2_phase"
+  ],
+  "confirm": {
+   "AR4-RF5_minus_AR4-RF9-H2": {
+    "terms": {
+     "AR4-RF5": 1,
+     "AR4-RF9-H2": -1
+    },
+    "text": "AR4-RF5 minus AR4-RF9-H2 (contract-0 choice), contract 1"
+   },
+   "AR4-RF7_minus_AR4-RF9-H2": {
+    "terms": {
+     "AR4-RF7": 1,
+     "AR4-RF9-H2": -1
+    },
+    "text": "AR4-RF7 minus AR4-RF9-H2 (contract-0 choice), contract 1"
+   },
+   "AR4-RF9_minus_AR4-RF9-H2": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF9-H2": -1
+    },
+    "text": "AR4-RF9 minus AR4-RF9-H2 (contract-0 choice), contract 1"
+   },
+   "AR4-RF5-H2_minus_AR4-RF9-H2": {
+    "terms": {
+     "AR4-RF5-H2": 1,
+     "AR4-RF9-H2": -1
+    },
+    "text": "AR4-RF5-H2 minus AR4-RF9-H2 (contract-0 choice), contract 1"
+   }
+  },
+  "pairs": {
+   "AR4-RF5_minus_AR4-RF7": {
+    "terms": {
+     "AR4-RF5": 1,
+     "AR4-RF7": -1
+    },
+    "text": "AR4-RF5 minus AR4-RF7, contract 1"
+   },
+   "AR4-RF5_minus_AR4-RF9": {
+    "terms": {
+     "AR4-RF5": 1,
+     "AR4-RF9": -1
+    },
+    "text": "AR4-RF5 minus AR4-RF9, contract 1"
+   },
+   "AR4-RF5_minus_AR4-RF5-H2": {
+    "terms": {
+     "AR4-RF5": 1,
+     "AR4-RF5-H2": -1
+    },
+    "text": "AR4-RF5 minus AR4-RF5-H2, contract 1"
+   },
+   "AR4-RF7_minus_AR4-RF9": {
+    "terms": {
+     "AR4-RF7": 1,
+     "AR4-RF9": -1
+    },
+    "text": "AR4-RF7 minus AR4-RF9, contract 1"
+   },
+   "AR4-RF7_minus_AR4-RF5-H2": {
+    "terms": {
+     "AR4-RF7": 1,
+     "AR4-RF5-H2": -1
+    },
+    "text": "AR4-RF7 minus AR4-RF5-H2, contract 1"
+   },
+   "AR4-RF9_minus_AR4-RF5-H2": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF5-H2": -1
+    },
+    "text": "AR4-RF9 minus AR4-RF5-H2, contract 1"
+   }
+  }
+ },
+ "jobs": {
+  "retries": 2,
+  "ckpt_min_s": 600,
+  "seg_max": 1000,
+  "stale_s": 1800,
+  "heartbeat_s": 60,
+  "poll_s": 30,
+  "min_free_gb": 16,
+  "stall_min_s": 7200,
+  "stall_factor": 3,
+  "status_stale_s": 1800,
+  "exclusive_card": true,
+  "owner_read_misses": 3,
+  "quarantine_jobs": 2
+ },
+ "_paths_note": "relative paths resolve from studies/drive_structure (dstr.HERE)",
+ "arms": {},
+ "small_sizes": [
+  8,
+  16,
+  24
+ ],
+ "baselines": {
+  "Lle24": {
+   "sizes": [
+    8,
+    16,
+    24
+   ],
+   "sa_L": 24,
+   "compare": [
+    "AR4-RF5",
+    "AR4-RF7",
+    "AR4-RF9",
+    "AR4-RF5-H2",
+    "AR4-RF9-H2"
+   ]
+  }
+ },
+ "criterion_ranking": {
+  "subsets": {
+   "all": [
+    "AR4-RF5",
+    "AR4-RF7",
+    "AR4-RF9",
+    "AR4-RF5-H2",
+    "AR4-RF9-H2"
+   ]
+  },
+  "ar4rf5_cell": "AR4-RF5",
+  "ar4rf5_alongside": "AR4-RF5",
+  "metrics": [
+   "abs_r",
+   "E_m2_phase"
+  ]
+ },
+ "seeds_by_key": {},
+ "extension": {
+  "flag": "iters_max",
+  "min_seeds": 2,
+  "note": "S5: a key whose selected checkpoint ends on iters_max in >= min_seeds seeds gets the arm <key>-ext (one more doubling at the selected lr, all seeds); same lock group; reported alongside only, never used by the rule"
+ },
+ "hires": {
+  "sizes": [
+   16,
+   24
+  ],
+  "chains": 480,
+  "burn": 2000,
+  "nrec": 4000,
+  "note": "S3: recorded only; reference = all contract chains (train + validation), not held out"
+ },
+ "criterion_floor": {
+  "nrep": 20,
+  "note": "S3: contract-only noise floor of the frozen selection criterion (auditor floor.py)"
+ },
+ "selection_rule": {
+  "structures": [
+   "AR4-RF5",
+   "AR4-RF7",
+   "AR4-RF9",
+   "AR4-RF5-H2",
+   "AR4-RF9-H2"
+  ],
+  "ar4rf5_cell": "AR4-RF5",
+  "metrics": [
+   "abs_r",
+   "E_m2_phase"
+  ],
+  "test_metric": "E_m2_phase",
+  "k_floor": 2.0,
+  "min_excl_P": 2,
+  "source": "paper/manuscript/review/external_review_20261126/PROGRESS.md, section '2026-11-27 audit result and numeric form of the internal selection rule'",
+  "note": "reported analysis, flags only; complexity order (rf, hist, ar); tied: delta <= k sqrt(sig_s^2/n_s + sig_b^2/n_b), sig = max(floor SD, seed SD)"
+ },
+ "stage": {
+  "kind": "confirmation",
+  "contract": 1,
+  "candidates": [
+   "AR4-RF5",
+   "AR4-RF7",
+   "AR4-RF9",
+   "AR4-RF5-H2",
+   "AR4-RF9-H2"
+  ],
+  "F0": "AR4-RF9-H2",
+  "branch": "replace",
+  "from_score_sha256": "b9c4e6f744e9bd556ba5a6fc904b50266b2dcc90d40cf0b38fcc0ff08cd0f3d2",
+  "stage1_lock_sha256": "d6a7d9ce8961ca4d96108fe307d7a260fffcb4845d57365f914a9473719bf3ab"
+ }
+}

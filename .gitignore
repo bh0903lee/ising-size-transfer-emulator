@@ -1,14 +1,14 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
-/build/
-/dist/
 .venv/
 .pytest_cache/
-# downloaded and unpacked archive records, run outputs
-/data/store/
-/data/archive/
-/data/cache/
-/out/
-/runs/
-*.part
+checks/out/
+# outputs of reruns (written next to the study code)
+studies/**/OUT*/
+studies/**/*_OUT*/
+studies/**/SMOKE*/
+studies/**/out*/
+studies/**/SPAT*/
+studies/**/SGR/
+studies/**/SK_OUT/

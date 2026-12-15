@@ -1,0 +1,33 @@
+{
+ "identity": {
+  "schema": "dz_quench_v2",
+  "kind": "truth",
+  "net_state_sha256": null,
+  "L": 64,
+  "chains": 6144,
+  "total_sw": 1024,
+  "rec_sw": 2,
+  "tag": "truth",
+  "batch": 256,
+  "prefix": "dz-q",
+  "rng_label": "('dz-q', 'truth', 64, 'b')",
+  "x0_label": "('dz-q-init', 64, 'b')",
+  "T": 2.269185314213022,
+  "device_type": "cuda"
+ },
+ "npz_sha256": "313839036c0491446960c2e67e383d700164d8e15cc1597ac18858474d9d2af2",
+ "shapes": {
+  "A": [
+   513,
+   6144
+  ],
+  "L": [],
+  "chains": [],
+  "total_sw": [],
+  "rec_sw": [],
+  "tag": [],
+  "batch": [],
+  "prefix": []
+ },
+ "written_utc": "20261020T042355Z"
+}

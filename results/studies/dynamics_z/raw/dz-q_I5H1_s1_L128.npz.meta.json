@@ -1,0 +1,33 @@
+{
+ "identity": {
+  "schema": "dz_quench_v2",
+  "kind": "emu",
+  "net_state_sha256": "fb0ae6a6d6767b7af0a32196c7da701f2f4226fd8f625770e75d94bd03be804d",
+  "L": 128,
+  "chains": 6144,
+  "total_sw": 1024,
+  "rec_sw": 2,
+  "tag": "I5H1_s1",
+  "batch": 256,
+  "prefix": "dz-q",
+  "rng_label": "('dz-q', 'I5H1_s1', 128, 'b')",
+  "x0_label": "('dz-q-init', 128, 'b')",
+  "T": 2.269185314213022,
+  "device_type": "cuda"
+ },
+ "npz_sha256": "a9446c3ddb03c61901a1bb20fc4e0e72a5264a541c5a7614813e5b0f24589066",
+ "shapes": {
+  "A": [
+   513,
+   6144
+  ],
+  "L": [],
+  "chains": [],
+  "total_sw": [],
+  "rec_sw": [],
+  "tag": [],
+  "batch": [],
+  "prefix": []
+ },
+ "written_utc": "20261021T144900Z"
+}

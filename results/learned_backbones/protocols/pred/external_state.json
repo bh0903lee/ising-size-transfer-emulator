@@ -1,9 +1,0 @@
-{
- "external_run": "<root>/driven_protocols/contract0",
- "external_lock_sha256": "66d155779e52ee5979f4406ed265062d4f0136eaf705eabbd0ef407e22663900",
- "external_truth_files": 13,
- "external_truth_manifest": "2026-10-18 19:11:15 UTC",
- "external_score_exists": true,
- "lock_relation": "post_truth",
- "recorded_utc": "2026-10-28 22:01:32 UTC"
-}

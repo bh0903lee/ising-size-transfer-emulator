@@ -1,8 +1,0 @@
-A1 v1.1 lock — supersedes A1_LOCK.txt (v1) for scoring; v1 kept for record
-UTC: 2026-10-08T00:44:43Z
-43266751d6f00a2af5e50d6570f2004628907cc899033f37765d13ad179e999b  claude_scale/src/a1_trust_v1_1.py
-ff3c760f7d8082c3a22ff48a3f8fdf53c71532131389489261bf5371a255092c  claude_scale/config_a1_v1_1.json
-507e459a9637b40533a6e661fae07e708cfc026230f4b4e98264e2cf0e40d5c2  claude_scale/tests/test_a1_trust_v1_1.py
-changes vs v1: bias shift toward Tc_inf (t_c - bias); infinite bound not covered; interval score over finite bounds; exploratory majority leave-one-target-out; evaluate state reset on exception
-tests: 13/13 OK
-held-out truth npz of new targets present at lock time: none

@@ -1,0 +1,36 @@
+{
+ "identity": {
+  "schema": "dz_eq_v2",
+  "kind": "truth",
+  "net_state_sha256": null,
+  "L": 128,
+  "chains": 192,
+  "burn_sw": 96000,
+  "nrec_sw": 1507000,
+  "rec_sw": 2,
+  "tag": "truth",
+  "prefix": "dz-eq",
+  "rng_label": "('dz-eq', 'truth', 128)",
+  "T": 2.269185314213022,
+  "device_type": "cuda"
+ },
+ "npz_sha256": "19128781d909a12c29aead9835c4ad9b08a48c0ee7819ffc945797358bd8ddf6",
+ "shapes": {
+  "A": [
+   753500,
+   192
+  ],
+  "E": [
+   753500,
+   192
+  ],
+  "L": [],
+  "chains": [],
+  "burn_sw": [],
+  "nrec_sw": [],
+  "rec_sw": [],
+  "tag": [],
+  "prefix": []
+ },
+ "written_utc": "20261020T075004Z"
+}

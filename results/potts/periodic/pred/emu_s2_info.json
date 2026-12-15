@@ -1,8 +1,0 @@
-{
- "source": "emu_s2",
- "net_sha256": "dcf20aa8d8761faaa5ffad689ef2ba65d42be3d1fa73aa7b830696b495500ddf",
- "contract_id": "5c9707f2926b8485283d5cf568624ca009f8dd54fd0be6f8a0ce96a24ec56baf",
- "headline": true,
- "sees": "eq-task contract frames (equilibrium + quench fraction); never a temperature protocol",
- "roll_s_hyst_L128": 44424.262741327286
-}

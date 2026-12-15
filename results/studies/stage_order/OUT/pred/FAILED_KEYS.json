@@ -1,0 +1,5 @@
+{
+ "keys": {},
+ "cards": {},
+ "note": "keys dropped after a job exhausted its retries (dstr.failed_keys)"
+}

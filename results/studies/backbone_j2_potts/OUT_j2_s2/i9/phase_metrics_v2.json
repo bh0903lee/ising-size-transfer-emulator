@@ -1,0 +1,490 @@
+{
+ "schema": "g1_phase_metrics_v2_gated",
+ "provenance": {
+  "analysis_manifest": "studies/backbone_j2_potts/ANALYSIS_MANIFEST.json",
+  "analysis_manifest_sha256": "8ece7d703254408c776368e2dbbb9d2951c3b6e7816c71b17076d8e48956a715",
+  "analysis_files": {
+   "studies/backbone_j2_potts/bjplib/__init__.py": "170f8069f31512a64865d5f3275bc625fc796ca2c334a39ba0eba88a4b092504",
+   "studies/backbone_j2_potts/bjplib/divergence.py": "be9e2bf2f30a5a1b20464f211f8042d3ad54b6e50d9d22b4be6ac2b852e1712f",
+   "studies/backbone_j2_potts/bjplib/pmodels.py": "92825855f4fe59dc5fe77c9124db9c89e1ccc88304714b017627bccda7c194cf",
+   "studies/backbone_j2_potts/bjplib/truthguard.py": "f89a95fe69d988dc3227ad4a59391b5a45f6601f746fd9280c2da8c494310985",
+   "studies/backbone_j2_potts/freeze_analysis.py": "4caf1a554b455bca087a871c75a5e7c50be3374173e0039f257c62fd1fef67fe",
+   "studies/backbone_j2_potts/j2_mlb.py": "a380a490004172cb4abdf045fe50184a129a4c47483a8c7f46064982363551bd",
+   "studies/backbone_j2_potts/pbb.py": "eae8c2b8df88e78822a4130691441aca662548fe59c3439da6286d0d549bbb65",
+   "studies/backbone_j2_potts/phase_metrics.py": "b939d7afd01524b00b10c43aa070c901c575f454c2e2bfc1c60e6782a36962a9",
+   "studies/backbone_j2_potts/phase_metrics_gated.py": "091572c9a7a219494f39b24c6b380bb12283e286ab69b9a0def1c2e3eae76a2e",
+   "studies/headtohead/h2h.py": "228e53fc1a08ccdb68e2c14867aeec441b05ca82740f002ae0f781290d7e113b",
+   "studies/headtohead/h2hlib/__init__.py": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc",
+   "studies/headtohead/h2hlib/contract.py": "c84c42dd2297ab8885ea5b6a24efb0abcd794b4bcf57e824fc12777ddbd41ce5",
+   "studies/headtohead/h2hlib/dynscale.py": "47f06467af14e8564ec53753a9e4fd8155888996f292b4aae84593ab897aeabd",
+   "studies/headtohead/h2hlib/eqcurve.py": "b6815371efb91b4c2e01b77339bad8d98b558ee1c45fe287d1d980140b050bc7",
+   "studies/headtohead/h2hlib/fssw.py": "71fcdf3e435a630f8ddb7b495c759d2e25b5e59979aeaf2f7e80c9d9eee0ecbb",
+   "studies/headtohead/h2hlib/kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+   "studies/headtohead/h2hlib/lock.py": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+   "studies/headtohead/h2hlib/rollout.py": "848a08829227ed084ec5356fe0fdb38ed22c67b42b6aa615c82b6757176d6837",
+   "studies/headtohead/h2hlib/score.py": "9f9f2e57a04f81b10905921a0bab0e49a9ad03f9d4450d124610c209d603d8f8",
+   "studies/headtohead/h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd",
+   "studies/headtohead/h2hlib/stationarity.py": "584276b85592a0d8cef9fb3ba75500b315781f49ed0e01054e66a792b8d19d10",
+   "studies/headtohead/h2hlib/stats.py": "9272b30ec9af5d647f111abbf7236c9b1f6198bfae6f4cb046c33b28056ae754",
+   "studies/inhomog/inh.py": "848c7d1d66bb855fb9d911b3e1ebfc80d57838dfc5b67750739ace4f2ff22563",
+   "studies/ml_baselines/mlblib/__init__.py": "d82259d415b9e2552b923c3492086319a864ac0e139e4343f2b7ff7ecb404a6b",
+   "studies/ml_baselines/mlblib/models.py": "42f31a74c7b2699825701846aa062cb146ca36e274b92d9eb31d193c5e122c2f",
+   "studies/potts/pottslib/__init__.py": "f2b7bd58b3a6e7006671d1ebc014ec40d984c807fc0bb2665f4f893aba803836",
+   "studies/potts/pottslib/contract.py": "933889961e9929eed3aafadbaa4adf396c6ededf561b62aa36fc2c0e1b89d632",
+   "studies/potts/pottslib/emu.py": "3891e3b5361f208cd9697aaa413eeed9e78b8f87639638823ab926510caeae1c",
+   "studies/potts/pottslib/guard.py": "ffadbfe1d77b80027414ea2f93a629196290eff2e0c51e1e846532536603166e",
+   "studies/potts/pottslib/protoreuse.py": "bd71b36e538c4855a4c50565b49c379a20c3bcb996fd86311e16b8e05e95848d",
+   "studies/potts/pottslib/rollout.py": "f66b1b61646b676260cce174324b2337dca6958dafdfee4a11241f52b5850faa",
+   "studies/potts/pottslib/select.py": "21c05f72b4ccd723f7f56d92bab026170b6ad02336595454e3d3026c4f53a340",
+   "studies/potts/pottslib/sim.py": "8a993e26bcda156755b4d93970cd18544ba6b537c416156c8e9f6736323e6c0e",
+   "studies/protocol/proto.py": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+  },
+  "phase_metrics_sha256": "b939d7afd01524b00b10c43aa070c901c575f454c2e2bfc1c60e6782a36962a9",
+  "gate_sha256": "091572c9a7a219494f39b24c6b380bb12283e286ab69b9a0def1c2e3eae76a2e",
+  "score_file": "studies/backbone_j2_potts/OUT_j2_s2/i9/score_i9.json",
+  "score_sha256": "7e7aafd7d09eba35f361829243234964de8c36c3cd1a593671aaa8bab3f20b64",
+  "our_lock_sha256": "298bc47906cfcf6d37216774552a502418fd2393301c52eaddb144efc5884af2",
+  "external_run": "studies/protocol_j2/I9_OUT_s2",
+  "external_lock_sha256": "f27dd99d9e37fe1c7f9356776bc3c10e022af261552b0e5fe8de2bf343ed0063",
+  "truth_manifest_sha256": "b4f6ee769e57fa5cded6dc4d028e82d3824aab2f7bf23b50fce6f71c24a08ec9",
+  "external_lock_ok": true,
+  "truth_manifest_ok": true,
+  "allow_external_integrity_failure": false,
+  "truth_files_sha256": {
+   "hyst_L128": "877adeaed8fba1bf0e6c11b9409663a3a914736c579eaabb6817a7cc3e54cdaf",
+   "hystslow_L128": "4380a16d4e9c80f813c10c9aeacb9365d250fa2c592bc00d2d081248f1f0673b"
+  },
+  "cfg": "studies/backbone_j2_potts/cfg_j2_s2.json",
+  "cfg_sha256": "19519d5027a89ea1b0e70327ffcada4ad85b90e11332d48502c2a1bcf397c89c",
+  "base": "studies/backbone_j2_potts/OUT_j2_s2/i9",
+  "nboot": 1000,
+  "argv": [
+   "--kind",
+   "j2",
+   "--cfg",
+   "cfg_j2_s2.json",
+   "--out",
+   "OUT_j2_s2"
+  ],
+  "utc": "2026-12-01 23:07:59 UTC",
+  "python": "3.10.16",
+  "numpy": "1.26.4"
+ },
+ "result": {
+  "schema": "g1_phase_metrics_v1",
+  "definition": "(periodic protocols with a prespecified window_start; window W = cycles window_start .. n_periods-1):\n  m2(t)          chain mean of m^2 at every record time (Q methods relax / fss_t: their predicted m2(t))\n  c(phi)         proto.phase_curves(t, m2, p, W): mean over the window cycles at each record phase (frozen, unchanged)\n  E_m2_phase     mean over phases of |log c_method(phi) - log c_ref(phi)|   (the N8 / N9 / G2 / N17 definition)\n  E_m2_full_record = the score's proto.errors 'E_m2' = mean over ALL record times of |log m2_method(t) - log m2_ref(t)|\n  bootstrap      nboot replicates; per replicate ONE stratified resample of the reference chains shared by every method,\n                 and an independent stratified resample of each method's chains (h2hlib.score.strat_resample), as in the\n                 score; interval = point +- 1.96 SD\n  noise floor    mean E_m2_phase between two stratified halves of the reference chains (100 splits) x\n                 sqrt((1/B_method + 1/B_ref) / (4/B_ref))  (dxi floor_of; deterministic Q methods: B_method = infinity)\n  class          steady_state if the score's cycles report says the reference passed the periodic test on the window AND\n                 the method did; otherwise finite_window (the value is then a finite-time-window diagnostic)",
+  "score_file": "OUT_j2_s2/i9/score_i9.json",
+  "score_sha256": "7e7aafd7d09eba35f361829243234964de8c36c3cd1a593671aaa8bab3f20b64",
+  "our_lock_sha256": "298bc47906cfcf6d37216774552a502418fd2393301c52eaddb144efc5884af2",
+  "external_lock_ok": true,
+  "protocols": {
+   "hyst_L128": {
+    "window_cycles": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "n_ref_chains": 1980,
+    "half_split": 0.01685546064515429,
+    "methods": {
+     "emu": {
+      "E_m2_phase": 0.027539975608346482,
+      "E_m2_phase_ci95": [
+       0.013609528239730127,
+       0.04147042297696284
+      ],
+      "E_m2_phase_sd": 0.007107371106436916,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 2.3106699859872806,
+      "E_m2_full_record": 0.046818796545267105,
+      "E_m2_full_record_score": 0.046818770468235016,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "emu_s2": {
+      "E_m2_phase": 0.1438588455708542,
+      "E_m2_phase_ci95": [
+       0.11489791827974098,
+       0.17281977286196742
+      ],
+      "E_m2_phase_sd": 0.014775983311792463,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 12.070102072952059,
+      "E_m2_full_record": 0.1799028068780899,
+      "E_m2_full_record_score": 0.17990273237228394,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "emu_s3": {
+      "E_m2_phase": 0.05661582842123028,
+      "E_m2_phase_ci95": [
+       0.02746361417087431,
+       0.08576804267158625
+      ],
+      "E_m2_phase_sd": 0.01487357869916121,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 4.75020375199951,
+      "E_m2_full_record": 0.0954868495464325,
+      "E_m2_full_record_score": 0.09548679739236832,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "m3": {
+      "E_m2_phase": 3.2195502095688613,
+      "E_m2_phase_ci95": [
+       3.197710294092291,
+       3.241390125045432
+      ],
+      "E_m2_phase_sd": 0.011142814018658324,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 270.12798208053636,
+      "E_m2_full_record": 3.113847017288208,
+      "E_m2_full_record_score": 3.1138455867767334,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "m3c4": {
+      "E_m2_phase": 2.8886575459262396,
+      "E_m2_phase_ci95": [
+       2.8669023205144972,
+       2.910412771337982
+      ],
+      "E_m2_phase_sd": 0.011099604801909264,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 242.3652942214131,
+      "E_m2_full_record": 2.804262399673462,
+      "E_m2_full_record_score": 2.8042609691619873,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2dilres_s1": {
+      "E_m2_phase": 2.885684471221534,
+      "E_m2_phase_ci95": [
+       2.8656040813910364,
+       2.905764861052032
+      ],
+      "E_m2_phase_sd": 0.010245096852294798,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 242.11584612516359,
+      "E_m2_full_record": 2.7861132621765137,
+      "E_m2_full_record_score": 2.7861123085021973,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2dilres_s2": {
+      "E_m2_phase": 0.049355379541018526,
+      "E_m2_phase_ci95": [
+       0.0350343282988792,
+       0.06367643078315785
+      ],
+      "E_m2_phase_sd": 0.007306658797009859,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 4.141034682611669,
+      "E_m2_full_record": 0.07613783329725266,
+      "E_m2_full_record_score": 0.07613779604434967,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2dilres_s3": {
+      "E_m2_phase": 3.0055973397169917,
+      "E_m2_phase_ci95": [
+       2.985572413265823,
+       3.0256222661681607
+      ],
+      "E_m2_phase_sd": 0.010216799209779968,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 252.1768233063532,
+      "E_m2_full_record": 2.906330108642578,
+      "E_m2_full_record_score": 2.9063289165496826,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2mpnn_s1": {
+      "E_m2_phase": 0.07175387418346352,
+      "E_m2_phase_ci95": [
+       0.04582708075438589,
+       0.09768066761254114
+      ],
+      "E_m2_phase_sd": 0.013227955831162055,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 6.020322087859374,
+      "E_m2_full_record": 0.10425397753715515,
+      "E_m2_full_record_score": 0.10425394028425217,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2mpnn_s2": {
+      "E_m2_phase": 0.08579526166381043,
+      "E_m2_phase_ci95": [
+       0.05694282134650404,
+       0.11464770198111683
+      ],
+      "E_m2_phase_sd": 0.014720632814952245,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 7.198428164417487,
+      "E_m2_full_record": 0.13597725331783295,
+      "E_m2_full_record_score": 0.13597719371318817,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2mpnn_s3": {
+      "E_m2_phase": 0.10029212949840675,
+      "E_m2_phase_ci95": [
+       0.07219476574038225,
+       0.12838949325643126
+      ],
+      "E_m2_phase_sd": 0.014335389672461486,
+      "noise_floor": 0.01191861052221158,
+      "multiple_of_floor": 8.414750134799846,
+      "E_m2_full_record": 0.1423535943031311,
+      "E_m2_full_record_score": 0.14235354959964752,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "relax": {
+      "E_m2_phase": 3.0678947480492242,
+      "E_m2_phase_ci95": [
+       3.0478596803958595,
+       3.087929815702589
+      ],
+      "E_m2_phase_sd": 0.010221973292533099,
+      "noise_floor": 0.008427730322577145,
+      "multiple_of_floor": 364.0238392335129,
+      "E_m2_full_record": 2.9469355245631945,
+      "E_m2_full_record_score": 2.946933534662129,
+      "n_chains": null,
+      "class": "steady_state"
+     },
+     "fss_t": {
+      "E_m2_phase": 1.9252101764403202,
+      "E_m2_phase_ci95": [
+       1.9051751087869553,
+       1.9452452440936852
+      ],
+      "E_m2_phase_sd": 0.01022197329253311,
+      "noise_floor": 0.008427730322577145,
+      "multiple_of_floor": 228.43756299164582,
+      "E_m2_full_record": 1.8332995423320722,
+      "E_m2_full_record_score": 1.8332976032936366,
+      "n_chains": null,
+      "class": "steady_state"
+     }
+    }
+   },
+   "hystslow_L128": {
+    "window_cycles": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "n_ref_chains": 1980,
+    "half_split": 0.01498151859494124,
+    "methods": {
+     "emu": {
+      "E_m2_phase": 0.04579470624910109,
+      "E_m2_phase_ci95": [
+       0.030371383033286382,
+       0.0612180294649158
+      ],
+      "E_m2_phase_sd": 0.00786904245704832,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 4.322892519336402,
+      "E_m2_full_record": 0.058654576539993286,
+      "E_m2_full_record_score": 0.05865456908941269,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "emu_s2": {
+      "E_m2_phase": 0.08099186059445213,
+      "E_m2_phase_ci95": [
+       0.06816215071010034,
+       0.0938215704788039
+      ],
+      "E_m2_phase_sd": 0.00654577034915907,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 7.645405702275169,
+      "E_m2_full_record": 0.10709262639284134,
+      "E_m2_full_record_score": 0.10709274560213089,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "emu_s3": {
+      "E_m2_phase": 0.02721905525049404,
+      "E_m2_phase_ci95": [
+       0.017445240275560506,
+       0.036992870225427577
+      ],
+      "E_m2_phase_sd": 0.004986640293333435,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 2.5694028843797763,
+      "E_m2_full_record": 0.05766705051064491,
+      "E_m2_full_record_score": 0.057667091488838196,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "m3": {
+      "E_m2_phase": 3.140201672950796,
+      "E_m2_phase_ci95": [
+       3.122625512802668,
+       3.1577778330989243
+      ],
+      "E_m2_phase_sd": 0.008967428647004247,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 296.4262779057156,
+      "E_m2_full_record": 3.0848944187164307,
+      "E_m2_full_record_score": 3.0848937034606934,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "m3c4": {
+      "E_m2_phase": 2.2894044665355615,
+      "E_m2_phase_ci95": [
+       2.265387822784015,
+       2.313421110287108
+      ],
+      "E_m2_phase_sd": 0.012253389669156303,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 216.11339503495978,
+      "E_m2_full_record": 2.3239426612854004,
+      "E_m2_full_record_score": 2.323941707611084,
+      "n_chains": 1980,
+      "class": "finite_window"
+     },
+     "j2dilres_s1": {
+      "E_m2_phase": 2.5102948918170696,
+      "E_m2_phase_ci95": [
+       2.4941351067561204,
+       2.5264546768780187
+      ],
+      "E_m2_phase_sd": 0.008244788296402685,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 236.9648349775669,
+      "E_m2_full_record": 2.465423107147217,
+      "E_m2_full_record_score": 2.4654223918914795,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2dilres_s2": {
+      "E_m2_phase": 0.08241443705041517,
+      "E_m2_phase_ci95": [
+       0.0676718153243874,
+       0.09715705877644293
+      ],
+      "E_m2_phase_sd": 0.007521745778585593,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 7.77969295124704,
+      "E_m2_full_record": 0.09393937885761261,
+      "E_m2_full_record_score": 0.093939408659935,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2dilres_s3": {
+      "E_m2_phase": 2.7866763062299844,
+      "E_m2_phase_ci95": [
+       2.7710227290546134,
+       2.8023298834053554
+      ],
+      "E_m2_phase_sd": 0.007986518967025992,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 263.05446949449663,
+      "E_m2_full_record": 2.7394394874572754,
+      "E_m2_full_record_score": 2.739438772201538,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2mpnn_s1": {
+      "E_m2_phase": 0.07416454450641377,
+      "E_m2_phase_ci95": [
+       0.06786207735555937,
+       0.08046701165726818
+      ],
+      "E_m2_phase_sd": 0.003215544464721637,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 7.000926109293712,
+      "E_m2_full_record": 0.09050312638282776,
+      "E_m2_full_record_score": 0.09050318598747253,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2mpnn_s2": {
+      "E_m2_phase": 0.05554850769206842,
+      "E_m2_phase_ci95": [
+       0.04918034945364437,
+       0.06191666593049247
+      ],
+      "E_m2_phase_sd": 0.0032490603257265545,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 5.243624165993132,
+      "E_m2_full_record": 0.08694358915090561,
+      "E_m2_full_record_score": 0.08694366365671158,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "j2mpnn_s3": {
+      "E_m2_phase": 0.05434976166406948,
+      "E_m2_phase_ci95": [
+       0.04767773918216675,
+       0.061021784145972216
+      ],
+      "E_m2_phase_sd": 0.0034040931030116,
+      "noise_floor": 0.010593533390955309,
+      "multiple_of_floor": 5.130465885015567,
+      "E_m2_full_record": 0.08215127140283585,
+      "E_m2_full_record_score": 0.08215135335922241,
+      "n_chains": 1980,
+      "class": "steady_state"
+     },
+     "relax": {
+      "E_m2_phase": 2.6226663879911962,
+      "E_m2_phase_ci95": [
+       2.607280109835928,
+       2.6380526661464643
+      ],
+      "E_m2_phase_sd": 0.007850141915953086,
+      "noise_floor": 0.00749075929747062,
+      "multiple_of_floor": 350.1202326547568,
+      "E_m2_full_record": 2.5512199095846047,
+      "E_m2_full_record_score": 2.5512181420088638,
+      "n_chains": null,
+      "class": "steady_state"
+     },
+     "fss_t": {
+      "E_m2_phase": 1.920329560186982,
+      "E_m2_phase_ci95": [
+       1.904943282031714,
+       1.9357158383422501
+      ],
+      "E_m2_phase_sd": 0.007850141915953077,
+      "noise_floor": 0.00749075929747062,
+      "multiple_of_floor": 256.35980064603245,
+      "E_m2_full_record": 1.8797671048002735,
+      "E_m2_full_record_score": 1.8797653832691208,
+      "n_chains": null,
+      "class": "steady_state"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "stage": "done",
+ "jobs": {
+  "small": {
+   "done": 9,
+   "total": 9,
+   "failed": []
+  },
+  "emu": {
+   "done": 18,
+   "total": 18,
+   "failed": []
+  },
+  "truth": {
+   "done": 9,
+   "total": 9,
+   "failed": []
+  }
+ },
+ "jobs_done": 36,
+ "jobs_total": 36,
+ "running": [],
+ "alarms": [],
+ "conflicts": {
+  "n": 0,
+  "fatal": []
+ },
+ "host": "nodeA",
+ "pid": 3222900,
+ "updated_host_time": "2026-11-24 04:43:41",
+ "updated_utc": "2026-11-24 04:43:41",
+ "updated_epoch": 1795495421.8531857,
+ "started_epoch": 1795410637.5409608
+}

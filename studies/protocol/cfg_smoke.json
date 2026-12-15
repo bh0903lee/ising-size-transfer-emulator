@@ -1,0 +1,95 @@
+{
+ "lock_note": "I9 smoke v2 (after verifier review), not an experiment",
+ "contract": "../headtohead/smoke/contract",
+ "kernels": {
+  "emu": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/smoke/pred/net_emu.pt"
+  },
+  "m3": {
+   "type": "param",
+   "ar": 1,
+   "iters": 400,
+   "seed": 1,
+   "lr": 0.05,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25
+  },
+  "m3c4": {
+   "type": "param",
+   "ar": 4,
+   "iters": 400,
+   "seed": 1,
+   "lr": 0.05,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25
+  }
+ },
+ "protocols": [
+  {
+   "name": "kz_lin",
+   "kind": "linear",
+   "T_start": 3.0,
+   "T_end": 1.8,
+   "ramp_sweeps": 400,
+   "hold_sweeps": 100,
+   "rec_every": 5
+  },
+  {
+   "name": "pow3",
+   "kind": "power",
+   "gamma": 3.0,
+   "T_start": 3.0,
+   "T_end": 1.8,
+   "ramp_sweeps": 400,
+   "hold_sweeps": 100,
+   "rec_every": 5
+  },
+  {
+   "name": "pulse",
+   "kind": "pulse",
+   "T_base": 2.0,
+   "T_pulse": 2.6,
+   "s_on": 100,
+   "width": 40,
+   "total_sweeps": 400,
+   "rec_every": 2
+  },
+  {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 2.27,
+   "amp": 0.25,
+   "period": 200,
+   "n_periods": 8,
+   "rec_every": 2,
+   "burn": 3000
+  }
+ ],
+ "eval": {
+  "sizes": [
+   32,
+   48
+  ],
+  "chains": 66,
+  "burn": 500
+ },
+ "tierB": {
+  "chains": 66
+ },
+ "nboot": 100,
+ "gpfss_method": "all",
+ "gpfss_grid_points": 61,
+ "gpfss_relative_window": 0.25,
+ "gpfss_scan_points": 161,
+ "cycle_tol_rel": 0.05
+}

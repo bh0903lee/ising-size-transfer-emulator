@@ -1,0 +1,12 @@
+name: isingemu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.16
+  - pip
+  - gxx            # C++ compiler for the phi^6 extension (studies/protocol_baseline3_preproduction_r6/cpp_phi6.cpp)
+  - pip:
+      - numpy==1.26.4
+      - scipy==1.15.2
+      - torch==2.9.0
+      - matplotlib==3.10.0

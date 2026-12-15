@@ -1,0 +1,36 @@
+{
+ "identity": {
+  "schema": "dz_eq_v2",
+  "kind": "emu",
+  "net_state_sha256": "a6217bdb5287a6fbda336ac9abebed982ce6c404b89f69b3ae49eaba5e9baa39",
+  "L": 128,
+  "chains": 192,
+  "burn_sw": 96000,
+  "nrec_sw": 754000,
+  "rec_sw": 2,
+  "tag": "I5H1_s3",
+  "prefix": "dz-eq",
+  "rng_label": "('dz-eq', 'I5H1_s3', 128)",
+  "T": 2.269185314213022,
+  "device_type": "cuda"
+ },
+ "npz_sha256": "9774b91c99f387f1f08dc0fdc6442ab6f14bd4b7f4b72206b5f1e0dadf85d561",
+ "shapes": {
+  "A": [
+   377000,
+   192
+  ],
+  "E": [
+   377000,
+   192
+  ],
+  "L": [],
+  "chains": [],
+  "burn_sw": [],
+  "nrec_sw": [],
+  "rec_sw": [],
+  "tag": [],
+  "prefix": []
+ },
+ "written_utc": "20261022T144627Z"
+}

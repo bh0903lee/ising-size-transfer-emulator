@@ -1,0 +1,14 @@
+{
+ "lock_sha256": "b44bff0ac90eace2fd2c293f63cbf1c054ceefa05cd589d6febe3da08490a4e5",
+ "rng_label": [
+  "n17_sgle_main_20261205",
+  "truth|b44bff0ac90eace2",
+  "P200",
+  128
+ ],
+ "sha256": "30f2e2103ec5cb3246b1fb0c48a7bbae21c6c83c4c7e668bab343831189718c1",
+ "seconds": 184.78539872169495,
+ "chains": 1320,
+ "L": 128,
+ "P": 200
+}

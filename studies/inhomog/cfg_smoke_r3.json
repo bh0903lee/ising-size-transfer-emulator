@@ -1,0 +1,106 @@
+{
+ "lock_note": "I8 smoke r3 (after Audit audit), not an experiment",
+ "contract": "../headtohead/smoke_r3/contract",
+ "kernels": {
+  "emu": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/smoke_r3/pred/net_emu.pt",
+   "t_variant": "centred"
+  },
+  "emuorig": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/smoke_r3/pred/net_emu.pt",
+   "t_variant": "original"
+  },
+  "emuunif": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/smoke_r3/pred/net_emu.pt",
+   "t_variant": "uniform"
+  },
+  "emunull1": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/smoke_r3/pred/net_emu.pt",
+   "t_variant": "null",
+   "variant_seed": 1,
+   "variant_eps": 0.5
+  },
+  "emunull2": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/smoke_r3/pred/net_emu.pt",
+   "t_variant": "null",
+   "variant_seed": 2,
+   "variant_eps": 0.5
+  },
+  "m3": {
+   "type": "param",
+   "ar": 1,
+   "net": "../headtohead/smoke_r3/pred/net_m3.pt"
+  },
+  "m3c4": {
+   "type": "param",
+   "ar": 4,
+   "net": "../headtohead/smoke_r3/pred/net_m3c4.pt"
+  }
+ },
+ "geometries": [
+  {
+   "name": "steep",
+   "L": 48,
+   "T_lo": 1.8,
+   "T_hi": 2.8
+  },
+  {
+   "name": "gentle",
+   "L": 48,
+   "T_lo": 2.1,
+   "T_hi": 2.45
+  },
+  {
+   "name": "clamp_nearTc",
+   "L": 48,
+   "T_lo": 2.2,
+   "T_hi": 2.6,
+   "clamp": true
+  }
+ ],
+ "eval": {
+  "chains": 36,
+  "burn": 1000,
+  "nrec": 2000,
+  "hom_chains": 36
+ },
+ "truth_modes": [
+  "site",
+  "bond"
+ ],
+ "nboot": 100,
+ "gpfss_method": "all",
+ "truth_primary": "site",
+ "gpfss_relative_window": 0.25,
+ "gpfss_scan_points": 161,
+ "primary": {
+  "geometry": "gentle",
+  "truth": "site",
+  "metric": "E_a",
+  "pair": [
+   "emu",
+   "lea_fair"
+  ],
+  "note": "prespecified before the r3 run: gentle gradient, site truth, emu (centred prior) vs lea_fair, E_a"
+ },
+ "validation": {
+  "chains": 36,
+  "burn": 1000,
+  "nrec": 2000
+ },
+ "stationarity": {
+  "tol_a": 0.02,
+  "tol_group_a": 0.03
+ },
+ "score_ref": "emu"
+}

@@ -1,0 +1,9 @@
+{
+ "out": "OUT",
+ "DONE": true,
+ "FAILED": false,
+ "state": "done",
+ "problems": [],
+ "suspect": [],
+ "verdict": "no_conflict"
+}

@@ -1,0 +1,303 @@
+{
+ "name": "E5 clock_rescale (studies/clock_rescale/PLAN.md r4): H2 against H1 under driving, with a contract-only clock correction (RF5 and RF9)",
+ "plan": "studies/clock_rescale/PLAN.md r4",
+ "rng_root": "clock_rescale_e5",
+ "J2": 0.0,
+ "contract": "../headtohead/MAIN_OUT/s0/contract",
+ "contract_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+ "n13": {
+  "out": "../drive_structure/OUT",
+  "cfg": "../drive_structure/cfg.json",
+  "keys": {
+   "AR4-RF5": "AR4-RF5-retrain",
+   "AR4-RF5-H2": "AR4-RF5-H2",
+   "AR4-RF9": "AR4-RF9",
+   "AR4-RF9-H2": "AR4-RF9-H2"
+  },
+  "note": "all nets are N13 checkpoints (base keys, never '-ext' arms), verified against the N13 lock; the AR4-RF5 cell is N13's retrain control, as in N13's own H2 - H1 contrast",
+  "seeds": {
+   "AR4-RF5-retrain": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "AR4-RF5-H2": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "AR4-RF9": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "AR4-RF9-H2": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ },
+ "structures": {
+  "AR4-RF5": {
+   "ar": 4,
+   "rf": 5,
+   "hist": 1
+  },
+  "AR4-RF5-H2": {
+   "ar": 4,
+   "rf": 5,
+   "hist": 2
+  },
+  "AR4-RF9": {
+   "ar": 4,
+   "rf": 9,
+   "hist": 1
+  },
+  "AR4-RF9-H2": {
+   "ar": 4,
+   "rf": 9,
+   "hist": 2
+  }
+ },
+ "arms": {
+  "AR4-RF5-clk": {
+   "struct": "AR4-RF5"
+  },
+  "AR4-RF5-H2-clk": {
+   "struct": "AR4-RF5-H2"
+  },
+  "AR4-RF9-clk": {
+   "struct": "AR4-RF9"
+  },
+  "AR4-RF9-H2-clk": {
+   "struct": "AR4-RF9-H2"
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "existing": {},
+ "clock": {
+  "sizes": [
+   16,
+   24
+  ],
+  "T_lo": 2.02,
+  "T_hi": 2.52,
+  "chains": 128,
+  "burn": 2000,
+  "tau_min_frames": 5,
+  "nboot": 200,
+  "bounds": [
+   0.5,
+   2.0
+  ],
+  "quench_chains": 1024,
+  "quench_t_max": 4000,
+  "pairs": [
+   [
+    "AR4-RF5",
+    "AR4-RF5-H2"
+   ],
+   [
+    "AR4-RF9",
+    "AR4-RF9-H2"
+   ]
+  ],
+  "note": "T range = the drive's temperature range T_mid +- amp; chains per temperature = the contract's (128); burn in emulator steps (the selection's rollout burn); cells with a contract tau_int(m^2) below tau_min_frames records are not used; sensitivities recorded (not applied): critical-only (fine grid) cells, L = 24 cells, quench-curve collapse"
+ },
+ "drive": {
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25
+ },
+ "periods": [
+  {
+   "P": 200,
+   "n": 48,
+   "window_start": 24,
+   "rec_every": 2
+  },
+  {
+   "P": 400,
+   "n": 32,
+   "window_start": 16,
+   "rec_every": 2
+  },
+  {
+   "P": 1600,
+   "n": 20,
+   "window_start": 10,
+   "rec_every": 8
+  }
+ ],
+ "burn": 6000,
+ "chains": 1320,
+ "L": 128,
+ "fft_chunk": 256,
+ "nboot": 400,
+ "n_halfsplit": 100,
+ "boot_label": "clock_rescale_boot",
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "thresholds": {
+  "u4_disordered": 0.1
+ },
+ "contrasts": {
+  "metrics": [
+   "abs_r",
+   "E_m2_phase"
+  ],
+  "primary": {
+   "RF5_H2c_minus_H1c": {
+    "terms": {
+     "AR4-RF5-H2-clk": 1,
+     "AR4-RF5-clk": -1
+    },
+    "text": "RF5: H2 - H1, both clock-corrected"
+   }
+  },
+  "secondary": {
+   "RF5_H2_minus_H1": {
+    "terms": {
+     "AR4-RF5-H2": 1,
+     "AR4-RF5": -1
+    },
+    "text": "RF5: H2 - H1, as trained (N13's H2_RF5 against this study's reference)"
+   },
+   "RF5_H1c_minus_H1": {
+    "terms": {
+     "AR4-RF5-clk": 1,
+     "AR4-RF5": -1
+    },
+    "text": "RF5 H1: clock-corrected - as trained"
+   },
+   "RF5_H2c_minus_H2": {
+    "terms": {
+     "AR4-RF5-H2-clk": 1,
+     "AR4-RF5-H2": -1
+    },
+    "text": "RF5 H2: clock-corrected - as trained"
+   },
+   "RF5_H1c_minus_H2": {
+    "terms": {
+     "AR4-RF5-clk": 1,
+     "AR4-RF5-H2": -1
+    },
+    "text": "RF5: clock-corrected H1 - H2 as trained (does the one-parameter correction reach H2?)"
+   },
+   "RF5_interaction": {
+    "terms": {
+     "AR4-RF5-H2-clk": 1,
+     "AR4-RF5-clk": -1,
+     "AR4-RF5-H2": -1,
+     "AR4-RF5": 1
+    },
+    "text": "RF5: (H2c - H1c) - (H2 - H1)"
+   },
+   "RF9_H2c_minus_H1c": {
+    "terms": {
+     "AR4-RF9-H2-clk": 1,
+     "AR4-RF9-clk": -1
+    },
+    "text": "RF9: H2 - H1, both clock-corrected"
+   },
+   "RF9_H2_minus_H1": {
+    "terms": {
+     "AR4-RF9-H2": 1,
+     "AR4-RF9": -1
+    },
+    "text": "RF9: H2 - H1, as trained (N13's H2_RF9 against this study's reference)"
+   },
+   "RF9_H1c_minus_H1": {
+    "terms": {
+     "AR4-RF9-clk": 1,
+     "AR4-RF9": -1
+    },
+    "text": "RF9 H1: clock-corrected - as trained"
+   },
+   "RF9_H2c_minus_H2": {
+    "terms": {
+     "AR4-RF9-H2-clk": 1,
+     "AR4-RF9-H2": -1
+    },
+    "text": "RF9 H2: clock-corrected - as trained"
+   },
+   "RF9_H1c_minus_H2": {
+    "terms": {
+     "AR4-RF9-clk": 1,
+     "AR4-RF9-H2": -1
+    },
+    "text": "RF9: clock-corrected H1 - H2 as trained (does the one-parameter correction reach H2?)"
+   },
+   "RF9_interaction": {
+    "terms": {
+     "AR4-RF9-H2-clk": 1,
+     "AR4-RF9-clk": -1,
+     "AR4-RF9-H2": -1,
+     "AR4-RF9": 1
+    },
+    "text": "RF9: (H2c - H1c) - (H2 - H1)"
+   }
+  }
+ },
+ "decomposition": {
+  "RF5": {
+   "raw": "RF5_H2_minus_H1",
+   "clocked": "RF5_H2c_minus_H1c",
+   "h1_clock": "RF5_H1c_minus_H1",
+   "h2_clock": "RF5_H2c_minus_H2",
+   "interaction": "RF5_interaction"
+  },
+  "RF9": {
+   "raw": "RF9_H2_minus_H1",
+   "clocked": "RF9_H2c_minus_H1c",
+   "h1_clock": "RF9_H1c_minus_H1",
+   "h2_clock": "RF9_H2c_minus_H2",
+   "interaction": "RF9_interaction"
+  }
+ },
+ "jobs": {
+  "retries": 2,
+  "ckpt_min_s": 600,
+  "seg_max": 1000,
+  "stale_s": 1800,
+  "heartbeat_s": 60,
+  "poll_s": 30,
+  "min_free_gb": 16,
+  "status_stale_s": 1800,
+  "exclusive_card": true,
+  "owner_read_misses": 3,
+  "quarantine_jobs": 2
+ },
+ "_paths_note": "relative paths resolve from studies/clock_rescale (clk.HERE)",
+ "final_model": {
+  "structures": [],
+  "n13_seeds": {},
+  "note": "planned addition (r1): the final model chosen from N13 if it differs from AR4-RF5 / AR4-RF9; added with its clocked arm (clk.expand). Fill before the freeze, or run as a separate addition (own cfg and OUT) after a re-audit"
+ }
+}

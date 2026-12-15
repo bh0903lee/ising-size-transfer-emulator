@@ -1,0 +1,567 @@
+10:42:39 stage freezecheck cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cpu
+10:42:39 freeze manifest ok: 46 files
+10:42:42 stage freezecheck cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cpu
+10:42:42 freeze manifest ok: 47 files
+10:42:44 stage fit cand A1 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+10:42:49 stage fit cand A2 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+10:42:50 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+10:42:50 [A1] pairs {'train': {'eq': 143769600, 'quench': 39936000}, 'val': {'eq': 47923200, 'quench': 13312000}}
+10:42:54 stage fit cand A3 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+10:42:55 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+10:42:55   lbfgs[em] eval 1: 0.545557 {'eq': 0.5442295467723912, 'quench': 0.5495392502013293}
+10:42:55 [A2] pairs {'train': {'eq': 143769600, 'quench': 39936000}, 'val': {'eq': 47923200, 'quench': 13312000}}
+10:42:58   lbfgs[em] eval 1: 0.545557 {'eq': 0.5442295467723912, 'quench': 0.5495392502013293}
+10:43:01 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+10:43:01   lbfgs[em] eval 11: 0.542614 {'eq': 0.5404641118850027, 'quench': 0.5490619661558346}
+10:43:01 [A3] pairs {'train': {'eq': 143769600, 'quench': 39936000}, 'val': {'eq': 47923200, 'quench': 13312000}}
+10:43:04   lbfgs[em] eval 11: 0.542614 {'eq': 0.5404641118850027, 'quench': 0.5490619661558346}
+10:43:04   lbfgs[em] eval 1: 0.545557 {'eq': 0.5442295467723912, 'quench': 0.5495392502013293}
+10:43:07   lbfgs[em] eval 21: 0.541549 {'eq': 0.5392730620488674, 'quench': 0.5483754749260308}
+10:43:10   lbfgs[em] eval 21: 0.541549 {'eq': 0.5392730620488674, 'quench': 0.5483754749260308}
+10:43:10   lbfgs[em] eval 11: 0.542614 {'eq': 0.5404641118850027, 'quench': 0.5490619661558346}
+10:43:13   lbfgs[em] eval 31: 0.541404 {'eq': 0.5390760384511588, 'quench': 0.5483866608306427}
+10:43:16   lbfgs[em] eval 31: 0.541404 {'eq': 0.5390760384511588, 'quench': 0.5483866608306427}
+10:43:16   lbfgs[em] eval 21: 0.541549 {'eq': 0.5392730620488674, 'quench': 0.5483754749260308}
+10:43:19   lbfgs[em] eval 41: 0.540998 {'eq': 0.538640703908545, 'quench': 0.548071804521158}
+10:43:21   lbfgs[em] eval 41: 0.540998 {'eq': 0.538640703908545, 'quench': 0.548071804521158}
+10:43:22   lbfgs[em] eval 31: 0.541404 {'eq': 0.5390760384511588, 'quench': 0.5483866608306427}
+10:43:25   lbfgs[em] eval 51: 0.540728 {'eq': 0.5382672821955136, 'quench': 0.5481083424885962}
+10:43:27   lbfgs[em] eval 51: 0.540728 {'eq': 0.5382672821955136, 'quench': 0.5481083424885962}
+10:43:28   lbfgs[em] eval 41: 0.540998 {'eq': 0.538640703908545, 'quench': 0.548071804521158}
+10:43:30   lbfgs[em] eval 61: 0.540432 {'eq': 0.537833010197254, 'quench': 0.5482302922587271}
+10:43:33   lbfgs[em] eval 61: 0.540432 {'eq': 0.537833010197254, 'quench': 0.5482302922587271}
+10:43:34   lbfgs[em] eval 51: 0.540728 {'eq': 0.5382672821955136, 'quench': 0.5481083424885962}
+10:43:36   lbfgs[em] eval 71: 0.540386 {'eq': 0.5378229458397729, 'quench': 0.5480765107969092}
+10:43:38   lbfgs[em] eval 71: 0.540386 {'eq': 0.5378229458397729, 'quench': 0.5480765107969092}
+10:43:39   lbfgs[em] eval 61: 0.540432 {'eq': 0.537833010197254, 'quench': 0.5482302922587271}
+10:43:42   lbfgs[em] eval 81: 0.540372 {'eq': 0.5377927559296425, 'quench': 0.5481087599556995}
+10:43:44   lbfgs[em] eval 81: 0.540372 {'eq': 0.5377927559296425, 'quench': 0.5481087599556995}
+10:43:45   lbfgs[em] eval 71: 0.540386 {'eq': 0.5378229458397729, 'quench': 0.5480765107969092}
+10:43:48   lbfgs[em] eval 91: 0.540352 {'eq': 0.5377739351174579, 'quench': 0.5480855572187555}
+10:43:50   lbfgs[em] eval 91: 0.540352 {'eq': 0.5377739351174579, 'quench': 0.5480855572187555}
+10:43:51   lbfgs[em] eval 81: 0.540372 {'eq': 0.5377927559296425, 'quench': 0.5481087599556995}
+10:43:54   lbfgs[em] eval 101: 0.540351 {'eq': 0.537774965268923, 'quench': 0.5480802170125619}
+10:43:56   lbfgs[em] eval 101: 0.540351 {'eq': 0.537774965268923, 'quench': 0.5480802170125619}
+10:43:57   lbfgs[em] eval 91: 0.540352 {'eq': 0.5377739351174579, 'quench': 0.5480855572187555}
+10:43:59   lbfgs[em] eval 111: 0.540350 {'eq': 0.5377752817153928, 'quench': 0.548073746238932}
+10:44:01   lbfgs[em] eval 111: 0.540350 {'eq': 0.5377752817153928, 'quench': 0.548073746238932}
+10:44:03   lbfgs[em] eval 101: 0.540351 {'eq': 0.537774965268923, 'quench': 0.5480802170125619}
+10:44:05   lbfgs[em] eval 121: 0.540347 {'eq': 0.5377676233858871, 'quench': 0.5480859625765484}
+10:44:07   lbfgs[em] eval 121: 0.540347 {'eq': 0.5377676233858871, 'quench': 0.5480859625765484}
+10:44:08   lbfgs[em] eval 111: 0.540350 {'eq': 0.5377752817153928, 'quench': 0.548073746238932}
+10:44:11   lbfgs[em] eval 131: 0.540347 {'eq': 0.5377681804879286, 'quench': 0.548083784124712}
+10:44:13   lbfgs[em] eval 131: 0.540347 {'eq': 0.5377681804879286, 'quench': 0.548083784124712}
+10:44:14   lbfgs[em] eval 121: 0.540347 {'eq': 0.5377676233858871, 'quench': 0.5480859625765484}
+10:44:17   lbfgs[em] eval 141: 0.540347 {'eq': 0.5377679578593001, 'quench': 0.5480844119355216}
+10:44:19   lbfgs[em] eval 141: 0.540347 {'eq': 0.5377679578593001, 'quench': 0.5480844119355216}
+10:44:20   lbfgs[em] eval 131: 0.540347 {'eq': 0.5377681804879286, 'quench': 0.548083784124712}
+10:44:22   lbfgs[em] eval 151: 0.540347 {'eq': 0.5377667022722835, 'quench': 0.5480864347869795}
+10:44:24   lbfgs[em] eval 151: 0.540347 {'eq': 0.5377667022722835, 'quench': 0.5480864347869795}
+10:44:26   lbfgs[em] eval 141: 0.540347 {'eq': 0.5377679578593001, 'quench': 0.5480844119355216}
+10:44:28   lbfgs[em] eval 161: 0.540346 {'eq': 0.5377643081439952, 'quench': 0.5480911415034528}
+10:44:30   lbfgs[em] eval 161: 0.540346 {'eq': 0.5377643081439952, 'quench': 0.5480911415034528}
+10:44:32   lbfgs[em] eval 151: 0.540347 {'eq': 0.5377667022722835, 'quench': 0.5480864347869795}
+10:44:34   lbfgs[em] eval 171: 0.540346 {'eq': 0.537766311514786, 'quench': 0.5480842605445475}
+10:44:36   lbfgs[em] eval 171: 0.540346 {'eq': 0.537766311514786, 'quench': 0.5480842605445475}
+10:44:37   lbfgs[em] eval 161: 0.540346 {'eq': 0.5377643081439952, 'quench': 0.5480911415034528}
+10:44:40   lbfgs[em] eval 181: 0.540346 {'eq': 0.5377663061825728, 'quench': 0.5480842048035568}
+10:44:42   lbfgs[em] eval 181: 0.540346 {'eq': 0.5377663061825728, 'quench': 0.5480842048035568}
+10:44:42   lbfgs[kessler] eval 1: 0.756447 {'eq': 0.7541350397463111, 'quench': 0.7633823704275162}
+10:44:43   lbfgs[em] eval 171: 0.540346 {'eq': 0.537766311514786, 'quench': 0.5480842605445475}
+10:44:44   lbfgs[kessler] eval 1: 0.756447 {'eq': 0.7541350397463111, 'quench': 0.7633823704275162}
+10:44:49   lbfgs[em] eval 181: 0.540346 {'eq': 0.5377663061825728, 'quench': 0.5480842048035568}
+10:44:52   lbfgs[kessler] eval 1: 0.756447 {'eq': 0.7541350397463111, 'quench': 0.7633823704275162}
+10:44:55   lbfgs[kessler] eval 11: 0.602119 {'eq': 0.605082553701941, 'quench': 0.5932269649496834}
+10:44:57   lbfgs[kessler] eval 11: 0.602119 {'eq': 0.605082553701941, 'quench': 0.5932269649496834}
+10:45:05   lbfgs[kessler] eval 11: 0.602119 {'eq': 0.605082553701941, 'quench': 0.5932269649496834}
+10:45:08   lbfgs[kessler] eval 21: 0.548462 {'eq': 0.5601809915145419, 'quench': 0.5133067298375066}
+10:45:10   lbfgs[kessler] eval 21: 0.548462 {'eq': 0.5601809915145419, 'quench': 0.5133067298375066}
+10:45:18   lbfgs[kessler] eval 21: 0.548462 {'eq': 0.5601809915145419, 'quench': 0.5133067298375066}
+10:45:20   lbfgs[kessler] eval 31: 0.530358 {'eq': 0.5391196981502072, 'quench': 0.5040736310536247}
+10:45:22   lbfgs[kessler] eval 31: 0.530358 {'eq': 0.5391196981502072, 'quench': 0.5040736310536247}
+10:45:31   lbfgs[kessler] eval 31: 0.530358 {'eq': 0.5391196981502072, 'quench': 0.5040736310536247}
+10:45:33   lbfgs[kessler] eval 41: 0.525965 {'eq': 0.5338629067143486, 'quench': 0.5022714026560879}
+10:45:35   lbfgs[kessler] eval 41: 0.525965 {'eq': 0.5338629067143486, 'quench': 0.5022714026560879}
+10:45:43   lbfgs[kessler] eval 41: 0.525965 {'eq': 0.5338629067143486, 'quench': 0.5022714026560879}
+10:45:46   lbfgs[kessler] eval 51: 0.521502 {'eq': 0.5282863573305563, 'quench': 0.501148568431157}
+10:45:48   lbfgs[kessler] eval 51: 0.521502 {'eq': 0.5282863573305563, 'quench': 0.501148568431157}
+10:45:56   lbfgs[kessler] eval 51: 0.521502 {'eq': 0.5282863573305563, 'quench': 0.501148568431157}
+10:45:58   lbfgs[kessler] eval 61: 0.511442 {'eq': 0.515074707754287, 'quench': 0.5005430240736333}
+10:46:00   lbfgs[kessler] eval 61: 0.511442 {'eq': 0.515074707754287, 'quench': 0.5005430240736333}
+10:46:09   lbfgs[kessler] eval 61: 0.511442 {'eq': 0.515074707754287, 'quench': 0.5005430240736333}
+10:46:11   lbfgs[kessler] eval 71: 0.509971 {'eq': 0.5131725011096809, 'quench': 0.5003668351206373}
+10:46:13   lbfgs[kessler] eval 71: 0.509971 {'eq': 0.5131725011096809, 'quench': 0.5003668351206373}
+10:46:22   lbfgs[kessler] eval 71: 0.509971 {'eq': 0.5131725011096809, 'quench': 0.5003668351206373}
+10:46:24   lbfgs[kessler] eval 81: 0.509331 {'eq': 0.5122582791824061, 'quench': 0.5005503250741171}
+10:46:25   lbfgs[kessler] eval 81: 0.509331 {'eq': 0.5122582791824061, 'quench': 0.5005503250741171}
+10:46:35   lbfgs[kessler] eval 81: 0.509331 {'eq': 0.5122582791824061, 'quench': 0.5005503250741171}
+10:46:36   lbfgs[kessler] eval 91: 0.509061 {'eq': 0.5119441498023356, 'quench': 0.5004107002621452}
+10:46:38   lbfgs[kessler] eval 91: 0.509061 {'eq': 0.5119441498023356, 'quench': 0.5004107002621452}
+10:46:48   lbfgs[kessler] eval 91: 0.509061 {'eq': 0.5119441498023356, 'quench': 0.5004107002621452}
+10:46:49   lbfgs[kessler] eval 101: 0.507434 {'eq': 0.5094341212218371, 'quench': 0.5014356181880151}
+10:46:51   lbfgs[kessler] eval 101: 0.507434 {'eq': 0.5094341212218371, 'quench': 0.5014356181880151}
+10:47:01   lbfgs[kessler] eval 101: 0.507434 {'eq': 0.5094341212218371, 'quench': 0.5014356181880151}
+10:47:02   lbfgs[kessler] eval 111: 0.506738 {'eq': 0.5085442571511298, 'quench': 0.5013196544314396}
+10:47:03   lbfgs[kessler] eval 111: 0.506738 {'eq': 0.5085442571511298, 'quench': 0.5013196544314396}
+10:47:13   lbfgs[kessler] eval 111: 0.506738 {'eq': 0.5085442571511298, 'quench': 0.5013196544314396}
+10:47:14   lbfgs[kessler] eval 121: 0.503859 {'eq': 0.5049978189848755, 'quench': 0.5004441602320385}
+10:47:16   lbfgs[kessler] eval 121: 0.503859 {'eq': 0.5049978189848755, 'quench': 0.5004441602320385}
+10:47:26   lbfgs[kessler] eval 121: 0.503859 {'eq': 0.5049978189848755, 'quench': 0.5004441602320385}
+10:47:27   lbfgs[kessler] eval 131: 0.503773 {'eq': 0.5048757020031314, 'quench': 0.5004642742410792}
+10:47:29   lbfgs[kessler] eval 131: 0.503773 {'eq': 0.5048757020031314, 'quench': 0.5004642742410792}
+10:47:39   lbfgs[kessler] eval 131: 0.503773 {'eq': 0.5048757020031314, 'quench': 0.5004642742410792}
+10:47:40   lbfgs[kessler] eval 141: 0.503494 {'eq': 0.5045222377270075, 'quench': 0.5004087643861865}
+10:47:41   lbfgs[kessler] eval 141: 0.503494 {'eq': 0.5045222377270075, 'quench': 0.5004087643861865}
+10:47:52   lbfgs[kessler] eval 141: 0.503494 {'eq': 0.5045222377270075, 'quench': 0.5004087643861865}
+10:47:52   lbfgs[kessler] eval 151: 0.503339 {'eq': 0.5043366165993309, 'quench': 0.5003445009288598}
+10:47:54   lbfgs[kessler] eval 151: 0.503339 {'eq': 0.5043366165993309, 'quench': 0.5003445009288598}
+10:48:05   lbfgs[kessler] eval 151: 0.503339 {'eq': 0.5043366165993309, 'quench': 0.5003445009288598}
+10:48:41   lbfgs[mc] eval 1: 0.717391 {'eq': 0.7206670658664995, 'quench': 0.7075632202546404}
+10:48:43   lbfgs[mc] eval 1: 0.717391 {'eq': 0.7206670658664995, 'quench': 0.7075632202546404}
+10:48:54   lbfgs[mc] eval 1: 0.717391 {'eq': 0.7206670658664995, 'quench': 0.7075632202546404}
+10:57:19   lbfgs[mc] eval 11: 0.511762 {'eq': 0.5262179656310514, 'quench': 0.4683925214049749}
+10:57:21   lbfgs[mc] eval 11: 0.511762 {'eq': 0.5262179656310514, 'quench': 0.4683925214049749}
+10:57:32   lbfgs[mc] eval 11: 0.511762 {'eq': 0.5262179656310514, 'quench': 0.4683925214049749}
+11:04:16   lbfgs[mc] eval 21: 0.487708 {'eq': 0.4991902636600785, 'quench': 0.45326102139316043}
+11:04:19   lbfgs[mc] eval 21: 0.487708 {'eq': 0.4991902636600785, 'quench': 0.45326102139316043}
+11:04:28   lbfgs[mc] eval 21: 0.487708 {'eq': 0.4991902636600785, 'quench': 0.45326102139316043}
+11:12:30   lbfgs[mc] eval 31: 0.477567 {'eq': 0.4890753887724325, 'quench': 0.44304069497686055}
+11:12:34   lbfgs[mc] eval 31: 0.477567 {'eq': 0.4890753887724325, 'quench': 0.44304069497686055}
+11:12:44   lbfgs[mc] eval 31: 0.477567 {'eq': 0.4890753887724325, 'quench': 0.44304069497686055}
+11:22:09   lbfgs[mc] eval 41: 0.468877 {'eq': 0.47735535180072, 'quench': 0.4434408484709777}
+11:22:11   lbfgs[mc] eval 41: 0.468877 {'eq': 0.47735535180072, 'quench': 0.4434408484709777}
+11:22:21   lbfgs[mc] eval 41: 0.468877 {'eq': 0.47735535180072, 'quench': 0.4434408484709777}
+11:38:35   lbfgs[mc] eval 51: 0.468101 {'eq': 0.47638377686945027, 'quench': 0.4432534733881123}
+11:38:39   lbfgs[mc] eval 51: 0.468101 {'eq': 0.47638377686945027, 'quench': 0.4432534733881123}
+11:38:47   lbfgs[mc] eval 51: 0.468101 {'eq': 0.47638377686945027, 'quench': 0.4432534733881123}
+11:41:13   lbfgs[mc] eval 1: 0.468101 {'eq': 0.4763837768694503, 'quench': 0.44325308456765744}
+11:41:17   lbfgs[mc] eval 1: 0.468101 {'eq': 0.4763837768694503, 'quench': 0.44325308456765744}
+11:41:25   lbfgs[mc] eval 1: 0.468101 {'eq': 0.4763837768694503, 'quench': 0.44325308456765744}
+11:54:41   lbfgs[mc] eval 11: 0.467273 {'eq': 0.475376856829146, 'quench': 0.4429625942336066}
+11:54:45   lbfgs[mc] eval 11: 0.467273 {'eq': 0.475376856829146, 'quench': 0.4429625942336066}
+11:54:54   lbfgs[mc] eval 11: 0.467273 {'eq': 0.475376856829146, 'quench': 0.4429625942336066}
+12:08:31   lbfgs[mc] eval 21: 0.466929 {'eq': 0.4749733658289434, 'quench': 0.4427964658255666}
+12:08:35   lbfgs[mc] eval 21: 0.466929 {'eq': 0.4749733658289434, 'quench': 0.4427964658255666}
+12:08:45   lbfgs[mc] eval 21: 0.466929 {'eq': 0.4749733658289434, 'quench': 0.4427964658255666}
+12:20:27 [A1] likelihood base L1_em: L1_em conv True |g| 1.99e-06, L2k_kessler conv True |g| 1.97e-06, L2_mc conv False |g| 8.07e-03, K_check conv False |g| 3.76e-03
+12:20:27 [A1] likelihood base L1_em; a4 positive on [1.6, 3.6]: True; val quasi-NLL L1_em 0.54064, L2k_kessler 0.50360, L2_mc 0.46831, K_check 0.46625
+12:20:28 [A2] likelihood base L1_em: L1_em conv True |g| 1.99e-06, L2k_kessler conv True |g| 1.97e-06, L2_mc conv False |g| 8.07e-03, K_check conv False |g| 3.76e-03
+12:20:28 [A2] likelihood base L1_em; a4 positive on [1.6, 3.6]: True; val quasi-NLL L1_em 0.54064, L2k_kessler 0.50360, L2_mc 0.46831, K_check 0.46625
+12:20:39 [A3] likelihood base L1_em: L1_em conv True |g| 1.99e-06, L2k_kessler conv True |g| 1.97e-06, L2_mc conv False |g| 8.07e-03, K_check conv False |g| 3.76e-03
+12:20:39 [A3] likelihood base L1_em; a4 positive on [1.6, 3.6]: True; val quasi-NLL L1_em 0.54064, L2k_kessler 0.50360, L2_mc 0.46831, K_check 0.46625
+12:50:18   static[A1] sobol best 348.398 (likelihood point 425.862)
+12:50:38   static[A2] sobol best 327.033 (likelihood point 551.578)
+12:52:16   static[A3] sobol best 190.320 (likelihood point 584.205)
+14:58:48   static[A1] attempt 0: loss 40.692 z [0.142, 1.028, 1.471, 0.099] edge []
+15:03:26   kinetic: model quench L16 done (s_max 674.6)
+15:07:53   kinetic: model quench L24 done (s_max 674.6)
+15:09:22   kinetic: model tau L16: 24/24 closed
+15:10:46   kinetic: model tau L24: 24/24 closed
+15:10:47   kinetic: g0 1.116 g1 -1.700 loss 157.755 edge {'g0': False, 'g1': False}
+15:13:56   static[A2] attempt 0: loss 93.675 z [-2.605, -0.447, -1.808, -0.162, -1.627] edge []
+15:15:10   kinetic: model quench L16 done (s_max 674.6)
+15:15:56   kinetic: model quench L24 done (s_max 674.6)
+15:16:22   kinetic: model tau L16: 24/24 closed
+15:16:47   kinetic: model tau L24: 24/24 closed
+15:16:48   kinetic: g0 3 g1 -0.500 loss 152.790 edge {'g0': True, 'g1': False}
+15:17:24   static[A3] attempt 0: loss 23.452 z [-3.199, 2.15, -0.132, -0.114, 5.0, -4.43] edge ['a6']
+15:19:26   kinetic: model quench L16 done (s_max 2248.7)
+15:22:02   kinetic: model quench L24 done (s_max 2248.7)
+15:22:28 [A1] h scale 1: hconv {'h_scale': 1.0, 'h_quench': 0.0058423529250772495, 'h_tau': 0.005905947815564811, 'mean_abs_dlogm2_quench': 0.05083778731525243, 'noise_same_h': 0.02701391599459182, 'tol_quench_eff': 0.05402783198918364, 'abs_dlogtau': 0.07896675079303064, 'noise_same_h_tau': 0.03927131677487428, 'tol_ltau_eff': 0.1, 'tau_blocks': {'h': (3.3725607046284627, True), 'h2': (3.6496784200628682, True), 'h_rep': (3.242682735731535, True)}, 'T_tau': 2.2722559, 'ok': True, 'mala_acceptance': 0.9854476658637786}
+15:22:28 [A1] fit done in 16784 s
+15:22:28   kinetic: model tau L16: 24/24 closed
+15:22:54   kinetic: model tau L24: 24/24 closed
+15:22:55   kinetic: g0 8.175 g1 0.500 loss 33.119 edge {'g0': False, 'g1': False}
+15:37:55 [A2] h scale 1: hconv {'h_scale': 1.0, 'h_quench': 0.029856344092602582, 'h_tau': 0.030251408416243446, 'mean_abs_dlogm2_quench': 0.04902017696636413, 'noise_same_h': 0.0553931455935254, 'tol_quench_eff': 0.1107862911870508, 'abs_dlogtau': 0.04713269582139442, 'noise_same_h_tau': 0.008575743375268584, 'tol_ltau_eff': 0.1, 'tau_blocks': {'h': (43.39424959132894, True), 'h2': (45.48850379807602, True), 'h_rep': (43.02370277102692, True)}, 'T_tau': 2.2722559, 'ok': True, 'mala_acceptance': 0.9681512730647127}
+15:37:55 [A2] fit done in 17706 s
+15:48:52   static[A3] sobol best 79.087 (likelihood point 584.205)
+18:14:05   static[A3] attempt 1: loss 25.709 z [-1.894, 1.773, 0.275, -0.165, 3.746, -6.0] edge ['z8']
+18:20:45   kinetic: model quench L16 done (s_max 674.6)
+18:26:55   kinetic: model quench L24 done (s_max 674.6)
+18:29:56   kinetic: model tau L16: 24/24 closed
+18:33:05   kinetic: model tau L24: 24/24 closed
+18:33:06   kinetic: g0 1.195 g1 -1.750 loss 186.261 edge {'g0': False, 'g1': False}
+18:50:22 [A3] h scale 1: hconv {'h_scale': 1.0, 'h_quench': 0.0039724446870495825, 'h_tau': 0.0039851136277146235, 'mean_abs_dlogm2_quench': 0.02421565775282887, 'noise_same_h': 0.028265586690125615, 'tol_quench_eff': 0.05653117338025123, 'abs_dlogtau': 0.0378609148626783, 'noise_same_h_tau': 0.012701653659026578, 'tol_ltau_eff': 0.1, 'tau_blocks': {'h': (2.245724079750883, True), 'h2': (2.332379320205921, True), 'h_rep': (2.2744304122356573, True)}, 'T_tau': 2.2722559, 'ok': True, 'mala_acceptance': 1.0201567445239625}
+18:50:22 [A3] fit done in 29248 s
+18:50:26 stage gate cand A1 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+18:50:33 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+19:23:26   gate[sgle|A1] G1/G2 {'entry0_L16': (0.0557, 0.1563), 'entry1_L24': (0.0564, 0.2172)}
+19:25:07   gate[sgle|A1] G3 L16: E_q 0.2770 (thr 0.100)
+19:26:48   gate[sgle|A1] G3 L24: E_q 0.4311 (thr 0.100)
+19:34:59   gate[sgle|A1] G4 E_tau 1.6710056150096708 on 8 cells
+19:34:59 [A1] gate passed: False (2667 s)
+19:35:03 stage gate cand A2 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+19:35:09 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+20:17:16   gate[sgle|A2] G1/G2 {'entry0_L16': (0.1031, 0.3064), 'entry1_L24': (0.12, 0.326)}
+20:19:47   gate[sgle|A2] G3 L16: E_q 0.2048 (thr 0.100)
+20:22:18   gate[sgle|A2] G3 L24: E_q 0.1136 (thr 0.100)
+20:35:02   gate[sgle|A2] G4 E_tau 0.7700374872409731 on 8 cells
+20:35:02 [A2] gate passed: False (3593 s)
+20:35:06 stage gate cand A3 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+20:35:12 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+00:16:05   gate[sgle|A3] G1/G2 {'entry0_L16': (0.0525, 0.0954), 'entry1_L24': (0.0687, 0.1283)}
+00:18:55   gate[sgle|A3] G3 L16: E_q 0.2418 (thr 0.100)
+00:21:46   gate[sgle|A3] G3 L24: E_q 0.3047 (thr 0.100)
+00:36:41   gate[sgle|A3] G4 E_tau 2.0482681824892928 on 8 cells
+00:36:41 [A3] gate passed: False (14490 s)
+00:36:45 stage select cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cpu
+00:36:45 selection (order): {'scope': 'order', 'candidates': {'A1': {'V_eq': 0.2428021989762783, 'passed': False}, 'A2': {'V_eq': 0.4277447611093521, 'passed': False}, 'A3': {'V_eq': 0.1724864337593317, 'passed': False}}, 'chosen': 'A3', 'label': 'failed gate (best attempted, minimum V_eq)', 'lineage': {'schema': 'n17_lineage_v1', 'cfg_sha256': 'dbda75326168f6b67db5dbbf27ada9ef27b551396178d4bd231b4ab828fe02e9', 'code_sha256': '355bcec4dd2ef16b67cd91783342a60c8827e3ade85d91b717bbdf9806db89a3', 'freeze_manifest_sha256': '71718ee9b057c43d66ceee7edc2752fe699432dc1c0eddab508a3a2617d9bbb5', 'parents': {'studies/sgle_baseline/MAIN_OUT/gate_A1.json': '2e67850504d9dde0483ef6d51ad38ad235eb3632fb12c76403964233da9aaae7', 'studies/sgle_baseline/MAIN_OUT/gate_A2.json': 'bd37bb6947c5bbffa2a0d1cec061fd72c41c96441acd92b7e9810968aa2bfe2d', 'studies/sgle_baseline/MAIN_OUT/gate_A3.json': '9e28b4ea6c84deeb98db1f639de79a16282e38b732bd0cae3f3c57b32f2d1f29'}}, 'convergence': {'A1': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Optimization terminated successfully.', 'n_evals': 330, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False}, 'n_evals_strata_disagree': 16}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': False}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}, 'A2': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Maximum number of function evaluations has been exceeded.', 'n_evals': 365, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False, 'z6': False}, 'n_evals_strata_disagree': 6}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': True}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}, 'A3': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Maximum number of function evaluations has been exceeded.', 'n_evals': 365, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False, 'a6': False, 'z8': True}, 'n_evals_strata_disagree': 18}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': False}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}}}
+00:36:48 stage fit cand A4 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+00:36:54 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+00:36:54 [A4] pairs {'train': {'eq': 143769600, 'quench': 39936000}, 'val': {'eq': 47923200, 'quench': 13312000}}
+00:36:58   lbfgs[em] eval 1: 0.534542 {'eq': 0.5322964994778222, 'quench': 0.5412786122927996}
+00:37:04   lbfgs[em] eval 11: 0.533066 {'eq': 0.5303190573065156, 'quench': 0.5413055551581463}
+00:37:10   lbfgs[em] eval 21: 0.532893 {'eq': 0.5301926975048564, 'quench': 0.5409953506253051}
+00:37:16   lbfgs[em] eval 31: 0.532836 {'eq': 0.5301323005128622, 'quench': 0.5409478856158595}
+00:37:22   lbfgs[em] eval 41: 0.532794 {'eq': 0.5300804319706311, 'quench': 0.5409364464621184}
+00:37:29   lbfgs[em] eval 51: 0.532738 {'eq': 0.5300083254648008, 'quench': 0.540926624919627}
+00:37:35   lbfgs[em] eval 61: 0.532681 {'eq': 0.5299446998590053, 'quench': 0.54089035077929}
+00:37:41   lbfgs[em] eval 71: 0.532671 {'eq': 0.5299249881596502, 'quench': 0.5409088164134296}
+00:37:47   lbfgs[em] eval 81: 0.532664 {'eq': 0.5299081397389267, 'quench': 0.5409307991522468}
+00:37:53   lbfgs[em] eval 91: 0.532661 {'eq': 0.529904762118477, 'quench': 0.5409292498871662}
+00:38:00   lbfgs[em] eval 101: 0.532660 {'eq': 0.5299020780106757, 'quench': 0.5409357170439982}
+00:38:06   lbfgs[em] eval 111: 0.532660 {'eq': 0.5299024260532004, 'quench': 0.5409325882294027}
+00:38:12   lbfgs[em] eval 121: 0.532657 {'eq': 0.529903228094273, 'quench': 0.5409188149391515}
+00:38:18   lbfgs[em] eval 131: 0.532653 {'eq': 0.5298959462620362, 'quench': 0.5409255441301511}
+00:38:24   lbfgs[em] eval 141: 0.532650 {'eq': 0.5298907291376755, 'quench': 0.5409280254595736}
+00:38:31   lbfgs[em] eval 151: 0.532650 {'eq': 0.5298895360251547, 'quench': 0.5409299289426402}
+00:38:37   lbfgs[em] eval 161: 0.532648 {'eq': 0.5298905603361912, 'quench': 0.5409209136418778}
+00:38:43   lbfgs[em] eval 171: 0.532643 {'eq': 0.5298833493322407, 'quench': 0.5409227130770001}
+00:38:49   lbfgs[em] eval 181: 0.532641 {'eq': 0.529878826324734, 'quench': 0.5409284119007632}
+00:38:56   lbfgs[em] eval 191: 0.532641 {'eq': 0.5298796406364146, 'quench': 0.5409239552651577}
+00:39:02   lbfgs[em] eval 201: 0.532641 {'eq': 0.529879628328657, 'quench': 0.5409238058202293}
+00:39:08   lbfgs[em] eval 211: 0.532641 {'eq': 0.5298793934359142, 'quench': 0.5409243568032885}
+00:39:15   lbfgs[kessler] eval 1: 0.750032 {'eq': 0.7477385106627209, 'quench': 0.7569122258748713}
+00:39:28   lbfgs[kessler] eval 11: 0.551333 {'eq': 0.5623109740532779, 'quench': 0.5183982511480346}
+00:39:41   lbfgs[kessler] eval 21: 0.525329 {'eq': 0.532585633048782, 'quench': 0.5035573815683273}
+00:39:54   lbfgs[kessler] eval 31: 0.518852 {'eq': 0.5249291313124399, 'quench': 0.5006188238862581}
+00:40:07   lbfgs[kessler] eval 41: 0.508127 {'eq': 0.5108308687252192, 'quench': 0.5000138981820622}
+00:40:21   lbfgs[kessler] eval 51: 0.507509 {'eq': 0.5101082238966235, 'quench': 0.49970976489579666}
+00:40:34   lbfgs[kessler] eval 61: 0.509733 {'eq': 0.5126665327602278, 'quench': 0.5009309520659053}
+00:40:47   lbfgs[kessler] eval 71: 0.506960 {'eq': 0.5094123619376227, 'quench': 0.4996021445881896}
+00:41:00   lbfgs[kessler] eval 81: 0.506664 {'eq': 0.5090195880630454, 'quench': 0.4995955509955158}
+00:41:14   lbfgs[kessler] eval 91: 0.506187 {'eq': 0.5083771583200862, 'quench': 0.4996165094126913}
+00:41:27   lbfgs[kessler] eval 101: 0.505753 {'eq': 0.5077915456042147, 'quench': 0.49963783953827967}
+00:41:40   lbfgs[kessler] eval 111: 0.505545 {'eq': 0.5075536949695671, 'quench': 0.4995192069813799}
+00:41:54   lbfgs[kessler] eval 121: 0.505147 {'eq': 0.5068416474604871, 'quench': 0.5000629324021223}
+00:42:07   lbfgs[kessler] eval 131: 0.504927 {'eq': 0.5066068644077764, 'quench': 0.49988569976757247}
+00:42:20   lbfgs[kessler] eval 141: 0.504423 {'eq': 0.5060580610361627, 'quench': 0.49951818895239963}
+00:42:34   lbfgs[kessler] eval 151: 0.502629 {'eq': 0.5036083583537273, 'quench': 0.4996893317316066}
+00:42:47   lbfgs[kessler] eval 161: 0.502017 {'eq': 0.5028299720205055, 'quench': 0.4995781885461942}
+00:43:34   lbfgs[mc] eval 1: 0.717141 {'eq': 0.7200932628630042, 'quench': 0.708284133511741}
+00:51:21   lbfgs[mc] eval 11: 0.516711 {'eq': 0.5299824788667074, 'quench': 0.47689529174328715}
+00:57:49   lbfgs[mc] eval 21: 0.488063 {'eq': 0.4984268671593889, 'quench': 0.45697338984417757}
+01:13:20   lbfgs[mc] eval 31: 0.472792 {'eq': 0.4827126276178073, 'quench': 0.4430306687945387}
+01:23:02   lbfgs[mc] eval 41: 0.467709 {'eq': 0.4760241895780271, 'quench': 0.44276263475807}
+01:38:40   lbfgs[mc] eval 1: 0.465650 {'eq': 0.4732307950254693, 'quench': 0.4429056897456083}
+01:52:23   lbfgs[mc] eval 11: 87826.048052 {'eq': 117101.24978813324, 'quench': 0.4428437335549415}
+02:06:23   lbfgs[mc] eval 21: 0.465393 {'eq': 0.4729077850210529, 'quench': 0.4428481724781723}
+02:20:24   lbfgs[mc] eval 31: 0.465383 {'eq': 0.472894870811821, 'quench': 0.4428457701894603}
+02:34:18   lbfgs[mc] eval 41: 0.465152 {'eq': 0.4726037339167253, 'quench': 0.4427953459133979}
+02:48:40   lbfgs[mc] eval 51: 0.464855 {'eq': 0.47227021093111093, 'quench': 0.4426083648324017}
+03:03:09   lbfgs[mc] eval 61: 0.464848 {'eq': 0.4722621530176512, 'quench': 0.44260570988581394}
+03:17:35   lbfgs[mc] eval 71: 0.464829 {'eq': 0.47223874938684185, 'quench': 0.4425996388916848}
+03:32:05   lbfgs[mc] eval 81: 0.464796 {'eq': 0.47219825371173324, 'quench': 0.44259010149230565}
+03:46:36   lbfgs[mc] eval 91: 0.464778 {'eq': 0.4721750710496723, 'quench': 0.4425848729808227}
+03:49:47 [A4] likelihood base L1_em: L1_em conv True |g| 4.19e-06, L2k_kessler conv False |g| 4.92e-03, L2_mc conv False |g| 3.49e-03, K_check conv False |g| 2.24e-01
+03:49:47 [A4] likelihood base L1_em; a4 positive on [1.6, 3.6]: True; val quasi-NLL L1_em 0.53291, L2k_kessler 0.50212, L2_mc 0.46586, K_check 106303.72767
+04:21:43   static[A4] sobol best 70.696 (likelihood point 270.137)
+06:48:16   static[A4] attempt 0: loss 30.395 z [-3.299, 0.448, -1.08, 0.513, -2.937, 1.172] edge []
+06:58:53   kinetic: model quench L16 done (s_max 663.5)
+07:08:58   kinetic: model quench L24 done (s_max 663.5)
+07:14:17   kinetic: model tau L16: 24/24 closed
+07:19:54   kinetic: model tau L24: 24/24 closed
+07:19:55   kinetic: g0 3 g1 -1.450 loss 64.089 edge {'g0': True, 'g1': False}
+07:53:59   kinetic: model quench L16 done (s_max 2211.8)
+08:27:53   kinetic: model quench L24 done (s_max 2211.8)
+08:33:14   kinetic: model tau L16: 24/24 closed
+08:38:51   kinetic: model tau L24: 24/24 closed
+08:38:52   kinetic: g0 3.652 g1 -1.250 loss 59.882 edge {'g0': False, 'g1': False}
+10:04:52 [A4] h scale 1: hconv {'h_scale': 1.0, 'h_quench': 0.0023983986346659855, 'h_tau': 0.0024034457213939044, 'mean_abs_dlogm2_quench': 0.031107787900106806, 'noise_same_h': 0.025476421188582482, 'tol_quench_eff': 0.050952842377164964, 'abs_dlogtau': 0.15173515956155467, 'noise_same_h_tau': 0.58810887591383, 'tol_ltau_eff': 1.17621775182766, 'tau_blocks': {'h': (10.264485682843933, True), 'h2': (11.946341785999273, True), 'h_rep': (18.48202838288433, True)}, 'T_tau': 2.2722559, 'ok': True, 'mala_acceptance': 0.7499956762177072}
+10:04:52 [A4] fit done in 34084 s
+10:04:56 stage gate cand A4 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+10:05:02 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+20:11:32   gate[sgle|A4] G1/G2 {'entry0_L16': (0.0396, 0.1442), 'entry1_L24': (0.0407, 0.195)}
+20:24:13   gate[sgle|A4] G3 L16: E_q 0.1637 (thr 0.100)
+20:36:53   gate[sgle|A4] G3 L24: E_q 0.2266 (thr 0.100)
+21:41:19   gate[sgle|A4] G4 E_tau 0.4549855860968828 on 8 cells
+21:41:19 [A4] gate passed: False (41777 s)
+21:41:23 stage select cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cpu
+21:41:23 selection (pre): {'scope': 'pre', 'candidates': {'A1': {'V_eq': 0.2428021989762783, 'passed': False}, 'A2': {'V_eq': 0.4277447611093521, 'passed': False}, 'A3': {'V_eq': 0.1724864337593317, 'passed': False}, 'A4': {'V_eq': 0.2097540982067585, 'passed': False}}, 'chosen': 'A3', 'label': 'failed gate (best attempted, minimum V_eq)', 'lineage': {'schema': 'n17_lineage_v1', 'cfg_sha256': 'dbda75326168f6b67db5dbbf27ada9ef27b551396178d4bd231b4ab828fe02e9', 'code_sha256': '355bcec4dd2ef16b67cd91783342a60c8827e3ade85d91b717bbdf9806db89a3', 'freeze_manifest_sha256': '71718ee9b057c43d66ceee7edc2752fe699432dc1c0eddab508a3a2617d9bbb5', 'parents': {'studies/sgle_baseline/MAIN_OUT/gate_A1.json': '2e67850504d9dde0483ef6d51ad38ad235eb3632fb12c76403964233da9aaae7', 'studies/sgle_baseline/MAIN_OUT/gate_A2.json': 'bd37bb6947c5bbffa2a0d1cec061fd72c41c96441acd92b7e9810968aa2bfe2d', 'studies/sgle_baseline/MAIN_OUT/gate_A3.json': '9e28b4ea6c84deeb98db1f639de79a16282e38b732bd0cae3f3c57b32f2d1f29', 'studies/sgle_baseline/MAIN_OUT/gate_A4.json': 'c2eab3e0b6157308129337f39a40032563c5f3c23a5138192d7ff14d436354de'}}, 'convergence': {'A1': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Optimization terminated successfully.', 'n_evals': 330, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False}, 'n_evals_strata_disagree': 16}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': False}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}, 'A2': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Maximum number of function evaluations has been exceeded.', 'n_evals': 365, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False, 'z6': False}, 'n_evals_strata_disagree': 6}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': True}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}, 'A3': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Maximum number of function evaluations has been exceeded.', 'n_evals': 365, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False, 'a6': False, 'z8': True}, 'n_evals_strata_disagree': 18}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': False}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}, 'A4': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Maximum number of function evaluations has been exceeded.', 'n_evals': 365, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False, 'a6': False, 'z8': False}, 'n_evals_strata_disagree': 22}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': True}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}}}
+21:41:25 stage fit cand A5 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+21:41:32 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+21:41:32 [A5] pairs {'train': {'eq': 143769600, 'quench': 39936000}, 'val': {'eq': 47923200, 'quench': 13312000}}
+21:41:32 [A5] likelihood stage loaded (key 4dd7bab347b9)
+21:41:32 [A5] likelihood base L1_em; a4 positive on [1.6, 3.6]: True; val quasi-NLL L1_em 0.54064, L2k_kessler 0.50360, L2_mc 0.46831, K_check 0.46625
+22:14:27   static[A5] sobol best 179.714 (likelihood point 584.205)
+00:45:22   static[A5] attempt 0: loss 21.254 z [-2.832, 2.86, -0.179, -0.061, 1.697, 1.039, 0.658] edge []
+01:00:47   kinetic: model quench L16 done (s_max 674.6)
+01:15:41   kinetic: model quench L24 done (s_max 674.6)
+01:23:47   kinetic: model tau L16: 24/24 closed
+01:32:16   kinetic: model tau L24: 24/24 closed
+01:32:17   kinetic: g0 1.573 g1 -1.950 loss 158.886 edge {'g0': False, 'g1': False}
+02:26:45 [A5] h scale 1: hconv {'h_scale': 1.0, 'h_quench': 0.0017120983165699233, 'h_tau': 0.0017142126761112142, 'mean_abs_dlogm2_quench': 0.031234909511342987, 'noise_same_h': 0.026631094752713372, 'tol_quench_eff': 0.053262189505426744, 'abs_dlogtau': 0.03104833744924081, 'noise_same_h_tau': 0.06964165106544706, 'tol_ltau_eff': 0.13928330213089413, 'tau_blocks': {'h': (2.8277309040316667, True), 'h2': (2.741283528834891, True), 'h_rep': (2.6375037966256607, True)}, 'T_tau': 2.2722559, 'ok': True, 'mala_acceptance': 0.957602231868834}
+02:26:45 [A5] fit done in 17120 s
+02:26:50 stage gate cand A5 cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+02:26:56 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+18:17:16   gate[sgle|A5] G1/G2 {'entry0_L16': (0.039, 0.1052), 'entry1_L24': (0.0559, 0.1451)}
+18:24:40   gate[sgle|A5] G3 L16: E_q 0.2567 (thr 0.100)
+18:32:52   gate[sgle|A5] G3 L24: E_q 0.2040 (thr 0.100)
+19:13:13   gate[sgle|A5] G4 E_tau 1.872775793474546 on 8 cells
+19:13:13 [A5] gate passed: False (60376 s)
+19:13:16 stage select cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cpu
+19:13:16 selection (final): {'scope': 'final', 'candidates': {'A1': {'V_eq': 0.2428021989762783, 'passed': False}, 'A2': {'V_eq': 0.4277447611093521, 'passed': False}, 'A3': {'V_eq': 0.1724864337593317, 'passed': False}, 'A4': {'V_eq': 0.2097540982067585, 'passed': False}, 'A5': {'V_eq': 0.17260252311825752, 'passed': False}}, 'chosen': 'A3', 'label': 'failed gate (best attempted, minimum V_eq)', 'lineage': {'schema': 'n17_lineage_v1', 'cfg_sha256': 'dbda75326168f6b67db5dbbf27ada9ef27b551396178d4bd231b4ab828fe02e9', 'code_sha256': '355bcec4dd2ef16b67cd91783342a60c8827e3ade85d91b717bbdf9806db89a3', 'freeze_manifest_sha256': '71718ee9b057c43d66ceee7edc2752fe699432dc1c0eddab508a3a2617d9bbb5', 'parents': {'studies/sgle_baseline/MAIN_OUT/gate_A1.json': '2e67850504d9dde0483ef6d51ad38ad235eb3632fb12c76403964233da9aaae7', 'studies/sgle_baseline/MAIN_OUT/gate_A2.json': 'bd37bb6947c5bbffa2a0d1cec061fd72c41c96441acd92b7e9810968aa2bfe2d', 'studies/sgle_baseline/MAIN_OUT/gate_A3.json': '9e28b4ea6c84deeb98db1f639de79a16282e38b732bd0cae3f3c57b32f2d1f29', 'studies/sgle_baseline/MAIN_OUT/gate_A4.json': 'c2eab3e0b6157308129337f39a40032563c5f3c23a5138192d7ff14d436354de', 'studies/sgle_baseline/MAIN_OUT/gate_A5.json': '03f0748251506a56f076a77e5d6131cd1c8651adcb977d8293badf7c5e5bc8a7'}}, 'convergence': {'A1': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Optimization terminated successfully.', 'n_evals': 330, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False}, 'n_evals_strata_disagree': 16}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': False}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}, 'A2': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Maximum number of function evaluations has been exceeded.', 'n_evals': 365, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False, 'z6': False}, 'n_evals_strata_disagree': 6}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': True}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}, 'A3': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Maximum number of function evaluations has been exceeded.', 'n_evals': 365, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False, 'a6': False, 'z8': True}, 'n_evals_strata_disagree': 18}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': False}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}, 'A4': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Maximum number of function evaluations has been exceeded.', 'n_evals': 365, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False, 'a6': False, 'z8': False}, 'n_evals_strata_disagree': 22}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': True}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}, 'A5': {'likelihood': {'chosen': 'L1_em', 'budget_limited': False, 'gtol': 0.0001, 'rule': 'L2 if finite and converged (max |grad| <= gtol); else L1 if converged; else L2, labelled budget-limited'}, 'static': {'nm_message': 'Maximum number of function evaluations has been exceeded.', 'n_evals': 365, 'maxfev': 300, 'budget_exhausted': True, 'at_edge': {'alpha0': False, 'alpha1': False, 'logk': False, 'logs4': False, 'a6': False, 'z8': False, 'alpha2': False}, 'n_evals_strata_disagree': 21}, 'kinetic': {'at_edge': {'g0': False, 'g1': False}, 'widened': False}, 'hconv': {'ok': True, 'h_scale': 1.0}, 'note': 'budget-limited or unresolved items limit the interpretation (PLAN 6, 10)'}}}
+19:13:18 stage emu_gate cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+19:13:24 contract 98ed11bb74f68abc; split identical to the emulator (4 entries); Tc_est 2.2697461421593563
+19:13:36   gate[emu_s1] G3 L16: E_q 0.1000 (thr 0.100)
+19:13:47   gate[emu_s1] G3 L24: E_q 0.0477 (thr 0.100)
+19:14:37   gate[emu_s1] G4 E_tau 0.16229761213711344 on 8 cells
+19:14:37 emu_s1 G3 [('L16', 0.09996753099754306), ('L24', 0.04772018896929267)] G4 0.16229761213711344
+19:14:41 stage cost cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+19:14:48 cost: {'device': 'NVIDIA RTX A6000', 'source': 'measured', 'L': 128, 'chains': 1320, 's_per_substep': {'mala': 0.028004634380340575, 'em': 0.0027910542488098146}, 'plan': [{'P': 200, 'n': 48, 'blocks': 4800, 'burn': 6000, 'substeps': 562824.0, 'gpu_h': 4.378244539022446}, {'P': 400, 'n': 32, 'blocks': 6400, 'burn': 6000, 'substeps': 614432.0, 'gpu_h': 4.779706530994838}, {'P': 1600, 'n': 10, 'blocks': 8000, 'burn': 6000, 'substeps': 666040.0, 'gpu_h': 5.181168522967233}], 'total_gpu_h': 14.339119592984517, 'note': 'Prediction cost = substeps x s_per_substep(mala); burn at the first block temperature T(0) = 2.27 + 0.25 sin(0) -> bounded by G(2.52)', 'lineage': {'schema': 'n17_lineage_v1', 'cfg_sha256': 'dbda75326168f6b67db5dbbf27ada9ef27b551396178d4bd231b4ab828fe02e9', 'code_sha256': '355bcec4dd2ef16b67cd91783342a60c8827e3ade85d91b717bbdf9806db89a3', 'freeze_manifest_sha256': '71718ee9b057c43d66ceee7edc2752fe699432dc1c0eddab508a3a2617d9bbb5', 'parents': {'studies/sgle_baseline/MAIN_OUT/fit_A3.json': '504e394ecc21494da1bee3bfd879d5360ac63ab376a1ac8512154323ec28813e'}}}
+19:14:51 stage predict cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+19:27:32 block 1000/10800
+19:40:12 block 2000/10800
+19:52:53 block 3000/10800
+20:05:34 block 4000/10800
+20:18:14 block 5000/10800
+20:30:55 block 6000/10800
+20:32:26 block 6100/10800
+20:33:57 block 6200/10800
+20:35:28 block 6300/10800
+20:36:59 block 6400/10800
+20:38:30 block 6500/10800
+20:40:02 block 6600/10800
+20:41:33 block 6700/10800
+20:43:04 block 6800/10800
+20:44:35 block 6900/10800
+20:46:07 block 7000/10800
+20:47:38 block 7100/10800
+20:49:09 block 7200/10800
+20:50:40 block 7300/10800
+20:52:12 block 7400/10800
+20:53:43 block 7500/10800
+20:55:14 block 7600/10800
+20:56:45 block 7700/10800
+20:58:16 block 7800/10800
+20:59:47 block 7900/10800
+21:01:18 block 8000/10800
+21:02:50 block 8100/10800
+21:04:22 block 8200/10800
+21:05:53 block 8300/10800
+21:07:24 block 8400/10800
+21:08:55 block 8500/10800
+21:10:26 block 8600/10800
+21:11:57 block 8700/10800
+21:13:29 block 8800/10800
+21:15:01 block 8900/10800
+21:16:32 block 9000/10800
+21:18:03 block 9100/10800
+21:19:34 block 9200/10800
+21:21:05 block 9300/10800
+21:22:36 block 9400/10800
+21:24:09 block 9500/10800
+21:25:40 block 9600/10800
+21:27:11 block 9700/10800
+21:28:42 block 9800/10800
+21:30:13 block 9900/10800
+21:31:44 block 10000/10800
+21:33:15 block 10100/10800
+21:34:48 block 10200/10800
+21:36:19 block 10300/10800
+21:37:50 block 10400/10800
+21:39:22 block 10500/10800
+21:40:53 block 10600/10800
+21:42:24 block 10700/10800
+21:43:55 block 10800/10800
+21:43:57 predicted sgle_A3_P200_L128.npz (8946 s, 316752 substeps)
+21:56:37 block 1000/12400
+22:09:18 block 2000/12400
+22:21:59 block 3000/12400
+22:34:40 block 4000/12400
+22:47:20 block 5000/12400
+23:00:01 block 6000/12400
+23:03:04 block 6200/12400
+23:06:06 block 6400/12400
+23:09:08 block 6600/12400
+23:12:11 block 6800/12400
+23:15:13 block 7000/12400
+23:18:16 block 7200/12400
+23:21:18 block 7400/12400
+23:24:21 block 7600/12400
+23:27:23 block 7800/12400
+23:30:26 block 8000/12400
+23:33:28 block 8200/12400
+23:36:31 block 8400/12400
+23:39:34 block 8600/12400
+23:42:36 block 8800/12400
+23:45:38 block 9000/12400
+23:48:42 block 9200/12400
+23:51:44 block 9400/12400
+23:54:47 block 9600/12400
+23:57:49 block 9800/12400
+00:00:53 block 10000/12400
+00:03:55 block 10200/12400
+00:06:58 block 10400/12400
+00:10:00 block 10600/12400
+00:13:04 block 10800/12400
+00:16:06 block 11000/12400
+00:19:09 block 11200/12400
+00:22:11 block 11400/12400
+00:25:15 block 11600/12400
+00:28:18 block 11800/12400
+00:31:20 block 12000/12400
+00:34:22 block 12200/12400
+00:37:25 block 12400/12400
+00:37:27 predicted sgle_A3_P400_L128.npz (10410 s, 368464 substeps)
+00:49:40 block 1000/14000
+01:01:52 block 2000/14000
+01:14:05 block 3000/14000
+01:26:17 block 4000/14000
+01:38:30 block 5000/14000
+01:50:42 block 6000/14000
+02:02:51 block 6800/14000
+02:07:37 block 7000/14000
+02:15:00 block 7600/14000
+02:24:31 block 8000/14000
+02:27:09 block 8400/14000
+02:37:59 block 9000/14000
+02:39:18 block 9200/14000
+02:51:27 block 10000/14000
+03:03:36 block 10800/14000
+03:08:22 block 11000/14000
+03:15:45 block 11600/14000
+03:25:16 block 12000/14000
+03:27:55 block 12400/14000
+03:38:45 block 13000/14000
+03:40:04 block 13200/14000
+03:52:12 block 14000/14000
+03:52:13 predicted sgle_A3_P1600_L128.npz (11686 s, 414140 substeps)
+03:52:16 stage lock cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cpu
+03:52:19 LOCK written: 93 files, sha b44bff0ac90eace2
+03:52:21 stage truth cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cuda
+03:52:39 block 1000/10800
+03:52:55 block 2000/10800
+03:53:11 block 3000/10800
+03:53:27 block 4000/10800
+03:53:43 block 5000/10800
+03:53:59 block 6000/10800
+03:54:01 block 6100/10800
+03:54:03 block 6200/10800
+03:54:04 block 6300/10800
+03:54:06 block 6400/10800
+03:54:08 block 6500/10800
+03:54:10 block 6600/10800
+03:54:12 block 6700/10800
+03:54:13 block 6800/10800
+03:54:15 block 6900/10800
+03:54:17 block 7000/10800
+03:54:19 block 7100/10800
+03:54:21 block 7200/10800
+03:54:23 block 7300/10800
+03:54:24 block 7400/10800
+03:54:26 block 7500/10800
+03:54:28 block 7600/10800
+03:54:30 block 7700/10800
+03:54:32 block 7800/10800
+03:54:33 block 7900/10800
+03:54:35 block 8000/10800
+03:54:37 block 8100/10800
+03:54:39 block 8200/10800
+03:54:41 block 8300/10800
+03:54:42 block 8400/10800
+03:54:44 block 8500/10800
+03:54:46 block 8600/10800
+03:54:48 block 8700/10800
+03:54:50 block 8800/10800
+03:54:51 block 8900/10800
+03:54:53 block 9000/10800
+03:54:55 block 9100/10800
+03:54:57 block 9200/10800
+03:54:59 block 9300/10800
+03:55:00 block 9400/10800
+03:55:02 block 9500/10800
+03:55:04 block 9600/10800
+03:55:06 block 9700/10800
+03:55:08 block 9800/10800
+03:55:09 block 9900/10800
+03:55:11 block 10000/10800
+03:55:13 block 10100/10800
+03:55:15 block 10200/10800
+03:55:17 block 10300/10800
+03:55:19 block 10400/10800
+03:55:20 block 10500/10800
+03:55:22 block 10600/10800
+03:55:24 block 10700/10800
+03:55:26 block 10800/10800
+03:55:27 truth truth_P200_L128.npz (185 s)
+03:55:43 block 1000/12400
+03:55:59 block 2000/12400
+03:56:15 block 3000/12400
+03:56:31 block 4000/12400
+03:56:47 block 5000/12400
+03:57:03 block 6000/12400
+03:57:07 block 6200/12400
+03:57:11 block 6400/12400
+03:57:14 block 6600/12400
+03:57:18 block 6800/12400
+03:57:21 block 7000/12400
+03:57:25 block 7200/12400
+03:57:29 block 7400/12400
+03:57:32 block 7600/12400
+03:57:36 block 7800/12400
+03:57:39 block 8000/12400
+03:57:43 block 8200/12400
+03:57:47 block 8400/12400
+03:57:50 block 8600/12400
+03:57:54 block 8800/12400
+03:57:58 block 9000/12400
+03:58:01 block 9200/12400
+03:58:05 block 9400/12400
+03:58:08 block 9600/12400
+03:58:12 block 9800/12400
+03:58:16 block 10000/12400
+03:58:19 block 10200/12400
+03:58:23 block 10400/12400
+03:58:26 block 10600/12400
+03:58:30 block 10800/12400
+03:58:34 block 11000/12400
+03:58:37 block 11200/12400
+03:58:41 block 11400/12400
+03:58:45 block 11600/12400
+03:58:48 block 11800/12400
+03:58:52 block 12000/12400
+03:58:55 block 12200/12400
+03:58:59 block 12400/12400
+03:59:01 truth truth_P400_L128.npz (214 s)
+03:59:17 block 1000/14000
+03:59:33 block 2000/14000
+03:59:49 block 3000/14000
+04:00:05 block 4000/14000
+04:00:21 block 5000/14000
+04:00:37 block 6000/14000
+04:00:50 block 6800/14000
+04:00:54 block 7000/14000
+04:01:04 block 7600/14000
+04:01:10 block 8000/14000
+04:01:17 block 8400/14000
+04:01:27 block 9000/14000
+04:01:30 block 9200/14000
+04:01:43 block 10000/14000
+04:01:57 block 10800/14000
+04:02:00 block 11000/14000
+04:02:10 block 11600/14000
+04:02:17 block 12000/14000
+04:02:23 block 12400/14000
+04:02:33 block 13000/14000
+04:02:37 block 13200/14000
+04:02:50 block 14000/14000
+04:02:50 truth truth_P1600_L128.npz (229 s)
+04:02:54 stage score cand None cfg /home/user/p3n17/studies/sgle_baseline/cfg_main.json device cpu
+04:03:14   fresh P200: truth stationary True; sgle_A3_L128 r 5.937 E_m2 2.377 stat True; emu_s1_L128 r -0.074 E_m2 0.039 stat True; emu_s2_L128 r -0.034 E_m2 0.035 stat True; emu_s3_L128 r -0.092 E_m2 0.041 stat False
+04:03:40   fresh P400: truth stationary True; sgle_A3_L128 r 1.441 E_m2 1.521 stat True; emu_s1_L128 r -0.079 E_m2 0.051 stat True; emu_s2_L128 r -0.060 E_m2 0.043 stat True; emu_s3_L128 r -0.088 E_m2 0.053 stat True
+04:03:47   fresh P1600: truth stationary True; sgle_A3_L128 r 0.016 E_m2 0.698 stat True; emu_s1_L128 r -0.096 E_m2 0.083 stat True; emu_s2_L128 r -0.077 E_m2 0.076 stat True; emu_s3_L128 r -0.108 E_m2 0.090 stat True
+04:04:06   N12_c0 P200: truth stationary True; sgle_A3_L128 r 5.885 E_m2 2.363 stat True; emu_s1_L128 r -0.081 E_m2 0.038 stat True; emu_s2_L128 r -0.042 E_m2 0.029 stat True; emu_s3_L128 r -0.099 E_m2 0.051 stat False
+04:04:31   N12_c0 P400: truth stationary True; sgle_A3_L128 r 1.429 E_m2 1.521 stat True; emu_s1_L128 r -0.083 E_m2 0.056 stat True; emu_s2_L128 r -0.065 E_m2 0.047 stat True; emu_s3_L128 r -0.092 E_m2 0.055 stat True
+04:04:37   N8 P1600: truth stationary True; sgle_A3_L128 r 0.031 E_m2 0.704 stat True; emu_s1_L128 r -0.082 E_m2 0.083 stat True; emu_s2_L128 r -0.063 E_m2 0.072 stat True; emu_s3_L128 r -0.095 E_m2 0.086 stat True
+04:04:37 score written

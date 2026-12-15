@@ -1,0 +1,102 @@
+{
+ "items": {
+  "contract": {
+   "dedicated_base": 0.031946043847419364,
+   "dedicated_upper": 0.06389208769483873,
+   "shared_base": 0.29407796571284167,
+   "shared_upper": 0.5881559314256833,
+   "basis": "measured contract sweeps (B4608) scaled by batch, floor = L8 launch-bound time; upper x2 (one retry)"
+  },
+  "training": {
+   "dedicated_base": 6.2462563555945385,
+   "dedicated_upper": 10.410427259324232,
+   "shared_base": 24.915162037037035,
+   "shared_upper": 41.52527006172839,
+   "basis": "base 18000 / upper 30000 iterations per seed (expansion round = +2 candidates); shared from the Audit B3456 l12 iteration scaled by sites (eq entries l8/l12 alternate, 25% quench iterations with 768 chains): 1.66 s/iteration"
+  },
+  "validation_nll": {
+   "dedicated_base": 2.6033779575910083,
+   "dedicated_upper": 4.122015099519095,
+   "shared_base": 15.713894846320152,
+   "shared_upper": 24.880333506673573,
+   "basis": "24 / 38 held-out NLL evaluations per seed (iters/eval_every + final); measured 786 s per evaluation (shared)"
+  },
+  "rollout_val": {
+   "dedicated_base": 4.164170903729692,
+   "dedicated_upper": 5.552227871639591,
+   "shared_base": 18.928130865097046,
+   "shared_upper": 25.237507820129395,
+   "basis": "6 / 8 candidates per seed; measured 3786 s per candidate (shared, B1728 l8 + l12)"
+  },
+  "eval_rollout": {
+   "dedicated_base": 240.43835797413612,
+   "dedicated_upper": 240.43835797413612,
+   "shared_base": 583.3333333333334,
+   "shared_upper": 583.3333333333334,
+   "basis": "19 temperatures (cap) x 96 chains; shared from the Audit L128 B1824 step (7.0 s), L64 scaled by sites"
+  },
+  "eq_truth": {
+   "dedicated_base": 3.0801979955941765,
+   "dedicated_upper": 4.805108873126915,
+   "shared_base": 15.978870470337414,
+   "shared_upper": 24.927037933726364,
+   "basis": "upper: every cell extended once (+ nrec); shared x 5.2 (measured micro factor)"
+  },
+  "proto_kernels": {
+   "dedicated_base": 14.616121234743536,
+   "dedicated_upper": 18.79215587324169,
+   "shared_base": 35.46052631578947,
+   "shared_upper": 45.59210526315789,
+   "basis": "n_periods 24 / 48; shared x 2.43"
+  },
+  "proto_truth_pilot_tierB": {
+   "dedicated_base": 0.3847271151857175,
+   "dedicated_upper": 0.49464914809592253,
+   "shared_base": 1.9958147978709062,
+   "shared_upper": 2.566047597262594,
+   "basis": "truth + pilot at L128, tier-B small sizes"
+  },
+  "precal": {
+   "dedicated_base": 2.808654224929953,
+   "dedicated_upper": 7.22225372124845,
+   "shared_base": 14.570206889399772,
+   "shared_upper": 37.466246287027985,
+   "basis": "base: try 0 + 6 verification reps; upper: all 3 tries + verification at n=48"
+  },
+  "checkpoint_io": {
+   "dedicated_base": 0.0,
+   "dedicated_upper": 0.0,
+   "shared_base": 0.0,
+   "shared_upper": 0.0,
+   "basis": "<= 0.31 s per save every 900 s (0.035 %): negligible, not added"
+  },
+  "retries": {
+   "dedicated_base": 0.0,
+   "dedicated_upper": 1.545675158405161,
+   "shared_base": 0.0,
+   "shared_upper": 3.75,
+   "basis": "upper: one lost 15-min checkpoint interval per long job (15 jobs)"
+  }
+ },
+ "totals": {
+  "dedicated_base": 274.37380980535227,
+  "dedicated_upper": 293.446763066432,
+  "shared_base": 711.190017520898,
+  "shared_upper": 789.8660377344653
+ },
+ "factors": {
+  "shared_over_dedicated_emulator": 2.426124260073687,
+  "shared_over_dedicated_micro": 5.187611476013267
+ },
+ "throughput_dedicated_projection": {
+  "emu_site_steps_per_s": 2589403.8091333667,
+  "micro_spin_updates_per_s": 539006043.0232403,
+  "ratio": {
+   "emu": 0.2909442482172322,
+   "micro": 0.2073100165474001
+  }
+ },
+ "previous_total_dedicated": 274.117,
+ "wall_time_note": "two shared nodeB cards (GPU 0/1) in parallel: wall ~ shared GPU-h / 2 (seeds and protocol rollouts are independent jobs); parallelism does not reduce GPU-h",
+ "note": "Cost forecast of the Potts main draft (N4-06), fixed BEFORE any model result. Two scenarios x two columns:\n\n  base   the registered plan: 6 selection candidates per seed, no edge expansion, n_periods 24 (first precal candidate\n         accepted), no truth extension, no failure\n  upper  every pre-registered contingency at its maximum: ONE expansion ROUND that adds TWO candidates (lr edge and iters\n         edge at once: (4 lr, iters) or (lr / 4, iters) plus (lr, 2 iters); worst case winner at iters 4000 -> +4000 +8000\n         iterations), all three precal candidates (n_periods 24, 36, 48) run and the protocol run at n_periods 48, every EQ\n         truth cell extended once (+ nrec), one lost checkpoint interval (15 min) per long job\n  dedicated   projected dedicated-A6000 GPU-h: Ising dedicated throughput of the frozen I5/I9 manifests x the Potts/Ising\n              ratio measured in interleaved runs (validation/bench_ratio.json) - the previous method\n  shared      GPU-h on the current SHARED nodeB cards, from measured shared wall times of the actual shapes:\n              Audit probe (logs/gpu_n4_step.json: EQ L128 step B1824 7.0 s; gpu_n4_train.json: B3456 l12 iteration 2.855 s)\n              and validation/bench_overheads_nodeB.json (NLL validation per frame, rollout_val step, contract sweeps,\n              checkpoint IO); items without a direct measurement use the measured shared/dedicated factor of their kind\nCounted now (missing before): validation NLL of every candidate (iters / eval_every + 1 evaluations), the second expansion\ncandidate, precal tries and the independent verification reps, the stationarity extension, launch-bound contract time,\ncheckpoint IO, retries. torch.compile is not adopted (no saving counted). Parallel workers change wall time, not GPU-h.\nOutput cost_estimate.json / cost_estimate.md. Usage: python cost_estimate.py\n"
+}

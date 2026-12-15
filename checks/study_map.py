@@ -1,0 +1,42 @@
+"""Studies of the supplementary study table, in its order, with their folders under studies/ (code) and results/studies/
+(processed results)."""
+STUDIES = [
+    ('Periodic drive on three systems; other protocols; further baselines', [
+        ('Temperature-protocol and temperature-gradient studies', ['protocol', 'inhomog', 'driven_addons']),
+        ('Transfer to J2 = 0.5', ['protocol_j2']),
+        ('Potts study (equilibrium, periodic drive)', ['potts']),
+        ('TDGL model and phi^6 extension', ['protocol_baseline2', 'protocol_baseline3_preproduction_r6', 'protocol_baseline3_preproduction_r3']),
+        ('Likelihood-fitted Ginzburg-Landau model', ['sgle_baseline']),
+        ('Crossover closure', ['closure_baseline']),
+    ]),
+    ('Lattice size', [
+        ('Second half of 48 and 32 cycles, L = 128 and 256', ['driven_short_long']),
+        ('Size scan L = 16-64; drive amplitude and centre', ['drive_sensitivity']),
+    ]),
+    ('Period', [
+        ('Period scan P = 100-6400', ['driven_xi']),
+        ('Period scan P = 1600-6400 and L = 256 (NN 2, 3)', ['driven_long_c12', 'driven_xi_long']),
+        ('Long-wavelength structure factor (period-scan records)', ['driven_xi_long', 'driven_long_c12']),
+    ]),
+    ('Equilibrium and quench control', [
+        ('Head-to-head comparison', ['headtohead']),
+    ]),
+    ('Other transition models', [
+        ('Alternative learned backbones', ['ml_baselines', 'backbone_nn_c12', 'backbone_j2_potts']),
+        ('Receptive radius and parameter count on J2 = 0.5', ['rf_match_j2']),
+        ('Non-neural local kernels', ['local_kernel']),
+        ('Transition models of prior work', ['prior_work']),
+    ]),
+    ('Emulator structure', [
+        ('Dataset-matched structures', ['drive_structure']),
+        ('Sampling-time interventions', ['colour_resample']),
+        ('Stage order of AR4-RF5', ['stage_order']),
+        ('Dynamic-exponent measurement', ['dynamics_z', 'observables']),
+        ('Time-scale correction', ['clock_rescale']),
+        ('Coarse time step (equilibrium; periodic drive)', ['tau_rf', 'observables']),
+        ('Factorial models under driving', ['factorial_drive']),
+        ('Factorial', ['factorial']),
+        ('Spatial decomposition (period-scan and second-half records)', ['why_spatial']),
+        ('Chain groups; local transition models against one shared reference', ['failed_spatial', 'spatial_groups']),
+    ]),
+]

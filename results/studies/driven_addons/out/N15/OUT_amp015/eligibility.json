@@ -1,0 +1,1811 @@
+{
+ "tool": "claude_next/driven_addons/eligibility.py",
+ "tool_sha256": "f1128e9a6705fae89165ceb4da22a24c40dbf3202e3af6809deaf0e995d4425d",
+ "created_utc": "2026-11-28 00:48:49",
+ "experiment": "N15",
+ "source": {
+  "out": "drive_sensitivity/OUT_amp015",
+  "score": "drive_sensitivity/OUT_amp015/score.json",
+  "score_sha256": "1855e040cd67649a3b2066ba444cf3c502462edb41ac4e7b88577157a1b879d3",
+  "scorer_sha256": "d2fe30f833807cfcc34e170549ae07ddda6346728d9382454f5cae246f6726dc",
+  "lock_sha256": "350710aac42e849ccc38951dc4993b1deab07dbc5d1174f1967e6a0873aa8800"
+ },
+ "stationarity_source": "recomputed with dxi.stationarity from the recorded npz (and compared with score.json)",
+ "rule": "eligible = reference stationary AND model stationary (paired: AND baseline curve stationary_m); small-system inputs listed, not part of the rule",
+ "recheck": [
+  {
+   "kind": "truth",
+   "P": "200",
+   "key": "64",
+   "file": "truth/truth_P200_L64.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "truth",
+   "P": "200",
+   "key": "128",
+   "file": "truth/truth_P200_L128.npz",
+   "recorded": false,
+   "recomputed": false,
+   "identical": true
+  },
+  {
+   "kind": "truth",
+   "P": "200",
+   "key": "256",
+   "file": "truth/truth_P200_L256.npz",
+   "recorded": false,
+   "recomputed": false,
+   "identical": true
+  },
+  {
+   "kind": "model",
+   "P": "200",
+   "key": "emu_s1_L128",
+   "file": "pred/emu_s1_P200_L128.npz",
+   "recorded": false,
+   "recomputed": false,
+   "identical": true
+  },
+  {
+   "kind": "model",
+   "P": "200",
+   "key": "emu_s2_L128",
+   "file": "pred/emu_s2_P200_L128.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "model",
+   "P": "200",
+   "key": "emu_s3_L128",
+   "file": "pred/emu_s3_P200_L128.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "small",
+   "P": "200",
+   "key": "8",
+   "file": "pred/small_P200_L8.npz",
+   "recorded": false,
+   "recomputed": false,
+   "identical": true
+  },
+  {
+   "kind": "small",
+   "P": "200",
+   "key": "16",
+   "file": "pred/small_P200_L16.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  },
+  {
+   "kind": "small",
+   "P": "200",
+   "key": "24",
+   "file": "pred/small_P200_L24.npz",
+   "recorded": true,
+   "recomputed": true,
+   "identical": true
+  }
+ ],
+ "analysis_class": "steady_state_comparison",
+ "P": {
+  "200": {
+   "reference": {
+    "64": {
+     "stationary": true,
+     "failed_checks": [],
+     "reason": null
+    },
+    "128": {
+     "stationary": false,
+     "failed_checks": [
+      "phase_change_m"
+     ],
+     "reason": null
+    },
+    "256": {
+     "stationary": false,
+     "failed_checks": [
+      "phase_change_m"
+     ],
+     "reason": null
+    }
+   },
+   "models": {
+    "emu_s1_L128": {
+     "run": "emu_s1_L128",
+     "L": 128,
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": false,
+     "model_failed_checks": [
+      "phase_change_m"
+     ],
+     "reference_failed_checks": [
+      "phase_change_m"
+     ],
+     "eligible": false,
+     "stationary_both": false,
+     "failed_sides": [
+      "reference",
+      "model"
+     ],
+     "class": "finite_window",
+     "existing_table_B_window": "finite-time window response",
+     "raw": {
+      "r": {
+       "point": -0.07976992640613201,
+       "sd": 0.023187115117671735,
+       "ci95": [
+        -0.12521667203676862,
+        -0.034323180775495406
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_m2": {
+       "point": 0.026000620976862853,
+       "sd": 0.010757536917522625,
+       "ci95": [
+        0.004915848618518508,
+        0.0470853933352072
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_xi": {
+       "point": 0.027837539954833252,
+       "sd": 0.023017116656540087,
+       "ci95": [
+        -0.017276008691985315,
+        0.07295108860165182
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "n_phase": 6
+      },
+      "xi_ratio": {
+       "point": 1.021668456717407,
+       "sd": 0.03350429832658347,
+       "ci95": [
+        0.9560000319973034,
+        1.0873368814375106
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "pred_state_at_phase": "valid"
+      },
+      "m2_ratio": {
+       "point": 1.0078830948976512,
+       "sd": 0.02555798451597574,
+       "ci95": [
+        0.9577894452463387,
+        1.0579767445489636
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      }
+     },
+     "status_change": false
+    },
+    "emu_s2_L128": {
+     "run": "emu_s2_L128",
+     "L": 128,
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "model_failed_checks": [],
+     "reference_failed_checks": [
+      "phase_change_m"
+     ],
+     "eligible": false,
+     "stationary_both": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "existing_table_B_window": "periodic-stationary",
+     "raw": {
+      "r": {
+       "point": -0.04314526891666981,
+       "sd": 0.023728732409423803,
+       "ci95": [
+        -0.08965358443914045,
+        0.0033630466058008415
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_m2": {
+       "point": 0.02356964265870788,
+       "sd": 0.015816475910924152,
+       "ci95": [
+        -0.007430650126703457,
+        0.05456993544411922
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_xi": {
+       "point": 0.01608824618104787,
+       "sd": 0.021181377341074486,
+       "ci95": [
+        -0.02542725340745812,
+        0.05760374576955386
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "n_phase": 6
+      },
+      "xi_ratio": {
+       "point": 1.01598194065785,
+       "sd": 0.03497482718228388,
+       "ci95": [
+        0.9474312793805737,
+        1.0845326019351265
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "pred_state_at_phase": "valid"
+      },
+      "m2_ratio": {
+       "point": 1.0185212616259278,
+       "sd": 0.02524012248866606,
+       "ci95": [
+        0.9690506215481424,
+        1.0679919017037134
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      }
+     },
+     "status_change": true
+    },
+    "emu_s3_L128": {
+     "run": "emu_s3_L128",
+     "L": 128,
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "model_failed_checks": [],
+     "reference_failed_checks": [
+      "phase_change_m"
+     ],
+     "eligible": false,
+     "stationary_both": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "existing_table_B_window": "periodic-stationary",
+     "raw": {
+      "r": {
+       "point": -0.1569425720476597,
+       "sd": 0.01996668151270896,
+       "ci95": [
+        -0.19607726781256926,
+        -0.11780787628275016
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_m2": {
+       "point": 0.11300407974584827,
+       "sd": 0.023756994773990802,
+       "ci95": [
+        0.0664403699888263,
+        0.15956778950287023
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      },
+      "E_xi": {
+       "point": 0.07632890017613707,
+       "sd": 0.02622825394939112,
+       "ci95": [
+        0.024921522435330475,
+        0.12773627791694367
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "n_phase": 6
+      },
+      "xi_ratio": {
+       "point": 0.9236982811130423,
+       "sd": 0.02633024943622366,
+       "ci95": [
+        0.872090992218044,
+        0.9753055700080406
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400,
+       "pred_state_at_phase": "valid"
+      },
+      "m2_ratio": {
+       "point": 0.8890381742096174,
+       "sd": 0.021156428340411888,
+       "ci95": [
+        0.8475715746624101,
+        0.9305047737568247
+       ],
+       "n_boot": 400,
+       "n_boot_total": 400
+      }
+     },
+     "status_change": true
+    }
+   },
+   "seed_summary": {
+    "emu": {
+     "128": {
+      "raw_all_seeds": {
+       "n": 3,
+       "runs": [
+        "emu_s1_L128",
+        "emu_s2_L128",
+        "emu_s3_L128"
+       ],
+       "range": {
+        "r": [
+         -0.1569425720476597,
+         -0.04314526891666981
+        ],
+        "E_m2": [
+         0.02356964265870788,
+         0.11300407974584827
+        ],
+        "E_xi": [
+         0.01608824618104787,
+         0.07632890017613707
+        ],
+        "xi_ratio": [
+         0.9236982811130423,
+         1.021668456717407
+        ],
+        "m2_ratio": [
+         0.8890381742096174,
+         1.0185212616259278
+        ]
+       }
+      },
+      "steady_state": {
+       "n": 0,
+       "runs": [],
+       "range": null
+      },
+      "finite_window": {
+       "n": 3,
+       "runs": [
+        "emu_s1_L128",
+        "emu_s2_L128",
+        "emu_s3_L128"
+       ],
+       "range": {
+        "r": [
+         -0.1569425720476597,
+         -0.04314526891666981
+        ],
+        "E_m2": [
+         0.02356964265870788,
+         0.11300407974584827
+        ],
+        "E_xi": [
+         0.01608824618104787,
+         0.07632890017613707
+        ],
+        "xi_ratio": [
+         0.9236982811130423,
+         1.021668456717407
+        ],
+        "m2_ratio": [
+         0.8890381742096174,
+         1.0185212616259278
+        ]
+       }
+      },
+      "changed_vs_raw": true
+     }
+    }
+   },
+   "baselines": {
+    "64": {
+     "fss_t": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": 1.2361302944088823,
+        "sd": 0.022930505107368073,
+        "ci95": [
+         1.1911865043984409,
+         1.2810740844193238
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.4233600672535048,
+        "sd": 0.009643697835336288,
+        "ci95": [
+         0.40445841949624567,
+         0.4422617150107639
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 1.6029885875167853,
+        "sd": 0.015294478652038623,
+        "ci95": [
+         1.5730114093587897,
+         1.632965765674781
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "sa": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": -0.7543408060880871,
+        "sd": 0.0025394815580692077,
+        "ci95": [
+         -0.7593181899419027,
+         -0.7493634222342714
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 1.1842366263323243,
+        "sd": 0.009092164348622476,
+        "ci95": [
+         1.1664159842090243,
+         1.2020572684556243
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 0.3047107636181623,
+        "sd": 0.0027573059497066035,
+        "ci95": [
+         0.29930644395673733,
+         0.31011508327958726
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "two": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": 0.860545346092009,
+        "sd": 0.01842236162487895,
+        "ci95": [
+         0.8244375173072462,
+         0.8966531748767717
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.7838640998841054,
+        "sd": 0.008965681427178532,
+        "ci95": [
+         0.7662913642868355,
+         0.8014368354813753
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 2.1974788744335116,
+        "sd": 0.01963315860735649,
+        "ci95": [
+         2.1589978835630927,
+         2.2359598653039305
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "cross": {
+      "reference_stationary": true,
+      "baseline_stationary_m": true,
+      "eligible": true,
+      "failed_sides": [],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "steady_state",
+      "raw": {
+       "r": {
+        "point": 0.3007528445621541,
+        "sd": 0.016919035167996838,
+        "ci95": [
+         0.2675915356328803,
+         0.33391415349142795
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.37279424437517195,
+        "sd": 0.010772956303541654,
+        "ci95": [
+         0.3516792500202303,
+         0.3939092387301136
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 0.7427101949085219,
+        "sd": 0.008117254981809574,
+        "ci95": [
+         0.7268003751441751,
+         0.7586200146728687
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     }
+    },
+    "128": {
+     "fss_t": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": 5.147159748274179,
+        "sd": 0.10151293735890088,
+        "ci95": [
+         4.948194391050733,
+         5.346125105497625
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 1.1749340817281781,
+        "sd": 0.016651849771917207,
+        "ci95": [
+         1.1422964561752205,
+         1.2075717072811358
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 3.5580141881292078,
+        "sd": 0.05853693534097292,
+        "ci95": [
+         3.443281794860901,
+         3.6727465813975146
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "sa": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": -0.8359948452223723,
+        "sd": 0.0027775114208374346,
+        "ci95": [
+         -0.8414387676072137,
+         -0.830550922837531
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 1.5593259279452951,
+        "sd": 0.016185157434891954,
+        "ci95": [
+         1.5276030193729069,
+         1.5910488365176834
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 0.20921532235083748,
+        "sd": 0.0033756089435999217,
+        "ci95": [
+         0.20259912882138165,
+         0.2158315158802933
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "two": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": 4.0177231630776,
+        "sd": 0.08235460305758997,
+        "ci95": [
+         3.8563081410847233,
+         4.179138185070476
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 1.7885059457034163,
+        "sd": 0.01616555713260336,
+        "ci95": [
+         1.7568214537235136,
+         1.820190437683319
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 6.001624309740184,
+        "sd": 0.09660527281779437,
+        "ci95": [
+         5.812277975017308,
+         6.190970644463061
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "cross": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": 0.27281857153576183,
+        "sd": 0.02467996598035169,
+        "ci95": [
+         0.22444583821427253,
+         0.32119130485725117
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.5663020214387038,
+        "sd": 0.01731781379872734,
+        "ci95": [
+         0.5323591063931982,
+         0.6002449364842094
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 0.6345845750352642,
+        "sd": 0.011150121571704839,
+        "ci95": [
+         0.6127303367547228,
+         0.6564388133158057
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     }
+    },
+    "256": {
+     "fss_t": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": 21.30754958908808,
+        "sd": 0.5422444011122085,
+        "ci95": [
+         20.244750562908152,
+         22.370348615268007
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 2.2307145154356673,
+        "sd": 0.023963788843584816,
+        "ci95": [
+         2.183745489302241,
+         2.2776835415690937
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 10.813457744700928,
+        "sd": 0.25744967637294713,
+        "ci95": [
+         10.308856379009951,
+         11.318059110391905
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "sa": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": -0.847717501922367,
+        "sd": 0.0036387119743862477,
+        "ci95": [
+         -0.854849377392164,
+         -0.8405856264525698
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 1.630343185569753,
+        "sd": 0.023006266244564293,
+        "ci95": [
+         1.585250903730407,
+         1.675435467409099
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 0.19496005765731472,
+        "sd": 0.004479783931774189,
+        "ci95": [
+         0.1861796811510373,
+         0.20374043416359214
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "two": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": 17.68198893467821,
+        "sd": 0.44210946383509114,
+        "ci95": [
+         16.81545438556143,
+         18.548523483794987
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 3.1021333525791848,
+        "sd": 0.022966706379487566,
+        "ci95": [
+         3.057118608075389,
+         3.1471480970829804
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 22.339499647966257,
+        "sd": 0.5121662322486172,
+        "ci95": [
+         21.335653832758968,
+         23.343345463173545
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     },
+     "cross": {
+      "reference_stationary": false,
+      "baseline_stationary_m": true,
+      "eligible": false,
+      "failed_sides": [
+       "reference"
+      ],
+      "small_inputs_not_stationary": [
+       8
+      ],
+      "class": "finite_window",
+      "raw": {
+       "r": {
+        "point": 0.3225066536648349,
+        "sd": 0.036062198176160715,
+        "ci95": [
+         0.2518247452395599,
+         0.3931885620901099
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "E_m2": {
+        "point": 0.5849294316559515,
+        "sd": 0.024422217838541503,
+        "ci95": [
+         0.5370618846924101,
+         0.6327969786194928
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       },
+       "m2_ratio": {
+        "point": 0.6313654478067156,
+        "sd": 0.015695527029270472,
+        "ci95": [
+         0.6006022148293454,
+         0.6621286807840857
+        ],
+        "n_boot": 400,
+        "n_boot_total": 400
+       }
+      }
+     }
+    }
+   },
+   "small": {
+    "8": {
+     "stationary": false,
+     "failed_checks": [
+      "half_change_e",
+      "half_change_m"
+     ]
+    },
+    "16": {
+     "stationary": true,
+     "failed_checks": []
+    },
+    "24": {
+     "stationary": true,
+     "failed_checks": []
+    }
+   },
+   "paired": [
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "fss_t",
+     "model": "emu_s1_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": false,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference",
+      "model"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.1489334607513153,
+      "sd": 0.01576132794881835,
+      "ci95": [
+       1.1180412579716315,
+       1.1798256635309992
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 5.067389821868047,
+      "sd": 0.11658823365141856,
+      "ci95": [
+       4.838876883911267,
+       5.295902759824827
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "fss_t",
+     "model": "emu_s2_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.1513644390694702,
+      "sd": 0.017252446877571506,
+      "ci95": [
+       1.11754964318943,
+       1.1851792349495103
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 5.1040144793575095,
+      "sd": 0.11595988992296012,
+      "ci95": [
+       4.8767330951085075,
+       5.3312958636065115
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": true
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "fss_t",
+     "model": "emu_s3_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.06193000198233,
+      "sd": 0.036860546780939675,
+      "ci95": [
+       0.9896833302916881,
+       1.1341766736729717
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 4.990217176226519,
+      "sd": 0.11499316530029975,
+      "ci95": [
+       4.764830572237932,
+       5.2156037802151065
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": true
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "sa",
+     "model": "emu_s1_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": false,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference",
+      "model"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.5333253069684323,
+      "sd": 0.02284490404375793,
+      "ci95": [
+       1.4885492950426666,
+       1.578101318894198
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 0.7562249188162403,
+      "sd": 0.02169832130907939,
+      "ci95": [
+       0.7136962090504447,
+       0.7987536285820359
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "sa",
+     "model": "emu_s2_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.5357562852865871,
+      "sd": 0.02726293980284493,
+      "ci95": [
+       1.482320923273011,
+       1.5891916473001633
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 0.7928495763057025,
+      "sd": 0.02118477828118829,
+      "ci95": [
+       0.7513274108745734,
+       0.8343717417368316
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": true
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "sa",
+     "model": "emu_s3_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.4463218481994469,
+      "sd": 0.01762015194216647,
+      "ci95": [
+       1.4117863503928005,
+       1.4808573460060932
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 0.6790522731747126,
+      "sd": 0.01837258295684881,
+      "ci95": [
+       0.6430420105792889,
+       0.7150625357701363
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": true
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "two",
+     "model": "emu_s1_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": false,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference",
+      "model"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.7625053247265534,
+      "sd": 0.015254841039667533,
+      "ci95": [
+       1.732605836288805,
+       1.7924048131643018
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 3.9379532366714676,
+      "sd": 0.09814608747350395,
+      "ci95": [
+       3.7455869052233997,
+       4.1303195681195355
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "two",
+     "model": "emu_s2_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.7649363030447083,
+      "sd": 0.016717658692463316,
+      "ci95": [
+       1.7321696920074803,
+       1.7977029140819363
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 3.9745778941609298,
+      "sd": 0.09742734407490887,
+      "ci95": [
+       3.783620299774108,
+       4.165535488547751
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": true
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "two",
+     "model": "emu_s3_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 1.675501865957568,
+      "sd": 0.036653893234749935,
+      "ci95": [
+       1.603660235217458,
+       1.747343496697678
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 3.8607805910299398,
+      "sd": 0.09626643519619338,
+      "ci95": [
+       3.672098378045401,
+       4.049462804014479
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": true
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "cross",
+     "model": "emu_s1_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": false,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference",
+      "model"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 0.5403014004618409,
+      "sd": 0.02361911655934626,
+      "ci95": [
+       0.4940079320055223,
+       0.5865948689181596
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 0.19304864512962983,
+      "sd": 0.04116234349841039,
+      "ci95": [
+       0.11237045187274546,
+       0.2737268383865142
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": false
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "cross",
+     "model": "emu_s2_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 0.5427323787799959,
+      "sd": 0.02788530221721665,
+      "ci95": [
+       0.4880771864342513,
+       0.5973875711257406
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 0.22967330261909202,
+      "sd": 0.04057691120360808,
+      "ci95": [
+       0.1501425566600202,
+       0.30920404857816386
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": true
+    },
+    {
+     "P": "200",
+     "L": 128,
+     "baseline": "cross",
+     "model": "emu_s3_L128",
+     "family": "emu",
+     "reference_stationary": false,
+     "model_stationary": true,
+     "baseline_stationary_m": true,
+     "eligible": false,
+     "failed_sides": [
+      "reference"
+     ],
+     "class": "finite_window",
+     "dE_m2": {
+      "point": 0.45329794169285553,
+      "sd": 0.018760354942779747,
+      "ci95": [
+       0.41652764600500725,
+       0.4900682373807038
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021240133337962812,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "d_abs_r": {
+      "point": 0.11587599948810212,
+      "sd": 0.03889938340753868,
+      "ci95": [
+       0.03963320800932631,
+       0.19211879096687795
+      ],
+      "n_boot": 400,
+      "n_boot_total": 400,
+      "label": "baseline worse",
+      "within_truth_noise_floor": false,
+      "margin": 0.021395438020745207,
+      "n_truth": 1320,
+      "n_model": 1320
+     },
+     "status_change": true,
+     "hidden_in_existing_tables": true
+    }
+   ],
+   "paired_summary": {
+    "steady_state": {},
+    "finite_window": {
+     "fss_t": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 3
+        },
+        "d_abs_r": {
+         "baseline worse": 3
+        }
+       }
+      }
+     },
+     "sa": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 3
+        },
+        "d_abs_r": {
+         "baseline worse": 3
+        }
+       }
+      }
+     },
+     "two": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 3
+        },
+        "d_abs_r": {
+         "baseline worse": 3
+        }
+       }
+      }
+     },
+     "cross": {
+      "emu": {
+       "128": {
+        "dE_m2": {
+         "baseline worse": 3
+        },
+        "d_abs_r": {
+         "baseline worse": 3
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "status_changes": [
+  {
+   "kind": "model unit",
+   "P": "200",
+   "run": "emu_s2_L128",
+   "L": 128,
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table B window = periodic-stationary",
+   "now": "finite_window"
+  },
+  {
+   "kind": "model unit",
+   "P": "200",
+   "run": "emu_s3_L128",
+   "L": 128,
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table B window = periodic-stationary",
+   "now": "finite_window"
+  },
+  {
+   "kind": "seed range",
+   "P": "200",
+   "family": "emu",
+   "L": 128,
+   "existing": "range over 3 seeds",
+   "now": "0 eligible, 3 finite-window",
+   "finite_window_runs": [
+    "emu_s1_L128",
+    "emu_s2_L128",
+    "emu_s3_L128"
+   ]
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "fss_t",
+   "model": "emu_s1_L128",
+   "failed_sides": [
+    "reference",
+    "model"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": false
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "fss_t",
+   "model": "emu_s2_L128",
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": true
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "fss_t",
+   "model": "emu_s3_L128",
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": true
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "sa",
+   "model": "emu_s1_L128",
+   "failed_sides": [
+    "reference",
+    "model"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": false
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "sa",
+   "model": "emu_s2_L128",
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": true
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "sa",
+   "model": "emu_s3_L128",
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": true
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "two",
+   "model": "emu_s1_L128",
+   "failed_sides": [
+    "reference",
+    "model"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": false
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "two",
+   "model": "emu_s2_L128",
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": true
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "two",
+   "model": "emu_s3_L128",
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": true
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "cross",
+   "model": "emu_s1_L128",
+   "failed_sides": [
+    "reference",
+    "model"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": false
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "cross",
+   "model": "emu_s2_L128",
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": true
+  },
+  {
+   "kind": "paired comparison",
+   "P": "200",
+   "L": 128,
+   "baseline": "cross",
+   "model": "emu_s3_L128",
+   "failed_sides": [
+    "reference"
+   ],
+   "existing": "Table C labels dE_m2 'baseline worse', d|r| 'baseline worse' without a window flag",
+   "now": "finite_window",
+   "hidden": true
+  }
+ ],
+ "reference_failures": [
+  {
+   "P": "200",
+   "L": 128,
+   "failed_checks": [
+    "phase_change_m"
+   ],
+   "reason": null
+  },
+  {
+   "P": "200",
+   "L": 256,
+   "failed_checks": [
+    "phase_change_m"
+   ],
+   "reason": null
+  }
+ ],
+ "status_change_counts": {
+  "model_units": 2,
+  "seed_ranges": 1,
+  "paired": 12,
+  "paired_hidden_reference_or_baseline_only": 8,
+  "n_model_units": 3,
+  "n_paired": 12
+ }
+}

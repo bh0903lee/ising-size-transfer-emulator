@@ -1,0 +1,21 @@
+{
+ "direction": "nodeC -> NAS",
+ "host": "user@198.51.100.6",
+ "root": "/home/user/p3a5k",
+ "src": "studies/failed_spatial/SPAT",
+ "dest": "studies/failed_spatial/SPAT",
+ "n_files": 8,
+ "verified": true,
+ "failures": [],
+ "time": "20261209T063030",
+ "files": {
+  "fig_e7.pdf": "a39e6e08c1adcc38e8c19507bc06b13cb07a0af309ca0f2acf553b80d2caef87",
+  "fig_e7.png": "1acaa08bf48fdf6b9a79e77ff8b32e0b274bcc7eb30ec028aa86b25d4d1b3e42",
+  "fsp_compare.json": "9b4161ee8372f270bde414a37e9a0e6a02624784bc950a5f3e22aab7371714a4",
+  "fsp_compare.md": "a1f70b79ec58b31dbd29ac82bdfe64a0597fff62daf8600f7519064b2e4c0a21",
+  "profiles.npz": "9a521b2fa514194e59041274624bb54846b7667efeefa08259ed0742d0c786f4",
+  "sgr.json": "186671e4f3a765e65b0000bed437c6bc29fe8754de399228f912a7db53fd71d4",
+  "VIEWS.json": "dfe2958c37c1bd5c8f0995c40523945f0d3fab54d718c692d788277b16afe531",
+  "why_spatial.json": "50a4c85e070a1313efda053a0bf72e457d9ee47277805270e993f7abf7c3c3d0"
+ }
+}

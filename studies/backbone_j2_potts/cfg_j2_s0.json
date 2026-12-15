@@ -1,0 +1,78 @@
+{
+ "lock_note": "G1 backbone_j2_potts: N3 backbones on the J2 = 0.5 contract 0 (studies/backbone_j2_potts/PLAN.md r2)",
+ "i5_runs": {
+  "0": "../protocol_j2/C_OUT/s0"
+ },
+ "i9_run": "../protocol_j2/I9_OUT_s0",
+ "i9_contract_seed": 0,
+ "ref_method": "emu_s1",
+ "contract_seeds": [
+  0
+ ],
+ "model_seeds": [
+  1,
+  2,
+  3
+ ],
+ "families": {
+  "j0dilres": {
+   "family": "dilres",
+   "width": 28,
+   "dilations": [
+    1,
+    2,
+    4,
+    8,
+    4,
+    2,
+    1
+   ]
+  },
+  "j0mpnn": {
+   "family": "mpnn",
+   "width": 32,
+   "steps": 7,
+   "compile": true
+  }
+ },
+ "noise_grid": [
+  0.0,
+  0.02
+ ],
+ "nboot": 1000,
+ "nboot_i9": 1000,
+ "ledger": "../backbone_j2_potts/LOCK_LEDGER_GLOBAL.txt",
+ "exec": {
+  "fwd_chunk": {
+   "j0dilres": 864,
+   "j0mpnn": 0
+  },
+  "ckpt_interval_s": 1200,
+  "device": "cuda"
+ },
+ "g1": {
+  "task": "j2s0",
+  "plan": "studies/backbone_j2_potts/PLAN.md r2",
+  "expect_J2": 0.5,
+  "max_gpu_h": 780,
+  "est_gpu_h": 520.0,
+  "mem_GiB": {
+   "train_dilres": 14,
+   "train_mpnn": 9,
+   "roll_dilres": 5,
+   "roll_mpnn": 11
+  },
+  "est_s": {
+   "select_dilres": 7254,
+   "select_mpnn": 7862,
+   "build_dilres": 37159,
+   "build_mpnn": 51901
+  },
+  "reference_note": "EMULATOR ENTRY: i5_runs = the run that holds the contract and the emulator training / selection settings (method ref_method); i9_run = the protocol run whose emulator units (emu, emu_s2, emu_s3), classical baselines and reference our units are scored against. If the main emulator structure is replaced, point both at the new runs.",
+  "alias_note": "family keys j0dilres, j0mpnn are aliases of the N3 families dilres, mpnn (the \"family\" field): unit names (= RNG labels of the evaluation rollouts and file prefixes) are unique to this study and this contract."
+ },
+ "i9_protocols": [
+  "hyst",
+  "hystslow"
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "name": "N11 factorial_drive (claude_next/factorial_drive/PLAN.md r2, 2026-11-27): the I1 factorial models under periodic driving",
+ "rng_root": "factorial_drive",
+ "factorial": {
+  "config": "../factorial/configs/full.json",
+  "store": "../factorial/out_full",
+  "checkpoint": "fine_{struct}_{arm}_s{seed}/net.pt",
+  "checkpoint_note": "the file factorial/run.py::run_eval loads for every eval_* job (stage A and B); its sha256 must equal the outputs record of done/fine_*.json",
+  "inventory_sha256": "174f4392f81e4adaab0ad5697ed54afbab8f2d8eb001a074f02c1c144d7268d9",
+  "inventory_note": "r2: sha256 over the lines '<net path> <sha256 recorded in out_full/done/fine_*.json>' of the 515 factorial models in design order (fdrive.inventory_digest); checked by the freeze check, every checkpoint is checked against its record at load and at lock"
+ },
+ "i9_cfg": "../protocol/MAIN_OUT/cfg_effective.json",
+ "n9_cfg": "../driven_xi_long/cfg.json",
+ "pinned_inputs": {
+  "../protocol/MAIN_OUT/cfg_effective.json": "d50211497064717e750161be3af2dbcb8384ec79d00a30bdca504f92b8218f47",
+  "../driven_xi_long/cfg.json": "3a6d8e78b50898e2e51b1d552fa1c6a85866aaafacea2ce638136544c7f5f2ee",
+  "../factorial/configs/full.json": "9f3f8d09c0bc7c99a425ddd9e0bf2714fc3175b46822799313e7417e4ff26ec9"
+ },
+ "pinned_inputs_note": "r2 (Codex F06): full-content sha256 of every external cfg that determines schedules, burn, scoring windows, stationarity settings (i9_cfg, n9_cfg) or the model list (factorial config). fdrive.pinned_bytes refuses any other content; the files are also in the LOCK code list and must be in FREEZE_MANIFEST.json",
+ "chains": 1320,
+ "tier1": {
+  "protocols": [
+   "hyst",
+   "hystslow"
+  ],
+  "L": 128,
+  "models": "all 515 (480 grid + 35 F10 controls)"
+ },
+ "tier2": {
+  "P": [
+   1600,
+   6400
+  ],
+  "L": 128,
+  "structs": [
+   "rf3_ar4_h1",
+   "rf3_ar4_h2",
+   "rf5_ar4_h1",
+   "rf5_ar4_h2",
+   "rf7_ar4_h1",
+   "rf7_ar4_h2",
+   "rf9_ar4_h1",
+   "rf9_ar4_h2"
+  ],
+  "arms": [
+   "nllm",
+   "nllm_r1"
+  ]
+ },
+ "tier2_big": {
+  "P": [
+   1600
+  ],
+  "L": 256,
+  "structs": [
+   "rf5_ar4_h1",
+   "rf5_ar4_h2",
+   "rf9_ar4_h1",
+   "rf9_ar4_h2"
+  ],
+  "arms": [
+   "nllm"
+  ],
+  "extra": [
+   {
+    "struct": "rf5_ar4_h1",
+    "arm": "nllm_r1"
+   },
+   {
+    "struct": "rf9_ar4_h2",
+    "arm": "nllm_r1"
+   }
+  ]
+ },
+ "calib": {
+  "variant": "C4r5",
+  "nets": {
+   "emu_s1": {
+    "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s1.pt",
+    "sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600"
+   },
+   "emu_s2": {
+    "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s2.pt",
+    "sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53"
+   },
+   "emu_s3": {
+    "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s3.pt",
+    "sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a"
+   }
+  },
+  "jobs": [
+   {
+    "net": "emu_s1",
+    "protocol": "hyst",
+    "L": 128,
+    "group": "tier1",
+    "ref_pred": "../protocol/MAIN_OUT/pred/emu_hyst_L128.npz",
+    "ref_score": "i9",
+    "method": "emu"
+   },
+   {
+    "net": "emu_s2",
+    "protocol": "hyst",
+    "L": 128,
+    "group": "tier1",
+    "ref_pred": "../protocol/MAIN_OUT/pred/emu_s2_hyst_L128.npz",
+    "ref_score": "i9",
+    "method": "emu_s2"
+   },
+   {
+    "net": "emu_s3",
+    "protocol": "hyst",
+    "L": 128,
+    "group": "tier1",
+    "ref_pred": "../protocol/MAIN_OUT/pred/emu_s3_hyst_L128.npz",
+    "ref_score": "i9",
+    "method": "emu_s3"
+   },
+   {
+    "net": "emu_s1",
+    "protocol": "P1600",
+    "L": 128,
+    "group": "tier2",
+    "ref_pred": "../driven_xi_long/OUT/pred/emu_s1_P1600_L128.npz",
+    "ref_score": "n9",
+    "method": "emu_s1_L128"
+   }
+  ],
+  "i9_score": "../protocol/MAIN_OUT/score.json",
+  "n9_score": "../driven_xi_long/OUT/score.json",
+  "rule": "primary: mean over the hyst seeds of Delta = metric_own - metric_reffile (r, m2_ratio, E_m2_phase), paired on shared reference replicates, 95% interval must contain 0; a single per-seed paired failure that agrees on the combined criterion is reported and flagged, not re-run"
+ },
+ "references": {
+  "hyst_L128": {
+   "file": "../protocol/MAIN_OUT/truth/truth_hyst_L128.npz",
+   "sha256": "8b318ce595aced842fb2233e2fbd8f3d8fdb8458cad9dcb75cc39ba9039b689b"
+  },
+  "hystslow_L128": {
+   "file": "../protocol/MAIN_OUT/truth/truth_hystslow_L128.npz",
+   "sha256": "5deff7748939926384c6b6718a9c588331aadfbc2122765b1ee9c6a6cb2a9be9"
+  },
+  "P1600_L128": {
+   "file": "../driven_xi_long/OUT/truth/truth_P1600_L128.npz",
+   "sha256": "bc5c15847661f1abe662fcb0b1de4ca20e3b9038152124a293cc57806f3cf869"
+  },
+  "P6400_L128": {
+   "file": "../driven_xi_long/OUT/truth/truth_P6400_L128.npz",
+   "sha256": "64db8f0ecb0a3936c977d0cb3d2333593f1f1a2e170acb374adb27ef472dda1e"
+  },
+  "P1600_L256": {
+   "file": "../driven_xi_long/OUT/truth/truth_P1600_L256.npz",
+   "sha256": "fd9febdf8825477dea15761aa2189a0f9a91b0b92377968df8190febf79cd722"
+  }
+ },
+ "nboot": 1000,
+ "n_halfsplit": 100,
+ "score_procs": 24,
+ "jobs": {
+  "ckpt_every_s": 600,
+  "heartbeat_s": 60,
+  "stale_s": 1800,
+  "poll_s": 60,
+  "max_fail": 3
+ },
+ "ref_files": {
+  "../protocol/MAIN_OUT/pred/emu_hyst_L128.npz": "77e87ea62058e202c3edc6a5d8b9e0af7976cd1c787ae5f89cd8a6e6c564e070",
+  "../protocol/MAIN_OUT/pred/emu_s2_hyst_L128.npz": "749ef4bee788c04211f993aaba2ae733a36dda845d7b1913fe43e8f5a6226ff7",
+  "../protocol/MAIN_OUT/pred/emu_s3_hyst_L128.npz": "e4729fed895340725154c93ae45c7f98a7b216f3df235031fdaea539c0039086",
+  "../driven_xi_long/OUT/pred/emu_s1_P1600_L128.npz": "bb90b73db1149944a8a7bcd1774695783d097302371e3faa08407ce777d4aa68",
+  "../protocol/MAIN_OUT/score.json": "9fb394232c94b801b65f4cfaebd265cfb1fc787f092e83b3d7510cd1824e3ba1",
+  "../driven_xi_long/OUT/score.json": "5cfc7db9b638b1386ef4742f251698c9a62a15efdccb2db3981fb1cf0d77c8c4"
+ },
+ "groups": [
+  "tier1",
+  "tier2",
+  "tier2_big"
+ ],
+ "groups_note": "lock + score per group (tier); jobs run tier1 -> tier2 -> tier2_big, calibration jobs first, then longest first within a group"
+}

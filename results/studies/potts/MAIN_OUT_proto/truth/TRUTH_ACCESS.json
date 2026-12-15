@@ -1,0 +1,10 @@
+{
+ "lock_sha": "da8ab79ed248a2b3e8308a9c924cca6acf3e4fedd58e298ed06aa2557ea9667e",
+ "files_opened_during_truth": [
+  "studies/potts/MAIN_OUT_eq/work/runner/proto__truth.claim",
+  "studies/potts/MAIN_OUT_eq/work/runner/proto__truth.hb",
+  "studies/potts/MAIN_OUT_proto/work/ckpt/.pilot_hyst_L128.npz.ckpt.3551772.tmp",
+  "studies/potts/MAIN_OUT_proto/work/ckpt/.truth_hyst_L128.npz.ckpt.3551772.tmp"
+ ],
+ "method_outputs_opened": []
+}

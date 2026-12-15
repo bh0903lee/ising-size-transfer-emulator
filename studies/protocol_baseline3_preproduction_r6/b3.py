@@ -1,0 +1,249 @@
+"""Baseline3 small-data development harness. This release is SMOKE_ONLY.
+
+The library implements fitting, held-out comparison and convergence diagnostics.
+There is deliberately no target execution or GO-writing command. A production
+release requires separate human approval and a new audited freeze. Never turn a
+smoke artifact into an approved fit by editing its status.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import signal
+import warnings
+from b3_guard import install, sha, HERE, ROOT
+
+
+def source_files():
+    dirs=[HERE,HERE/'tests',ROOT/'studies/protocol',ROOT/'studies/headtohead',
+          ROOT/'studies/headtohead/h2hlib',ROOT/'studies/inhomog',ROOT/'studies/pilot2']
+    files=sorted({p for d in dirs for p in d.glob('*.py')})
+    if any(p.absolute()!=p.resolve() for p in files):
+        raise ValueError('source files cannot be symlinks')
+    return files
+
+
+def write_json(path,obj):
+    def default(x):
+        if hasattr(x,'tolist'): return x.tolist()
+        raise TypeError(type(x).__name__)
+    # Nonfinite diagnostic statistics are retained as null, not JSON NaN.
+    def clean(x):
+        import math
+        if isinstance(x,dict): return {str(k):clean(v) for k,v in x.items()}
+        if isinstance(x,(list,tuple)): return [clean(v) for v in x]
+        if hasattr(x,'tolist'): return clean(x.tolist())
+        if isinstance(x,float) and not math.isfinite(x): return None
+        return x
+    with open(path,'x') as f:
+        json.dump(clean(obj),f,indent=2,default=default,allow_nan=False)
+
+
+def fit_input_paths(cfg):
+    contract=(ROOT/cfg['contract']).resolve()
+    canonical=ROOT/f"studies/headtohead/MAIN_OUT/s{cfg['contract_seed']}/contract"
+    if canonical.absolute()!=canonical.resolve():
+        raise ValueError('canonical contract directory cannot be a symlink')
+    if contract != canonical.resolve() or cfg['contract_seed'] not in (0,1,2):
+        raise ValueError('contract must be canonical NN small-system contract')
+    paths=[contract/'contract.json']
+    paths += [contract/f'{tag}_L{L}.pt' for L in (8,16) for tag in ('eq_wide','eq_fine','quench')]
+    if any(p.absolute()!=p.resolve() for p in paths):
+        raise ValueError('canonical contract files must not be symlinks')
+    # No L24 input, checkpoint, previous baseline result, or reference output.
+    return paths
+
+
+def lock_outputs(out,code,cfg):
+    files={str(p.relative_to(out)):sha(p) for p in sorted(out.rglob('*')) if p.is_file() and p.name not in ('LOCK.json','LOCK_LEDGER.txt')}
+    rec=dict(scope='SMOKE_ONLY',diagnostic_only=True,fit_for_target=False,files=files,
+             code={str(p.relative_to(ROOT)):sha(p) for p in code},cfg_sha256=sha(cfg))
+    write_json(out/'LOCK.json',rec)
+    (out/'LOCK_LEDGER.txt').write_text(sha(out/'LOCK.json')+'\n')
+    return rec
+
+
+def check_start_identity(out):
+    r=json.loads((out/'RUN_IDENTITY.json').read_text())
+    code=[p for p,h in r['code'].items() if sha(p)!=h]   # code / config hashes: warnings (not pinned in the released code)
+    if sha(r['config_path'])!=r['config_sha256']:code.append('config')
+    bad=[]
+    if (out/'input_manifest.json').exists():
+        data=json.loads((out/'input_manifest.json').read_text())
+        bad += [p for p,h in data.items() if sha(p)!=h]
+    if (out/'FIT_LOCK.json').exists():
+        lock=json.loads((out/'FIT_LOCK.json').read_text())
+        if lock['code']!=r['code']:code.append('FIT_LOCK code identity')
+        if lock['cfg']!=json.loads((out/'cfg_effective.json').read_text()):bad.append('FIT_LOCK config identity')
+        if lock['inputs']!=data:bad.append('FIT_LOCK input identity')
+        if lock['fit_sha256']!=sha(out/'fit.json'):bad.append('FIT_LOCK fit identity')
+    if code:warnings.warn(f'code/config changed during run (not enforced): {code}')
+    if bad:raise RuntimeError(f'inputs changed during run: {bad}')
+    return r
+
+
+def verify(out):
+    rec=json.loads((out/'LOCK.json').read_text())
+    bad=[name for name,h in rec['files'].items() if not (out/name).is_file() or sha(out/name)!=h]
+    code=[name for name,h in rec['code'].items() if not (ROOT/name).is_file() or sha(ROOT/name)!=h]
+    if code:warnings.warn(f'locked code files changed (not enforced): {code}')
+    if (out/'LOCK_LEDGER.txt').read_text().strip()!=sha(out/'LOCK.json'):
+        bad.append('ledger')
+    current={str(p.relative_to(out)) for p in out.rglob('*') if p.is_file() and p.name not in ('LOCK.json','LOCK_LEDGER.txt')}
+    if current != set(rec['files']):bad.append('output inventory changed')
+    if sha(out/'cfg_effective.json')!=rec['cfg_sha256']:bad.append('config digest')
+    if (out/'RUN_IDENTITY.json').exists():check_start_identity(out)
+    if bad:
+        raise RuntimeError(f'lock changed: {bad}')
+    return dict(ok=True,scope=rec['scope'],fit_for_target=False,files=len(rec['files']))
+
+
+def smoke(cfg,out):
+    """Real allowed contract ingestion + reduced, labelled synthetic plumbing.
+    Synthetic drives are generated by an arbitrary fixed phi6 fixture, NOT Ising
+    truth, NOT a competitor emulator, and NOT evidence of adequacy.
+    """
+    import numpy as np
+    import torch
+    from b3_deps import proto,DEV
+    from b3_data import load_contract
+    from b3_fit import fit
+    from b3_model import Phi6Kernel,DEFAULT
+    from b3_score import compare,holdout_gate,table
+    from b3_convergence import run as convergence
+    torch.set_num_threads(1)
+    if DEV != 'cpu':
+        raise RuntimeError('this smoke release must run on CPU, no live GPU use')
+    start=time.monotonic()
+    import scipy,platform
+    write_json(out/'environment.json',dict(python=sys.version,executable=sys.executable,numpy=np.__version__,
+        torch=torch.__version__,scipy=scipy.__version__,platform=list(os.uname()),device=DEV,threads=torch.get_num_threads(),
+        rng_note='h2hlib.sim.gen deterministic SHA seed; fixed CRN labels and independent-final. Smoke seed0 only.',
+        bootstrap_seed=20261026,sobol_seed=cfg['fit']['search_seed'],contract_seed=cfg['contract_seed']))
+    targets=load_contract(ROOT/cfg['contract'],[8,16],frame_cap=cfg['smoke_frame_cap'])
+    # Deterministic thinning only for smoke runtime. Full-data targets remain a
+    # future approved stage; this short tau record must not qualify a baseline.
+    eq=[]
+    for L in (8,16):
+        cells=[c for c in targets['eq'] if c['L']==L and c['tag']=='eq_wide']
+        eq += [cells[i] for i in sorted({0,len(cells)//2,len(cells)-1})]
+    targets['eq']=eq
+    write_json(out/'input_manifest.json',targets['inputs'])
+    write_json(out/'targets_summary.json',dict(eq=eq,quench=[dict(L=x['L'],T=x['T'],shape=x['m'].shape) for x in targets['quench']],
+                                              scope='truncated real L8/L16 contract, diagnostic only'))
+    drives=[]
+    for L in (8,16):
+        for p in cfg['protocols']:
+            fixture=proto.run_protocol('kernel',Phi6Kernel(DEFAULT,cfg['fit']['Tc'],cfg['fit']['h']),L,p,
+                                       cfg['fit']['chains'],p['burn'],('b3','synthetic-fixture',L))
+            drives.append((L,p,fixture))
+            np.savez(out/f"fixture_small_{p['name']}_L{L}.npz",**fixture)
+    with open(out/'fit_history.jsonl','x',buffering=1) as history:
+        fitted=fit(targets,drives,cfg['fit'],lambda r:history.write(json.dumps(r)+'\n'),
+                   save_arrays=lambda name,arrays:np.savez(out/f'{name}.npz',**arrays))
+    fitted.update(diagnostic_only=True,eligible_for_target=False)
+    write_json(out/'fit.json',fitted)
+    check_start_identity(out)
+    # Seal fit before any held-out/reference-comparator diagnostic is evaluated.
+    write_json(out/'FIT_LOCK.json',dict(fit_sha256=sha(out/'fit.json'),inputs=targets['inputs'],
+                                      cfg=cfg,code={str(p):sha(p) for p in source_files()},scope='SMOKE_ONLY'))
+    results={}
+    for p in cfg['protocols']:
+        ref=proto.run_protocol('kernel',Phi6Kernel(DEFAULT,cfg['fit']['Tc'],cfg['fit']['h']),24,p,
+                              cfg['fit']['chains'],p['burn'],('b3','synthetic-heldout-reference'))
+        pred=proto.run_protocol('kernel',Phi6Kernel(fitted['theta'],cfg['fit']['Tc'],cfg['fit']['h']),24,p,
+                               cfg['fit']['chains'],p['burn'],('b3','smoke-fitted'))
+        # Deliberately do not use the names emu_s1..3: these are synthetic
+        # fixture replicates and cannot satisfy the real holdout gate.
+        comps={f'fixture{i}':proto.run_protocol('kernel',Phi6Kernel(DEFAULT,cfg['fit']['Tc'],cfg['fit']['h']),24,p,
+                                               cfg['fit']['chains'],p['burn'],('b3','fixture-comparator',i)) for i in range(3)}
+        np.savez(out/f"synthetic_reference_{p['name']}_L24.npz",**ref)
+        for name,arrays in comps.items():
+            np.savez(out/f"synthetic_{name}_{p['name']}_L24.npz",**arrays)
+        r=compare(p,ref,dict(phi6=pred,**comps),cfg['fit']['Tc'],cfg['periodic'],cfg['nboot'])
+        r['periodic_required']=p['kind']=='periodic'; results[p['name']]=r
+        np.savez(out/f"smoke_phi6_{p['name']}_L24.npz",**pred)
+    write_json(out/'synthetic_comparison.json',results)
+    (out/'synthetic_table.txt').write_text(table(results))
+    gate=holdout_gate(results)
+    conv=convergence(fitted['theta'],cfg['fit'],[8,24],cfg['protocols'][0],smoke=True,
+                     save_arrays=lambda name,arrays:np.savez(out/f'{name}.npz',**arrays))
+    write_json(out/'convergence.json',conv)
+    write_json(out/'small_validation.json',dict(status='NOT_EVALUATED_REAL_L24',strong_baseline=False,
+        smoke_only=True,synthetic_gate=gate,fit_diagnostics=fitted['final']['gates'],
+        convergence_passed=False,reason='No real L24 reference/emulator comparison; smoke never certifies adequacy.'))
+    report=dict(status='SMOKE_COMPLETED',scientific_success=False,fit_for_target=False,device=DEV,
+                elapsed_s=time.monotonic()-start,max_model_L=24,reference_fit_sizes=[8,16],real_L24_opened=False,
+                L128_opened_or_run=False,synthetic_drive_fixture=True,fit_evaluations=fitted['history_evaluations'])
+    write_json(out/'smoke_summary.json',report)
+    return report
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('stage',choices=['smoke','verify'])
+    ap.add_argument('--cfg',default=str(HERE/'cfg_smoke.json'))
+    ap.add_argument('--out',required=True)
+    args=ap.parse_args(); out=Path(args.out).resolve(); cfgpath=Path(args.cfg).resolve()
+    if args.stage=='verify':
+        print(json.dumps(verify(out))); return
+    cfg=json.loads(cfgpath.read_text())
+    if cfg.get('run_mode')!='smoke' or cfg.get('release_scope')!='SMOKE_ONLY':
+        raise RuntimeError('only smoke is authorized/implemented by this release; no production or GO stage')
+    validate_smoke_config(cfg)
+    if os.environ.get('H2H_DEVICE')!='cpu':
+        raise RuntimeError('set H2H_DEVICE=cpu for isolated smoke')
+    inputs=fit_input_paths(cfg); code=source_files()
+    if out.exists():
+        raise FileExistsError('immutable run directory exists; preserve it, use a new run ID')
+    if not out.is_relative_to(HERE) or out==HERE:
+        raise ValueError('output must stay inside new baseline3 folder')
+    out.mkdir(parents=True)
+    (out/'tmp').mkdir()
+    os.environ['TMPDIR']=str(out/'tmp')
+    sys.dont_write_bytecode=True
+    sys.pycache_prefix=str(out/'unused_pycache')
+    audit=install(out,'smoke',inputs+[cfgpath],code)
+    write_json(out/'RUN_IDENTITY.json',dict(code={str(p):sha(p) for p in code},
+                                          config_path=str(cfgpath),config_sha256=sha(cfgpath)))
+    write_json(out/'cfg_effective.json',cfg)
+    try:
+        def deadline(signum,frame):raise TimeoutError('whole-smoke CPU wall-clock limit reached')
+        signal.signal(signal.SIGALRM,deadline);signal.signal(signal.SIGTERM,deadline)
+        signal.setitimer(signal.ITIMER_REAL,1200)
+        report=smoke(cfg,out)
+        check_start_identity(out)
+    except BaseException as e:
+        write_json(out/'FAILED.json',dict(type=type(e).__name__,message=str(e),scientific_success=False))
+        raise
+    finally:
+        signal.setitimer(signal.ITIMER_REAL,0)
+    # Hash logs in a separate process, after the scientific process exits.
+    audit.flush()
+    # Main exits without a run LOCK here; a separate, no-science `seal_smoke.py`
+    # process hashes closed logs. This avoids mutable-log self-reference.
+    print(json.dumps(report))
+
+
+def validate_smoke_config(cfg):
+    f=cfg['fit']
+    if not (cfg['contract_seed']==0 and cfg['smoke_frame_cap']==17 and f['chains']==6 and
+            0<f['burn']<=16 and 8<=f['records']<=32 and 1<=f['quench_blocks']<=16 and
+            .02<=f['h']<=.05 and 0<f['max_fit_seconds']<=900 and f['max_substeps']<=4096 and cfg['nboot']<=30):
+        raise ValueError('smoke resource caps exceeded')
+    if cfg['periodic']['nb']>30 or len(f['convergence_temperatures'])!=2:
+        raise ValueError('smoke bootstrap/convergence budget exceeded')
+    if set(f['search'])!={'static','kinetic','joint'} or any(v['sobol_power']>1 or v['maxfev']>4 for v in f['search'].values()):
+        raise ValueError('smoke search budget exceeded')
+    if len(cfg['protocols'])!=2:
+        raise ValueError('smoke requires exactly two short protocols')
+    for p in cfg['protocols']:
+        n=p['period']*p['n_periods'] if p['kind']=='periodic' else p['ramp_sweeps']+p.get('hold_sweeps',0)
+        if p['kind'] not in ('periodic','linear') or not 0<n<=96 or not 0<=p['burn']<=16:
+            raise ValueError('smoke protocol budget exceeded')
+
+
+if __name__=='__main__':
+    main()

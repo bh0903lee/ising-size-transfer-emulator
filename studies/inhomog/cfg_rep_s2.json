@@ -1,0 +1,117 @@
+{
+ "lock_note": "I8 replication over I5 contract seed 2 (REPLICATION_PLAN.md)",
+ "contract": "../headtohead/MAIN_OUT/s2/contract",
+ "selection_decision": "decided by user 2026-10-15: kernels are the I5 main run's checkpoints selected by criterion (b) rollout_val (identical rule for every learned baseline); main contrast reported as (c) distribution over checkpoint x model-seed x temperature-prior units via replication_methods; awaiting Audit re-audit before freeze",
+ "kernels": {
+  "emu": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/MAIN_OUT/s2/pred/net_emu_s1.pt",
+   "t_variant": "centred"
+  },
+  "emu_s2": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/MAIN_OUT/s2/pred/net_emu_s2.pt",
+   "t_variant": "centred"
+  },
+  "emu_s3": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/MAIN_OUT/s2/pred/net_emu_s3.pt",
+   "t_variant": "centred"
+  },
+  "emuorig": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/MAIN_OUT/s2/pred/net_emu_s1.pt",
+   "t_variant": "original"
+  },
+  "emunull1": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/MAIN_OUT/s2/pred/net_emu_s1.pt",
+   "t_variant": "null",
+   "variant_seed": 1,
+   "variant_eps": 0.5
+  },
+  "m3": {
+   "type": "param",
+   "ar": 1,
+   "net": "../headtohead/MAIN_OUT/s2/pred/net_m3.pt"
+  },
+  "m3c4": {
+   "type": "param",
+   "ar": 4,
+   "net": "../headtohead/MAIN_OUT/s2/pred/net_m3c4.pt"
+  }
+ },
+ "replication_methods": [
+  "emu",
+  "emu_s2",
+  "emu_s3",
+  "emuorig",
+  "emunull1"
+ ],
+ "geometries": [
+  {
+   "name": "steep",
+   "L": 128,
+   "T_lo": 1.8,
+   "T_hi": 2.8
+  },
+  {
+   "name": "gentle",
+   "L": 128,
+   "T_lo": 2.1,
+   "T_hi": 2.45
+  },
+  {
+   "name": "clamp_nearTc",
+   "L": 128,
+   "T_lo": 2.2,
+   "T_hi": 2.6,
+   "clamp": true
+  }
+ ],
+ "primary": {
+  "geometry": "gentle",
+  "truth": "site",
+  "metric": "E_a",
+  "pair": [
+   "emu",
+   "lea_fair"
+  ],
+  "note": "headline cell = (b)-selected checkpoint of model seed 1; uncertainty = distribution_over_variants"
+ },
+ "eval": {
+  "chains": 192,
+  "burn": 20000,
+  "nrec": 40000,
+  "hom_chains": 192
+ },
+ "validation": {
+  "chains": 192,
+  "burn": 4000,
+  "nrec": 8000
+ },
+ "truth_modes": [
+  "site",
+  "bond"
+ ],
+ "truth_primary": "site",
+ "gpfss_relative_window": 0.25,
+ "gpfss_scan_points": 161,
+ "nboot": 1000,
+ "score_ref": "emu",
+ "stationarity": {
+  "tol_a": 0.02,
+  "tol_group_a": 0.03
+ },
+ "status": "REPLICATION contract seed 2: frozen cfg_main.json with ONLY contract/net paths changed (REPLICATION_PLAN.md); not run until the independent audit OK and the I5 s2 nets exist",
+ "kernel_source": {
+  "contract": "../headtohead/MAIN_OUT/s2/contract (I5 main contract seed 2, contract_id 104dfbc0e8d898e2288124bd448eb56aa60cc6a04e677bac680784b77b477e93)",
+  "nets": "I5 main s2 (b) rollout_val-selected checkpoints (I5 frozen select/expand jobs); sha256 recorded in REP_OUT_s2/REP_LAUNCH_MANIFEST.json by the waiter BEFORE any replication output; verified at load against the .manifest.json (h2h.load_trained)",
+  "note": "only contract data and selected checkpoints are used; no I5 truth or score output is read"
+ }
+}

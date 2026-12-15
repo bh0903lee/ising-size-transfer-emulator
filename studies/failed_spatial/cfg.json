@@ -1,0 +1,423 @@
+{
+ "name": "E7 failed_spatial (studies/failed_spatial/PLAN.md r2): driven re-run with the 2D spectrum record of the local models that fail under driving (parametric kernels, dilated ResNet) next to the AR4-RF5 retrain nets of N13, contract 0",
+ "plan": "studies/failed_spatial/PLAN.md r2",
+ "rng_root": "failed_spatial_e7",
+ "J2": 0.0,
+ "contract": "../headtohead/MAIN_OUT/s0/contract",
+ "contract_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+ "reference_family": "AR4-RF5",
+ "role_map": {
+  "emu_s11": {
+   "family": "kernel-18",
+   "view": "kern",
+   "seed": 1
+  },
+  "emu_s12": {
+   "family": "kernel-22",
+   "view": "kernc",
+   "seed": 1
+  },
+  "emu_s21": {
+   "family": "dilated-ResNet",
+   "view": "dilres",
+   "seed": 1
+  },
+  "emu_s22": {
+   "family": "dilated-ResNet",
+   "view": "dilres",
+   "seed": 2
+  },
+  "emu_s23": {
+   "family": "dilated-ResNet",
+   "view": "dilres",
+   "seed": 3
+  },
+  "emu_s101": {
+   "family": "AR4-RF5",
+   "view": "emu",
+   "seed": 1
+  },
+  "emu_s102": {
+   "family": "AR4-RF5",
+   "view": "emu",
+   "seed": 2
+  },
+  "emu_s103": {
+   "family": "AR4-RF5",
+   "view": "emu",
+   "seed": 3
+  },
+  "emu_s104": {
+   "family": "AR4-RF5",
+   "view": "emu",
+   "seed": 4
+  },
+  "emu_s105": {
+   "family": "AR4-RF5",
+   "view": "emu",
+   "seed": 5
+  },
+  "emu_s106": {
+   "family": "AR4-RF5",
+   "view": "emu",
+   "seed": 6
+  },
+  "emu_s31": {
+   "family": "N16-B1",
+   "view": "lkBone",
+   "seed": 1
+  },
+  "emu_s32": {
+   "family": "N16-B2",
+   "view": "lkBtwo",
+   "seed": 1
+  },
+  "emu_s33": {
+   "family": "N16-B3",
+   "view": "lkBthree",
+   "seed": 1
+  },
+  "emu_s34": {
+   "family": "N16-B3p",
+   "view": "lkBthreep",
+   "seed": 1
+  }
+ },
+ "kernels": {
+  "emu_s11": {
+   "type": "param",
+   "ar": 1,
+   "net": "../headtohead/MAIN_OUT/s0/pred/net_m3.pt",
+   "sha256": "9481f1bf6cd9bc0c13087f4570827ab56fdd6040477955d45f3f0d19440e274a"
+  },
+  "emu_s12": {
+   "type": "param",
+   "ar": 4,
+   "net": "../headtohead/MAIN_OUT/s0/pred/net_m3c4.pt",
+   "sha256": "67d212395513b002b3113401590e6c576ad4164ead8dc6976873a6a7a6e71dda"
+  },
+  "emu_s21": {
+   "type": "mlb",
+   "mlb_name": "dilres_s1",
+   "arch_family": "dilres",
+   "net": "../ml_baselines/MAIN_OUT/s0/pred/net_dilres_s1.pt",
+   "sha256": "1d6fd8b303d5bc8d3ab4efb306f35e4bb1983d4f02bdb8a7dde213a5af48548c"
+  },
+  "emu_s22": {
+   "type": "mlb",
+   "mlb_name": "dilres_s2",
+   "arch_family": "dilres",
+   "net": "../ml_baselines/MAIN_OUT/s0/pred/net_dilres_s2.pt",
+   "sha256": "e0c9ae15902204b0b971f07ff5f3cab1cc5b82b34840fc1d316ca5d0da01dad9"
+  },
+  "emu_s23": {
+   "type": "mlb",
+   "mlb_name": "dilres_s3",
+   "arch_family": "dilres",
+   "net": "../ml_baselines/MAIN_OUT/s0/pred/net_dilres_s3.pt",
+   "sha256": "5f3cbd809391bc4596581f3fc946fb16e1e265ee239ff7ba1a31c80c7359c0c1"
+  },
+  "emu_s101": {
+   "type": "fmodel",
+   "key": "AR4-RF5-retrain",
+   "seed": 1,
+   "struct": {
+    "ar": 4,
+    "rf": 5,
+    "hist": 1
+   },
+   "net": "../drive_structure/OUT/pred/models/AR4-RF5-retrain_s1/net.pt",
+   "sha256": "f376210c978e6f123526771d0f16ab318e576fa20ad00a6f01a2295c955c2513"
+  },
+  "emu_s102": {
+   "type": "fmodel",
+   "key": "AR4-RF5-retrain",
+   "seed": 2,
+   "struct": {
+    "ar": 4,
+    "rf": 5,
+    "hist": 1
+   },
+   "net": "../drive_structure/OUT/pred/models/AR4-RF5-retrain_s2/net.pt",
+   "sha256": "d3183cf1d5163ed78948aba5964a791019fb5a19370281ec176e7a933b07582c"
+  },
+  "emu_s103": {
+   "type": "fmodel",
+   "key": "AR4-RF5-retrain",
+   "seed": 3,
+   "struct": {
+    "ar": 4,
+    "rf": 5,
+    "hist": 1
+   },
+   "net": "../drive_structure/OUT/pred/models/AR4-RF5-retrain_s3/net.pt",
+   "sha256": "e08a53674674df6b444f0e1dde626738686fd2ec0bdbc3bac79b86026096f477"
+  },
+  "emu_s104": {
+   "type": "fmodel",
+   "key": "AR4-RF5-retrain",
+   "seed": 4,
+   "struct": {
+    "ar": 4,
+    "rf": 5,
+    "hist": 1
+   },
+   "net": "../drive_structure/OUT/pred/models/AR4-RF5-retrain_s4/net.pt",
+   "sha256": "136d8d0362a039a27930be95c72dc07c849bb7633277535a174c005088be5d97"
+  },
+  "emu_s105": {
+   "type": "fmodel",
+   "key": "AR4-RF5-retrain",
+   "seed": 5,
+   "struct": {
+    "ar": 4,
+    "rf": 5,
+    "hist": 1
+   },
+   "net": "../drive_structure/OUT/pred/models/AR4-RF5-retrain_s5/net.pt",
+   "sha256": "92f3aa14a364192b87a442e64124e6a5cf658d565e75868bb4778a8e994e6602"
+  },
+  "emu_s106": {
+   "type": "fmodel",
+   "key": "AR4-RF5-retrain",
+   "seed": 6,
+   "struct": {
+    "ar": 4,
+    "rf": 5,
+    "hist": 1
+   },
+   "net": "../drive_structure/OUT/pred/models/AR4-RF5-retrain_s6/net.pt",
+   "sha256": "b1afaec8a2aa85053fed29cd1e75f39aaf2afd40dd1dad432019f50888969474"
+  },
+  "emu_s31": {
+   "type": "lk",
+   "family": "B1",
+   "net": "../local_kernel/OUT/nets/net_B1.pt",
+   "sha256": "02bf318ea5faf30a2655ee480d978f16759de887de815982389240ecc997faa5",
+   "candidate": "B1_lam1e-06",
+   "gate_passed": true,
+   "best_attempted": false
+  },
+  "emu_s32": {
+   "type": "lk",
+   "family": "B2",
+   "net": "../local_kernel/OUT/nets/net_B2.pt",
+   "sha256": "7857174dc6c8a353417b3aa7e2a5168ef6a61915ff19e7f622337fbb525cc29d",
+   "candidate": "B2_lam0.0001",
+   "gate_passed": true,
+   "best_attempted": false
+  },
+  "emu_s33": {
+   "type": "lk",
+   "family": "B3",
+   "net": "../local_kernel/OUT/nets/net_B3.pt",
+   "sha256": "301f722b0175ff2487d6989b4b32965d0b66640ae57da1895bdfe517fed75faf",
+   "candidate": "B3_lam0.0001",
+   "gate_passed": true,
+   "best_attempted": false
+  },
+  "emu_s34": {
+   "type": "lk",
+   "family": "B3p",
+   "net": "../local_kernel/OUT/nets/net_B3p.pt",
+   "sha256": "31ded21c1aca4bbb2afc8975041c16dc06d5343caa658ad68c48ad94818deeb8",
+   "candidate": "B3p_lam0.001",
+   "gate_passed": true,
+   "best_attempted": false
+  }
+ },
+ "kernels_note": "kernel-18 / kernel-22: h2hlib ParamKernel ar 1 / ar 4 (m3, m3c4), the checkpoints the I9 protocol study used. dilated-ResNet: N3 nets, hashes = N3 manifests. AR4-RF5 reference family (emu_s101-106): DERIVED from models by `fsp_dxi.py build` (sha256 null until N13 has produced the nets: `fsp_dxi.py pin`). N16 families: added by `fsp_dxi.py addn16`. All trained on contract 0; checked at load (fsp_dxi.kernel_of).",
+ "drive": {
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25
+ },
+ "periods": [
+  {
+   "P": 200,
+   "n": 48,
+   "window_start": 24,
+   "rec_every": 2
+  },
+  {
+   "P": 400,
+   "n": 32,
+   "window_start": 16,
+   "rec_every": 2
+  },
+  {
+   "P": 1600,
+   "n": 20,
+   "window_start": 10,
+   "rec_every": 8
+  }
+ ],
+ "periods_note": "P = 200, 400 in the N12 / N13 / N16 definition (doubled length, window = second half); P = 1600 as N9 / N13 / N16 (n 20, window 10-19, rec_every 8). Every model at every period.",
+ "burn": 6000,
+ "chains": 1320,
+ "small_sizes": [
+  8,
+  16,
+  24
+ ],
+ "sa_L": 24,
+ "truth_sizes": [
+  64,
+  128,
+  256
+ ],
+ "target_L": 128,
+ "big_L": 256,
+ "s_pairs": [
+  [
+   64,
+   128
+  ],
+  [
+   128,
+   256
+  ]
+ ],
+ "s_pairs_small": [
+  [
+   16,
+   24
+  ]
+ ],
+ "emu": {
+  "L": 128,
+  "seeds": [
+   11,
+   12,
+   21,
+   22,
+   23,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   31,
+   32,
+   33,
+   34
+  ]
+ },
+ "emu_big": {
+  "L": 256,
+  "seeds": [],
+  "P": [],
+  "chains": 1320
+ },
+ "modes": {
+  "S10": "(1,0),(0,1)",
+  "S11": "(1,1),(1,-1)",
+  "S20": "(2,0),(0,2)",
+  "S30": "(3,0),(0,3)",
+  "S40": "(4,0),(0,4)"
+ },
+ "fft_chunk": 256,
+ "nboot": 400,
+ "n_halfsplit": 100,
+ "boot_label": "failed_spatial_boot",
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "thresholds": {
+  "fs_xi_over_L": 0.25,
+  "fs_rhalf_over_L": 0.25,
+  "u4_disordered": 0.1,
+  "train_L": 24,
+  "target_L": 128,
+  "rf_micro": 10,
+  "xi_sigma": 2.0,
+  "min_defined_frac": 0.95,
+  "s_delta": 0.25
+ },
+ "jobs": {
+  "retries": 2,
+  "ckpt_min_s": 600,
+  "seg_max": 1000,
+  "stale_s": 1800,
+  "heartbeat_s": 60,
+  "poll_s": 30,
+  "min_free_gb": 16,
+  "stall_min_s": 7200,
+  "stall_factor": 3,
+  "status_stale_s": 1800,
+  "rule": "retries = number of DISTINCT (host, GPU) cards a job may fail on beyond the first (a job never reruns on a card where it failed); job = (role, P, L): small x P x small_sizes; emu_s{seed} x P x emu.L; emu_s{emu_big.seeds} x emu_big.P x emu_big.L (chains emu_big.chains); mpnn_s{seed} x (P, seed) of the locked MPNN inclusion; truth x P x truth_sizes. RNG gen(rng_root, role, 'P{P}', L); truth role = 'truth|<first 16 hex of sha256(LOCK.json)>'. Segments of at most seg_max blocks; stall alarm per job at max(stall_min_s, stall_factor x expected segment time)"
+ },
+ "stop_rule": {
+  "bench": null,
+  "max_gpu_h": 300,
+  "drop_emu_big": false,
+  "drop_P": [],
+  "note": "E7: estimated budget (operator stop) 300 GPU-h = 1.5 x the estimated ~200 GPU-h; the key name max_gpu_h is kept because code reads it. Includes: every family at P = 200, 400, 1600 incl. the N16 families added by addn16 (<= ~9.5), truth ~1.1, small 0.1; no training (N3 / I9 / N13 / N16 checkpoints); retries and slow cards are not in the estimate (the 1.5x margin absorbs them). NOT an automatic kill switch: bench is null, so dxi's pre-run cost check is off and no code watches cumulative GPU-h; the operator writes OUT/STOP when the actual cumulative GPU-h (done records' seconds_this_attempt + failed attempts) exceed the budget. No P / seed is dropped for cost after seeing interim results (Audit final audit 12-05 section 8)."
+ },
+ "_paths_note": "relative paths (contract, nets) resolve from studies/driven_xi, where the frozen dxi.py lives (dxi.HERE); run through studies/failed_spatial/fsp_dxi.py",
+ "n16": {
+  "cfg_dxi": "../local_kernel/cfg_dxi.json",
+  "include": "gate_passed",
+  "code_base": 30,
+  "added": [
+   "B1",
+   "B2",
+   "B3",
+   "B3p"
+  ],
+  "note": "N16 non-neural local kernels that pass N16's small-system gate (cfg_dxi.json kernels[*].gate_passed, written by lk.py dxicfg from OUT/SELECTION.json) are added as roles emu_s<30+k> by `python -B fsp_dxi.py addn16 --cfg cfg.json` once N16 has selected; freeze_check refuses a cfg whose added families differ from the gate-passing set when cfg_dxi.json exists. selection_dir / selection_sha256 (top level) are then N16's, and its selection records are locked with the predictions (lk_dxi.selection_files)."
+ },
+ "models": {
+  "AR4-RF5-retrain": {
+   "code": 1,
+   "family": "AR4-RF5",
+   "view": "emu",
+   "key": "AR4-RF5-retrain",
+   "struct": {
+    "ar": 4,
+    "rf": 5,
+    "hist": 1
+   },
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "net": "../drive_structure/OUT/pred/models/{key}_s{seed}/net.pt",
+   "source": "N13 drive_structure retrain control (I5 recipe, contract 0)"
+  }
+ },
+ "models_note": "Reference family = N13's AR4-RF5 retrain nets. Add the final model chosen from N13 as one more entry (unique code >= 2, family, letters-only view); `python -B fsp_dxi.py build` (or pin) regenerates its roles emu_s<100 code + seed>.",
+ "net_sha256": {
+  "AR4-RF5-retrain_s1": "f376210c978e6f123526771d0f16ab318e576fa20ad00a6f01a2295c955c2513",
+  "AR4-RF5-retrain_s2": "d3183cf1d5163ed78948aba5964a791019fb5a19370281ec176e7a933b07582c",
+  "AR4-RF5-retrain_s3": "e08a53674674df6b444f0e1dde626738686fd2ec0bdbc3bac79b86026096f477",
+  "AR4-RF5-retrain_s4": "136d8d0362a039a27930be95c72dc07c849bb7633277535a174c005088be5d97",
+  "AR4-RF5-retrain_s5": "92f3aa14a364192b87a442e64124e6a5cf658d565e75868bb4778a8e994e6602",
+  "AR4-RF5-retrain_s6": "b1afaec8a2aa85053fed29cd1e75f39aaf2afd40dd1dad432019f50888969474"
+ },
+ "train_sizes_required": [
+  16,
+  24
+ ],
+ "groups": {
+  "G": 40,
+  "rule": "N14b record: group = (chain // 3) % G, 33 chains per group, 11 of each initial-state stratum"
+ },
+ "n13": {
+  "out": "../drive_structure/OUT",
+  "standin": false,
+  "note": "N13 frozen r2c (commit f8695c1f): nets are loaded by N13's own dstr.model_kernel(OUT/cfg_effective.json, OUT, '<key>_s<seed>'); standin = true only in tests / smokes (freeze refuses it)"
+ },
+ "selection_dir": "../local_kernel/OUT",
+ "selection_sha256": "d6ad734dcc9f29ceec114ae963704041d92551ad3feb14a979c068f507541873"
+}

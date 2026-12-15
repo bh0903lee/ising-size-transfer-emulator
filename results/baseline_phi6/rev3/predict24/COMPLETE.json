@@ -1,9 +1,0 @@
-{
-  "stage": "predict24",
-  "elapsed_s": 233.0385048650205,
-  "execution_completed": true,
-  "scientific_success_not_implied": true,
-  "device": "cpu",
-  "threads": 1,
-  "contract_seed": 0
-}

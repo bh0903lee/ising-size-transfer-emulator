@@ -1,0 +1,146 @@
+{
+ "name": "N15 drive_sensitivity Lscan_32_64: emulator rolled out at L=32,64",
+ "rng_root": "drive_sensitivity_Lscan_32_64",
+ "J2": 0.0,
+ "contract": "../headtohead/MAIN_OUT/s0/contract",
+ "contract_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+ "kernels": {
+  "emu_s1": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s1.pt",
+   "sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600"
+  },
+  "emu_s2": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s2.pt",
+   "sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53"
+  },
+  "emu_s3": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s3.pt",
+   "sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a"
+  }
+ },
+ "kernels_note": "emu sha256 = values frozen in claude_next/protocol/MAIN_OUT/cfg_effective.json (as in N8). No MPNN in N9.",
+ "drive": {
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25
+ },
+ "periods": [
+  {
+   "P": 200,
+   "n": 48,
+   "window_start": 24,
+   "rec_every": 2
+  },
+  {
+   "P": 1600,
+   "n": 20,
+   "window_start": 10,
+   "rec_every": 8
+  }
+ ],
+ "burn": 6000,
+ "chains": 1320,
+ "small_sizes": [
+  8,
+  16,
+  24
+ ],
+ "sa_L": 24,
+ "truth_sizes": [
+  32,
+  64
+ ],
+ "target_L": 32,
+ "big_L": 64,
+ "s_pairs": [
+  [
+   32,
+   64
+  ]
+ ],
+ "s_pairs_small": [
+  [
+   16,
+   24
+  ]
+ ],
+ "emu": {
+  "L": 32,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ "emu_big": {
+  "L": 64,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "P": [
+   200,
+   1600
+  ],
+  "chains": 1320
+ },
+ "modes": {
+  "S10": "(1,0),(0,1)",
+  "S11": "(1,1),(1,-1)",
+  "S20": "(2,0),(0,2)",
+  "S30": "(3,0),(0,3)",
+  "S40": "(4,0),(0,4)"
+ },
+ "fft_chunk": 256,
+ "nboot": 400,
+ "n_halfsplit": 100,
+ "boot_label": "driven_xi_boot",
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "thresholds": {
+  "fs_xi_over_L": 0.25,
+  "fs_rhalf_over_L": 0.25,
+  "u4_disordered": 0.1,
+  "train_L": 24,
+  "target_L": 32,
+  "rf_micro": 10,
+  "xi_sigma": 2.0,
+  "min_defined_frac": 0.95,
+  "s_delta": 0.25
+ },
+ "jobs": {
+  "retries": 2,
+  "ckpt_min_s": 600,
+  "seg_max": 1000,
+  "stale_s": 1800,
+  "heartbeat_s": 60,
+  "poll_s": 30,
+  "min_free_gb": 16,
+  "stall_min_s": 7200,
+  "stall_factor": 3,
+  "status_stale_s": 1800,
+  "rule": "retries = number of DISTINCT (host, GPU) cards a job may fail on beyond the first (a job never reruns on a card where it failed); job = (role, P, L): small x P x small_sizes; emu_s{seed} x P x emu.L; emu_s{emu_big.seeds} x emu_big.P x emu_big.L (chains emu_big.chains); mpnn_s{seed} x (P, seed) of the locked MPNN inclusion; truth x P x truth_sizes. RNG gen(rng_root, role, 'P{P}', L); truth role = 'truth|<first 16 hex of sha256(LOCK.json)>'. Segments of at most seg_max blocks; stall alarm per job at max(stall_min_s, stall_factor x expected segment time)"
+ },
+ "stop_rule": {
+  "bench": null,
+  "max_gpu_h": 400,
+  "drop_emu_big": false,
+  "drop_P": [],
+  "note": "N12: no benchmark and no stop rule"
+ },
+ "_paths_note": "relative paths (contract, nets) resolve from claude_next/driven_xi, where the frozen dxi.py lives (dxi.HERE)",
+ "plan": "claude_next/drive_sensitivity/PLAN.md r1"
+}

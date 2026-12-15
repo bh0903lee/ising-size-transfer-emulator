@@ -1,0 +1,46 @@
+{
+ "type": "param",
+ "source": "studies/inhomog/../headtohead/MAIN_OUT/s0/pred/net_m3.pt",
+ "manifest": "studies/inhomog/../headtohead/MAIN_OUT/s0/pred/net_m3.manifest.json",
+ "headline": true,
+ "contract_pure": true,
+ "provenance": {
+  "schema": "h2h_net_manifest_v1",
+  "method": "m3",
+  "type": "param",
+  "variant": null,
+  "ar": 1,
+  "contract_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+  "contract_J2": 0.0,
+  "contract_sizes": [
+   8,
+   16,
+   24
+  ],
+  "contract_seed": 0,
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "seed": 1,
+  "lr": 0.05,
+  "iters": 2000,
+  "selection": {
+   "lr": 0.05,
+   "iters": 2000,
+   "val_nll": 0.8984768837690353,
+   "name": "cand_lr0.05_it2000"
+  },
+  "info_tier": "A (contract coarse frames + contract quench frames)",
+  "net_sha256": "9481f1bf6cd9bc0c13087f4570827ab56fdd6040477955d45f3f0d19440e274a",
+  "kernels_sha256": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff"
+ },
+ "sees": "A (contract coarse frames + contract quench frames)",
+ "train_on_quench": true,
+ "quench_fraction": 0.25,
+ "roll_s_steep": 482.3422703742981,
+ "roll_s_gentle": 481.5922267436981,
+ "roll_s_clamp_nearTc": 482.156907081604
+}

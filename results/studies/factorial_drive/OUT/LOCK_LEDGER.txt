@@ -1,0 +1,3 @@
+2026-12-01 17:47:47 UTC b348ada47d5d254917ee6bf6edfd862e284e705f4ab998cb62043df99e2336db studies/factorial_drive/OUT/LOCK_tier1.json
+2026-12-03 07:31:49 UTC 91dcac0ab7379a94fd71d80c87c2c7c063b543ae3982c07252380564b6813182 studies/factorial_drive/OUT/LOCK_tier2.json
+2026-12-08 13:03:21 UTC a6cae8dc0754c47bedbdaf8654e2ea6e0bc872c8adc1e7cc17ea2a5475518537 studies/factorial_drive/OUT/LOCK_tier2_big.json

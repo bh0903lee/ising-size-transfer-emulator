@@ -1,0 +1,132 @@
+{
+ "name": "N16 local_kernel selection (PLAN.md r3): non-neural local AR kernels on NN contract 0",
+ "contract": "../headtohead/MAIN_OUT/s0/contract",
+ "contract_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+ "out": "OUT",
+ "seed": 1,
+ "train": {
+  "sizes": [
+   16,
+   24
+  ],
+  "on_quench": true,
+  "quench_fraction": 0.25,
+  "val_frac": 0.25,
+  "split_seed": 20261020,
+  "n_frames": 256
+ },
+ "families": {
+  "B0": {
+   "type": "param",
+   "ar": 4,
+   "note": "h2hlib ParamKernel(ar=4) = M3c4 (22 parameters), refitted by convex ML instead of Adam"
+  },
+  "B1": {
+   "type": "lk"
+  },
+  "B2": {
+   "type": "lk"
+  },
+  "B3": {
+   "type": "lk"
+  },
+  "B3p": {
+   "type": "lk",
+   "note": "B3+ (audit r1 S4)"
+  },
+  "B4": {
+   "type": "lk"
+  },
+  "B4c": {
+   "type": "lk",
+   "note": "control arm (Audit r1): B4 features with per-colour coefficients (ar=4), no new-frame feature"
+  }
+ },
+ "lam": [
+  0.0,
+  1e-06,
+  1e-05,
+  0.0001
+ ],
+ "expand_on_edge": true,
+ "optimizer": {
+  "maxiter": 20000,
+  "maxcor": 30,
+  "ftol": 1e-13,
+  "gtol": 1e-07,
+  "window": 100,
+  "tol_window": 1e-06,
+  "max_restarts": 5
+ },
+ "chunk_sites": 4000000,
+ "rollout": {
+  "chains": 48,
+  "burn": 2000,
+  "nrec": 4000
+ },
+ "gate": {
+  "E_U4": 0.02,
+  "E_m2": 0.05,
+  "E_q": 0.1,
+  "E_tau": 0.18232155679395462,
+  "floor_mult": 2.0,
+  "n_halfsplit": 50,
+  "quench_chains": 1024,
+  "tau_chains": 96,
+  "tau_burn": 2000,
+  "split_seed": 20261126
+ },
+ "gate_quench_t": [
+  2,
+  4,
+  6,
+  10,
+  14,
+  22,
+  32,
+  50,
+  74,
+  110,
+  164,
+  244,
+  364,
+  544,
+  812,
+  1212,
+  1810,
+  2700,
+  4030,
+  6016,
+  8978,
+  13400,
+  20000
+ ],
+ "primary": {
+  "ar4": [
+   "B1",
+   "B2",
+   "B3",
+   "B3p"
+  ],
+  "ar4_no_new_frame": [
+   "B4c"
+  ],
+  "ar1": [
+   "B4"
+  ]
+ },
+ "notes": {
+  "rollout": "selection rollout = the main method's (cfg_main.json methods.emu_s1.selection.rollout); same frozen h2hlib.kernels.rollout_val_score and RNG label ('selroll', 'selroll|1|<entry>', L) as emu_s1",
+  "split": "frozen chain_split(val_frac 0.25, split_seed 20261020): the emulators' train/validation chains",
+  "gate_quench_t": "record times of cfg_main.json targets.quench.t (all <= contract quench t_max 20000)",
+  "refs": "frozen C4r5 checkpoints of contract 0 (provenance verified by h2h.load_trained); their gate runs first; a gate component is a pass criterion only if all three pass it",
+  "lam": "ridge on standardised coefficients, intercepts excluded (lklib/fit.py); edge expansion lam x expand_factor once",
+  "tau": "the tau series length is the validation chains frame count (2000), so rollout and validation series have the same length"
+ },
+ "refs": {
+  "emu_s1": "../headtohead/MAIN_OUT/s0/pred/net_emu_s1.pt",
+  "emu_s2": "../headtohead/MAIN_OUT/s0/pred/net_emu_s2.pt",
+  "emu_s3": "../headtohead/MAIN_OUT/s0/pred/net_emu_s3.pt"
+ },
+ "expand_factor": 10
+}

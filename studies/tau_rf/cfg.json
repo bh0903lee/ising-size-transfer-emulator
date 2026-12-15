@@ -1,0 +1,619 @@
+{
+ "name": "E4 tau_rf (studies/tau_rf/PLAN.md r4): time step x receptive field under the information contract",
+ "plan": "studies/tau_rf/PLAN.md r4",
+ "rng_root": "tau_rf_e4",
+ "J2": 0.0,
+ "tau_ref": 2,
+ "contract0": "../headtohead/MAIN_OUT/s0/contract",
+ "contract0_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+ "taus": {
+  "1": {
+   "mode": "train",
+   "structures": [
+    "AR4-RF3",
+    "AR4-RF5",
+    "AR4-RF7",
+    "AR4-RF9",
+    "AR4-RF3-H2",
+    "AR4-RF5-H2"
+   ]
+  },
+  "2": {
+   "mode": "n13",
+   "structures": [
+    "AR4-RF3",
+    "AR4-RF5",
+    "AR4-RF7",
+    "AR4-RF9",
+    "AR4-RF5-H2",
+    "AR4-RF9-H2"
+   ]
+  },
+  "4": {
+   "mode": "train",
+   "structures": [
+    "AR4-RF3",
+    "AR4-RF5",
+    "AR4-RF7",
+    "AR4-RF9",
+    "AR4-RF5-H2",
+    "AR4-RF9-H2"
+   ],
+   "arms": {
+    "AR4-RF5-D4P": {
+     "struct": "AR4-RF5",
+     "arch": {
+      "rf_mode": "fixeddepth",
+      "depth": 4,
+      "hidden": 97
+     },
+     "note": "matched control: fixed depth 4, width 97, 120867 parameters (N13 construction; capacity-matched to AR4-RF9: depth 4, parameter count)"
+    },
+    "AR4-RF7-D4P": {
+     "struct": "AR4-RF7",
+     "arch": {
+      "rf_mode": "fixeddepth",
+      "depth": 4,
+      "hidden": 76
+     },
+     "note": "matched control: fixed depth 4, width 76, 121757 parameters (N13 construction; capacity-matched to AR4-RF9: depth 4, parameter count)"
+    }
+   }
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "n13": {
+  "out": "../drive_structure/OUT",
+  "cfg": "../drive_structure/cfg.json",
+  "keys": {
+   "AR4-RF3": "AR4-RF3",
+   "AR4-RF5": "AR4-RF5-retrain",
+   "AR4-RF7": "AR4-RF7",
+   "AR4-RF9": "AR4-RF9",
+   "AR4-RF5-H2": "AR4-RF5-H2",
+   "AR4-RF9-H2": "AR4-RF9-H2"
+  },
+  "note": "tau = 2 nets are N13 checkpoints (base keys, never '-ext' arms or matched controls) for the seeds listed in n13.seeds (= N13's seeds, checked; frozen N13 r2c has seeds 1-6 for every key used here, so no tau = 2 cell is trained here); a cell N13 lacks (e.g. of an added final model) is trained here on contract 0 with N13's recipe; the AR4-RF5 cell is N13's retrain control",
+  "seeds": {
+   "AR4-RF3": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "AR4-RF5-retrain": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "AR4-RF7": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "AR4-RF9": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "AR4-RF5-H2": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "AR4-RF9-H2": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ },
+ "train": {
+  "recipe_ref": "../headtohead/MAIN_OUT/s0/cfg_effective.json",
+  "recipe_ref_method": "emu_s1",
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "selection": {
+   "lr": [
+    0.001,
+    0.002,
+    0.005
+   ],
+   "iters": [
+    2000,
+    4000
+   ],
+   "eval_every": 1000,
+   "val_frac": 0.25,
+   "expand_on_edge": true,
+   "criterion": "rollout_val",
+   "rollout": {
+    "chains": 48,
+    "burn": 2000,
+    "nrec": 4000
+   }
+  },
+  "note": "the I5 emu recipe, written in reference (2-sweep) steps; taurf.view converts the rollout-validation burn / nrec to tau-sweep steps (x 2 / tau); nothing else changes"
+ },
+ "drive": {
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25
+ },
+ "periods": [
+  {
+   "P": 200,
+   "n": 48,
+   "window_start": 24,
+   "rec_every": 2
+  },
+  {
+   "P": 400,
+   "n": 32,
+   "window_start": 16,
+   "rec_every": 2
+  },
+  {
+   "P": 1600,
+   "n": 20,
+   "window_start": 10,
+   "rec_every": 8
+  }
+ ],
+ "burn": 6000,
+ "chains": 1320,
+ "L": 128,
+ "fft_chunk": 256,
+ "nboot": 400,
+ "n_halfsplit": 100,
+ "boot_label": "tau_rf_boot",
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "thresholds": {
+  "u4_disordered": 0.1
+ },
+ "dyn": {
+  "T_lo": 2.02,
+  "T_hi": 2.52,
+  "chains": 96,
+  "burn": 2000,
+  "quench_chains": 768,
+  "quench_times": [
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096
+  ],
+  "note": "quench times stop at 4096 sweeps: L = 24 has saturated by about 24^2.17 = 1000 sweeps, later points measure statics; T range = the drive's temperature range; chains = the train chains per temperature (96) and per quench (768), so the data-against-data floor has the emulator's sample size; burn in reference steps; tau_min_sweeps: D_tau uses only the (size, T) cells whose validation tau_int(m^2) is closed and >= 10 sweeps at EVERY tau (m1); dyn burn 4,000 sweeps is shorter than contract 0's L = 24 burn (8,000 sweeps): the emulator starts from its own equilibrium-like start (kernel_init_eq) and is measured, not the data (m9)",
+  "tau_min_sweeps": 10
+ },
+ "contrasts": {
+  "metrics": [
+   "abs_r",
+   "E_m2_phase"
+  ],
+  "k_se": 2.0,
+  "within": {
+   "RF5v3": {
+    "terms": {
+     "AR4-RF5": 1,
+     "AR4-RF3": -1
+    },
+    "text": "RF5 - RF3"
+   },
+   "RF7v5": {
+    "terms": {
+     "AR4-RF7": 1,
+     "AR4-RF5": -1
+    },
+    "text": "RF7 - RF5"
+   },
+   "RF9v5": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF5": -1
+    },
+    "text": "RF9 - RF5"
+   },
+   "RF9v7": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF7": -1
+    },
+    "text": "RF9 - RF7"
+   },
+   "RF9v3": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF3": -1
+    },
+    "text": "RF9 - RF3"
+   },
+   "H2_RF3": {
+    "terms": {
+     "AR4-RF3-H2": 1,
+     "AR4-RF3": -1
+    },
+    "text": "RF3: H2 - H1"
+   },
+   "H2_RF5": {
+    "terms": {
+     "AR4-RF5-H2": 1,
+     "AR4-RF5": -1
+    },
+    "text": "RF5: H2 - H1"
+   },
+   "H2_RF9": {
+    "terms": {
+     "AR4-RF9-H2": 1,
+     "AR4-RF9": -1
+    },
+    "text": "RF9: H2 - H1"
+   },
+   "RF9vRF5D4P": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF5-D4P": -1
+    },
+    "text": "RF9 - RF5 at matched depth and parameter count"
+   },
+   "RF9vRF7D4P": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF7-D4P": -1
+    },
+    "text": "RF9 - RF7 at matched depth and parameter count"
+   },
+   "RF5D4PvRF5": {
+    "terms": {
+     "AR4-RF5-D4P": 1,
+     "AR4-RF5": -1
+    },
+    "text": "RF5: capacity-matched - default (capacity at fixed reach)"
+   },
+   "RF7D4PvRF7": {
+    "terms": {
+     "AR4-RF7-D4P": 1,
+     "AR4-RF7": -1
+    },
+    "text": "RF7: capacity-matched - default (capacity at fixed reach)"
+   }
+  },
+  "cross": {
+   "LC1_tau1_RF5v3": {
+    "terms": [
+     [
+      1,
+      "AR4-RF5",
+      1
+     ],
+     [
+      1,
+      "AR4-RF3",
+      -1
+     ]
+    ],
+    "text": "tau 1: RF5 - RF3",
+    "prediction": "about 0 (RF3 suffices)"
+   },
+   "LC2_tau4_RF9v5": {
+    "terms": [
+     [
+      4,
+      "AR4-RF9",
+      1
+     ],
+     [
+      4,
+      "AR4-RF5",
+      -1
+     ]
+    ],
+    "text": "tau 4: RF9 - RF5",
+    "prediction": "< 0 (RF9 needed)"
+   },
+   "LC3_tau4_RF9v7": {
+    "terms": [
+     [
+      4,
+      "AR4-RF9",
+      1
+     ],
+     [
+      4,
+      "AR4-RF7",
+      -1
+     ]
+    ],
+    "text": "tau 4: RF9 - RF7",
+    "prediction": "< 0 (RF9 needed)"
+   },
+   "INT_5v3_tau1_vs_2": {
+    "terms": [
+     [
+      1,
+      "AR4-RF5",
+      1
+     ],
+     [
+      1,
+      "AR4-RF3",
+      -1
+     ],
+     [
+      2,
+      "AR4-RF5",
+      -1
+     ],
+     [
+      2,
+      "AR4-RF3",
+      1
+     ]
+    ],
+    "text": "(RF5 - RF3 at tau 1) - (RF5 - RF3 at tau 2)",
+    "prediction": "> 0 (the RF5 gain is smaller at tau 1)"
+   },
+   "INT_9v5_tau4_vs_2": {
+    "terms": [
+     [
+      4,
+      "AR4-RF9",
+      1
+     ],
+     [
+      4,
+      "AR4-RF5",
+      -1
+     ],
+     [
+      2,
+      "AR4-RF9",
+      -1
+     ],
+     [
+      2,
+      "AR4-RF5",
+      1
+     ]
+    ],
+    "text": "(RF9 - RF5 at tau 4) - (RF9 - RF5 at tau 2)",
+    "prediction": "< 0 (the RF9 gain is larger at tau 4)"
+   },
+   "MATCH_tau1": {
+    "terms": [
+     [
+      1,
+      "AR4-RF3",
+      1
+     ],
+     [
+      2,
+      "AR4-RF5",
+      -1
+     ]
+    ],
+    "text": "cone-matched cells: (tau 1, RF3) - (tau 2, RF5)",
+    "prediction": "none (which tau is better at its matched RF)"
+   },
+   "MATCH_tau4": {
+    "terms": [
+     [
+      4,
+      "AR4-RF9",
+      1
+     ],
+     [
+      2,
+      "AR4-RF5",
+      -1
+     ]
+    ],
+    "text": "cone-matched cells: (tau 4, RF9) - (tau 2, RF5)",
+    "prediction": "none"
+   },
+   "MEM_tau1_RF3": {
+    "terms": [
+     [
+      1,
+      "AR4-RF3-H2",
+      1
+     ],
+     [
+      1,
+      "AR4-RF3",
+      -1
+     ]
+    ],
+    "text": "tau 1, RF3: H2 - H1",
+    "prediction": "none (memory at the shortest step)"
+   },
+   "MEM_tau4_RF5": {
+    "terms": [
+     [
+      4,
+      "AR4-RF5-H2",
+      1
+     ],
+     [
+      4,
+      "AR4-RF5",
+      -1
+     ]
+    ],
+    "text": "tau 4, RF5: H2 - H1",
+    "prediction": "about 0 if the tau 4 RF5 deficit is spatial (memory cannot replace reach)"
+   },
+   "MEM_tau4_RF9": {
+    "terms": [
+     [
+      4,
+      "AR4-RF9-H2",
+      1
+     ],
+     [
+      4,
+      "AR4-RF9",
+      -1
+     ]
+    ],
+    "text": "tau 4, RF9: H2 - H1",
+    "prediction": "none (memory at the light-cone RF)"
+   },
+   "CAP_tau4_RF9_vs_RF5D4P": {
+    "terms": [
+     [
+      4,
+      "AR4-RF9",
+      1
+     ],
+     [
+      4,
+      "AR4-RF5-D4P",
+      -1
+     ]
+    ],
+    "text": "tau 4: RF9 - RF5 (depth and parameters matched)",
+    "prediction": "< 0 if REACH (not capacity) is needed"
+   },
+   "CAP_tau4_RF9_vs_RF7D4P": {
+    "terms": [
+     [
+      4,
+      "AR4-RF9",
+      1
+     ],
+     [
+      4,
+      "AR4-RF7-D4P",
+      -1
+     ]
+    ],
+    "text": "tau 4: RF9 - RF7 (depth and parameters matched)",
+    "prediction": "< 0 if REACH (not capacity) is needed"
+   },
+   "CAPEFF_tau4_RF5": {
+    "terms": [
+     [
+      4,
+      "AR4-RF5-D4P",
+      1
+     ],
+     [
+      4,
+      "AR4-RF5",
+      -1
+     ]
+    ],
+    "text": "tau 4: RF5 capacity-matched - RF5 default",
+    "prediction": "none (capacity at fixed reach)"
+   },
+   "CAPEFF_tau4_RF7": {
+    "terms": [
+     [
+      4,
+      "AR4-RF7-D4P",
+      1
+     ],
+     [
+      4,
+      "AR4-RF7",
+      -1
+     ]
+    ],
+    "text": "tau 4: RF7 capacity-matched - RF7 default",
+    "prediction": "none (capacity at fixed reach)"
+   }
+  }
+ },
+ "jobs": {
+  "retries": 2,
+  "ckpt_min_s": 600,
+  "seg_max": 1000,
+  "stale_s": 1800,
+  "heartbeat_s": 60,
+  "poll_s": 30,
+  "min_free_gb": 16,
+  "status_stale_s": 1800,
+  "exclusive_card": true,
+  "owner_read_misses": 3,
+  "quarantine_jobs": 2,
+  "gen_stale_s": 86400,
+  "ram": {
+   "reserve_gb": 30,
+   "warm_s": 1200,
+   "plan_gb": {
+    "gen": {
+     "1": 12,
+     "4": 6
+    },
+    "train": {
+     "1": 30,
+     "2": 15,
+     "4": 10
+    },
+    "dyn": {
+     "1": 5,
+     "2": 4,
+     "4": 3
+    },
+    "emu": 4,
+    "truth": 4
+   },
+   "note": "B1: planned peak host RAM per job (GB). train: data + chain_split copies (contract 0 measured by the audit: 10.3 GB at tau 2; x 2 / tau) + torch overhead; gen: frames of the largest file twice; dyn: one file at a time (split_m). ESTIMATES until the GPU measurement (measure_tau1.py) replaces the tau = 1 values.; R2B-E4-M01: the decision is serialised by a host-local flock (frt.local_mutex), reservations carry boot_id and a monotonic time"
+  }
+ },
+ "_paths_note": "relative paths resolve from studies/tau_rf (taurf.HERE)",
+ "final_model": {
+  "structures": [],
+  "n13_seeds": {},
+  "note": "planned addition (r1): the final model chosen from N13 if it differs from the grid structures; added to every tau (taurf.expand). Fill before the freeze, or run as a separate addition (own cfg and OUT) after a re-audit"
+ },
+ "matched_control": {
+  "depth": 4,
+  "target_params": 119941,
+  "note": "M1 (internal audit): N13's -D4P construction at tau = 4 (fixed depth 4; width = smallest width with >= the AR4-RF9 parameter count); AR4-RF9 itself is the depth-4 member"
+ },
+ "same_chains_required": true
+}

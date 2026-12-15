@@ -1,0 +1,23 @@
+{
+ "lock_note": "SMOKE (plumbing only; not a result)",
+ "i5_runs": {"0": "../headtohead/smoke_r4"},
+ "i9_run": "../protocol/smoke_r5",
+ "i9_contract_seed": 0,
+ "ref_method": "emu",
+ "contract_seeds": [0],
+ "model_seeds": [1],
+ "families": {
+  "dilres": {"family": "dilres", "width": 28, "dilations": [1, 2, 4, 8, 4, 2, 1]},
+  "mpnn": {"family": "mpnn", "width": 32, "steps": 7, "compile": true}
+ },
+ "noise_grid": [0.0, 0.02],
+ "selection_override": {"lr": [0.002], "iters": [30, 60], "eval_every": 30, "criterion": "rollout_val", "rollout": {"chains": 6, "burn": 20, "nrec": 40}},
+ "i5_targets_override": {"burn": {"32": 100, "48": 100}, "nrec": {"32": 200, "48": 200},
+                          "quench": {"sizes": [32, 48], "Tq": 2.2691853, "chains": 96, "t": [2, 4, 6, 10, 16, 26, 40, 64, 100, 160, 250, 400]}},
+ "i9_protocols": ["kz_lin", "hyst"],
+ "smoke_allow_external_integrity_failure": true,
+ "nboot": 100,
+ "nboot_i9": 100,
+ "decision": {"i5_stat": "E_m2_L48"},
+ "ledger": "smoke/LOCK_LEDGER_SMOKE.txt"
+}

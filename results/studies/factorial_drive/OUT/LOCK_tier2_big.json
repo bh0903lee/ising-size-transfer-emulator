@@ -1,0 +1,186 @@
+{
+ "created_utc": "2026-12-08 13:03:21 UTC",
+ "study": "N11 factorial_drive (studies/factorial_drive/PLAN.md r2, 2026-11-27): the I1 factorial models under periodic driving",
+ "group": "tier2_big",
+ "predictions": {
+  "pred/rf9_ar4_h1_nllm_s1__P1600_L256.npz": "7f96566abca5ba17b3c2c89452deaedfaf03ca6208425a812fff76f3544cc8cf",
+  "pred/rf9_ar4_h1_nllm_s2__P1600_L256.npz": "e5f471895a84efc0cd1aa49947ddab8b97c0fe8ffb6818d467336d1b1ff1f6c9",
+  "pred/rf9_ar4_h1_nllm_s3__P1600_L256.npz": "7a407e10aedea70b5f39c285cd94c48caa7066bf6bac55ea6a674cc461c39b28",
+  "pred/rf9_ar4_h1_nllm_s4__P1600_L256.npz": "39de7971fc519a1cecb6ab03f4a0ac4b637627acf6bff9cd4eda9ab9cd76c5a0",
+  "pred/rf9_ar4_h1_nllm_s5__P1600_L256.npz": "8381d9962efe110ac3a35df76b69a69c08d66262965950e534b1fd9cb75447b8",
+  "pred/rf9_ar4_h2_nllm_s1__P1600_L256.npz": "ce4fc8271c7c8632590b82af23dda97b5e58a55c6f63839364e601f1a68a784f",
+  "pred/rf9_ar4_h2_nllm_s2__P1600_L256.npz": "a8ae5edaaa2766240a7d031381c36d7d9f166159393be75b4b7c89f6cef95b86",
+  "pred/rf9_ar4_h2_nllm_s3__P1600_L256.npz": "22fa199442efd5d0b4c728591fa115a6eff545f58f3db90d4930ff722d2b7d1a",
+  "pred/rf9_ar4_h2_nllm_s4__P1600_L256.npz": "7bb6f785c47feaa59ce8d1cb3204482e8de99005074714a46535dcdd47f2259c",
+  "pred/rf9_ar4_h2_nllm_s5__P1600_L256.npz": "9368f0e829c0c6375d941f935aab670f1ab9c34c22f1dd2e4dc5217d4114ee47",
+  "pred/rf9_ar4_h2_nllm_r1_s1__P1600_L256.npz": "4bcdf52f0090fea6b4a1af8773415d23b4be2a4ea73e4fcfdbf3c0a47b7be71e",
+  "pred/rf9_ar4_h2_nllm_r1_s2__P1600_L256.npz": "510992f2e57221d371eeb9d0a88aae46c1b03e9d627faea5111b28a69718a7f9",
+  "pred/rf9_ar4_h2_nllm_r1_s3__P1600_L256.npz": "833378a7f38a3c6e711e78efe9e37e8ddff972d8e8e2265b309f92ecb103ca65",
+  "pred/rf9_ar4_h2_nllm_r1_s4__P1600_L256.npz": "5b6b1d6ccd6410326099165e421fa1f684594a67f63912b638c4ed897ddd6008",
+  "pred/rf9_ar4_h2_nllm_r1_s5__P1600_L256.npz": "b326d4a2942ebc4110a85fb370b36773fe8cbe9910119fcfd2954986418b5ca2",
+  "pred/rf5_ar4_h1_nllm_s1__P1600_L256.npz": "c8f72e074d6a19bfc6462228a516a051eda1673a35e8c351c8113f107dd092b3",
+  "pred/rf5_ar4_h1_nllm_s2__P1600_L256.npz": "ae43812fa2db6cda48b00e4e4e03f179fa40e03e776f2251774551c7a8b88757",
+  "pred/rf5_ar4_h1_nllm_s3__P1600_L256.npz": "411edbd7e8cca642c90cb3193a08742b9211f276edecfaea4cdfa759f8b3a278",
+  "pred/rf5_ar4_h1_nllm_s4__P1600_L256.npz": "56faa2b727888ffc34483af8ae1b37522b1a9345d317cba007e90679ccef9f70",
+  "pred/rf5_ar4_h1_nllm_s5__P1600_L256.npz": "6f1371637484af5f025bb852c419f0b9413df37f6a3d4fec7a1b799c9698cafc",
+  "pred/rf5_ar4_h1_nllm_r1_s1__P1600_L256.npz": "060d10bfe840f9afd33d8563c060b6bc630a9f1d9e926e05d07fd737092b3d00",
+  "pred/rf5_ar4_h1_nllm_r1_s2__P1600_L256.npz": "65013d516e217f870facb1a90a9617b9fe6d070225cb1956b27b58bd60370791",
+  "pred/rf5_ar4_h1_nllm_r1_s3__P1600_L256.npz": "8b9ec869f6d96d2d545d4442d2e89fda1a730fed045e077ae732bc652e200377",
+  "pred/rf5_ar4_h1_nllm_r1_s4__P1600_L256.npz": "c5cda1d7757a0a3079ededda7cdaad54c59e2a0413fca5335ff8a38a8cf0d6dc",
+  "pred/rf5_ar4_h1_nllm_r1_s5__P1600_L256.npz": "14750980d9b8f704071ca1fbc2ec67b55f2b03f4054fdf6d3337dd9ab51214a3",
+  "pred/rf5_ar4_h2_nllm_s1__P1600_L256.npz": "1e78cc4244ff101c9f90ae936bb6ef82bf03afcc26b905c4057cbc71f8160dcf",
+  "pred/rf5_ar4_h2_nllm_s2__P1600_L256.npz": "2c795eecab6d5c3ec0c44a95ef2dc7c47e549a1d617e317690a0e23bee2fa9bb",
+  "pred/rf5_ar4_h2_nllm_s3__P1600_L256.npz": "bec6dc850071acfd66c0284889811c4cccb6eb7ef26ec08b53595db126d08c9a",
+  "pred/rf5_ar4_h2_nllm_s4__P1600_L256.npz": "a93aff06a7c147635c573ff86621b2ae16d259a7b7861eb634df6ac2ce308838",
+  "pred/rf5_ar4_h2_nllm_s5__P1600_L256.npz": "99c42e0f4b6b1498e026024fe0a407740701a9ca04c9d852e930d76d83564457"
+ },
+ "code": {
+  "studies/driven_xi_long/cfg.json": "3a6d8e78b50898e2e51b1d552fa1c6a85866aaafacea2ce638136544c7f5f2ee",
+  "studies/factorial/analysis.py": "21b38f5db75dd1ac8337a4a74f425de611bd9ff1c1f2765dc7590759fa5b0bc8",
+  "studies/factorial/configs/full.json": "9f3f8d09c0bc7c99a425ddd9e0bf2714fc3175b46822799313e7417e4ff26ec9",
+  "studies/factorial/evaluate.py": "5f3b4cf6aeb695929af33d057a8a3e953630258d6bf50b262471b2eec2e68924",
+  "studies/factorial/fcore.py": "f3034d7786c682dc407edd317271d63b5ec194c0b2b80160a5b7573f9241d090",
+  "studies/factorial/fmodel.py": "2c6df743552633a8f5f6c1c7c5103d8ed7da08df17f44d2366b51e08a3404df2",
+  "studies/factorial/r1.py": "aa2046ec0a6347af97729587794758b174d3f1bc2d72d2f96ccc389ec78464cc",
+  "studies/factorial/run.py": "ff148a5bc46da041b1f9f8f75152303d51a22ea4c49d4622d9bd41a6542b7cfe",
+  "studies/factorial/train.py": "a80e5adb80dc923972523594f9f2096539da2ba1772aa12dfe446130dbf7f2de",
+  "studies/factorial_drive/PLAN.md": "13c25a8efaef3f8f1d6c849f5609f61a9c19c5f6b172d188657b24ad7bd4592d",
+  "studies/factorial_drive/cfg.json": "3298003c3aed0f5fa2c87a809e17443c27f1945e44340c5c29c96f3bb04ee046",
+  "studies/factorial_drive/fdrive.py": "e83087ec6e34d2fb9b1f84a8c6c3f2263243000ac33b44120b50f2620f8d5909",
+  "studies/factorial_drive/run_all.sh": "adb6694c1b0afe9ef41112fd4457fc95d4a3532126b4088fe262db1093511045",
+  "studies/factorial_drive/tests.py": "11effa0e839e167438542aeacd8c783c691ba701c7bb5678888092b832d1ec21",
+  "studies/headtohead/h2h.py": "228e53fc1a08ccdb68e2c14867aeec441b05ca82740f002ae0f781290d7e113b",
+  "studies/headtohead/h2hlib/__init__.py": "8cd26263d6e37adb4e2ead0c9d90e023e6a5a016171322a054d0ebfdc0940ebc",
+  "studies/headtohead/h2hlib/contract.py": "c84c42dd2297ab8885ea5b6a24efb0abcd794b4bcf57e824fc12777ddbd41ce5",
+  "studies/headtohead/h2hlib/dynscale.py": "47f06467af14e8564ec53753a9e4fd8155888996f292b4aae84593ab897aeabd",
+  "studies/headtohead/h2hlib/eqcurve.py": "b6815371efb91b4c2e01b77339bad8d98b558ee1c45fe287d1d980140b050bc7",
+  "studies/headtohead/h2hlib/fssw.py": "71fcdf3e435a630f8ddb7b495c759d2e25b5e59979aeaf2f7e80c9d9eee0ecbb",
+  "studies/headtohead/h2hlib/kernels.py": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff",
+  "studies/headtohead/h2hlib/lock.py": "20ae51f244eb98f026d0e1dbc39e6c452058dcc0195ba1e9b705514ec8febc8f",
+  "studies/headtohead/h2hlib/rollout.py": "848a08829227ed084ec5356fe0fdb38ed22c67b42b6aa615c82b6757176d6837",
+  "studies/headtohead/h2hlib/score.py": "9f9f2e57a04f81b10905921a0bab0e49a9ad03f9d4450d124610c209d603d8f8",
+  "studies/headtohead/h2hlib/sim.py": "37af453c23f8448fb555aefa68d05ceceac8113c554d7b7363e1bcaeb4a2e3dd",
+  "studies/headtohead/h2hlib/stationarity.py": "584276b85592a0d8cef9fb3ba75500b315781f49ed0e01054e66a792b8d19d10",
+  "studies/headtohead/h2hlib/stats.py": "9272b30ec9af5d647f111abbf7236c9b1f6198bfae6f4cb046c33b28056ae754",
+  "studies/inhomog/inh.py": "848c7d1d66bb855fb9d911b3e1ebfc80d57838dfc5b67750739ace4f2ff22563",
+  "studies/pilot2/p2.py": "1488e794b4049ccd07f0909dd45600cfe5ada90bc671497eacc113290eac4126",
+  "studies/protocol/MAIN_OUT/cfg_effective.json": "d50211497064717e750161be3af2dbcb8384ec79d00a30bdca504f92b8218f47",
+  "studies/protocol/proto.py": "46f0b7e9ec47c6688d5769fa0487d41b47d1a6005152d227a5e36583fabcf4c5"
+ },
+ "nets": {
+  "studies/factorial/out_full/fine_rf9_ar4_h1_nllm_s1/net.pt": "428657f78118a084b3bf5a558033c18edf9411ba2cefbdda4c30e94683da3ac7",
+  "studies/factorial/out_full/fine_rf9_ar4_h1_nllm_s2/net.pt": "7aa27f05dbd3a14f164587a9330fde7fb827531b03161d76e6afa05111f278a0",
+  "studies/factorial/out_full/fine_rf9_ar4_h1_nllm_s3/net.pt": "adb0201f11ecde7f541f69310a8995ef766fd0ae09f4aaf0e8f513736008a1ec",
+  "studies/factorial/out_full/fine_rf9_ar4_h1_nllm_s4/net.pt": "1a0f83d7252a0efd445b7552b59441748bab4f07bc386c272fa623d075eecab4",
+  "studies/factorial/out_full/fine_rf9_ar4_h1_nllm_s5/net.pt": "1605883b1ed710c2e62ac38a9d640d7884cec9255d835748efb48bea600aac73",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_s1/net.pt": "ace0e70184e971ac5c4a03395307418aadc4f8aae06fabfa9e0e8406d627fcbf",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_s2/net.pt": "4d600e162e758bbb39a4342fead6f117e233ac5c871c55dcadb39da8e961cec7",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_s3/net.pt": "b4ed54e15e5a21fb582b2e4af6f7cfbcf62351b5f1146ac784c01534b508e5ab",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_s4/net.pt": "5c37f5565f036413ab52384974e9d8efe855b4692b265a073864cc5f2e4f0334",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_s5/net.pt": "1cf88cd78d64ff81e957ea13a09d2dddee15f74497e6d280411c0f600a066ed6",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_r1_s1/net.pt": "198bbfdf4c9b37cfacdedf57f87e473ce17c2aba73a56529608ba022d788f9fc",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_r1_s2/net.pt": "5cc205dc0dde1933cf1b3bba0f26eb76f6cecc1bf6bc1339a6d0cd26ed596136",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_r1_s3/net.pt": "1df88c8ba71055ec0460352800aef8999085786178c9174efc129bfa3819bf42",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_r1_s4/net.pt": "852c9af32ace1bf850afd979b165d70c7b3dbe7bffdc8ded5823a35383a7825f",
+  "studies/factorial/out_full/fine_rf9_ar4_h2_nllm_r1_s5/net.pt": "912a68a9842b383201f13b21673700b74aca0afa6ad3e0fe18688bfb4f27c840",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_s1/net.pt": "8e7a6cefc090f9b4ef412dc78c1725758f2957e67cf18b8cb8fe9f46e57b0682",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_s2/net.pt": "214108fb86e82910b69c12e5f51ad7eedaab158cefbb0417c15ae69a5a018362",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_s3/net.pt": "b3d222097727943ffc7556103abed2f78bc5479e0b3ee735e127c1081d581034",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_s4/net.pt": "e0316d475ece6b8338f39f83109f4ce5a7519dda59c13d7ee7cab993033597b9",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_s5/net.pt": "3a4292d0defe060eadcb6ca45714af175ddb4f454621d8853423d7262275f4df",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_r1_s1/net.pt": "f8291a83a308594fe559e9c6d5bf90efc480388ba2a5f4aadea189a690ab6f24",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_r1_s2/net.pt": "52c5a0be2d5a3a643723be21d136444cd80f3b09435f73d693bfb148130bffbd",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_r1_s3/net.pt": "1b484ebdc819f60338ef3153cb961cd17f842eaebe7366b53c859dda5c5dbb35",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_r1_s4/net.pt": "2ad0367b16954ac6a34b249385c4357f1d5b283f6374a055f1172fc6feaef881",
+  "studies/factorial/out_full/fine_rf5_ar4_h1_nllm_r1_s5/net.pt": "a5c90081d488e1ccfcde5cddee9265625fe1b857ae0b781954e7999a685892dc",
+  "studies/factorial/out_full/fine_rf5_ar4_h2_nllm_s1/net.pt": "10256231140878c8d20ebd563bdca6e8988d9f59d75ffce6215bdd9327e9242a",
+  "studies/factorial/out_full/fine_rf5_ar4_h2_nllm_s2/net.pt": "6e046d4dfed59b1b737271a14fe505c3e65a2edc48e52e78e7026bd28ad0f95d",
+  "studies/factorial/out_full/fine_rf5_ar4_h2_nllm_s3/net.pt": "e15ae299067f20dc29c40a08a9c82338dadee708cf3d2b9f00084eb2ac49be11",
+  "studies/factorial/out_full/fine_rf5_ar4_h2_nllm_s4/net.pt": "68630ab95229d4ce5fe3066d909fc2a5ff2361b3fb65fd91391c92ad22d5467c",
+  "studies/factorial/out_full/fine_rf5_ar4_h2_nllm_s5/net.pt": "8e06c96207f6945895633c53a92c408884739edf6aea9c9ce595b37379e7f761"
+ },
+ "effective": {
+  "protocols": {
+   "hyst": {
+    "name": "hyst",
+    "kind": "periodic",
+    "T_mid": 2.27,
+    "amp": 0.25,
+    "period": 200,
+    "n_periods": 24,
+    "rec_every": 2,
+    "burn": 6000,
+    "window_start": 8
+   },
+   "hystslow": {
+    "name": "hystslow",
+    "kind": "periodic",
+    "T_mid": 2.27,
+    "amp": 0.25,
+    "period": 400,
+    "n_periods": 16,
+    "rec_every": 2,
+    "burn": 6000,
+    "window_start": 5
+   },
+   "P1600": {
+    "name": "P1600",
+    "kind": "periodic",
+    "T_mid": 2.27,
+    "amp": 0.25,
+    "period": 1600,
+    "n_periods": 20,
+    "rec_every": 8,
+    "burn": 6000,
+    "window_start": 10
+   },
+   "P6400": {
+    "name": "P6400",
+    "kind": "periodic",
+    "T_mid": 2.27,
+    "amp": 0.25,
+    "period": 6400,
+    "n_periods": 12,
+    "rec_every": 32,
+    "burn": 6000,
+    "window_start": 6
+   }
+  },
+  "windows": {
+   "hyst": [
+    8,
+    23
+   ],
+   "hystslow": [
+    5,
+    15
+   ],
+   "P1600": [
+    10,
+    19
+   ],
+   "P6400": [
+    6,
+    11
+   ]
+  },
+  "periodic": {
+   "min_cycles": 3,
+   "delta_cycle": 0.05,
+   "delta_window": 0.1,
+   "delta_phase": 0.15,
+   "area_floor": 0.005,
+   "nb": 200
+  },
+  "inputs": {
+   "../protocol/MAIN_OUT/cfg_effective.json": "d50211497064717e750161be3af2dbcb8384ec79d00a30bdca504f92b8218f47",
+   "../driven_xi_long/cfg.json": "3a6d8e78b50898e2e51b1d552fa1c6a85866aaafacea2ce638136544c7f5f2ee",
+   "../factorial/configs/full.json": "9f3f8d09c0bc7c99a425ddd9e0bf2714fc3175b46822799313e7417e4ff26ec9"
+  }
+ },
+ "manifest": {
+  "path": "studies/factorial_drive/FREEZE_MANIFEST.json",
+  "sha256": "737b9679bf0fb535ab5513749b474b12a42d729505bd85c02c3110ad6f7cce8c"
+ },
+ "note": "POST HOC, NOT BLIND: the references (I9 and N9 microscopic truth) existed before this study and were generated without it; the lock fixes the group predictions before the scorer reads any of its references."
+}

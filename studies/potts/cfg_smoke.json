@@ -1,0 +1,184 @@
+{
+ "target_name": "POTTSsmoke",
+ "lock_note": "smoke (plumbing only, not an experiment)",
+ "contract": {
+  "sizes": [
+   8,
+   16,
+   24
+  ],
+  "T_wide": [
+   0.7016,
+   0.7454,
+   0.7892,
+   0.8331,
+   0.8769,
+   0.9208,
+   0.9646,
+   1.0085,
+   1.0523,
+   1.0962,
+   1.14,
+   1.1839,
+   1.2277,
+   1.2716,
+   1.3154,
+   1.3593,
+   1.4031,
+   1.447,
+   1.4908,
+   1.5346,
+   1.5785
+  ],
+  "fine_rel": [
+   -0.035,
+   -0.025,
+   -0.015,
+   -0.005,
+   0.005,
+   0.015,
+   0.025,
+   0.035
+  ],
+  "pilot_Ls": [
+   8,
+   16
+  ],
+  "chains": 24,
+  "burn_sweeps": {
+   "8": 500,
+   "16": 1000,
+   "24": 2000
+  },
+  "nframes": {
+   "8": 400,
+   "16": 500,
+   "24": 600
+  },
+  "quench": {
+   "Tq": 0.9949729,
+   "chains": 48,
+   "t_max": 400
+  },
+  "seed": 0
+ },
+ "methods": {
+  "emu_s1": {
+   "type": "potts_emu",
+   "variant": "AR4-RF5",
+   "hidden": 64,
+   "seed": 1,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25,
+   "selection": {
+    "lr": [
+     0.002,
+     0.005
+    ],
+    "iters": [
+     100,
+     200
+    ],
+    "eval_every": 100,
+    "val_frac": 0.25,
+    "split_seed": 20261020,
+    "expand_on_edge": true,
+    "criterion": "rollout_val",
+    "rollout": {
+     "chains": 12,
+     "burn": 100,
+     "nrec": 200
+    }
+   }
+  },
+  "emu_s2": {
+   "type": "potts_emu",
+   "variant": "AR4-RF5",
+   "hidden": 64,
+   "seed": 2,
+   "train_sizes": [
+    16,
+    24
+   ],
+   "train_on_quench": true,
+   "quench_fraction": 0.25,
+   "selection": {
+    "lr": [
+     0.002,
+     0.005
+    ],
+    "iters": [
+     100,
+     200
+    ],
+    "eval_every": 100,
+    "val_frac": 0.25,
+    "split_seed": 20261020,
+    "expand_on_edge": true,
+    "criterion": "rollout_val",
+    "rollout": {
+     "chains": 12,
+     "burn": 100,
+     "nrec": 200
+    }
+   }
+  }
+ },
+ "targets": {
+  "sizes": [
+   32,
+   48
+  ],
+  "Ts": [
+   0.964637,
+   0.982176,
+   0.9949729,
+   1.008484,
+   1.030408,
+   1.061101,
+   1.096178,
+   1.118102,
+   1.140026
+  ],
+  "chains": 24,
+  "burn": {
+   "32": 300,
+   "48": 400
+  },
+  "nrec": {
+   "32": 600,
+   "48": 800
+  },
+  "crossing_pairs": [
+   [
+    32,
+    48
+   ]
+  ],
+  "focus_T": 0.9949729,
+  "n_dense": 3,
+  "n_cross": 3,
+  "support_scan": {
+   "n": 201,
+   "pad": 0.01
+  }
+ },
+ "gpfss_method": "all",
+ "gpfss_relative_window": 0.08,
+ "nboot": 100,
+ "score_ref": "emu_s1",
+ "stationarity": {
+  "tol_m2": 0.05,
+  "tol_U4": 0.02,
+  "tol_group_sd": 0.06
+ },
+ "penalty": {
+  "m2": 1.0,
+  "U4": 1.0
+ },
+ "design_note": "T_wide and target Ts = the I5 grids scaled by Tc_Potts/Tc_Ising (design uses the exact Tc as I5 did; task definition); fine grid centred on the truth-free (8,16) crossing; one contract seed (cost), 3 model seeds; targets reduced from I5 (chains 192->96, L128 nrec 64000->48000, n_dense/n_cross 9->5) - see PREREGISTRATION_DRAFT.md sec. 8"
+}

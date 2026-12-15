@@ -1,0 +1,71 @@
+{
+ "cand": "A3",
+ "fit_sha256": "504e394ecc21494da1bee3bfd879d5360ac63ab376a1ac8512154323ec28813e",
+ "cfg_sha256": "dbda75326168f6b67db5dbbf27ada9ef27b551396178d4bd231b4ab828fe02e9",
+ "rng_label": [
+  "n17_sgle_main_20261205",
+  "A3",
+  "P400",
+  128
+ ],
+ "protocol": {
+  "name": "P400",
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25,
+  "period": 400,
+  "n_periods": 32,
+  "rec_every": 2,
+  "burn": 6000,
+  "window_start": 16
+ },
+ "lineage": {
+  "schema": "n17_lineage_v1",
+  "cfg_sha256": "dbda75326168f6b67db5dbbf27ada9ef27b551396178d4bd231b4ab828fe02e9",
+  "code_sha256": "355bcec4dd2ef16b67cd91783342a60c8827e3ade85d91b717bbdf9806db89a3",
+  "freeze_manifest_sha256": "71718ee9b057c43d66ceee7edc2752fe699432dc1c0eddab508a3a2617d9bbb5",
+  "parents": {
+   "studies/sgle_baseline/MAIN_OUT/fit_A3.json": "504e394ecc21494da1bee3bfd879d5360ac63ab376a1ac8512154323ec28813e",
+   "studies/sgle_baseline/MAIN_OUT/selection.json": "302ba5850f8e80f2ed921d35a856b934d8dee7e873815ecf73f76bfd66e2c6fc"
+  }
+ },
+ "chains": 1320,
+ "L": 128,
+ "sha256": "83c99a7cd0aa64ecc92852e310c61e3869b4e1ddb9f04c698dda0f216f4e8420",
+ "seconds_this_process": 10410.390808820724,
+ "substeps_this_process": 368464,
+ "chain_substeps_this_process": 486372480,
+ "ident": {
+  "cand": "A3",
+  "fit_sha256": "504e394ecc21494da1bee3bfd879d5360ac63ab376a1ac8512154323ec28813e",
+  "selection_sha256": "302ba5850f8e80f2ed921d35a856b934d8dee7e873815ecf73f76bfd66e2c6fc",
+  "lineage": {
+   "schema": "n17_lineage_v1",
+   "cfg_sha256": "dbda75326168f6b67db5dbbf27ada9ef27b551396178d4bd231b4ab828fe02e9",
+   "code_sha256": "355bcec4dd2ef16b67cd91783342a60c8827e3ade85d91b717bbdf9806db89a3",
+   "freeze_manifest_sha256": "71718ee9b057c43d66ceee7edc2752fe699432dc1c0eddab508a3a2617d9bbb5"
+  },
+  "protocol": {
+   "name": "P400",
+   "kind": "periodic",
+   "T_mid": 2.27,
+   "amp": 0.25,
+   "period": 400,
+   "n_periods": 32,
+   "rec_every": 2,
+   "burn": 6000,
+   "window_start": 16
+  },
+  "L": 128,
+  "chains": 1320,
+  "burn": 6000,
+  "rng_label": [
+   "n17_sgle_main_20261205",
+   "A3",
+   "P400",
+   128
+  ]
+ },
+ "device": "cuda",
+ "host": "nodeD"
+}

@@ -1,0 +1,86 @@
+{
+ "lock_note": "rf_match_j2 b2_p400: arm b (r2mp2) on the J2 = 0.5 contract 2, stage p400 (studies/rf_match_j2/PLAN.md r3)",
+ "i5_runs": {
+  "2": "../protocol_j2/C_OUT/s2"
+ },
+ "i9_run": "../protocol_j2/I9_OUT_s2",
+ "i9_contract_seed": 2,
+ "ref_method": "emu_s1",
+ "contract_seeds": [
+  2
+ ],
+ "model_seeds": [
+  1,
+  2,
+  3
+ ],
+ "families": {
+  "r2mp2": {
+   "family": "mpnn",
+   "width": 58,
+   "steps": 2,
+   "compile": true
+  }
+ },
+ "noise_grid": [
+  0.0,
+  0.02
+ ],
+ "nboot": 1000,
+ "nboot_i9": 1000,
+ "ledger": "../rf_match_j2/LOCK_LEDGER_GLOBAL.txt",
+ "exec": {
+  "fwd_chunk": {
+   "r2mp2": 0
+  },
+  "ckpt_interval_s": 1200,
+  "device": "cuda"
+ },
+ "g1": {
+  "task": "b2_p400",
+  "plan": "studies/rf_match_j2/PLAN.md r3",
+  "expect_J2": 0.5,
+  "max_gpu_h": 34,
+  "est_gpu_h": 17.2,
+  "mem_GiB": {
+   "train_femu": 12,
+   "roll_femu": 10,
+   "train_mpnn": 14,
+   "roll_mpnn": 18
+  },
+  "est_s": {
+   "select_femu": 2400,
+   "build_femu": 10800,
+   "select_mpnn": 7862,
+   "build_mpnn": 51901
+  },
+  "note": "block name kept for the reused G1 code (j2_mlb.check_cfg reads expect_J2 / smoke; bq.plan_j2 reads mem_GiB / est_s / max_gpu_h)"
+ },
+ "i9_protocols": [
+  "hystslow"
+ ],
+ "rf": {
+  "study": "rf_match_j2",
+  "arm": "b",
+  "contract": 2,
+  "stage": "p400",
+  "unit_alias": "r2mp2",
+  "expect_i5_run": "studies/protocol_j2/C_OUT/s2",
+  "expect_i9_run": "studies/protocol_j2/I9_OUT_s2",
+  "ref_emu": {
+   "units": {
+    "1": "emu",
+    "2": "emu_s2",
+    "3": "emu_s3"
+   },
+   "note": "AR4-RF5 emulator units of the protocol run (same model seed)"
+  },
+  "ref_mpnn7": {
+   "base": "../backbone_j2_potts/OUT_j2_s2/i9",
+   "alias": "j2mpnn",
+   "note": "G1 radius-7 MPNN units (same model seed), locked + scored"
+  },
+  "stage1_out": "OUT_b2",
+  "alias_note": "family key r2mp2 is this study's alias (unit names r2mp2_s<j> = RNG labels of the evaluation rollouts and file prefixes; unique under studies)"
+ }
+}

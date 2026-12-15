@@ -1,0 +1,818 @@
+{
+ "name": "N13 drive_structure (studies/drive_structure/PLAN.md r2c): driven-task structure control under the information contract",
+ "plan": "studies/drive_structure/PLAN.md r2c",
+ "rng_root": "drive_structure_n13",
+ "J2": 0.0,
+ "contract": "../headtohead/MAIN_OUT/s0/contract",
+ "contract_id": "98ed11bb74f68abc2c9aa1f8072e1d1550d4477e9aca1b0769663e71bc2379a8",
+ "structures": {
+  "AR1-RF3": {
+   "ar": 1,
+   "rf": 3,
+   "hist": 1
+  },
+  "AR1-RF5": {
+   "ar": 1,
+   "rf": 5,
+   "hist": 1
+  },
+  "AR1-RF7": {
+   "ar": 1,
+   "rf": 7,
+   "hist": 1
+  },
+  "AR1-RF9": {
+   "ar": 1,
+   "rf": 9,
+   "hist": 1
+  },
+  "AR4-RF3": {
+   "ar": 4,
+   "rf": 3,
+   "hist": 1
+  },
+  "AR4-RF5": {
+   "ar": 4,
+   "rf": 5,
+   "hist": 1
+  },
+  "AR4-RF7": {
+   "ar": 4,
+   "rf": 7,
+   "hist": 1
+  },
+  "AR4-RF9": {
+   "ar": 4,
+   "rf": 9,
+   "hist": 1
+  },
+  "AR4-RF5-H2": {
+   "ar": 4,
+   "rf": 5,
+   "hist": 2
+  },
+  "AR4-RF9-H2": {
+   "ar": 4,
+   "rf": 9,
+   "hist": 2
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "existing": {
+  "AR4-RF5": {
+   "type": "p2",
+   "variant": "C4r5",
+   "nets": {
+    "1": {
+     "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s1.pt",
+     "sha256": "100b31a35c12f42b75ede41d1a0dd1b30c7a535ad0c2cddd412fcf9d9ca0f600",
+     "selection": "../headtohead/MAIN_OUT/s0/pred/emu_s1_selection.json"
+    },
+    "2": {
+     "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s2.pt",
+     "sha256": "6374d746ed4f15916810317059ccfa7d504fd625fb9cabcd8248eb052b105d53",
+     "selection": "../headtohead/MAIN_OUT/s0/pred/emu_s2_selection.json"
+    },
+    "3": {
+     "net": "../headtohead/MAIN_OUT/s0/pred/net_emu_s3.pt",
+     "sha256": "58ec31baec5b38d9ce526c17482903cc3689bd2d1966b66b43ac02f9d3b0320a",
+     "selection": "../headtohead/MAIN_OUT/s0/pred/emu_s3_selection.json"
+    }
+   },
+   "note": "the three AR4-RF5 (C4r5) checkpoints of the I5 main run, contract 0; sha256 as frozen in studies/protocol/MAIN_OUT/cfg_effective.json"
+  }
+ },
+ "train": {
+  "recipe_ref": "../headtohead/MAIN_OUT/s0/cfg_effective.json",
+  "recipe_ref_method": "emu_s1",
+  "train_sizes": [
+   16,
+   24
+  ],
+  "train_on_quench": true,
+  "quench_fraction": 0.25,
+  "selection": {
+   "lr": [
+    0.001,
+    0.002,
+    0.005
+   ],
+   "iters": [
+    2000,
+    4000
+   ],
+   "eval_every": 1000,
+   "val_frac": 0.25,
+   "expand_on_edge": true,
+   "criterion": "rollout_val",
+   "rollout": {
+    "chains": 48,
+    "burn": 2000,
+    "nrec": 4000
+   }
+  },
+  "note": "identical to the I5 emu_s{1,2,3} recipe except type/variant and seed (checked by dstr.recipe_check); the per-model seed is the model seed"
+ },
+ "drive": {
+  "kind": "periodic",
+  "T_mid": 2.27,
+  "amp": 0.25
+ },
+ "periods": [
+  {
+   "P": 200,
+   "n": 48,
+   "window_start": 24,
+   "rec_every": 2
+  },
+  {
+   "P": 400,
+   "n": 32,
+   "window_start": 16,
+   "rec_every": 2
+  },
+  {
+   "P": 1600,
+   "n": 20,
+   "window_start": 10,
+   "rec_every": 8
+  }
+ ],
+ "burn": 6000,
+ "chains": 1320,
+ "L": 128,
+ "fft_chunk": 256,
+ "nboot": 400,
+ "n_halfsplit": 100,
+ "boot_label": "drive_structure_boot",
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "thresholds": {
+  "u4_disordered": 0.1
+ },
+ "contrasts": {
+  "metrics": [
+   "abs_r",
+   "E_m2_phase"
+  ],
+  "primary": {
+   "D_int": {
+    "terms": {
+     "AR4-RF5-retrain": 0.3333333333333333,
+     "AR4-RF7": 0.3333333333333333,
+     "AR4-RF9": 0.3333333333333333,
+     "AR1-RF5": -0.3333333333333333,
+     "AR1-RF7": -0.3333333333333333,
+     "AR1-RF9": -0.3333333333333333,
+     "AR4-RF3": -1,
+     "AR1-RF3": 1
+    },
+    "text": "(AR4 - AR1 averaged over RF 5, 7, 9) - (AR4 - AR1 at RF 3) [AR4-RF5 cell = retrain control]"
+   }
+  },
+  "secondary": {
+   "AR_RFge5": {
+    "terms": {
+     "AR4-RF5-retrain": 0.3333333333333333,
+     "AR4-RF7": 0.3333333333333333,
+     "AR4-RF9": 0.3333333333333333,
+     "AR1-RF5": -0.3333333333333333,
+     "AR1-RF7": -0.3333333333333333,
+     "AR1-RF9": -0.3333333333333333
+    },
+    "text": "AR4 - AR1 averaged over RF 5, 7, 9 [AR4-RF5 cell = retrain control]"
+   },
+   "AR_RF3": {
+    "terms": {
+     "AR4-RF3": 1,
+     "AR1-RF3": -1
+    },
+    "text": "AR4 - AR1 at RF 3"
+   },
+   "AR4_RF5v3": {
+    "terms": {
+     "AR4-RF5-retrain": 1,
+     "AR4-RF3": -1
+    },
+    "text": "AR4: RF5 - RF3 [AR4-RF5 cell = retrain control]"
+   },
+   "AR4_RF7v5": {
+    "terms": {
+     "AR4-RF7": 1,
+     "AR4-RF5-retrain": -1
+    },
+    "text": "AR4: RF7 - RF5 [AR4-RF5 cell = retrain control]"
+   },
+   "AR4_RF9v5": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF5-retrain": -1
+    },
+    "text": "AR4: RF9 - RF5 [AR4-RF5 cell = retrain control]"
+   },
+   "AR1_RF9v3": {
+    "terms": {
+     "AR1-RF9": 1,
+     "AR1-RF3": -1
+    },
+    "text": "AR1: RF9 - RF3"
+   },
+   "H2_RF5": {
+    "terms": {
+     "AR4-RF5-H2": 1,
+     "AR4-RF5-retrain": -1
+    },
+    "text": "AR4-RF5: H2 - H1 [AR4-RF5 cell = retrain control]"
+   },
+   "H2_RF9": {
+    "terms": {
+     "AR4-RF9-H2": 1,
+     "AR4-RF9": -1
+    },
+    "text": "AR4-RF9: H2 - H1"
+   },
+   "AR4_RF9v7": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF7": -1
+    },
+    "text": "AR4: RF9 - RF7 (standard layout: RF, depth and parameters change together)"
+   }
+  },
+  "e10": {
+   "E10_Ltr16_minus_retrain": {
+    "terms": {
+     "AR4-RF5-Ltr16": 1,
+     "AR4-RF5-retrain": -1
+    },
+    "text": "AR4-RF5 trained on L <= 16 minus retrain control (L <= 24), same seed number"
+   },
+   "E10_Ltr16_minus_reused": {
+    "terms": {
+     "AR4-RF5-Ltr16": 1,
+     "AR4-RF5": -1
+    },
+    "text": "AR4-RF5 trained on L <= 16 minus reused I5 nets"
+   }
+  },
+  "reused": {
+   "D_int_reused": {
+    "terms": {
+     "AR4-RF5": 0.3333333333333333,
+     "AR4-RF7": 0.3333333333333333,
+     "AR4-RF9": 0.3333333333333333,
+     "AR1-RF5": -0.3333333333333333,
+     "AR1-RF7": -0.3333333333333333,
+     "AR1-RF9": -0.3333333333333333,
+     "AR4-RF3": -1,
+     "AR1-RF3": 1
+    },
+    "text": "(AR4 - AR1 averaged over RF 5, 7, 9) - (AR4 - AR1 at RF 3) [AR4-RF5 cell = reused I5 nets]"
+   },
+   "AR_RFge5_reused": {
+    "terms": {
+     "AR4-RF5": 0.3333333333333333,
+     "AR4-RF7": 0.3333333333333333,
+     "AR4-RF9": 0.3333333333333333,
+     "AR1-RF5": -0.3333333333333333,
+     "AR1-RF7": -0.3333333333333333,
+     "AR1-RF9": -0.3333333333333333
+    },
+    "text": "AR4 - AR1 averaged over RF 5, 7, 9 [AR4-RF5 cell = reused I5 nets]"
+   },
+   "AR4_RF5v3_reused": {
+    "terms": {
+     "AR4-RF5": 1,
+     "AR4-RF3": -1
+    },
+    "text": "AR4: RF5 - RF3 [AR4-RF5 cell = reused I5 nets]"
+   },
+   "AR4_RF7v5_reused": {
+    "terms": {
+     "AR4-RF7": 1,
+     "AR4-RF5": -1
+    },
+    "text": "AR4: RF7 - RF5 [AR4-RF5 cell = reused I5 nets]"
+   },
+   "AR4_RF9v5_reused": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF5": -1
+    },
+    "text": "AR4: RF9 - RF5 [AR4-RF5 cell = reused I5 nets]"
+   },
+   "H2_RF5_reused": {
+    "terms": {
+     "AR4-RF5-H2": 1,
+     "AR4-RF5": -1
+    },
+    "text": "AR4-RF5: H2 - H1 [AR4-RF5 cell = reused I5 nets]"
+   },
+   "retrain_minus_reused": {
+    "terms": {
+     "AR4-RF5-retrain": 1,
+     "AR4-RF5": -1
+    },
+    "text": "AR4-RF5 retrain control minus reused I5 nets (same recipe, same seed numbers: training reproducibility)"
+   }
+  },
+  "e6": {
+   "E6_noq_minus_retrain": {
+    "terms": {
+     "AR4-RF5-noq": 1,
+     "AR4-RF5-retrain": -1
+    },
+    "text": "AR4-RF5 without quench frames minus retrain control, same seed number"
+   },
+   "E6_noq_minus_reused": {
+    "terms": {
+     "AR4-RF5-noq": 1,
+     "AR4-RF5": -1
+    },
+    "text": "AR4-RF5 without quench frames minus reused I5 nets"
+   }
+  },
+  "matched": {
+   "M-D4_RF5v3": {
+    "terms": {
+     "AR4-RF5-D4": 1,
+     "AR4-RF3-D4": -1
+    },
+    "text": "RF effect, depth matched (4), width 64: AR4-RF5-D4 minus AR4-RF3-D4"
+   },
+   "M-D4_RF7v5": {
+    "terms": {
+     "AR4-RF7-D4": 1,
+     "AR4-RF5-D4": -1
+    },
+    "text": "RF effect, depth matched (4), width 64: AR4-RF7-D4 minus AR4-RF5-D4"
+   },
+   "M-D4_RF9v7": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF7-D4": -1
+    },
+    "text": "RF effect, depth matched (4), width 64: AR4-RF9 minus AR4-RF7-D4"
+   },
+   "M-D4_RF9v5": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF5-D4": -1
+    },
+    "text": "RF effect, depth matched (4), width 64: AR4-RF9 minus AR4-RF5-D4"
+   },
+   "X-D4_RF3": {
+    "terms": {
+     "AR4-RF3-D4": 1,
+     "AR4-RF3": -1
+    },
+    "text": "depth / parameter effect at fixed RF3: depth matched (4), width 64 minus the standard layout (AR4-RF3)"
+   },
+   "X-D4_RF5": {
+    "terms": {
+     "AR4-RF5-D4": 1,
+     "AR4-RF5-retrain": -1
+    },
+    "text": "depth / parameter effect at fixed RF5: depth matched (4), width 64 minus the standard layout (AR4-RF5-retrain)"
+   },
+   "X-D4_RF7": {
+    "terms": {
+     "AR4-RF7-D4": 1,
+     "AR4-RF7": -1
+    },
+    "text": "depth / parameter effect at fixed RF7: depth matched (4), width 64 minus the standard layout (AR4-RF7)"
+   },
+   "M-D4P_RF5v3": {
+    "terms": {
+     "AR4-RF5-D4P": 1,
+     "AR4-RF3-D4P": -1
+    },
+    "text": "RF effect, depth (4) and parameter count matched: AR4-RF5-D4P minus AR4-RF3-D4P"
+   },
+   "M-D4P_RF7v5": {
+    "terms": {
+     "AR4-RF7-D4P": 1,
+     "AR4-RF5-D4P": -1
+    },
+    "text": "RF effect, depth (4) and parameter count matched: AR4-RF7-D4P minus AR4-RF5-D4P"
+   },
+   "M-D4P_RF9v7": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF7-D4P": -1
+    },
+    "text": "RF effect, depth (4) and parameter count matched: AR4-RF9 minus AR4-RF7-D4P"
+   },
+   "M-D4P_RF9v5": {
+    "terms": {
+     "AR4-RF9": 1,
+     "AR4-RF5-D4P": -1
+    },
+    "text": "RF effect, depth (4) and parameter count matched: AR4-RF9 minus AR4-RF5-D4P"
+   },
+   "X-D4P_RF3": {
+    "terms": {
+     "AR4-RF3-D4P": 1,
+     "AR4-RF3": -1
+    },
+    "text": "depth / parameter effect at fixed RF3: depth (4) and parameter count matched minus the standard layout (AR4-RF3)"
+   },
+   "X-D4P_RF5": {
+    "terms": {
+     "AR4-RF5-D4P": 1,
+     "AR4-RF5-retrain": -1
+    },
+    "text": "depth / parameter effect at fixed RF5: depth (4) and parameter count matched minus the standard layout (AR4-RF5-retrain)"
+   },
+   "X-D4P_RF7": {
+    "terms": {
+     "AR4-RF7-D4P": 1,
+     "AR4-RF7": -1
+    },
+    "text": "depth / parameter effect at fixed RF7: depth (4) and parameter count matched minus the standard layout (AR4-RF7)"
+   }
+  }
+ },
+ "jobs": {
+  "retries": 2,
+  "ckpt_min_s": 600,
+  "seg_max": 1000,
+  "stale_s": 1800,
+  "heartbeat_s": 60,
+  "poll_s": 30,
+  "min_free_gb": 16,
+  "stall_min_s": 7200,
+  "stall_factor": 3,
+  "status_stale_s": 1800,
+  "exclusive_card": true,
+  "owner_read_misses": 3,
+  "quarantine_jobs": 2
+ },
+ "_paths_note": "relative paths resolve from studies/drive_structure (dstr.HERE)",
+ "arms": {
+  "AR4-RF5-Ltr16": {
+   "struct": "AR4-RF5",
+   "train_sizes": [
+    16
+   ],
+   "note": "E10 training-size ablation: the I5 recipe with the contract data restricted to L <= 16 (L = 24 equilibrium and quench frames dropped from training and from the rollout-validation selection, which then scores L = 16 rollouts only)"
+  },
+  "AR4-RF5-retrain": {
+   "struct": "AR4-RF5",
+   "note": "retrain control: AR4-RF5 trained from scratch in this study with the identical I5 recipe and model seeds 1-3 (same seed numbers as every other cell, so seed pairing is kept); differs from the reused I5 nets only by GPU run-to-run nondeterminism and by training process/card"
+  },
+  "AR4-RF5-noq": {
+   "struct": "AR4-RF5",
+   "train_on_quench": false,
+   "note": "E6 quench-data ablation: the I5 recipe without the critical-quench frames (equilibrium frames L = 16, 24 only). Selection is unchanged: the rollout-validation score never contained quench terms; every iteration becomes an equilibrium iteration (quench_fraction inert)"
+  },
+  "AR4-RF3-D4": {
+   "struct": "AR4-RF3",
+   "arch": {
+    "rf_mode": "fixeddepth",
+    "depth": 4,
+    "hidden": 64
+   },
+   "note": "matched control: fixed depth 4, width 64, 21637 parameters"
+  },
+  "AR4-RF3-D4P": {
+   "struct": "AR4-RF3",
+   "arch": {
+    "rf_mode": "fixeddepth",
+    "depth": 4,
+    "hidden": 164
+   },
+   "note": "matched control: fixed depth 4, width 164, 121037 parameters"
+  },
+  "AR4-RF5-D4": {
+   "struct": "AR4-RF5",
+   "arch": {
+    "rf_mode": "fixeddepth",
+    "depth": 4,
+    "hidden": 64
+   },
+   "note": "matched control: fixed depth 4, width 64, 54405 parameters"
+  },
+  "AR4-RF5-D4P": {
+   "struct": "AR4-RF5",
+   "arch": {
+    "rf_mode": "fixeddepth",
+    "depth": 4,
+    "hidden": 97
+   },
+   "note": "matched control: fixed depth 4, width 97, 120867 parameters"
+  },
+  "AR4-RF7-D4": {
+   "struct": "AR4-RF7",
+   "arch": {
+    "rf_mode": "fixeddepth",
+    "depth": 4,
+    "hidden": 64
+   },
+   "note": "matched control: fixed depth 4, width 64, 87173 parameters"
+  },
+  "AR4-RF7-D4P": {
+   "struct": "AR4-RF7",
+   "arch": {
+    "rf_mode": "fixeddepth",
+    "depth": 4,
+    "hidden": 76
+   },
+   "note": "matched control: fixed depth 4, width 76, 121757 parameters"
+  }
+ },
+ "small_sizes": [
+  8,
+  16,
+  24
+ ],
+ "baselines": {
+  "Lle24": {
+   "sizes": [
+    8,
+    16,
+    24
+   ],
+   "sa_L": 24,
+   "compare": [
+    "AR1-RF3",
+    "AR1-RF5",
+    "AR1-RF7",
+    "AR1-RF9",
+    "AR4-RF3",
+    "AR4-RF5",
+    "AR4-RF7",
+    "AR4-RF9",
+    "AR4-RF5-H2",
+    "AR4-RF9-H2",
+    "AR4-RF5-retrain",
+    "AR4-RF5-noq"
+   ]
+  },
+  "Lle16": {
+   "sizes": [
+    8,
+    16
+   ],
+   "sa_L": 16,
+   "compare": [
+    "AR4-RF5-Ltr16"
+   ]
+  }
+ },
+ "criterion_ranking": {
+  "subsets": {
+   "all": [
+    "AR1-RF3",
+    "AR1-RF5",
+    "AR1-RF7",
+    "AR1-RF9",
+    "AR4-RF3",
+    "AR4-RF5",
+    "AR4-RF7",
+    "AR4-RF9",
+    "AR4-RF5-H2",
+    "AR4-RF9-H2"
+   ],
+   "AR4": [
+    "AR4-RF3",
+    "AR4-RF5",
+    "AR4-RF7",
+    "AR4-RF9",
+    "AR4-RF5-H2",
+    "AR4-RF9-H2"
+   ]
+  },
+  "ar4rf5_cell": "AR4-RF5-retrain",
+  "ar4rf5_alongside": "AR4-RF5",
+  "metrics": [
+   "abs_r",
+   "E_m2_phase"
+  ],
+  "note": "internal: structure-level criterion (seed mean of the selected checkpoints) vs seed-mean driven L = 128 errors; Spearman, argmin, per-seed rho; all structures and the AR4 set"
+ },
+ "seeds_by_key": {
+  "AR4-RF5-retrain": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF7": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF9": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF5-H2": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF9-H2": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF3-D4": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF3-D4P": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF5-D4": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF5-D4P": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF7-D4": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF7-D4P": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR1-RF3": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR1-RF5": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR1-RF7": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR1-RF9": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "AR4-RF3": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "seeds_note": "M1 (r2c): six model seeds for EVERY structure that can be a candidate of the internal rule (AR1-RF3/5/7/9, AR4-RF3, AR4-RF5 retrain control, AR4-RF7, AR4-RF9, AR4-RF5-H2, AR4-RF9-H2) and for the matched controls; three for E10 and E6; the reused I5 nets have seeds 1-3",
+ "extension": {
+  "flag": "iters_max",
+  "min_seeds": 2,
+  "note": "S5: a key whose selected checkpoint ends on iters_max in >= min_seeds seeds gets the arm <key>-ext (one more doubling at the selected lr, all seeds); same lock group; reported alongside only, never used by the rule"
+ },
+ "hires": {
+  "sizes": [
+   16,
+   24
+  ],
+  "chains": 480,
+  "burn": 2000,
+  "nrec": 4000,
+  "note": "S3: recorded only; reference = all contract chains (train + validation), not held out"
+ },
+ "criterion_floor": {
+  "nrep": 20,
+  "note": "S3: contract-only noise floor of the frozen selection criterion (auditor floor.py)"
+ },
+ "selection_rule": {
+  "structures": [
+   "AR1-RF3",
+   "AR1-RF5",
+   "AR1-RF7",
+   "AR1-RF9",
+   "AR4-RF3",
+   "AR4-RF5",
+   "AR4-RF7",
+   "AR4-RF9",
+   "AR4-RF5-H2",
+   "AR4-RF9-H2"
+  ],
+  "ar4rf5_cell": "AR4-RF5-retrain",
+  "metrics": [
+   "abs_r",
+   "E_m2_phase"
+  ],
+  "test_metric": "E_m2_phase",
+  "k_floor": 2.0,
+  "min_excl_P": 2,
+  "source": "paper/manuscript/review/external_review_20261126/PROGRESS.md, section '2026-11-27 audit result and numeric form of the internal selection rule'",
+  "note": "reported analysis, flags only; complexity order (rf, hist, ar); tied: delta <= k sqrt(sig_s^2/n_s + sig_b^2/n_b), sig = max(floor SD, seed SD)"
+ },
+ "matched_control": {
+  "depth": 4,
+  "target_params": 119941,
+  "note": "r2 (Audit): depth / parameter-matched controls of the RF axis at AR4, H1. rf_mode fixeddepth: always 4 hidden conv layers, the first (RF-1)/2 are 3x3, the rest 1x1. -D4: width 64 (depth matched; parameters still grow with RF). -D4P: width = smallest width with >= target_params parameters (depth and parameter count matched; width then varies). The RF9 member of both families is AR4-RF9 itself (fixeddepth4 at width 64 is exactly the RF9 depth layout)."
+ },
+ "primary_family": {
+  "contrasts": [
+   "D_int"
+  ],
+  "metrics": [
+   "abs_r",
+   "E_m2_phase"
+  ],
+  "alpha": 0.05,
+  "note": "r2 (Audit): the only multiplicity-corrected family of the contract-0 stage (Holm over contrast x metric x period); every other contrast, the ranking and the rule flags are descriptive"
+ },
+ "confirmation": {
+  "cell0": "AR4-RF5-retrain",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "primary_metric": "E_m2_phase",
+  "alpha": 0.05,
+  "contracts": {
+   "1": {
+    "dir": "../headtohead/MAIN_OUT/s1/contract",
+    "contract_id": "ca247fa22c1508dbd580c112cadc4570fc6e639bda524e797b2e7c98d36d5cab"
+   },
+   "2": {
+    "dir": "../headtohead/MAIN_OUT/s2/contract",
+    "contract_id": "104dfbc0e8d898e2288124bd448eb56aa60cc6a04e677bac680784b77b477e93"
+   }
+  },
+  "note": "r2c (M2): second stage after the contract-0 run. Candidates = the rule choice F0 + tied set + replacement candidates + AR4-RF5 (confirm_candidates); re-trained from scratch on contracts 1 and 2 with the same recipe and seeds, evaluated on the same protocols against a fresh reference; reference model F0; primary family = candidate minus F0 on the steady-state E_m2_phase composite, contracts 1-2 pooled, Holm over the candidates; closed decision in stage_confirm_summary"
+ }
+}

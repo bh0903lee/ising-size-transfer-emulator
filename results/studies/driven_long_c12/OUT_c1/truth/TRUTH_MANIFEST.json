@@ -1,0 +1,16 @@
+{
+ "schema": "h2h_truth_manifest_v1",
+ "lock_sha": "d5ec746dd16b589a34f225d3442b8d5bbd50525000aa74920addeefab2d33281",
+ "completed_utc": "2026-12-09 13:11:55 UTC",
+ "files": {
+  "truth/truth_P1600_L128.npz": "b3a0ead93cbea7ef75a3f1511dd001a4c58e07315d161fc6968ac507ffeecdd0",
+  "truth/truth_P1600_L256.npz": "452362dd914a0a512dd63aa6478f248fbcf7dda9805d0a8f7448383cf1fe9c6d",
+  "truth/truth_P1600_L64.npz": "355d03072142702042415ee8d1a0677ca0be0dfa55178f81a7e6feed3753aa19",
+  "truth/truth_P3200_L128.npz": "83afab7ac724e71784c26d2ced063e215f51ce6bd71bcf0f3669d1943617cd0a",
+  "truth/truth_P3200_L256.npz": "20197d68c706c274cbc49bb9ab92dea96a226177e666d17994ce7df7064d9bf3",
+  "truth/truth_P3200_L64.npz": "fe7180b6aa48e01c89ff5bfb1d5048beccf21b5c712ab23614d92cda2726c803",
+  "truth/truth_P6400_L128.npz": "ba2d96e4b146094e159d960e1851c63c869aa3000d906cb88cbdc2df100ede59",
+  "truth/truth_P6400_L256.npz": "7b7b96e83543f76fd3a82a4a12917f9708b66c4fb0d77ff40ed56f51c577271d",
+  "truth/truth_P6400_L64.npz": "7aeaeecad17c162d230a1fdc81a5462cd42d4eda61d4aa7a087b85fa8bc1f893"
+ }
+}
