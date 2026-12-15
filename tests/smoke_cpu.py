@@ -98,7 +98,8 @@ def main():
         assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
         pngs = sorted(Path(td).glob('driven_overview_*.png'))
         assert len(pngs) == 3, pngs
-    assert 'in paper: cs.rep.nn0.s1.r' in r.stdout, 'emulator |r| on NN dataset 1 should match the printed value'
+    line = next(l for l in r.stdout.splitlines() if l.startswith('r[emu] NN 1 '))
+    assert 'in paper:' in line and '-0.030' in line, 'emulator r on NN dataset 1 should match the printed value -0.030'
     print(f'    3 plots written; {r.stdout.count("in paper:")} values marked as printed in the paper')
     print(f'smoke test passed in {time.time() - t0:.0f} s')
 

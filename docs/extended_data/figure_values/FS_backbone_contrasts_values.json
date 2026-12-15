@@ -1,0 +1,962 @@
+{
+ "figure": "FS_backbone_contrasts",
+ "panels": {
+  "a": [
+   {
+    "period": 200,
+    "dataset": "NN 1",
+    "model_seed": 1,
+    "contrast": -0.007291567026162293,
+    "lo": -0.0651692731069548,
+    "hi": 0.050586139054630226,
+    "keys": [
+     "n3.i9.mpnn.s1.sg",
+     "n3.i9.mpnn.s1.lo",
+     "n3.i9.mpnn.s1.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "NN 1",
+    "model_seed": 2,
+    "contrast": 0.209354391045656,
+    "lo": 0.12494374627323333,
+    "hi": 0.29376503581807867,
+    "keys": [
+     "n3.i9.mpnn.s2.sg",
+     "n3.i9.mpnn.s2.lo",
+     "n3.i9.mpnn.s2.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "NN 1",
+    "model_seed": 3,
+    "contrast": 0.03245935270486755,
+    "lo": -0.006489338788243301,
+    "hi": 0.0714080441979784,
+    "keys": [
+     "n3.i9.mpnn.s3.sg",
+     "n3.i9.mpnn.s3.lo",
+     "n3.i9.mpnn.s3.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "NN 3",
+    "model_seed": 2,
+    "contrast": 0.026298016573449212,
+    "lo": -0.0474053711041047,
+    "hi": 0.10000140425100312,
+    "keys": [
+     "nc12.d2.r200.d.s2",
+     "nc12.d2.r200.d.s2.lo",
+     "nc12.d2.r200.d.s2.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "J2 1",
+    "model_seed": 1,
+    "contrast": 0.004430931615158729,
+    "lo": -0.023895252060760354,
+    "hi": 0.03275711529107781,
+    "keys": [
+     "g1.j0.mpnn.s1.d",
+     "g1.j0.mpnn.s1.d.lo",
+     "g1.j0.mpnn.s1.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "J2 1",
+    "model_seed": 2,
+    "contrast": -0.0558816345678772,
+    "lo": -0.09016610778300707,
+    "hi": -0.021597161352747328,
+    "keys": [
+     "g1.j0.mpnn.s2.d",
+     "g1.j0.mpnn.s2.d.lo",
+     "g1.j0.mpnn.s2.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "J2 1",
+    "model_seed": 3,
+    "contrast": -0.04432316324916086,
+    "lo": -0.0849300889271296,
+    "hi": -0.0037162375711921186,
+    "keys": [
+     "g1.j0.mpnn.s3.d",
+     "g1.j0.mpnn.s3.d.lo",
+     "g1.j0.mpnn.s3.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "J2 2",
+    "model_seed": 1,
+    "contrast": -0.06743334421837366,
+    "lo": -0.10126105520455363,
+    "hi": -0.03360563323219369,
+    "keys": [
+     "g1.j1.mpnn.s1.d",
+     "g1.j1.mpnn.s1.d.lo",
+     "g1.j1.mpnn.s1.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "J2 2",
+    "model_seed": 2,
+    "contrast": -0.02509692794601137,
+    "lo": -0.05642318359358651,
+    "hi": 0.006229327701563765,
+    "keys": [
+     "g1.j1.mpnn.s2.d",
+     "g1.j1.mpnn.s2.d.lo",
+     "g1.j1.mpnn.s2.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "J2 2",
+    "model_seed": 3,
+    "contrast": -0.09726497144053459,
+    "lo": -0.13803313121316355,
+    "hi": -0.056496811667905635,
+    "keys": [
+     "g1.j1.mpnn.s3.d",
+     "g1.j1.mpnn.s3.d.lo",
+     "g1.j1.mpnn.s3.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "J2 3",
+    "model_seed": 1,
+    "contrast": -0.03335471483866781,
+    "lo": -0.06212014477040882,
+    "hi": -0.0045892849069268,
+    "keys": [
+     "g1.j2.mpnn.s1.d",
+     "g1.j2.mpnn.s1.d.lo",
+     "g1.j2.mpnn.s1.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "J2 3",
+    "model_seed": 2,
+    "contrast": -0.0450616872013756,
+    "lo": -0.07982686856387752,
+    "hi": -0.010296505838873676,
+    "keys": [
+     "g1.j2.mpnn.s2.d",
+     "g1.j2.mpnn.s2.d.lo",
+     "g1.j2.mpnn.s2.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "J2 3",
+    "model_seed": 3,
+    "contrast": -0.0072400066499063165,
+    "lo": -0.03729606833737725,
+    "hi": 0.022816055037564623,
+    "keys": [
+     "g1.j2.mpnn.s3.d",
+     "g1.j2.mpnn.s3.d.lo",
+     "g1.j2.mpnn.s3.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "Potts",
+    "model_seed": 1,
+    "contrast": 0.03457169802422433,
+    "lo": 0.01320231163018453,
+    "hi": 0.05594108441826413,
+    "keys": [
+     "g1.potts.mpnn.s1.d",
+     "g1.potts.mpnn.s1.d.lo",
+     "g1.potts.mpnn.s1.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "Potts",
+    "model_seed": 2,
+    "contrast": -0.027646377317699367,
+    "lo": -0.04866807613429404,
+    "hi": -0.006624678501104694,
+    "keys": [
+     "g1.potts.mpnn.s2.d",
+     "g1.potts.mpnn.s2.d.lo",
+     "g1.potts.mpnn.s2.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "Potts",
+    "model_seed": 3,
+    "contrast": 0.06705635628230389,
+    "lo": 0.046582317950023794,
+    "hi": 0.08753039461458398,
+    "keys": [
+     "g1.potts.mpnn.s3.d",
+     "g1.potts.mpnn.s3.d.lo",
+     "g1.potts.mpnn.s3.d.hi"
+    ]
+   },
+   {
+    "period": 400,
+    "dataset": "NN 2",
+    "model_seed": 2,
+    "contrast": 0.016536659323925007,
+    "lo": -0.047990851734541984,
+    "hi": 0.081064170382392,
+    "keys": [
+     "nc12.d1.r400.d.s2",
+     "nc12.d1.r400.d.s2.lo",
+     "nc12.d1.r400.d.s2.hi"
+    ]
+   },
+   {
+    "period": 400,
+    "dataset": "NN 2",
+    "model_seed": 3,
+    "contrast": -0.03808553008903781,
+    "lo": -0.07344869517201358,
+    "hi": -0.002722365006062044,
+    "keys": [
+     "nc12.d1.r400.d.s3",
+     "nc12.d1.r400.d.s3.lo",
+     "nc12.d1.r400.d.s3.hi"
+    ]
+   },
+   {
+    "period": 400,
+    "dataset": "NN 3",
+    "model_seed": 1,
+    "contrast": 0.007129539521770534,
+    "lo": -0.027335587359432277,
+    "hi": 0.041594666402973345,
+    "keys": [
+     "nc12.d2.r400.d.s1",
+     "nc12.d2.r400.d.s1.lo",
+     "nc12.d2.r400.d.s1.hi"
+    ]
+   },
+   {
+    "period": 400,
+    "dataset": "NN 3",
+    "model_seed": 3,
+    "contrast": -0.041912810914953025,
+    "lo": -0.07824850224445709,
+    "hi": -0.005577119585448959,
+    "keys": [
+     "nc12.d2.r400.d.s3",
+     "nc12.d2.r400.d.s3.lo",
+     "nc12.d2.r400.d.s3.hi"
+    ]
+   }
+  ],
+  "b": [
+   {
+    "contrast": "a.dremu",
+    "label": "AR4-RF9 (64) \u2212 AR4-RF5",
+    "dataset": 1,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": -0.04740821600620082,
+    "lo": -0.08462218211587486,
+    "hi": -0.010194249896526786,
+    "keys": [
+     "rfm.a.dremu.d0.s1",
+     "rfm.a.dremu.d0.s1.lo",
+     "rfm.a.dremu.d0.s1.hi"
+    ]
+   },
+   {
+    "contrast": "a.dremu",
+    "label": "AR4-RF9 (64) \u2212 AR4-RF5",
+    "dataset": 1,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.07369582181491174,
+    "lo": -0.10605017693261752,
+    "hi": -0.04134146669720597,
+    "keys": [
+     "rfm.a.dremu.d0.s2",
+     "rfm.a.dremu.d0.s2.lo",
+     "rfm.a.dremu.d0.s2.hi"
+    ]
+   },
+   {
+    "contrast": "a.dremu",
+    "label": "AR4-RF9 (64) \u2212 AR4-RF5",
+    "dataset": 1,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.009880679995229014,
+    "lo": -0.0601393673115943,
+    "hi": 0.04037800732113627,
+    "keys": [
+     "rfm.a.dremu.d0.s3",
+     "rfm.a.dremu.d0.s3.lo",
+     "rfm.a.dremu.d0.s3.hi"
+    ]
+   },
+   {
+    "contrast": "a.dremu",
+    "label": "AR4-RF9 (64) \u2212 AR4-RF5",
+    "dataset": 2,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": -0.05167034762685985,
+    "lo": -0.08418133772496494,
+    "hi": -0.01915935752875475,
+    "keys": [
+     "rfm.a.dremu.d1.s1",
+     "rfm.a.dremu.d1.s1.lo",
+     "rfm.a.dremu.d1.s1.hi"
+    ]
+   },
+   {
+    "contrast": "a.dremu",
+    "label": "AR4-RF9 (64) \u2212 AR4-RF5",
+    "dataset": 2,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": 0.17289887082461364,
+    "lo": 0.12728366180268882,
+    "hi": 0.21851407984653845,
+    "keys": [
+     "rfm.a.dremu.d1.s2",
+     "rfm.a.dremu.d1.s2.lo",
+     "rfm.a.dremu.d1.s2.hi"
+    ]
+   },
+   {
+    "contrast": "a.dremu",
+    "label": "AR4-RF9 (64) \u2212 AR4-RF5",
+    "dataset": 2,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.08454810509837807,
+    "lo": -0.1124790509961481,
+    "hi": -0.056617159200608023,
+    "keys": [
+     "rfm.a.dremu.d1.s3",
+     "rfm.a.dremu.d1.s3.lo",
+     "rfm.a.dremu.d1.s3.hi"
+    ]
+   },
+   {
+    "contrast": "a.dremu",
+    "label": "AR4-RF9 (64) \u2212 AR4-RF5",
+    "dataset": 3,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": -0.053036361626511486,
+    "lo": -0.08099723211205904,
+    "hi": -0.025075491140963923,
+    "keys": [
+     "rfm.a.dremu.d2.s1",
+     "rfm.a.dremu.d2.s1.lo",
+     "rfm.a.dremu.d2.s1.hi"
+    ]
+   },
+   {
+    "contrast": "a.dremu",
+    "label": "AR4-RF9 (64) \u2212 AR4-RF5",
+    "dataset": 3,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.029121115589770596,
+    "lo": -0.06128205468709563,
+    "hi": 0.00303982350755444,
+    "keys": [
+     "rfm.a.dremu.d2.s2",
+     "rfm.a.dremu.d2.s2.lo",
+     "rfm.a.dremu.d2.s2.hi"
+    ]
+   },
+   {
+    "contrast": "a.dremu",
+    "label": "AR4-RF9 (64) \u2212 AR4-RF5",
+    "dataset": 3,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.012781163464409606,
+    "lo": -0.06407308395760886,
+    "hi": 0.03851075702878964,
+    "keys": [
+     "rfm.a.dremu.d2.s3",
+     "rfm.a.dremu.d2.s3.lo",
+     "rfm.a.dremu.d2.s3.hi"
+    ]
+   },
+   {
+    "contrast": "ap.dremu",
+    "label": "AR4-RF9 (40) \u2212 AR4-RF5",
+    "dataset": 1,
+    "model_seed": 1,
+    "steady_state": false,
+    "value": -0.01797052737589433,
+    "keys": [
+     "rows ap/0/1 |r_new| - |r_emu|"
+    ]
+   },
+   {
+    "contrast": "ap.dremu",
+    "label": "AR4-RF9 (40) \u2212 AR4-RF5",
+    "dataset": 1,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.07124726430425621,
+    "lo": -0.12059500272456335,
+    "hi": -0.02189952588394907,
+    "keys": [
+     "rfm.ap.dremu.d0.s2",
+     "rfm.ap.dremu.d0.s2.lo",
+     "rfm.ap.dremu.d0.s2.hi"
+    ]
+   },
+   {
+    "contrast": "ap.dremu",
+    "label": "AR4-RF9 (40) \u2212 AR4-RF5",
+    "dataset": 1,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.021928506675192194,
+    "lo": -0.05365041386600872,
+    "hi": 0.009793400515624329,
+    "keys": [
+     "rfm.ap.dremu.d0.s3",
+     "rfm.ap.dremu.d0.s3.lo",
+     "rfm.ap.dremu.d0.s3.hi"
+    ]
+   },
+   {
+    "contrast": "ap.dremu",
+    "label": "AR4-RF9 (40) \u2212 AR4-RF5",
+    "dataset": 2,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": -0.020222778017823684,
+    "lo": -0.05386441700023479,
+    "hi": 0.013418860964587422,
+    "keys": [
+     "rfm.ap.dremu.d1.s1",
+     "rfm.ap.dremu.d1.s1.lo",
+     "rfm.ap.dremu.d1.s1.hi"
+    ]
+   },
+   {
+    "contrast": "ap.dremu",
+    "label": "AR4-RF9 (40) \u2212 AR4-RF5",
+    "dataset": 2,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.020991117783621616,
+    "lo": -0.06874669926266305,
+    "hi": 0.02676446369541982,
+    "keys": [
+     "rfm.ap.dremu.d1.s2",
+     "rfm.ap.dremu.d1.s2.lo",
+     "rfm.ap.dremu.d1.s2.hi"
+    ]
+   },
+   {
+    "contrast": "ap.dremu",
+    "label": "AR4-RF9 (40) \u2212 AR4-RF5",
+    "dataset": 2,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.10124713929176188,
+    "lo": -0.12847072042132174,
+    "hi": -0.074023558162202,
+    "keys": [
+     "rfm.ap.dremu.d1.s3",
+     "rfm.ap.dremu.d1.s3.lo",
+     "rfm.ap.dremu.d1.s3.hi"
+    ]
+   },
+   {
+    "contrast": "ap.dremu",
+    "label": "AR4-RF9 (40) \u2212 AR4-RF5",
+    "dataset": 3,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": -0.046453935951974445,
+    "lo": -0.09081184204480794,
+    "hi": -0.002096029859140959,
+    "keys": [
+     "rfm.ap.dremu.d2.s1",
+     "rfm.ap.dremu.d2.s1.lo",
+     "rfm.ap.dremu.d2.s1.hi"
+    ]
+   },
+   {
+    "contrast": "ap.dremu",
+    "label": "AR4-RF9 (40) \u2212 AR4-RF5",
+    "dataset": 3,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.024850744431761163,
+    "lo": -0.07467782739801898,
+    "hi": 0.024976338534496656,
+    "keys": [
+     "rfm.ap.dremu.d2.s2",
+     "rfm.ap.dremu.d2.s2.lo",
+     "rfm.ap.dremu.d2.s2.hi"
+    ]
+   },
+   {
+    "contrast": "ap.dremu",
+    "label": "AR4-RF9 (40) \u2212 AR4-RF5",
+    "dataset": 3,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.02578992108814082,
+    "lo": -0.07200917520906212,
+    "hi": 0.02042933303278048,
+    "keys": [
+     "rfm.ap.dremu.d2.s3",
+     "rfm.ap.dremu.d2.s3.lo",
+     "rfm.ap.dremu.d2.s3.hi"
+    ]
+   },
+   {
+    "contrast": "ap.drmp7",
+    "label": "AR4-RF9 (40) \u2212 MPNN",
+    "dataset": 1,
+    "model_seed": 1,
+    "steady_state": false,
+    "value": -0.022401458991053058,
+    "keys": [
+     "rows ap/0/1 |r_new| - |r_mp7|"
+    ]
+   },
+   {
+    "contrast": "ap.drmp7",
+    "label": "AR4-RF9 (40) \u2212 MPNN",
+    "dataset": 1,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.015365629736379005,
+    "lo": -0.061174383176018074,
+    "hi": 0.030443123703260064,
+    "keys": [
+     "rfm.ap.drmp7.d0.s2",
+     "rfm.ap.drmp7.d0.s2.lo",
+     "rfm.ap.drmp7.d0.s2.hi"
+    ]
+   },
+   {
+    "contrast": "ap.drmp7",
+    "label": "AR4-RF9 (40) \u2212 MPNN",
+    "dataset": 1,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": 0.022394656573968663,
+    "lo": -0.01577939397188889,
+    "hi": 0.06056870711982622,
+    "keys": [
+     "rfm.ap.drmp7.d0.s3",
+     "rfm.ap.drmp7.d0.s3.lo",
+     "rfm.ap.drmp7.d0.s3.hi"
+    ]
+   },
+   {
+    "contrast": "ap.drmp7",
+    "label": "AR4-RF9 (40) \u2212 MPNN",
+    "dataset": 2,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": 0.047210566200549975,
+    "lo": 0.015017867956895158,
+    "hi": 0.07940326444420479,
+    "keys": [
+     "rfm.ap.drmp7.d1.s1",
+     "rfm.ap.drmp7.d1.s1.lo",
+     "rfm.ap.drmp7.d1.s1.hi"
+    ]
+   },
+   {
+    "contrast": "ap.drmp7",
+    "label": "AR4-RF9 (40) \u2212 MPNN",
+    "dataset": 2,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": 0.004105810162389756,
+    "lo": -0.038950353651812715,
+    "hi": 0.04716197397659223,
+    "keys": [
+     "rfm.ap.drmp7.d1.s2",
+     "rfm.ap.drmp7.d1.s2.lo",
+     "rfm.ap.drmp7.d1.s2.hi"
+    ]
+   },
+   {
+    "contrast": "ap.drmp7",
+    "label": "AR4-RF9 (40) \u2212 MPNN",
+    "dataset": 2,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.003982167851227292,
+    "lo": -0.037255953261203116,
+    "hi": 0.029291617558748533,
+    "keys": [
+     "rfm.ap.drmp7.d1.s3",
+     "rfm.ap.drmp7.d1.s3.lo",
+     "rfm.ap.drmp7.d1.s3.hi"
+    ]
+   },
+   {
+    "contrast": "ap.drmp7",
+    "label": "AR4-RF9 (40) \u2212 MPNN",
+    "dataset": 3,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": -0.013099221113306636,
+    "lo": -0.05867240414053732,
+    "hi": 0.03247396191392405,
+    "keys": [
+     "rfm.ap.drmp7.d2.s1",
+     "rfm.ap.drmp7.d2.s1.lo",
+     "rfm.ap.drmp7.d2.s1.hi"
+    ]
+   },
+   {
+    "contrast": "ap.drmp7",
+    "label": "AR4-RF9 (40) \u2212 MPNN",
+    "dataset": 3,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": 0.020210942769614437,
+    "lo": -0.013593972525104747,
+    "hi": 0.05401585806433362,
+    "keys": [
+     "rfm.ap.drmp7.d2.s2",
+     "rfm.ap.drmp7.d2.s2.lo",
+     "rfm.ap.drmp7.d2.s2.hi"
+    ]
+   },
+   {
+    "contrast": "ap.drmp7",
+    "label": "AR4-RF9 (40) \u2212 MPNN",
+    "dataset": 3,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.018549914438234505,
+    "lo": -0.0637822056829222,
+    "hi": 0.02668237680645319,
+    "keys": [
+     "rfm.ap.drmp7.d2.s3",
+     "rfm.ap.drmp7.d2.s3.lo",
+     "rfm.ap.drmp7.d2.s3.hi"
+    ]
+   },
+   {
+    "contrast": "b.drmp7",
+    "label": "radius-2 MPNN \u2212 MPNN",
+    "dataset": 1,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": 0.03661373348611563,
+    "lo": -0.014337435678666334,
+    "hi": 0.08756490265089759,
+    "keys": [
+     "rfm.b.drmp7.d0.s1",
+     "rfm.b.drmp7.d0.s1.lo",
+     "rfm.b.drmp7.d0.s1.hi"
+    ]
+   },
+   {
+    "contrast": "b.drmp7",
+    "label": "radius-2 MPNN \u2212 MPNN",
+    "dataset": 1,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.01636541822097115,
+    "lo": -0.061231667033823774,
+    "hi": 0.028500830591881472,
+    "keys": [
+     "rfm.b.drmp7.d0.s2",
+     "rfm.b.drmp7.d0.s2.lo",
+     "rfm.b.drmp7.d0.s2.hi"
+    ]
+   },
+   {
+    "contrast": "b.drmp7",
+    "label": "radius-2 MPNN \u2212 MPNN",
+    "dataset": 1,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": 0.011378013919659646,
+    "lo": -0.023380859273995178,
+    "hi": 0.04613688711331447,
+    "keys": [
+     "rfm.b.drmp7.d0.s3",
+     "rfm.b.drmp7.d0.s3.lo",
+     "rfm.b.drmp7.d0.s3.hi"
+    ]
+   },
+   {
+    "contrast": "b.drmp7",
+    "label": "radius-2 MPNN \u2212 MPNN",
+    "dataset": 2,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": 0.02934075580960749,
+    "lo": -0.001441647912969548,
+    "hi": 0.06012315953218453,
+    "keys": [
+     "rfm.b.drmp7.d1.s1",
+     "rfm.b.drmp7.d1.s1.lo",
+     "rfm.b.drmp7.d1.s1.hi"
+    ]
+   },
+   {
+    "contrast": "b.drmp7",
+    "label": "radius-2 MPNN \u2212 MPNN",
+    "dataset": 2,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": 0.013420595171252492,
+    "lo": -0.01930873044955917,
+    "hi": 0.046149920792064154,
+    "keys": [
+     "rfm.b.drmp7.d1.s2",
+     "rfm.b.drmp7.d1.s2.lo",
+     "rfm.b.drmp7.d1.s2.hi"
+    ]
+   },
+   {
+    "contrast": "b.drmp7",
+    "label": "radius-2 MPNN \u2212 MPNN",
+    "dataset": 2,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": 0.02466429750156751,
+    "lo": -0.018642326447765832,
+    "hi": 0.06797092145090086,
+    "keys": [
+     "rfm.b.drmp7.d1.s3",
+     "rfm.b.drmp7.d1.s3.lo",
+     "rfm.b.drmp7.d1.s3.hi"
+    ]
+   },
+   {
+    "contrast": "b.drmp7",
+    "label": "radius-2 MPNN \u2212 MPNN",
+    "dataset": 3,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": -0.02240859836537268,
+    "lo": -0.06146049616003867,
+    "hi": 0.016643299429293316,
+    "keys": [
+     "rfm.b.drmp7.d2.s1",
+     "rfm.b.drmp7.d2.s1.lo",
+     "rfm.b.drmp7.d2.s1.hi"
+    ]
+   },
+   {
+    "contrast": "b.drmp7",
+    "label": "radius-2 MPNN \u2212 MPNN",
+    "dataset": 3,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": 0.036375037463527105,
+    "lo": 0.00016375518435086944,
+    "hi": 0.07258631974270334,
+    "keys": [
+     "rfm.b.drmp7.d2.s2",
+     "rfm.b.drmp7.d2.s2.lo",
+     "rfm.b.drmp7.d2.s2.hi"
+    ]
+   },
+   {
+    "contrast": "b.drmp7",
+    "label": "radius-2 MPNN \u2212 MPNN",
+    "dataset": 3,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": 0.014323663875522752,
+    "lo": -0.0368187539974637,
+    "hi": 0.06546608174850921,
+    "keys": [
+     "rfm.b.drmp7.d2.s3",
+     "rfm.b.drmp7.d2.s3.lo",
+     "rfm.b.drmp7.d2.s3.hi"
+    ]
+   },
+   {
+    "contrast": "b.dremu",
+    "label": "radius-2 MPNN \u2212 AR4-RF5",
+    "dataset": 1,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": 0.04104466510127436,
+    "lo": -0.010691217195966024,
+    "hi": 0.09278054739851474,
+    "keys": [
+     "rfm.b.dremu.d0.s1",
+     "rfm.b.dremu.d0.s1.lo",
+     "rfm.b.dremu.d0.s1.hi"
+    ]
+   },
+   {
+    "contrast": "b.dremu",
+    "label": "radius-2 MPNN \u2212 AR4-RF5",
+    "dataset": 1,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.07224705278884835,
+    "lo": -0.12093916346237495,
+    "hi": -0.02355494211532176,
+    "keys": [
+     "rfm.b.dremu.d0.s2",
+     "rfm.b.dremu.d0.s2.lo",
+     "rfm.b.dremu.d0.s2.hi"
+    ]
+   },
+   {
+    "contrast": "b.dremu",
+    "label": "radius-2 MPNN \u2212 AR4-RF5",
+    "dataset": 1,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.03294514932950121,
+    "lo": -0.06240712964752898,
+    "hi": -0.003483169011473438,
+    "keys": [
+     "rfm.b.dremu.d0.s3",
+     "rfm.b.dremu.d0.s3.lo",
+     "rfm.b.dremu.d0.s3.hi"
+    ]
+   },
+   {
+    "contrast": "b.dremu",
+    "label": "radius-2 MPNN \u2212 AR4-RF5",
+    "dataset": 2,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": -0.03809258840876617,
+    "lo": -0.0710761558465708,
+    "hi": -0.005109020970961539,
+    "keys": [
+     "rfm.b.dremu.d1.s1",
+     "rfm.b.dremu.d1.s1.lo",
+     "rfm.b.dremu.d1.s1.hi"
+    ]
+   },
+   {
+    "contrast": "b.dremu",
+    "label": "radius-2 MPNN \u2212 AR4-RF5",
+    "dataset": 2,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.01167633277475888,
+    "lo": -0.04435771728048101,
+    "hi": 0.021005051730963252,
+    "keys": [
+     "rfm.b.dremu.d1.s2",
+     "rfm.b.dremu.d1.s2.lo",
+     "rfm.b.dremu.d1.s2.hi"
+    ]
+   },
+   {
+    "contrast": "b.dremu",
+    "label": "radius-2 MPNN \u2212 AR4-RF5",
+    "dataset": 2,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": -0.07260067393896708,
+    "lo": -0.10114856344194138,
+    "hi": -0.04405278443599277,
+    "keys": [
+     "rfm.b.dremu.d1.s3",
+     "rfm.b.dremu.d1.s3.lo",
+     "rfm.b.dremu.d1.s3.hi"
+    ]
+   },
+   {
+    "contrast": "b.dremu",
+    "label": "radius-2 MPNN \u2212 AR4-RF5",
+    "dataset": 3,
+    "model_seed": 1,
+    "steady_state": true,
+    "value": -0.05576331320404049,
+    "lo": -0.09349966218063391,
+    "hi": -0.018026964227447068,
+    "keys": [
+     "rfm.b.dremu.d2.s1",
+     "rfm.b.dremu.d2.s1.lo",
+     "rfm.b.dremu.d2.s1.hi"
+    ]
+   },
+   {
+    "contrast": "b.dremu",
+    "label": "radius-2 MPNN \u2212 AR4-RF5",
+    "dataset": 3,
+    "model_seed": 2,
+    "steady_state": true,
+    "value": -0.008686649737848495,
+    "lo": -0.06058391157784657,
+    "hi": 0.04321061210214958,
+    "keys": [
+     "rfm.b.dremu.d2.s2",
+     "rfm.b.dremu.d2.s2.lo",
+     "rfm.b.dremu.d2.s2.hi"
+    ]
+   },
+   {
+    "contrast": "b.dremu",
+    "label": "radius-2 MPNN \u2212 AR4-RF5",
+    "dataset": 3,
+    "model_seed": 3,
+    "steady_state": true,
+    "value": 0.007083657225616435,
+    "lo": -0.045102692385132113,
+    "hi": 0.059270006836364984,
+    "keys": [
+     "rfm.b.dremu.d2.s3",
+     "rfm.b.dremu.d2.s3.lo",
+     "rfm.b.dremu.d2.s3.hi"
+    ]
+   }
+  ]
+ },
+ "signs": {
+  "emu.NN": [
+   5,
+   5
+  ],
+  "emu.J2": [
+   3,
+   9
+  ],
+  "emu.Potts": [
+   3,
+   3
+  ],
+  "mpnn.NN": [
+   2,
+   5
+  ],
+  "mpnn.J2": [
+   3,
+   9
+  ],
+  "mpnn.Potts": [
+   3,
+   3
+  ]
+ }
+}

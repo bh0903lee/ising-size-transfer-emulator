@@ -40,7 +40,7 @@ phi^6 extension also needs a C++ compiler (`g++`).
 | `numbers/` | the scripts that computed the paper's numbers from the result files (`numbers/sources/*.py`) and `numbers/recompute.py` |
 | `checks/` | small scripts that read `results/` and print or plot a study's main result |
 | `tests/smoke_cpu.py` | CPU smoke test |
-| `docs/` | Extended Data Tables (supplementary tables not in the paper; to be added) |
+| `docs/extended_data/` | Extended Data Tables (repository document, not part of the submitted supplementary material), their CSV and the numbers behind the figures |
 
 ## Quick checks (CPU, no download)
 
@@ -59,7 +59,7 @@ in `results/paper_numbers.json`. They are simple result checks, not the paper's 
 per result. `check_driven_overview.py` also cross-checks its values against
 `docs/extended_data/figure_values/F11_values.json` when that file is present.
 
-`checks/trace_numbers.py` finds 2,378 of the paper's 2,743 non-integer numbers verbatim in the included result files;
+`checks/trace_numbers.py` finds 2,395 of the paper's 2,778 non-integer numbers verbatim in the included result files;
 the others are derived (differences, ratios, means over seeds, intervals) or come from per-chain arrays.
 `numbers/recompute.py` runs the number scripts against `results/`: those whose inputs are included (period scan,
 second-half window, size scan, long-wavelength structure factor, alternative backbones, TDGL and phi^6 models)
@@ -210,7 +210,22 @@ rollout, checksums, scorer, GP-FSS wrapper), `studies/pilot2/p2.py` (coarse emul
 
 ## Extended Data Tables
 
-Supplementary tables with per-study detail: `docs/` (EXTENDED_DATA_TABLES placeholder; to be added).
+`docs/extended_data/` is a repository document, not part of the submitted supplementary material: per-unit and
+per-condition tables behind the paper's summaries (9 tables), with every entry taken from `results/paper_numbers.json`.
+
+- `extended_data_tables.pdf` (17 pages) and its source `extended_data_tables.tex`.
+- `extended_data_tables.csv`: one row per table entry (1,850 rows). Columns:
+  - `table`: Extended Data Table number;
+  - `block`: sub-table or panel inside the table (empty if none);
+  - `row`, `column`: row and column labels as printed (dataset, model seed, method, condition; quantity);
+  - `role`: what the entry is: `value` (point value), `lo` / `hi` (95 % interval bounds), `min` / `max` (range over
+    seeds or units), `n` (count), `m` / `sd` (mean and standard deviation);
+  - `key`: key of the number in `results/paper_numbers.json`;
+  - `value`: unrounded value;
+  - `printed`: the value as printed in the table.
+- `figure_values/*.json`: the numbers behind the paper's figures (one file per figure, e.g. `F11_values.json` for
+  Figure 1), as computed by the figure scripts; `checks/check_driven_overview.py` cross-checks against
+  `F11_values.json`.
 
 ## Names used in files
 

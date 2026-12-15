@@ -1,0 +1,643 @@
+\newif\ifiopart
+\ioparttrue
+
+
+\ifiopart
+  \documentclass[12pt]{iopart}
+  \usepackage{iopams}
+\else
+  \documentclass[11pt,a4paper]{article}
+  \usepackage{amssymb}
+  \usepackage[margin=2.5cm]{geometry}
+  \newcommand{\br}{\hline\hline}
+  \newcommand{\mr}{\hline}
+  \newcommand{\submitto}[1]{\noindent{\small Submitted to: \emph{#1}}\par}
+  \newcommand{\address}[1]{\par\noindent{\small #1}\par}
+  \newcommand{\ead}[1]{\par\noindent{\small E-mail: #1}\par}
+  \newcommand{\ack}{\section*{Acknowledgments}}
+  \newcommand{\lineup}{}
+  \newcommand{\0}{\phantom{0}}
+  \newcommand{\eref}[1]{(\ref{#1})}
+  \newcommand{\tref}[1]{table~\ref{#1}}
+  \newcommand{\fref}[1]{figure~\ref{#1}}
+  \newcommand{\sref}[1]{section~\ref{#1}}
+  \newcommand{\Eref}[1]{Equation~(\ref{#1})}
+  \newcommand{\Tref}[1]{Table~\ref{#1}}
+  \newcommand{\Fref}[1]{Figure~\ref{#1}}
+  \newcommand{\Sref}[1]{Section~\ref{#1}}
+  \newenvironment{indented}{\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{0pt}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}}}{\end{list}}
+\fi
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\ifiopart
+  \expandafter\let\csname equation*\endcsname\relax
+  \expandafter\let\csname endequation*\endcsname\relax
+\fi
+\usepackage{amsmath}
+\providecommand{\etal}{\emph{et al}}
+
+\newcommand{\appref}[1]{\ifiopart\ref{#1}\else appendix~\ref{#1}\fi}
+
+\newcommand{\Ltwo}{\langle m^2\rangle}
+\newcommand{\Ufour}{U_4}
+\newcommand{\Tc}{T_{\mathrm{c}}}
+\newcommand{\GPFSS}{GP-FSS}
+\newcommand{\Jt}[1]{\ensuremath{J_2{=}#1}}
+\newcommand{\ie}{i.e.}
+\newcommand{\eg}{e.g.}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\tablename}{Extended Data Table}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\makeatletter
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-1.5ex plus -.5ex minus -.2ex}{0.6ex plus .2ex}{\normalfont\small\itshape}}
+\makeatother
+
+
+\providecommand{\stk}[2]{\begin{tabular}[t]{@{}c@{}}#1\\ {[#2]}\end{tabular}}%
+\begin{document}
+
+\title[Extended Data Tables]{Extended Data Tables}
+\author{Byounghwa Lee and Kyoung-Min Kim}
+\ifiopart\else\maketitle\fi
+
+\noindent\textbf{Extended Data Tables (repository document, not part of the submitted supplementary material).} Companion to \emph{A learned stochastic simulator trained on small Ising lattices predicts the suppressed large-system response to periodic temperature driving}. These tables give expanded numerical results, including per-unit values where available, seed-level summaries and the contrasts behind the figures and shortened tables of the article and its supplementary material. Definitions, symbols and section numbers (with an ``S'' prefix: supplementary material) are those of the article. The tables are generated from the same value file as the article.
+
+\begin{table}
+\caption{\label{edtab:units}Every unit: relative loop-area error $r$ at $L=128$ under the period-200 drive (cycle window 8--23) and, for the emulator on the NN datasets, in runs of twice as many cycles scored over the second half (cycles 24--47 at period 200, 16--31 at period 400; $L=128$ and 256). Time-resolved FSS: time-resolved finite-size scaling, one prediction per system, scored against each dataset's reference; MPNN: message-passing neural network; dilated ResNet: dilated residual network. Paired contrasts with paired-bootstrap 95\% intervals. --: not scored, periodic stationarity of the unit or its reference not established (section~S3.2); empty: not run. $^\dagger$\,Finite-window comparison; all other units of that window are steady state.}
+\footnotesize\setlength{\tabcolsep}{1.6pt}
+\centering
+\begin{tabular}{@{}llcccccc@{}}
+\br
+ & & \multicolumn{6}{c}{period 200, $L=128$, cycles 8--23}\\
+\begin{tabular}[b]{@{}l@{}}System,\\ dataset\end{tabular} & seed & emulator & \begin{tabular}[b]{@{}c@{}}time-resolved\\ FSS\end{tabular} & $|r_{\mathrm{FSS}}|-|r_{\mathrm{emu}}|$ & MPNN & \begin{tabular}[b]{@{}c@{}}dilated ResNet\end{tabular} & $|r_{\mathrm{MPNN}}|-|r_{\mathrm{emu}}|$\\
+\mr
+\mr
+NN, 1 & 1 & $\ensuremath{-0.030}$ & $\ensuremath{+12.60}$ & $12.6$ $[12.1,13.0]$ & $\ensuremath{+0.023}$ & -- & $\ensuremath{-0.007}$ $[\ensuremath{-0.07},0.05]$\\
+ & 2 & $\ensuremath{-0.054}$ &  & $12.5$ $[12.1,13.0]$ & $\ensuremath{+0.263}$ & $\ensuremath{+15.1}$ & $\ensuremath{+0.209}$ $[0.12,0.29]$\\
+ & 3 & $\ensuremath{-0.083}$ &  & $12.5$ $[12.1,13.0]$ & $\ensuremath{-0.115}$ & $\ensuremath{+12.9}$ & $\ensuremath{+0.032}$ $[\ensuremath{-0.01},0.07]$\\
+\mr
+NN, 2 & 1 & -- & -- & -- & -- &  & --\\
+ & 2 & -- &  & -- & -- &  & --\\
+ & 3 & -- &  & -- & -- &  & --\\
+\mr
+NN, 3 & 1 & $\ensuremath{-0.090}$ & $\ensuremath{+12.56}$ & $12.5$ $[12.0,12.9]$ & -- &  & --\\
+ & 2 & $\ensuremath{-0.087}$ &  & $12.5$ $[12.0,12.9]$ & $\ensuremath{+0.113}$ &  & $\ensuremath{+0.026}$ $[\ensuremath{-0.047},\ensuremath{+0.100}]$\\
+ & 3 & -- &  & -- & $\ensuremath{-0.018}$ &  & --\\
+\mr
+\Jt{0.5}, 1 & 1 & $\ensuremath{-0.053}$ & $\ensuremath{+12.81}$ & $12.8$ $[12.5,13.1]$ & $\ensuremath{-0.057}$ & $\ensuremath{+15.618}$ & $\ensuremath{+0.004}$ $[\ensuremath{-0.024},\ensuremath{+0.033}]$\\
+ & 2 & $\ensuremath{+0.088}$ &  & $12.7$ $[12.5,13.0]$ & $\ensuremath{+0.032}$ & $\ensuremath{-0.059}$ & $\ensuremath{-0.056}$ $[\ensuremath{-0.090},\ensuremath{-0.022}]$\\
+ & 3 & $\ensuremath{+0.051}$ &  & $12.8$ $[12.5,13.0]$ & $\ensuremath{-0.007}$ & $\ensuremath{+13.152}$ & $\ensuremath{-0.044}$ $[\ensuremath{-0.085},\ensuremath{-0.004}]$\\
+\Jt{0.5}, 2 & 1 & $\ensuremath{+0.078}$ & $\ensuremath{+12.80}$ & $12.7$ $[12.4,13.0]$ & $\ensuremath{+0.011}$ & $\ensuremath{+15.677}$ & $\ensuremath{-0.067}$ $[\ensuremath{-0.101},\ensuremath{-0.034}]$\\
+ & 2 & $\ensuremath{+0.043}$ &  & $12.8$ $[12.5,13.0]$ & $\ensuremath{+0.018}$ & $\ensuremath{+13.299}$ & $\ensuremath{-0.025}$ $[\ensuremath{-0.056},\ensuremath{+0.006}]$\\
+ & 3 & $\ensuremath{-0.110}$ &  & $12.7$ $[12.4,13.0]$ & $\ensuremath{+0.013}$ & $\ensuremath{+13.366}$ & $\ensuremath{-0.097}$ $[\ensuremath{-0.138},\ensuremath{-0.056}]$\\
+\Jt{0.5}, 3 & 1 & $\ensuremath{-0.064}$ & $\ensuremath{+12.76}$ & $12.7$ $[12.4,13.0]$ & $\ensuremath{-0.031}$ & $\ensuremath{+15.086}$ & $\ensuremath{-0.033}$ $[\ensuremath{-0.062},\ensuremath{-0.005}]$\\
+ & 2 & $\ensuremath{+0.047}$ &  & $12.7$ $[12.5,13.0]$ & $\ensuremath{+0.002}$ & $\ensuremath{-0.128}$ & $\ensuremath{-0.045}$ $[\ensuremath{-0.080},\ensuremath{-0.010}]$\\
+ & 3 & $\ensuremath{+0.041}$ &  & $12.7$ $[12.5,13.0]$ & $\ensuremath{+0.034}$ & $\ensuremath{+12.745}$ & $\ensuremath{-0.007}$ $[\ensuremath{-0.037},\ensuremath{+0.023}]$\\
+Potts & 1 & $\ensuremath{-0.039}$ & $\ensuremath{+18.13}$ & $18.1$ $[17.8,18.4]$ & $\ensuremath{-0.074}$ & $\ensuremath{-0.184}$ & $\ensuremath{+0.035}$ $[\ensuremath{+0.013},\ensuremath{+0.056}]$\\
+ & 2 & $\ensuremath{-0.080}$ &  & $18.1$ $[17.8,18.3]$ & $\ensuremath{-0.053}$ & $\ensuremath{+38.993}$ & $\ensuremath{-0.028}$ $[\ensuremath{-0.049},\ensuremath{-0.007}]$\\
+ & 3 & $\ensuremath{-0.060}$ &  & $18.1$ $[17.8,18.4]$ & $\ensuremath{-0.127}$ & $\ensuremath{+38.552}$ & $\ensuremath{+0.067}$ $[\ensuremath{+0.047},\ensuremath{+0.088}]$\\
+\br
+\end{tabular}
+\end{table}
+
+\begin{table}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\centering
+{\small Table~1 (continued).}\par\smallskip
+\begin{tabular}{@{}llrrrr@{}}
+\br
+ & & \multicolumn{4}{c}{\begin{tabular}[b]{@{}c@{}}emulator, second half of 48 ($P=200$)\\ or 32 ($P=400$) cycles\end{tabular}}\\
+\begin{tabular}[b]{@{}l@{}}System,\\ dataset\end{tabular} & seed & $P=200$, $L=128$ & $P=200$, $L=256$ & $P=400$, $L=128$ & $P=400$, $L=256$\\
+\mr
+\mr
+NN, 1 & 1 & $\ensuremath{-0.081}$ & $\ensuremath{-0.052}$ & $\ensuremath{-0.083}$ & $\ensuremath{-0.067}$\\
+ & 2 & $\ensuremath{-0.042}$ & $\ensuremath{-0.048}$ & $\ensuremath{-0.065}$ & $\ensuremath{-0.066}$\\
+ & 3 & $\ensuremath{-0.099}$$^\dagger$ & $\ensuremath{-0.081}$ & $\ensuremath{-0.092}$ & $\ensuremath{-0.108}$\\
+\mr
+NN, 2 & 1 & $\ensuremath{-0.070}$$^\dagger$ & $\ensuremath{-0.094}$ & $\ensuremath{-0.081}$ & $\ensuremath{-0.089}$\\
+ & 2 & $\ensuremath{-0.050}$$^\dagger$ & $\ensuremath{-0.096}$ & $\ensuremath{-0.098}$ & $\ensuremath{-0.082}$\\
+ & 3 & $\ensuremath{-0.033}$$^\dagger$ & $\ensuremath{-0.066}$ & $\ensuremath{-0.064}$ & $\ensuremath{-0.071}$\\
+\mr
+NN, 3 & 1 & $\ensuremath{-0.097}$ & $\ensuremath{-0.119}$$^\dagger$ & $\ensuremath{-0.110}$ & $\ensuremath{-0.087}$\\
+ & 2 & $\ensuremath{-0.045}$ & $\ensuremath{-0.077}$ & $\ensuremath{-0.104}$ & $\ensuremath{-0.092}$\\
+ & 3 & $\ensuremath{-0.109}$ & $\ensuremath{-0.104}$ & $\ensuremath{-0.129}$ & $\ensuremath{-0.101}$\\
+\br
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}
+\caption{\label{edtab:sizescan}Size scan: reference window-mean $m^2$ and, over the three model seeds, the range of the window-mean $m^2$ ratio (model over reference) and of the phase-curve error $\bar E^{\log}_{m^2}$. The size scan reports all units; at period 1600 and $L=16$ periodic stationarity of the reference is not established, and at period 200 and $L=128$ (cycles 24--47) that of model seed 3 is not established; these two rows thus contain finite-window comparisons.}
+\footnotesize\centering
+\begin{tabular}{@{}llccc@{}}
+\br
+$P$ & $L$ & reference $m^2$ & $m^2$ ratio & $\bar E^{\log}_{m^2}$\\
+\mr
+200 & 16 & 0.4919 & 0.987--0.994 & 0.020--0.029\\
+200 & 24 & 0.3724 & 0.971--0.982 & 0.031--0.039\\
+200 & 32 & 0.2767 & 0.959--0.986 & 0.032--0.041\\
+200 & 64 & 0.0917 & 0.948--1.025 & 0.035--0.047\\
+200 & 128 & 0.0239 & 0.939--1.005 & 0.029--0.051\\
+200 & 256 & 0.0059 & 0.960--1.017 & 0.029--0.042\\
+1600 & 16 & 0.5178 & 0.996--1.001 & 0.007--0.011\\
+1600 & 24 & 0.4571 & 0.991--0.997 & 0.016--0.020\\
+1600 & 32 & 0.4099 & 0.977--0.985 & 0.030--0.033\\
+1600 & 64 & 0.2193 & 0.908--0.932 & 0.068--0.087\\
+1600 & 128 & 0.0611 & 0.869--0.880 & 0.099--0.106\\
+1600 & 256 & 0.0145 & 0.907--0.945 & 0.060--0.075\\
+\br
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}
+\caption{\label{edtab:dxifull}Period scan, all values (main-text figure~4); nearest-neighbour Ising model, each dataset against its own reference and small-system runs. $\xi$: largest validated correlation length over the cycle (microscopic lattice units); $\xi$ ratio: emulator over reference at the phase of the reference maximum, $L=256$; $s_{16,24}$, $s_{128,256}$: effective size exponents, in the $L=128$ row. Emulator and message-passing neural network (MPNN): range over three model seeds. Extrapolations: range of $\bar E^{\log}_{m^2}$ over the four small-system extrapolations. Closure fit: root-mean-square log residual on the $L=8$--24 runs (close fit: at most 0.05). Cycle window: scored cycles, counted from 0; in parentheses, those of the MPNN and the crossover closure, which at $P\ge1600$ are scored over a run half as long against its own reference. Periodic stationarity is not established for the $L=128$ reference at $P=100$ and 200 and for the emulator at $P=100$ (all model seeds) and $P=200$ (model seed 2). $^{\rm b}$\,Includes finite-window extrapolation comparisons: the crossover form at $L=256$ and, on datasets 2 and 3 at $P=6400$, at $L=128$; on dataset 3 at $P=6400$ and $L=256$ also time-resolved FSS. $^{\rm c}$\,The interval of the $|r|$ contrast with the crossover form includes zero for all three model seeds.}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}rcrccccccc@{}}
+\br
+ & & & & & & & \multicolumn{3}{c}{emulator}\\
+$P$ & cycle window & $L$ & dataset & $\xi$ & $s_{16,24}$ & $s_{128,256}$ & $\bar E^{\log}_{m^2}$ & $r$ & $\xi$ ratio\\
+\mr
+100 & 32--63 & 128 & 1 & 17.3 & 0.67 & 2.02 & 0.028--0.057 & $\ensuremath{-0.087}$ to $\ensuremath{-0.023}$ & --\\
+ &  & 256 & 1 & 17.2 &  &  &  &  & \\
+200 & 8--23 & 128 & 1 & 14.7 & 0.69 & 1.99 & 0.029--0.042 & $\ensuremath{-0.066}$ to $\ensuremath{-0.020}$ & --\\
+ &  & 256 & 1 & 15.0 &  &  &  &  & \\
+400 & 5--15 & 128 & 1 & 14.4 & 0.53 & 2.01 & 0.039--0.060 & $\ensuremath{-0.102}$ to $\ensuremath{-0.052}$ & --\\
+ &  & 256 & 1 & 16.3 &  &  &  &  & \\
+800 & 4--11 & 128 & 1 & 18.8 & 0.38 & 2.00 & 0.072--0.095 & $\ensuremath{-0.124}$ to $\ensuremath{-0.081}$ & --\\
+ &  & 256 & 1 & 21.5 &  &  &  &  & \\
+\br
+\end{tabular}\par\medskip
+\begin{tabular}{@{}rcrcccccc@{}}
+\br
+ & & & & & & \multicolumn{3}{c}{crossover closure}\\
+$P$ & cycle window & $L$ & dataset & MPNN $\bar E^{\log}_{m^2}$ & extrapolations $\bar E^{\log}_{m^2}$ & $r$ & $\bar E^{\log}_{m^2}$ & fit\\
+\mr
+100 & 32--63 & 128 & 1 & 0.041--0.429 & 0.17--2.54 & $\ensuremath{+1.82}$ & 0.42 & 0.103\\
+200 & 8--23 & 128 & 1 & 0.052--0.284 & 0.30--2.77 & $\ensuremath{+1.09}$ & 0.39 & 0.117\\
+400 & 5--15 & 128 & 1 & 0.060--0.129 & 0.52--2.81 & $\ensuremath{+1.10}$ & 0.56 & 0.116\\
+800 & 4--11 & 128 & 1 & 0.055--0.101 & 0.67--2.65 & $\ensuremath{+1.28}$ & 0.77 & 0.097\\
+\br
+\end{tabular}
+\end{table}
+
+\begin{table}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\centering
+{\small Table~3 (continued).}\par\smallskip
+\begin{tabular}{@{}rcrccccccc@{}}
+\br
+ & & & & & & & \multicolumn{3}{c}{emulator}\\
+$P$ & cycle window & $L$ & dataset & $\xi$ & $s_{16,24}$ & $s_{128,256}$ & $\bar E^{\log}_{m^2}$ & $r$ & $\xi$ ratio\\
+\mr
+1600 & 10--19 (4--9) & 128 & 1 & 8.9 & 0.31 & 2.07 & 0.099--0.106 & $\ensuremath{-0.123}$ to $\ensuremath{-0.113}$ & --\\
+ &  &  & 2 & 9.8 & 0.31 & 1.98 & 0.073--0.082 & $\ensuremath{-0.099}$ to $\ensuremath{-0.064}$ & --\\
+ &  &  & 3 & 8.7 & 0.31 & 2.01 & 0.074--0.097 & $\ensuremath{-0.114}$ to $\ensuremath{-0.094}$ & --\\
+ &  & 256 & 1 & 33.1 &  &  & 0.060--0.075 & $\ensuremath{-0.091}$ to $\ensuremath{-0.048}$ & 0.87--0.90\\
+ &  &  & 2 & 33.3 &  &  & 0.084--0.093 & $\ensuremath{-0.106}$ to $\ensuremath{-0.082}$ & 0.87--0.90\\
+ &  &  & 3 & 32.9 &  &  & 0.083--0.094 & $\ensuremath{-0.116}$ to $\ensuremath{-0.104}$ & 0.88--0.88\\
+3200 & 8--15 (3--7) & 128 & 1 & 8.8 & 0.28 & 1.99 & 0.073--0.085 & $\ensuremath{-0.110}$ to $\ensuremath{-0.077}$ & --\\
+ &  &  & 2 & 8.6 & 0.28 & 1.99 & 0.072--0.075 & $\ensuremath{-0.086}$ to $\ensuremath{-0.065}$ & --\\
+ &  &  & 3 & 9.7 & 0.28 & 2.01 & 0.083--0.093 & $\ensuremath{-0.107}$ to $\ensuremath{-0.106}$ & --\\
+ &  & 256 & 1 & 62.4 &  &  & 0.070--0.091 & $\ensuremath{-0.109}$ to $\ensuremath{-0.082}$ & 0.78--0.81\\
+ &  &  & 2 & 62.7 &  &  & 0.079--0.096 & $\ensuremath{-0.126}$ to $\ensuremath{-0.094}$ & 0.77--0.80\\
+ &  &  & 3 & 63.7 &  &  & 0.080--0.093 & $\ensuremath{-0.113}$ to $\ensuremath{-0.099}$ & 0.78--0.85\\
+6400 & 6--11 (2--5) & 128 & 1 & 23.9 & 0.28 & 1.95 & 0.080--0.090 & $\ensuremath{-0.062}$ to $\ensuremath{-0.055}$ & --\\
+ &  &  & 2 & 31.5 & 0.28 & 1.94 & 0.069--0.075 & $\ensuremath{-0.077}$ to $\ensuremath{-0.067}$ & --\\
+ &  &  & 3 & 23.6 & 0.28 & 1.96 & 0.090--0.093 & $\ensuremath{-0.091}$ to $\ensuremath{-0.085}$ & --\\
+ &  & 256 & 1 & 61.7 &  &  & 0.064--0.097 & $\ensuremath{-0.118}$ to $\ensuremath{-0.080}$ & 0.78--0.81\\
+ &  &  & 2 & 59.6 &  &  & 0.081--0.093 & $\ensuremath{-0.111}$ to $\ensuremath{-0.098}$ & 0.81--0.83\\
+ &  &  & 3 & 62.0 &  &  & 0.073--0.106 & $\ensuremath{-0.150}$ to $\ensuremath{-0.105}$ & 0.75--0.81\\
+\br
+\end{tabular}\par\medskip
+\begin{tabular}{@{}rcrcccccc@{}}
+\br
+ & & & & & & \multicolumn{3}{c}{crossover closure}\\
+$P$ & cycle window & $L$ & dataset & MPNN $\bar E^{\log}_{m^2}$ & extrapolations $\bar E^{\log}_{m^2}$ & $r$ & $\bar E^{\log}_{m^2}$ & fit\\
+\mr
+1600 & 10--19 (4--9) & 128 & 1 & 0.064--0.097 & 0.74--2.37 & $\ensuremath{+0.99}$ & 0.86 & 0.073\\
+ &  &  & 2 &  & 0.76--2.39 &  &  & \\
+ &  &  & 3 &  & 0.74--2.38 &  &  & \\
+ &  & 256 & 1 &  & 0.90--3.79$^{\rm b}$ &  &  & \\
+ &  &  & 2 &  & 0.92--3.77$^{\rm b}$ &  &  & \\
+ &  &  & 3 &  & 0.93--3.77$^{\rm b}$ &  &  & \\
+3200 & 8--15 (3--7) & 128 & 1 & 0.050--0.113 & 0.62--2.10 & $\ensuremath{-0.03}$ & 0.90 & 0.052\\
+ &  &  & 2 &  & 0.63--2.10 &  &  & \\
+ &  &  & 3 &  & 0.64--2.09 &  &  & \\
+ &  & 256 & 1 &  & 0.83--3.47$^{\rm b}$ &  &  & \\
+ &  &  & 2 &  & 0.85--3.48$^{\rm b}$ &  &  & \\
+ &  &  & 3 &  & 0.87--3.48$^{\rm b}$$^{\rm c}$ &  &  & \\
+6400 & 6--11 (2--5) & 128 & 1 & 0.040--0.110 & 0.48--1.82 & $\ensuremath{-0.82}$ & 0.73 & 0.040\\
+ &  &  & 2 &  & 0.49--1.82$^{\rm b}$ &  &  & \\
+ &  &  & 3 &  & 0.48--1.82$^{\rm b}$ &  &  & \\
+ &  & 256 & 1 &  & 0.69--3.18$^{\rm b}$ &  &  & \\
+ &  &  & 2 &  & 0.69--3.18$^{\rm b}$ &  &  & \\
+ &  &  & 3 &  & 0.70--3.19$^{\rm b}$ &  &  & \\
+\br
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[!tbp]
+\caption{\label{edtab:protocoldata}Errors on the ten temperature protocols of the nearest-neighbour (NN) Ising model (main-text figure~5(a)): $E^{\log}_{m^2}$ per method and, for the two periodic drives at $L=128$, $r$ of the baselines (learned simulators at period 200: table~1). Durations and periods in sweeps. Emulator and message-passing neural network (MPNN): range over three model seeds on each NN dataset; dilated residual network (dilated ResNet): dataset 1; baselines: fitted to dataset 1. Noise floor: dataset 1 (datasets 2 and 3: 0.030--0.043). FSS: finite-size scaling; TDGL: stochastic time-dependent Ginzburg--Landau model. $^{\rm a}$\,Alternative learned backbones.}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\centering
+{\footnotesize\textit{Learned simulators}\par\smallskip}
+\begin{tabular}{@{}lcccc@{}}
+\br
+ & & \multicolumn{3}{c}{emulator, dataset}\\
+Protocol ($L$) & noise floor & 1 & 2 & 3\\
+\mr
+Linear ramp, 400 (128) & 0.042 & 0.097--0.147 & 0.053--0.072 & 0.051--0.081\\
+Linear ramp, 1000 (128) & 0.041 & 0.071--0.123 & 0.088--0.119 & 0.091--0.112\\
+Linear ramp, 2500 (128) & 0.036 & 0.077--0.089 & 0.049--0.093 & 0.092--0.131\\
+Linear ramp, 6000 (128) & 0.034 & 0.054--0.076 & 0.076--0.107 & 0.085--0.106\\
+Cubic ramp (128) & 0.041 & 0.083--0.091 & 0.054--0.063 & 0.078--0.107\\
+Pulse (128) & 0.033 & 0.067--0.102 & 0.115--0.162 & 0.067--0.079\\
+Periodic, period 200 (128) & 0.039 & 0.052--0.095 & 0.039--0.084 & 0.055--0.059\\
+Periodic, period 400 (128) & 0.040 & 0.075--0.080 & 0.063--0.085 & 0.064--0.075\\
+Slow ramp control (64) & 0.043 & 0.044--0.045 & 0.042--0.047 & 0.038--0.053\\
+Small pulse control (64) & 0.043 & 0.037--0.049 & 0.040--0.041 & 0.036--0.053\\
+\br
+\end{tabular}\par\medskip
+\begin{tabular}{@{}lcccc@{}}
+\br
+ & & \multicolumn{3}{c}{MPNN$^{\rm a}$, dataset}\\
+Protocol ($L$) & dilated ResNet$^{\rm a}$ & 1 & 2 & 3\\
+\mr
+Linear ramp, 400 (128) & 0.406--1.384 & 0.040--0.224 & 0.025--0.056 & 0.032--0.056\\
+Linear ramp, 1000 (128) & 0.474--1.427 & 0.027--0.111 & 0.026--0.091 & 0.065--0.083\\
+Linear ramp, 2500 (128) & 0.533--1.261 & 0.041--0.126 & 0.040--0.049 & 0.059--0.118\\
+Linear ramp, 6000 (128) & 0.428--0.986 & 0.043--0.092 & 0.029--0.069 & 0.058--0.127\\
+Cubic ramp (128) & 0.300--0.852 & 0.034--0.109 & 0.038--0.051 & 0.062--0.087\\
+Pulse (128) & 0.573--1.265 & 0.083--0.133 & 0.052--0.129 & 0.045--0.129\\
+Periodic, period 200 (128) & 1.811--2.898 & 0.071--0.334 & 0.063--0.271 & 0.092--0.269\\
+Periodic, period 400 (128) & 1.207--2.898 & 0.090--0.182 & 0.069--0.163 & 0.076--0.138\\
+Slow ramp control (64) & 0.097--0.635 & 0.053--0.057 & 0.045--0.051 & 0.043--0.053\\
+Small pulse control (64) & 0.086--0.466 & 0.038--0.046 & 0.039--0.051 & 0.037--0.043\\
+\br
+\end{tabular}
+\end{table}
+
+\begin{table}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\centering
+{\small Table~4 (continued).}\par\smallskip
+{\footnotesize\textit{Classical extrapolations, parametric kernels and the TDGL model, dataset 1}\par\smallskip}
+\begin{tabular}{@{}lccccc@{}}
+\br
+Protocol ($L$) & \shortstack{18-parameter\\kernel} & \shortstack{22-parameter\\kernel} & \shortstack{relaxation\\model} & \shortstack{time-resolved\\FSS} & TDGL\\
+\mr
+Linear ramp, 400 (128) & 0.318 & 0.170 & 1.741 & 1.714 & 3.664\\
+Linear ramp, 1000 (128) & 0.556 & 0.359 & 1.330 & 1.508 & 3.529\\
+Linear ramp, 2500 (128) & 0.717 & 0.404 & 0.998 & 1.194 & 3.121\\
+Linear ramp, 6000 (128) & 0.796 & 0.454 & 0.676 & 0.844 & 2.751\\
+Cubic ramp (128) & 0.538 & 0.207 & 1.027 & 0.891 & 4.066\\
+Pulse (128) & 1.454 & 0.344 & 1.448 & 1.373 & 1.659\\
+Periodic, period 200 (128) & 3.121 & 2.858 & 2.737 & 1.700 & 3.032\\
+Periodic, period 400 (128) & 3.213 & 2.727 & 2.385 & 1.863 & 3.131\\
+Slow ramp control (64) & 1.192 & 0.361 & 0.198 & 0.502 & 3.641\\
+Small pulse control (64) & 0.772 & 0.195 & 0.180 & 0.440 & 3.684\\
+\mr
+$r$, period 200 & $\ensuremath{+2.80}$ & $\ensuremath{+8.38}$ & $\ensuremath{+23.57}$ & $\ensuremath{+12.60}$ & $\ensuremath{-0.64}$\\
+$r$, period 400 & $\ensuremath{+0.96}$ & $\ensuremath{+5.61}$ & $\ensuremath{+15.88}$ & $\ensuremath{+10.35}$ & $\ensuremath{-0.87}$\\
+\br
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}
+\caption{\label{edtab:amplitude}Drive amplitude and centre (period 200, $L=128$, cycles 24--47 of 48, each setting against its own reference). Suppression factor: reference window-mean $m^2$ at $L=24$ over that at $L=128$. Steady: model seeds, of three, with steady-state comparisons. $|r|$, $\bar E^{\log}_{m^2}$: range over the three model seeds, both kinds of comparison. Baselines: range of $\bar E^{\log}_{m^2}$ of the four small-system extrapolations.}
+\footnotesize\centering
+\begin{tabular}{@{}lccccc@{}}
+\br
+Drive & \begin{tabular}[t]{@{}c@{}}suppression\\ factor\end{tabular} & steady & $|r|$ & $\bar E^{\log}_{m^2}$ & baselines $\bar E^{\log}_{m^2}$\\
+\mr
+\begin{tabular}[t]{@{}l@{}}amplitude 0.25,\\ centre 2.27\end{tabular} & 15.6 & 2 & 0.042--0.099 & 0.029--0.051 & 0.31--2.75\\
+amplitude 0.15 & 6.0 & 0 & 0.043--0.157 & 0.024--0.113 & 0.57--1.79\\
+amplitude 0.35 & 22.2 & 3 & 0.055--0.093 & 0.042--0.054 & 0.23--3.07\\
+centre 2.25 & 12.4 & 2 & 0.032--0.102 & 0.031--0.046 & 0.31--2.53\\
+centre 2.29 & 18.4 & 1 & 0.050--0.071 & 0.033--0.047 & 0.30--2.92\\
+\br
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}
+\caption{\label{edtab:rfmatch}Receptive radius and parameter count on \Jt{0.5}: relative loop-area error $r$ at $L=128$ (period 200, cycles 8--23) and paired contrasts $|r_a|-|r_b|$ of the same dataset and model seed (paired-bootstrap 95\% intervals; negative: $a$ closer to the reference). AR4-RF5: radius 2, 46{,}085 parameters; AR4-RF9: radius 4, width 64 (119{,}941 parameters) or 40 (48{,}085); message-passing neural network (MPNN): radius 7, 47{,}653 parameters; radius-2 MPNN: two processor steps, 49{,}189 parameters. Last rows: mean\,$\pm$\,SD over the units, number negative, intervals below and above zero. $^\dagger$\,Finite-window comparison, not in the contrasts.}
+\footnotesize\setlength{\tabcolsep}{3pt}\centering
+\begin{tabular}{@{}llccccc@{}}
+\br
+ & & \multicolumn{5}{c}{$r$}\\
+ &  &  & \multicolumn{2}{c}{AR4-RF9} &  & radius-2\\
+Dataset & seed & AR4-RF5 & (64) & (40) & MPNN & MPNN\\
+\mr
+\mr
+\Jt{0.5}, 1 & 1 & $\ensuremath{-0.053}$ & $\ensuremath{+0.005}$ & $\ensuremath{-0.035}$$^\dagger$ & $\ensuremath{-0.057}$ & $\ensuremath{+0.094}$\\
+ & 2 & $\ensuremath{+0.088}$ & $\ensuremath{+0.014}$ & $\ensuremath{-0.017}$ & $\ensuremath{+0.032}$ & $\ensuremath{-0.016}$\\
+ & 3 & $\ensuremath{+0.051}$ & $\ensuremath{-0.041}$ & $\ensuremath{+0.029}$ & $\ensuremath{-0.007}$ & $\ensuremath{+0.018}$\\
+\mr
+\Jt{0.5}, 2 & 1 & $\ensuremath{+0.078}$ & $\ensuremath{+0.026}$ & $\ensuremath{+0.058}$ & $\ensuremath{+0.011}$ & $\ensuremath{+0.040}$\\
+ & 2 & $\ensuremath{+0.043}$ & $\ensuremath{-0.216}$ & $\ensuremath{-0.022}$ & $\ensuremath{+0.018}$ & $\ensuremath{+0.031}$\\
+ & 3 & $\ensuremath{-0.110}$ & $\ensuremath{-0.026}$ & $\ensuremath{-0.009}$ & $\ensuremath{+0.013}$ & $\ensuremath{-0.038}$\\
+\mr
+\Jt{0.5}, 3 & 1 & $\ensuremath{-0.064}$ & $\ensuremath{-0.011}$ & $\ensuremath{+0.017}$ & $\ensuremath{-0.031}$ & $\ensuremath{+0.008}$\\
+ & 2 & $\ensuremath{+0.047}$ & $\ensuremath{+0.018}$ & $\ensuremath{-0.022}$ & $\ensuremath{+0.002}$ & $\ensuremath{-0.039}$\\
+ & 3 & $\ensuremath{+0.041}$ & $\ensuremath{-0.028}$ & $\ensuremath{-0.015}$ & $\ensuremath{+0.034}$ & $\ensuremath{-0.048}$\\
+\mr
+\multicolumn{2}{@{}l}{$|r|$, mean\,$\pm$\,SD} & $0.064\pm0.024$ & $0.043\pm0.066$ & $0.024\pm0.015$ & $0.023\pm0.017$ & $0.037\pm0.025$\\
+\br
+\end{tabular}
+\end{table}
+
+\begin{table}
+\footnotesize\setlength{\tabcolsep}{1.8pt}\centering
+{\small Table~6 (continued).}\par\smallskip
+\begin{tabular}{@{}llccccc@{}}
+\br
+ & & \multicolumn{5}{c}{$|r_a|-|r_b|$}\\
+Dataset & seed & \begin{tabular}[b]{@{}c@{}}AR4-RF9 (64)\\ $-$\,AR4-RF5\end{tabular} & \begin{tabular}[b]{@{}c@{}}AR4-RF9 (40)\\ $-$\,AR4-RF5\end{tabular} & \begin{tabular}[b]{@{}c@{}}AR4-RF9 (40)\\ $-$\,MPNN\end{tabular} & \begin{tabular}[b]{@{}c@{}}radius-2 MPNN\\ $-$\,MPNN\end{tabular} & \begin{tabular}[b]{@{}c@{}}radius-2 MPNN\\ $-$\,AR4-RF5\end{tabular}\\
+\mr
+\mr
+\Jt{0.5}, 1 & 1 & \stk{$\ensuremath{-0.047}$}{\ensuremath{-0.085}, \ensuremath{-0.010}} & -- & -- & \stk{$\ensuremath{+0.037}$}{\ensuremath{-0.014}, \ensuremath{+0.088}} & \stk{$\ensuremath{+0.041}$}{\ensuremath{-0.011}, \ensuremath{+0.093}}\\
+ & 2 & \stk{$\ensuremath{-0.074}$}{\ensuremath{-0.106}, \ensuremath{-0.041}} & \stk{$\ensuremath{-0.071}$}{\ensuremath{-0.121}, \ensuremath{-0.022}} & \stk{$\ensuremath{-0.015}$}{\ensuremath{-0.061}, \ensuremath{+0.030}} & \stk{$\ensuremath{-0.016}$}{\ensuremath{-0.061}, \ensuremath{+0.029}} & \stk{$\ensuremath{-0.072}$}{\ensuremath{-0.121}, \ensuremath{-0.024}}\\
+ & 3 & \stk{$\ensuremath{-0.010}$}{\ensuremath{-0.060}, \ensuremath{+0.040}} & \stk{$\ensuremath{-0.022}$}{\ensuremath{-0.054}, \ensuremath{+0.010}} & \stk{$\ensuremath{+0.022}$}{\ensuremath{-0.016}, \ensuremath{+0.061}} & \stk{$\ensuremath{+0.011}$}{\ensuremath{-0.023}, \ensuremath{+0.046}} & \stk{$\ensuremath{-0.033}$}{\ensuremath{-0.062}, \ensuremath{-0.003}}\\
+\mr
+\Jt{0.5}, 2 & 1 & \stk{$\ensuremath{-0.052}$}{\ensuremath{-0.084}, \ensuremath{-0.019}} & \stk{$\ensuremath{-0.020}$}{\ensuremath{-0.054}, \ensuremath{+0.013}} & \stk{$\ensuremath{+0.047}$}{\ensuremath{+0.015}, \ensuremath{+0.079}} & \stk{$\ensuremath{+0.029}$}{\ensuremath{-0.001}, \ensuremath{+0.060}} & \stk{$\ensuremath{-0.038}$}{\ensuremath{-0.071}, \ensuremath{-0.005}}\\
+ & 2 & \stk{$\ensuremath{+0.173}$}{\ensuremath{+0.127}, \ensuremath{+0.219}} & \stk{$\ensuremath{-0.021}$}{\ensuremath{-0.069}, \ensuremath{+0.027}} & \stk{$\ensuremath{+0.004}$}{\ensuremath{-0.039}, \ensuremath{+0.047}} & \stk{$\ensuremath{+0.013}$}{\ensuremath{-0.019}, \ensuremath{+0.046}} & \stk{$\ensuremath{-0.012}$}{\ensuremath{-0.044}, \ensuremath{+0.021}}\\
+ & 3 & \stk{$\ensuremath{-0.085}$}{\ensuremath{-0.112}, \ensuremath{-0.057}} & \stk{$\ensuremath{-0.101}$}{\ensuremath{-0.128}, \ensuremath{-0.074}} & \stk{$\ensuremath{-0.004}$}{\ensuremath{-0.037}, \ensuremath{+0.029}} & \stk{$\ensuremath{+0.025}$}{\ensuremath{-0.019}, \ensuremath{+0.068}} & \stk{$\ensuremath{-0.073}$}{\ensuremath{-0.101}, \ensuremath{-0.044}}\\
+\mr
+\Jt{0.5}, 3 & 1 & \stk{$\ensuremath{-0.053}$}{\ensuremath{-0.081}, \ensuremath{-0.025}} & \stk{$\ensuremath{-0.046}$}{\ensuremath{-0.091}, \ensuremath{-0.002}} & \stk{$\ensuremath{-0.013}$}{\ensuremath{-0.059}, \ensuremath{+0.032}} & \stk{$\ensuremath{-0.022}$}{\ensuremath{-0.061}, \ensuremath{+0.017}} & \stk{$\ensuremath{-0.056}$}{\ensuremath{-0.093}, \ensuremath{-0.018}}\\
+ & 2 & \stk{$\ensuremath{-0.029}$}{\ensuremath{-0.061}, \ensuremath{+0.003}} & \stk{$\ensuremath{-0.025}$}{\ensuremath{-0.075}, \ensuremath{+0.025}} & \stk{$\ensuremath{+0.020}$}{\ensuremath{-0.014}, \ensuremath{+0.054}} & \stk{$\ensuremath{+0.036}$}{\ensuremath{+0.000}, \ensuremath{+0.073}} & \stk{$\ensuremath{-0.009}$}{\ensuremath{-0.061}, \ensuremath{+0.043}}\\
+ & 3 & \stk{$\ensuremath{-0.013}$}{\ensuremath{-0.064}, \ensuremath{+0.039}} & \stk{$\ensuremath{-0.026}$}{\ensuremath{-0.072}, \ensuremath{+0.020}} & \stk{$\ensuremath{-0.019}$}{\ensuremath{-0.064}, \ensuremath{+0.027}} & \stk{$\ensuremath{+0.014}$}{\ensuremath{-0.037}, \ensuremath{+0.065}} & \stk{$\ensuremath{+0.007}$}{\ensuremath{-0.045}, \ensuremath{+0.059}}\\
+\mr
+\multicolumn{2}{@{}p{1.9cm}}{\raggedright $|r|$, mean\,$\pm$\,SD} & $\ensuremath{-0.021}\pm0.077$ & $\ensuremath{-0.042}\pm0.030$ & $\ensuremath{+0.005}\pm0.023$ & $\ensuremath{+0.014}\pm0.021$ & $\ensuremath{-0.027}\pm0.038$\\
+\multicolumn{2}{@{}p{1.9cm}}{\raggedright negative; below, above zero} & 8/9; 5, 1 & 8/8; 3, 0 & 4/8; 0, 1 & 2/9; 0, 1 & 7/9; 5, 0\\
+\br
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}
+\caption{\label{edtab:structcontrast}Driven contrasts of the emulator structures ($L=128$, nearest-neighbour Ising model). Cells: seed mean, seed-level 95\% $t$ interval (not adjusted for multiplicity) and, in parentheses, the number of model seeds with steady-state comparisons for both models; negative values favour the first-named model. A: six model seeds per structure; C: for the extrapolations $r$ / $\bar E^{\log}_{m^2}$; D: H1c, H2c are the single- and two-frame models driven on the time axis rescaled by their own $c_\tau$ (figure~S10(c)); E, G: ratio, the change of $\bar E^{\log}_{m^2}$ relative to that of AR1-RF5, with nominal seed-level 95\% interval; F: five model seeds, $\epsilon$ the noise floor of $|r|$, $F(6,24)$ in arm NLL$_\mathrm{m}$ including finite-window runs, contrasts in arm NLL$_\mathrm{m}$+$\mathcal R$ (section~S5.2.3). $^\dagger$\,Finite-window comparison; blocks E and G include finite-window comparisons (steady-state-only values: same sign and size in E; section~S5.2.4 for G).}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{0.97}
+\centering
+\begin{tabular}{@{}llccc@{}}
+\br
+ & & $P=200$ & $P=400$ & $P=1600$\\
+\mr
+\multicolumn{5}{@{}l}{(A) Dataset-matched structures: dataset, structure}\\
+\mr
+1 & AR4-RF5 & -- & -- & --\\
+ & AR4-RF7 & $\ensuremath{-0.015}$ $[\ensuremath{-0.100},\ensuremath{+0.070}]$\,(5) & $\ensuremath{-0.026}$ $[\ensuremath{-0.040},\ensuremath{-0.012}]$\,(5) & $\ensuremath{+0.008}$ $[\ensuremath{-0.039},\ensuremath{+0.055}]$\,(6)\\
+ & AR4-RF9 & $\ensuremath{-0.027}$ $[\ensuremath{-0.058},\ensuremath{+0.004}]$\,(5) & $\ensuremath{+0.001}$ $[\ensuremath{-0.013},\ensuremath{+0.015}]$\,(6) & $\ensuremath{+0.017}$ $[\ensuremath{+0.001},\ensuremath{+0.034}]$\,(6)\\
+ & AR4-RF5-H2 & $\ensuremath{-0.033}$ $[\ensuremath{-0.083},\ensuremath{+0.018}]$\,(4) & $\ensuremath{-0.068}$ $[\ensuremath{-0.096},\ensuremath{-0.040}]$\,(6) & $\ensuremath{-0.086}$ $[\ensuremath{-0.127},\ensuremath{-0.046}]$\,(6)\\
+ & AR4-RF9-H2 & $\ensuremath{-0.047}$ $[\ensuremath{-0.125},\ensuremath{+0.031}]$\,(5) & $\ensuremath{-0.056}$ $[\ensuremath{-0.090},\ensuremath{-0.022}]$\,(6) & $\ensuremath{-0.083}$ $[\ensuremath{-0.121},\ensuremath{-0.046}]$\,(6)\\
+\mr
+2 & AR4-RF5 & -- & -- & --\\
+ & AR4-RF7 & $\ensuremath{-0.018}$ $[\ensuremath{-0.054},\ensuremath{+0.019}]$\,(6) & $\ensuremath{-0.027}$ $[\ensuremath{-0.048},\ensuremath{-0.006}]$\,(6) & $\ensuremath{-0.005}$ $[\ensuremath{-0.027},\ensuremath{+0.017}]$\,(6)\\
+ & AR4-RF9 & $\ensuremath{-0.004}$ $[\ensuremath{-0.093},\ensuremath{+0.085}]$\,(4) & $\ensuremath{-0.006}$ $[\ensuremath{-0.056},\ensuremath{+0.044}]$\,(6) & $\ensuremath{+0.009}$ $[\ensuremath{-0.036},\ensuremath{+0.053}]$\,(6)\\
+ & AR4-RF5-H2 & $\ensuremath{-0.055}$ $[\ensuremath{-0.082},\ensuremath{-0.027}]$\,(5) & $\ensuremath{-0.071}$ $[\ensuremath{-0.103},\ensuremath{-0.040}]$\,(6) & $\ensuremath{-0.079}$ $[\ensuremath{-0.107},\ensuremath{-0.050}]$\,(6)\\
+ & AR4-RF9-H2 & $\ensuremath{-0.051}$ $[\ensuremath{-0.085},\ensuremath{-0.017}]$\,(5) & $\ensuremath{-0.075}$ $[\ensuremath{-0.106},\ensuremath{-0.044}]$\,(6) & $\ensuremath{-0.087}$ $[\ensuremath{-0.117},\ensuremath{-0.057}]$\,(6)\\
+\mr
+3 & AR4-RF5 & -- & -- & --\\
+ & AR4-RF7 & $\ensuremath{-0.020}$ $[\ensuremath{-0.061},\ensuremath{+0.021}]$\,(3) & $\ensuremath{-0.015}$ $[\ensuremath{-0.069},\ensuremath{+0.040}]$\,(5) & $\ensuremath{-0.005}$ $[\ensuremath{-0.034},\ensuremath{+0.024}]$\,(6)\\
+ & AR4-RF9 & $\ensuremath{-0.029}$ $[\ensuremath{-0.083},\ensuremath{+0.026}]$\,(4) & $\ensuremath{-0.009}$ $[\ensuremath{-0.057},\ensuremath{+0.040}]$\,(5) & $\ensuremath{+0.007}$ $[\ensuremath{-0.035},\ensuremath{+0.049}]$\,(6)\\
+ & AR4-RF5-H2 & $\ensuremath{-0.040}$ $[\ensuremath{-0.072},\ensuremath{-0.009}]$\,(5) & $\ensuremath{-0.072}$ $[\ensuremath{-0.117},\ensuremath{-0.028}]$\,(5) & $\ensuremath{-0.090}$ $[\ensuremath{-0.125},\ensuremath{-0.055}]$\,(6)\\
+ & AR4-RF9-H2 & $\ensuremath{-0.041}$ $[\ensuremath{-0.094},\ensuremath{+0.011}]$\,(4) & $\ensuremath{-0.067}$ $[\ensuremath{-0.111},\ensuremath{-0.023}]$\,(5) & $\ensuremath{-0.085}$ $[\ensuremath{-0.112},\ensuremath{-0.058}]$\,(6)\\
+\br
+\end{tabular}
+\end{table}
+
+\begin{table}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\centering
+{\small Table~7 (continued): rollout-validation score of block A; blocks B and C.}\par\smallskip
+\begin{tabular}{@{}lccccc@{}}
+\br
+\multicolumn{6}{@{}l}{(A) Dataset-matched structures: rollout-validation score}\\
+\mr
+dataset & AR4-RF5 & AR4-RF7 & AR4-RF9 & AR4-RF5-H2 & AR4-RF9-H2\\
+\mr
+1 & 0.0146 & 0.0162 & 0.0153 & 0.0143 & 0.0155\\
+2 & 0.0152 & 0.0166 & 0.0165 & 0.0148 & 0.0160\\
+3 & 0.0166 & 0.0171 & 0.0170 & 0.0166 & 0.0162\\
+\br
+\end{tabular}\par\medskip
+\begin{tabular}{@{}lccc@{}}
+\br
+ & $P=200$ & $P=400$ & $P=1600$\\
+\mr
+\multicolumn{4}{@{}l}{(B) Receptive field, dataset 1: family, contrast}\\
+\mr
+\multicolumn{4}{@{}l}{\textit{standard structures}}\\
+RF\,5 $-$ RF\,3 & $\ensuremath{-8.312}$ $[\ensuremath{-8.647},\ensuremath{-7.977}]$\,(6) & $\ensuremath{-5.850}$ $[\ensuremath{-6.049},\ensuremath{-5.652}]$\,(6) & $\ensuremath{-1.163}$ $[\ensuremath{-1.254},\ensuremath{-1.072}]$\,(6)\\
+RF\,7 $-$ RF\,5 & $\ensuremath{-0.015}$ $[\ensuremath{-0.100},\ensuremath{+0.070}]$\,(5) & $\ensuremath{-0.026}$ $[\ensuremath{-0.040},\ensuremath{-0.012}]$\,(5) & $\ensuremath{+0.008}$ $[\ensuremath{-0.039},\ensuremath{+0.055}]$\,(6)\\
+RF\,9 $-$ RF\,5 & $\ensuremath{-0.027}$ $[\ensuremath{-0.058},\ensuremath{+0.004}]$\,(5) & $\ensuremath{+0.001}$ $[\ensuremath{-0.013},\ensuremath{+0.015}]$\,(6) & $\ensuremath{+0.017}$ $[\ensuremath{+0.001},\ensuremath{+0.034}]$\,(6)\\
+\multicolumn{4}{@{}l}{\textit{fixed depth}}\\
+RF\,5 $-$ RF\,3 & $\ensuremath{-7.133}$ $[\ensuremath{-7.480},\ensuremath{-6.786}]$\,(5) & $\ensuremath{-5.075}$ $[\ensuremath{-5.831},\ensuremath{-4.319}]$\,(5) & $\ensuremath{-1.248}$ $[\ensuremath{-1.537},\ensuremath{-0.959}]$\,(6)\\
+RF\,7 $-$ RF\,5 & $\ensuremath{+0.010}$ $[\ensuremath{-0.046},\ensuremath{+0.066}]$\,(3) & $\ensuremath{+0.006}$ $[\ensuremath{-0.035},\ensuremath{+0.047}]$\,(5) & $\ensuremath{+0.016}$ $[\ensuremath{-0.006},\ensuremath{+0.039}]$\,(6)\\
+RF\,9 $-$ RF\,5 & $\ensuremath{+0.024}$ $[\ensuremath{-0.045},\ensuremath{+0.093}]$\,(4) & $\ensuremath{+0.034}$ $[\ensuremath{+0.012},\ensuremath{+0.057}]$\,(5) & $\ensuremath{+0.038}$ $[\ensuremath{+0.019},\ensuremath{+0.056}]$\,(6)\\
+\multicolumn{4}{@{}l}{\textit{fixed depth, parameter-matched width}}\\
+RF\,5 $-$ RF\,3 & $\ensuremath{-7.200}$ $[\ensuremath{-7.688},\ensuremath{-6.711}]$\,(5) & $\ensuremath{-5.282}$ $[\ensuremath{-5.425},\ensuremath{-5.138}]$\,(6) & $\ensuremath{-1.260}$ $[\ensuremath{-1.426},\ensuremath{-1.095}]$\,(6)\\
+RF\,7 $-$ RF\,5 & $\ensuremath{+0.010}$ $[\ensuremath{-0.026},\ensuremath{+0.046}]$\,(5) & $\ensuremath{+0.014}$ $[\ensuremath{-0.032},\ensuremath{+0.060}]$\,(6) & $\ensuremath{+0.026}$ $[\ensuremath{-0.006},\ensuremath{+0.058}]$\,(6)\\
+RF\,9 $-$ RF\,5 & $\ensuremath{+0.023}$ $[\ensuremath{-0.020},\ensuremath{+0.067}]$\,(4) & $\ensuremath{+0.030}$ $[\ensuremath{+0.008},\ensuremath{+0.053}]$\,(6) & $\ensuremath{+0.035}$ $[\ensuremath{+0.028},\ensuremath{+0.041}]$\,(6)\\
+\mr
+\multicolumn{4}{@{}l}{(C) Training sizes and quench data, dataset 1: model, quantity}\\
+\mr
+\multicolumn{4}{@{}l}{\textit{all small-system data}}\\
+$|r|$ & 0.052--0.102 & 0.067--0.095 & 0.092--0.132\\
+$\bar E^{\log}_{m^2}$ & 0.028--0.051 & 0.051--0.067 & 0.067--0.096\\
+\multicolumn{4}{@{}l}{\textit{$L=16$ only}}\\
+$|r|$ & 0.048--0.089 & 0.064--0.085 & 0.102--0.121\\
+contrast & $\ensuremath{-0.013}$ $[\ensuremath{-0.071},\ensuremath{+0.045}]$ & $\ensuremath{-0.006}$ $[\ensuremath{-0.015},\ensuremath{+0.004}]$ & $\ensuremath{+0.002}$ $[\ensuremath{-0.027},\ensuremath{+0.031}]$\\
+$\bar E^{\log}_{m^2}$ & 0.027--0.039 & 0.051--0.055 & 0.080--0.092\\
+contrast & $\ensuremath{-0.007}$ $[\ensuremath{-0.036},\ensuremath{+0.021}]$ & $\ensuremath{-0.004}$ $[\ensuremath{-0.022},\ensuremath{+0.014}]$ & $\ensuremath{+0.006}$ $[\ensuremath{-0.021},\ensuremath{+0.032}]$\\
+\multicolumn{4}{@{}l}{\textit{no quench data}}\\
+$|r|$ & 0.045--0.089 & 0.053--0.111 & 0.098--0.125\\
+contrast & $\ensuremath{-0.009}$ $[\ensuremath{-0.087},\ensuremath{+0.068}]$ & $\ensuremath{-0.002}$ $[\ensuremath{-0.096},\ensuremath{+0.093}]$ & $0.000$ $[\ensuremath{-0.015},\ensuremath{+0.015}]$\\
+$\bar E^{\log}_{m^2}$ & 0.030--0.035 & 0.049--0.070 & 0.078--0.093\\
+contrast & $\ensuremath{-0.006}$ $[\ensuremath{-0.032},\ensuremath{+0.019}]$ & $0.000$ $[\ensuremath{-0.044},\ensuremath{+0.043}]$ & $\ensuremath{+0.004}$ $[\ensuremath{-0.013},\ensuremath{+0.021}]$\\
+\multicolumn{4}{@{}l}{\textit{extrapolations, $L\le16$}}\\
+\begin{tabular}[t]{@{}l@{}}time-resolved\\ FSS\end{tabular} & $\ensuremath{+16.164}$ / 2.11 & $\ensuremath{+8.926}$ / 2.18 & $\ensuremath{+0.049}$ / 1.76\\
+$L^{-2}$ rescaling & $\ensuremath{-0.833}$ / 1.11 & $\ensuremath{-0.912}$ / 1.05 & $\ensuremath{-0.991}$ / 1.48\\
+$c_2+c_3L^{-2}$ & $\ensuremath{+12.396}$ / 2.90 & $\ensuremath{+6.142}$ / 2.95 & $\ensuremath{-0.251}$ / 2.51\\
+crossover form & $\ensuremath{+2.493}$ / 0.57 & $\ensuremath{+2.816}$ / 0.82 & $\ensuremath{-0.529}$ / 0.74$^\dagger$\\
+\br
+\end{tabular}
+\end{table}
+
+\begin{table}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\centering
+{\small Table~7 (continued): blocks D--G.}\par\smallskip
+\begin{tabular}{@{}lccc@{}}
+\br
+ & $P=200$ & $P=400$ & $P=1600$\\
+\mr
+\multicolumn{4}{@{}l}{(D) Time-scale correction, dataset 1: structure, contrast}\\
+\mr
+\multicolumn{4}{@{}l}{\textit{AR4-RF5}}\\
+H2$-$H1 & $\ensuremath{-0.044}$ $[\ensuremath{-0.154},\ensuremath{+0.065}]$\,(2) & $\ensuremath{-0.071}$ $[\ensuremath{-0.097},\ensuremath{-0.045}]$\,(6) & $\ensuremath{-0.085}$ $[\ensuremath{-0.124},\ensuremath{-0.047}]$\,(6)\\
+H1c$-$H1 & $\ensuremath{-0.050}$ $[\ensuremath{-0.220},\ensuremath{+0.119}]$ & $\ensuremath{-0.050}$ $[\ensuremath{-0.069},\ensuremath{-0.031}]$ & $\ensuremath{-0.069}$ $[\ensuremath{-0.090},\ensuremath{-0.047}]$\\
+H2c$-$H1c & $\ensuremath{+0.004}$ $[\ensuremath{-0.153},\ensuremath{+0.161}]$ & $\ensuremath{-0.020}$ $[\ensuremath{-0.039},\ensuremath{-0.001}]$ & $\ensuremath{-0.012}$ $[\ensuremath{-0.040},\ensuremath{+0.017}]$\\
+\multicolumn{4}{@{}l}{\textit{AR4-RF9}}\\
+H2$-$H1 & $\ensuremath{-0.047}$ $[\ensuremath{-0.106},\ensuremath{+0.013}]$\,(3) & $\ensuremath{-0.059}$ $[\ensuremath{-0.096},\ensuremath{-0.022}]$\,(6) & $\ensuremath{-0.098}$ $[\ensuremath{-0.120},\ensuremath{-0.077}]$\,(6)\\
+H1c$-$H1 & $\ensuremath{-0.029}$ $[\ensuremath{-0.066},\ensuremath{+0.009}]$ & $\ensuremath{-0.063}$ $[\ensuremath{-0.072},\ensuremath{-0.053}]$ & $\ensuremath{-0.088}$ $[\ensuremath{-0.095},\ensuremath{-0.081}]$\\
+H2c$-$H1c & $\ensuremath{-0.020}$ $[\ensuremath{-0.070},\ensuremath{+0.031}]$ & $\ensuremath{-0.001}$ $[\ensuremath{-0.029},\ensuremath{+0.027}]$ & $\ensuremath{-0.014}$ $[\ensuremath{-0.036},\ensuremath{+0.008}]$\\
+\mr
+\multicolumn{4}{@{}l}{(E) Sampling-time interventions on AR4-RF5, dataset 1: intervention, quantity}\\
+\mr
+\multicolumn{4}{@{}l}{\textit{independent colour resampling}}\\
+ratio & $1.02$ $[1.01,1.03]$ & $1.02$ $[1.01,1.03]$ & $1.06$ $[1.02,1.10]$\\
+$-$\,AR1-RF5 & $\ensuremath{+0.050}$ $[\ensuremath{+0.017},\ensuremath{+0.083}]$ & $\ensuremath{+0.065}$ $[\ensuremath{+0.020},\ensuremath{+0.110}]$ & $\ensuremath{+0.166}$ $[\ensuremath{+0.065},\ensuremath{+0.268}]$\\
+$-$\,AR1-RF9 & $\ensuremath{+0.001}$ $[\ensuremath{-0.006},\ensuremath{+0.007}]$ & $\ensuremath{-0.002}$ $[\ensuremath{-0.009},\ensuremath{+0.006}]$ & $\ensuremath{-0.014}$ $[\ensuremath{-0.032},\ensuremath{+0.005}]$\\
+\multicolumn{4}{@{}l}{\textit{AR1-RF9}}\\
+$-$\,AR1-RF5 & $\ensuremath{+0.049}$ $[\ensuremath{+0.015},\ensuremath{+0.084}]$ & $\ensuremath{+0.067}$ $[\ensuremath{+0.024},\ensuremath{+0.109}]$ & $\ensuremath{+0.180}$ $[\ensuremath{+0.080},\ensuremath{+0.280}]$\\
+\multicolumn{4}{@{}l}{\textit{diagonal pairs kept}}\\
+ratio & $1.00$ $[0.99,1.01]$ & $0.99$ $[0.97,1.00]$ & $0.93$ $[0.89,0.98]$\\
+\multicolumn{4}{@{}l}{\textit{pairs along one axis kept, $\{1,2\}\{3,4\}$}}\\
+ratio & $0.92$ $[0.90,0.93]$ & $0.80$ $[0.77,0.82]$ & $0.39$ $[0.35,0.42]$\\
+\multicolumn{4}{@{}l}{\textit{pairs along one axis kept, $\{1,3\}\{2,4\}$}}\\
+ratio & $0.92$ $[0.90,0.93]$ & $0.80$ $[0.76,0.83]$ & $0.39$ $[0.35,0.43]$\\
+\multicolumn{4}{@{}l}{\textit{last colour class resampled}}\\
+ratio & $0.80^\dagger$ $[0.77,0.83]$ & $0.55$ $[0.50,0.60]$ & $0.24^\dagger$ $[0.21,0.26]$\\
+\multicolumn{4}{@{}l}{\textit{previous-frame values}}\\
+ratio & $0.95$ $[0.95,0.96]$ & $0.91$ $[0.89,0.93]$ & $0.55$ $[0.47,0.64]$\\
+\mr
+\multicolumn{4}{@{}l}{(F) Factorial structures under the drive, dataset 1: arm, quantity}\\
+\mr
+\multicolumn{4}{@{}l}{\textit{NLL$_\mathrm{m}$}}\\
+\begin{tabular}[t]{@{}l@{}}AR$\times$RF,\\ $F(6,24)$\end{tabular} & 238.6 & 223.5 & --\\
+\multicolumn{4}{@{}l}{\textit{NLL$_\mathrm{m}$+$\mathcal R$}}\\
+\begin{tabular}[t]{@{}l@{}}AR4-RF9-H2\\ $-$ AR4-RF9\end{tabular} & -- & -- & $\ensuremath{-1.12}$ $[\ensuremath{-1.36},\ensuremath{-0.89}]$\\
+\begin{tabular}[t]{@{}l@{}}AR4-RF9-H2\\ $-$ AR4-RF5\end{tabular} & -- & -- & $\ensuremath{-0.61}$ $[\ensuremath{-0.86},\ensuremath{-0.37}]$\\
+\mr
+\multicolumn{4}{@{}l}{(G) Stage order of AR4-RF5, dataset 1, model seeds 1--3: order, quantity}\\
+\mr
+\multicolumn{4}{@{}l}{\textit{1, 2, 4, 3}}\\
+$|r|$ & $\ensuremath{-0.012}^\dagger$ $[\ensuremath{-0.061},\ensuremath{+0.037}]$\,(1) & $\ensuremath{-0.005}$ $[\ensuremath{-0.084},\ensuremath{+0.075}]$\,(3) & $\ensuremath{+0.001}$ $[\ensuremath{-0.035},\ensuremath{+0.036}]$\,(3)\\
+$\bar E^{\log}_{m^2}$ & $\ensuremath{-0.007}^\dagger$ $[\ensuremath{-0.025},\ensuremath{+0.012}]$\,(1) & $0.000$ $[\ensuremath{-0.044},\ensuremath{+0.043}]$\,(3) & $\ensuremath{+0.004}$ $[\ensuremath{-0.031},\ensuremath{+0.038}]$\,(3)\\
+ratio & $0.00^\dagger$ $[\ensuremath{-0.01},\ensuremath{+0.01}]$ & $0.00$ $[\ensuremath{-0.01},\ensuremath{+0.01}]$ & $0.00$ $[\ensuremath{-0.01},\ensuremath{+0.02}]$\\
+\multicolumn{4}{@{}l}{\textit{1, 4, 2, 3}}\\
+$|r|$ & $\ensuremath{-0.020}$ $[\ensuremath{-0.092},\ensuremath{+0.053}]$\,(3) & $\ensuremath{+0.006}$ $[\ensuremath{-0.083},\ensuremath{+0.095}]$\,(3) & $\ensuremath{+0.007}$ $[\ensuremath{-0.065},\ensuremath{+0.079}]$\,(3)\\
+$\bar E^{\log}_{m^2}$ & $\ensuremath{-0.009}$ $[\ensuremath{-0.044},\ensuremath{+0.026}]$\,(3) & $\ensuremath{+0.002}$ $[\ensuremath{-0.046},\ensuremath{+0.050}]$\,(3) & $\ensuremath{+0.012}$ $[\ensuremath{-0.049},\ensuremath{+0.072}]$\,(3)\\
+ratio & $0.00$ $[\ensuremath{-0.01},\ensuremath{+0.01}]$ & $0.00$ $[\ensuremath{-0.01},\ensuremath{+0.02}]$ & $0.00$ $[\ensuremath{-0.02},\ensuremath{+0.03}]$\\
+\br
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}
+\caption{\label{edtab:factctl}Factorial, structure analysis: structural controls. $D_{64}(\Ufour)$, mean over five model seeds, arm NLL$_\mathrm{m}$, AR\,$=4$, H\,$=1$ (35 control models). Standard: stacked $3\times3$ layers of width 64 (depth and parameter count grow with RF); fixed depth: four hidden layers; parameter-matched width: the parameter count of RF\,$=5$ (width 179 for RF\,$=3$, 40 for RF\,$=9$); single convolution: one $k\times k$ convolution with $k=\mathrm{RF}$.}
+\footnotesize\centering
+\begin{tabular}{@{}ccccc@{}}
+\br
+RF & standard & fixed depth & parameter-matched width & single convolution\\
+\mr
+3 & 0.2293 & 0.2324 & 0.2315 & --\\
+5 & 0.0081 & 0.0063 & -- & 0.0475\\
+7 & 0.0112 & 0.0119 & -- & --\\
+9 & 0.0043 & -- & 0.0090 & 0.0321\\
+\br
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}
+\caption{\label{edtab:tau}Coarse time step $\tau$ (sweeps). (a)~Equilibrium, AR4-RF5 at $L=32$, model seeds 1 / 2: $D_{32}(\Ufour)$: root-mean-square (RMS) Binder-cumulant error over nine temperatures; $\tau_{\mathrm{int}}$ ratio: integrated autocorrelation time of $m^2$ at $\Tc$, emulator over reference; RMS log quench error: root-mean-square log error of $\Ltwo(t)$ after a critical quench (not $E_q$); $\Delta z_q$, deviation of the effective quench exponent (16--256 sweeps). (b)~Periodic drive at $L=128$, one dataset, each $\tau$ against its own reference: $|r|$ (seed mean and seed-level 95\% $t$ interval over the steady-state model seeds; superscript: their number if fewer than six), $\bar E^{\log}_{m^2}$ (seed mean) and $\tau_{\mathrm{int}}$ error, the mean absolute log ratio of $\tau_{\mathrm{int}}(m^2)$ against the validation chains of the small-system data over 39 temperatures and sizes $L\le24$. $^{\rm w}$\,Fixed depth with parameter-matched width. $^{\ddagger}$\,At most three steady-state model seeds; not interpreted. $^{*}$\,At or below the noise floor of $|r|$.}
+\footnotesize\centering
+(a) Equilibrium, $L=32$\\[2pt]
+\begin{tabular}{@{}ccccc@{}}
+\br
+$\tau$ & $D_{32}(\Ufour)$ & $\tau_{\mathrm{int}}$ ratio & RMS log quench error & $\Delta z_q$\\
+\mr
+1 & 0.010 / 0.0073 & 1.26 / 1.15 & 0.19 / 0.19 & $\ensuremath{-0.10}$ / $\ensuremath{-0.12}$\\
+2 & 0.0043 / 0.0069 & 1.14 / 1.10 & 0.12 / 0.044 & $\ensuremath{-0.01}$ / $\ensuremath{+0.01}$\\
+4 & 0.041 / 0.044 & 0.80 / 0.84 & 0.17 / 0.17 & $\ensuremath{-0.30}$ / $\ensuremath{-0.22}$\\
+\br
+\end{tabular}\\[6pt]
+(b) Periodic drive, $L=128$\\[2pt]
+\begin{tabular}{@{}llccc@{}}
+\br
+ & & \multicolumn{3}{c}{$|r|$}\\[3pt]
+$\tau$ & structure & $P=200$ & $P=400$ & $P=1600$\\
+\mr
+\mr
+1 & AR4-RF3 & $6.051$ $[5.691,6.412]$ & $4.362$ $[3.992,4.731]$ & $1.536$ $[1.236,1.836]$\\
+ & AR4-RF5 & $0.161^{(5)}$ $[0.054,0.269]$ & $0.184$ $[0.130,0.238]$ & $0.220$ $[0.164,0.276]$\\
+ & AR4-RF7 & $0.052$ $[0.025,0.078]$ & $0.133^{(5)}$ $[0.117,0.150]$ & $0.178$ $[0.165,0.191]$\\
+ & AR4-RF9 & $0.156^{(4)}$ $[0.143,0.170]$ & $0.190^{(5)}$ $[0.177,0.204]$ & $0.223$ $[0.209,0.236]$\\
+ & AR4-RF3-H2 & $6.781$ $[5.609,7.953]$ & $3.477$ $[2.219,4.735]$ & $1.060$ $[0.892,1.227]$\\
+ & AR4-RF5-H2 & $0.082$ $[0.048,0.116]$ & $0.054$ $[0.019,0.089]$ & $0.031$ $[0.007,0.055]$\\
+\mr
+2 & AR4-RF3 & $8.411$ $[8.108,8.714]$ & $5.829$ $[5.616,6.041]$ & $1.328$ $[1.215,1.441]$\\
+ & AR4-RF5 & $0.066$ $[0.031,0.100]$ & $0.096$ $[0.074,0.117]$ & $0.098$ $[0.087,0.108]$\\
+ & AR4-RF7 & $0.049$ $[0.007,0.091]$ & $0.089$ $[0.059,0.119]$ & $0.097$ $[0.069,0.125]$\\
+ & AR4-RF9 & $0.049^{(2)\ddagger}$ $[\ensuremath{-0.114},0.213]$ & $0.090$ $[0.068,0.111]$ & $0.099$ $[0.080,0.118]$\\
+ & AR4-RF5-H2 & $0.025$ $[0.010,0.040]$ & $0.014^{*}$ $[0.006,0.022]$ & $0.012^{*}$ $[\ensuremath{-0.002},0.025]$\\
+ & AR4-RF9-H2 & $0.033^{(5)}$ $[\ensuremath{-0.003},0.069]$ & $0.024$ $[\ensuremath{-0.002},0.051]$ & $0.014^{*}$ $[0.004,0.023]$\\
+\mr
+4 & AR4-RF3 & $0.903^{(3)\ddagger}$ $[0.805,1.001]$ & $0.379$ $[0.329,0.429]$ & $0.177$ $[0.159,0.195]$\\
+ & AR4-RF5 & $0.325^{(5)}$ $[0.228,0.422]$ & $0.128$ $[0.079,0.177]$ & $0.025$ $[0.005,0.045]$\\
+ & AR4-RF7 & $0.107^{(5)}$ $[0.039,0.175]$ & $0.033$ $[0.015,0.052]$ & $0.041$ $[0.007,0.075]$\\
+ & AR4-RF9 & $0.193$ $[0.119,0.267]$ & $0.051$ $[0.031,0.072]$ & $0.031$ $[\ensuremath{-0.004},0.067]$\\
+ & AR4-RF5-H2 & $0.230^{(3)\ddagger}$ $[0.007,0.453]$ & $0.093^{(5)}$ $[0.036,0.149]$ & $0.063$ $[0.025,0.101]$\\
+ & AR4-RF9-H2 & $0.228$ $[0.137,0.319]$ & $0.086$ $[0.050,0.123]$ & $0.043$ $[0.014,0.072]$\\
+ & AR4-RF5$^{\rm w}$ & $0.363$ $[0.291,0.436]$ & $0.141^{(5)}$ $[0.096,0.187]$ & $0.033$ $[0.022,0.043]$\\
+ & AR4-RF7$^{\rm w}$ & $0.116^{(4)}$ $[0.013,0.219]$ & $0.030$ $[0.004,0.056]$ & $0.031$ $[0.002,0.059]$\\
+\br
+\end{tabular}
+\end{table}
+
+\begin{table}
+\footnotesize\centering
+{\small Table~9 (continued).}\par\smallskip
+(b) Periodic drive, $L=128$\\[2pt]
+\begin{tabular}{@{}llcccc@{}}
+\br
+ & & \multicolumn{3}{c}{$\bar E^{\log}_{m^2}$} & \\[3pt]
+$\tau$ & structure & $P=200$ & $P=400$ & $P=1600$ & $\tau_{\mathrm{int}}$ error\\
+\mr
+\mr
+1 & AR4-RF3 & 3.319 & 3.308 & 2.672 & 1.310\\
+ & AR4-RF5 & 0.082 & 0.119 & 0.197 & 0.222\\
+ & AR4-RF7 & 0.109 & 0.101 & 0.161 & 0.230\\
+ & AR4-RF9 & 0.080 & 0.121 & 0.188 & 0.267\\
+ & AR4-RF3-H2 & 2.629 & 2.090 & 1.211 & 0.798\\
+ & AR4-RF5-H2 & 0.132 & 0.095 & 0.066 & 0.095\\
+\mr
+2 & AR4-RF3 & 3.077 & 2.830 & 1.573 & 1.150\\
+ & AR4-RF5 & 0.044 & 0.065 & 0.085 & 0.129\\
+ & AR4-RF7 & 0.055 & 0.062 & 0.084 & 0.133\\
+ & AR4-RF9 & 0.049 & 0.060 & 0.084 & 0.129\\
+ & AR4-RF5-H2 & 0.026 & 0.023 & 0.019 & 0.077\\
+ & AR4-RF9-H2 & 0.030 & 0.021 & 0.019 & 0.084\\
+\mr
+4 & AR4-RF3 & 0.820 & 0.509 & 0.321 & 0.286\\
+ & AR4-RF5 & 0.408 & 0.259 & 0.140 & 0.130\\
+ & AR4-RF7 & 0.186 & 0.084 & 0.069 & 0.112\\
+ & AR4-RF9 & 0.258 & 0.118 & 0.075 & 0.115\\
+ & AR4-RF5-H2 & 0.289 & 0.174 & 0.132 & 0.105\\
+ & AR4-RF9-H2 & 0.238 & 0.129 & 0.088 & 0.122\\
+ & AR4-RF5$^{\rm w}$ & 0.450 & 0.282 & 0.150 & 0.120\\
+ & AR4-RF7$^{\rm w}$ & 0.171 & 0.084 & 0.066 & 0.118\\
+\br
+\end{tabular}
+\end{table}
+
+
+\clearpage
+\end{document}

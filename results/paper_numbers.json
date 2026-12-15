@@ -29,6 +29,16 @@
 "text": "0.31",
 "value": 0.30780744258107084
 },
+"bb.coarse.side.L16": {
+"source": "side of the coarse training lattice at L = 16: L / 2 (train_sizes of the dilated-ResNet manifests)",
+"text": "8",
+"value": 8
+},
+"bb.coarse.side.L24": {
+"source": "side of the coarse training lattice at L = 24: L / 2 (train_sizes of the dilated-ResNet manifests)",
+"text": "12",
+"value": 12
+},
 "bb.cost.chains": {
 "source": "studies/ml_baselines/bench_nodeB_compiled.json: chains of the rollout bench (= chains of the NN training set 0 drive)",
 "text": "1,320",
@@ -43,6 +53,21 @@
 "source": "same: MPNN / emulator",
 "text": "5.9",
 "value": 5.88120058028563
+},
+"bb.diam.dilres": {
+"source": "coarse-lattice receptive diameter = 2 x bb.rad.dilres + 1",
+"text": "45",
+"value": 45
+},
+"bb.diam.emu": {
+"source": "coarse-lattice receptive diameter = 2 x bb.rad.emu + 1",
+"text": "5",
+"value": 5
+},
+"bb.diam.mpnn": {
+"source": "coarse-lattice receptive diameter = 2 x bb.rad.mpnn + 1",
+"text": "15",
+"value": 15
 },
 "bb.dnll.absmax": {
 "source": "MPNN: max |lowest val_nll - emulator lowest val_nll| over all pairs, NN 0-2, J2 0-2, Potts (nats per coarse site)",
@@ -479,6 +504,11 @@
 "text": "48",
 "value": 47.55752554045783
 },
+"cost.dec.rawdata.tb": {
+"source": "author statement 2026-12-15; release scan of the study folders: about 380 GB; printed only as \"about 0.4 TB\" (TB)",
+"text": "0.4",
+"value": 0.4
+},
 "cost.dec.rfm": {
 "source": "studies/rf_match_j2/OUT_*/queue/done/*.json: sum of seconds_this_attempt (or seconds) over the GPU records of 288 done records (18 CPU records excluded) (h); AR4-RF9 (two widths) and MPNN with two processor steps on J2=0.5 data sets 0-2, period 200 (rf_match_j2; one re-claimed record without work, note \"already complete\", skipped)",
 "text": "262",
@@ -814,6 +844,21 @@
 "text": "+12.81",
 "value": 12.813778206901645
 },
+"cs.rep.j0.nsc": {
+"source": "studies/protocol_j2/I9_OUT_s0/score.json protocols.hyst_L128.cycles.methods: emulator seeds with a scored loop area (of three)",
+"text": "3",
+"value": 3
+},
+"cs.rep.j0.r.max": {
+"source": "studies/protocol_j2/I9_OUT_s0/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (max over scored seeds)",
+"text": "+0.088",
+"value": 0.08788282629369681
+},
+"cs.rep.j0.r.min": {
+"source": "studies/protocol_j2/I9_OUT_s0/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (min over scored seeds)",
+"text": "-0.053",
+"value": -0.052557103306979824
+},
 "cs.rep.j0.s1.c": {
 "source": "studies/protocol_j2/I9_OUT_s0/score.json protocols.hyst_L128.cycles.primary_distribution.units[emu] (sign flipped): -delta (|r_FSS| - |r_emu|)",
 "text": "12.8",
@@ -879,6 +924,21 @@
 "text": "+12.80",
 "value": 12.795875070462406
 },
+"cs.rep.j1.nsc": {
+"source": "studies/protocol_j2/I9_OUT_s1/score.json protocols.hyst_L128.cycles.methods: emulator seeds with a scored loop area (of three)",
+"text": "3",
+"value": 3
+},
+"cs.rep.j1.r.max": {
+"source": "studies/protocol_j2/I9_OUT_s1/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (max over scored seeds)",
+"text": "+0.078",
+"value": 0.07812971552094128
+},
+"cs.rep.j1.r.min": {
+"source": "studies/protocol_j2/I9_OUT_s1/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (min over scored seeds)",
+"text": "-0.110",
+"value": -0.11041327264243328
+},
 "cs.rep.j1.s1.c": {
 "source": "studies/protocol_j2/I9_OUT_s1/score.json protocols.hyst_L128.cycles.primary_distribution.units[emu] (sign flipped): -delta (|r_FSS| - |r_emu|)",
 "text": "12.7",
@@ -943,6 +1003,21 @@
 "source": "studies/protocol_j2/I9_OUT_s2/score.json protocols.hyst_L128.cycles.methods.fss_t.rel_A_m",
 "text": "+12.76",
 "value": 12.764032468494456
+},
+"cs.rep.j2.nsc": {
+"source": "studies/protocol_j2/I9_OUT_s2/score.json protocols.hyst_L128.cycles.methods: emulator seeds with a scored loop area (of three)",
+"text": "3",
+"value": 3
+},
+"cs.rep.j2.r.max": {
+"source": "studies/protocol_j2/I9_OUT_s2/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (max over scored seeds)",
+"text": "+0.047",
+"value": 0.047254255764916264
+},
+"cs.rep.j2.r.min": {
+"source": "studies/protocol_j2/I9_OUT_s2/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (min over scored seeds)",
+"text": "-0.064",
+"value": -0.06393205365756827
 },
 "cs.rep.j2.s1.c": {
 "source": "studies/protocol_j2/I9_OUT_s2/score.json protocols.hyst_L128.cycles.primary_distribution.units[emu] (sign flipped): -delta (|r_FSS| - |r_emu|)",
@@ -1024,6 +1099,21 @@
 "text": "+12.60",
 "value": 12.603055313420537
 },
+"cs.rep.nn0.nsc": {
+"source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.cycles.methods: emulator seeds with a scored loop area (of three)",
+"text": "3",
+"value": 3
+},
+"cs.rep.nn0.r.max": {
+"source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (max over scored seeds)",
+"text": "-0.030",
+"value": -0.029957560962715735
+},
+"cs.rep.nn0.r.min": {
+"source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (min over scored seeds)",
+"text": "-0.083",
+"value": -0.08266137850328448
+},
 "cs.rep.nn0.s1.c": {
 "source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.cycles.primary_distribution.units[emu] (sign flipped): -delta (|r_FSS| - |r_emu|)",
 "text": "12.6",
@@ -1088,6 +1178,21 @@
 "source": "studies/protocol/REP_OUT_s2/score.json protocols.hyst_L128.cycles.methods.fss_t.rel_A_m",
 "text": "+12.56",
 "value": 12.556185300777239
+},
+"cs.rep.nn2.nsc": {
+"source": "studies/protocol/REP_OUT_s2/score.json protocols.hyst_L128.cycles.methods: emulator seeds with a scored loop area (of three)",
+"text": "2",
+"value": 2
+},
+"cs.rep.nn2.r.max": {
+"source": "studies/protocol/REP_OUT_s2/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (max over scored seeds)",
+"text": "-0.087",
+"value": -0.08663134554695384
+},
+"cs.rep.nn2.r.min": {
+"source": "studies/protocol/REP_OUT_s2/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (min over scored seeds)",
+"text": "-0.090",
+"value": -0.08962871629257207
 },
 "cs.rep.nn2.s1.c": {
 "source": "studies/protocol/REP_OUT_s2/score.json protocols.hyst_L128.cycles.primary_distribution.units[emu] (sign flipped): -delta (|r_FSS| - |r_emu|)",
@@ -1158,6 +1263,11 @@
 "source": "studies/potts/MAIN_OUT_proto/score.json protocols.hyst_L128.cycles.methods.fss_t.rel_A_m",
 "text": "+18.13",
 "value": 18.13272082332751
+},
+"cs.rep.potts.nsc": {
+"source": "studies/potts/MAIN_OUT_proto/score.json protocols.hyst_L128.cycles.methods: emulator seeds with a scored loop area (of three)",
+"text": "3",
+"value": 3
 },
 "cs.rep.potts.r.max": {
 "source": "studies/potts/MAIN_OUT_proto/score.json protocols.hyst_L128.cycles.methods.emu*.rel_A_m (max over scored seeds)",
@@ -6328,6 +6438,16 @@
 "source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.cycles.methods.relax.rel_A_m",
 "text": "+23.57",
 "value": 23.569572108154848
+},
+"mt.tp.r.hystslow.emu.max": {
+"source": "same, max",
+"text": "-0.100",
+"value": -0.10048961638783982
+},
+"mt.tp.r.hystslow.emu.min": {
+"source": "studies/protocol/MAIN_OUT/score.json protocols.hystslow_L128.cycles.methods.emu*.rel_A_m, min",
+"text": "-0.115",
+"value": -0.11465345048850262
 },
 "mt.tp.r.hystslow.fsst": {
 "source": "studies/protocol/MAIN_OUT/score.json protocols.hystslow_L128.cycles.methods.fss_t.rel_A_m",
@@ -14608,6 +14728,126 @@
 "source": "sk_long.json rows (study N9): shortest microscopic wavelength",
 "text": "32",
 "value": 32.0
+},
+"sr.j2.emu.n": {
+"source": "claim_scope cs.rep.j*.s*.r: scored J2 = 0.5 emulator units",
+"text": "nine",
+"value": 9
+},
+"sr.j2.emu.neg": {
+"source": "claim_scope cs.rep.j*.s*.r: units with r < 0",
+"text": "three",
+"value": 3
+},
+"sr.ls.p1600.E.max": {
+"source": "n15_drive_sens n15.ls.p1600.l*.E.max, max over L = 16-256",
+"text": "0.106",
+"value": 0.1058423761688936
+},
+"sr.ls.p1600.E.min": {
+"source": "n15_drive_sens n15.ls.p1600.l*.E.min, min over L = 16-256",
+"text": "0.007",
+"value": 0.007016196086243309
+},
+"sr.ls.p200.E.max": {
+"source": "n15_drive_sens n15.ls.p200.l*.E.max, max over L = 16-256",
+"text": "0.051",
+"value": 0.050821393514100206
+},
+"sr.ls.p200.E.min": {
+"source": "n15_drive_sens n15.ls.p200.l*.E.min, min over L = 16-256",
+"text": "0.020",
+"value": 0.02026594808289135
+},
+"sr.units.j0.c.max": {
+"source": "claim_scope cs.rep.j0.s*.c, max over scored model seeds",
+"text": "12.763",
+"value": 12.762531311270427
+},
+"sr.units.j0.c.min": {
+"source": "claim_scope cs.rep.j0.s*.c, min over scored model seeds",
+"text": "12.726",
+"value": 12.725895380607948
+},
+"sr.units.j0.clo.min": {
+"source": "claim_scope cs.rep.j0.s*.c.lo, min over scored model seeds",
+"text": "12.45",
+"value": 12.452940191090764
+},
+"sr.units.j1.c.max": {
+"source": "claim_scope cs.rep.j1.s*.c, max over scored model seeds",
+"text": "12.753",
+"value": 12.753042232583832
+},
+"sr.units.j1.c.min": {
+"source": "claim_scope cs.rep.j1.s*.c, min over scored model seeds",
+"text": "12.685",
+"value": 12.685461797819974
+},
+"sr.units.j1.clo.min": {
+"source": "claim_scope cs.rep.j1.s*.c.lo, min over scored model seeds",
+"text": "12.38",
+"value": 12.37505232862705
+},
+"sr.units.j2.c.max": {
+"source": "claim_scope cs.rep.j2.s*.c, max over scored model seeds",
+"text": "12.723",
+"value": 12.723082891255482
+},
+"sr.units.j2.c.min": {
+"source": "claim_scope cs.rep.j2.s*.c, min over scored model seeds",
+"text": "12.700",
+"value": 12.700100414836887
+},
+"sr.units.j2.clo.min": {
+"source": "claim_scope cs.rep.j2.s*.c.lo, min over scored model seeds",
+"text": "12.41",
+"value": 12.409759443056108
+},
+"sr.units.nn0.c.max": {
+"source": "claim_scope cs.rep.nn0.s*.c, max over scored model seeds",
+"text": "12.573",
+"value": 12.573097752457821
+},
+"sr.units.nn0.c.min": {
+"source": "claim_scope cs.rep.nn0.s*.c, min over scored model seeds",
+"text": "12.520",
+"value": 12.520393934917253
+},
+"sr.units.nn0.clo.min": {
+"source": "claim_scope cs.rep.nn0.s*.c.lo, min over scored model seeds",
+"text": "12.09",
+"value": 12.086395360246934
+},
+"sr.units.nn2.c.max": {
+"source": "claim_scope cs.rep.nn2.s*.c, max over scored model seeds",
+"text": "12.470",
+"value": 12.469553955230285
+},
+"sr.units.nn2.c.min": {
+"source": "claim_scope cs.rep.nn2.s*.c, min over scored model seeds",
+"text": "12.467",
+"value": 12.466556584484668
+},
+"sr.units.nn2.clo.min": {
+"source": "claim_scope cs.rep.nn2.s*.c.lo, min over scored model seeds",
+"text": "12.05",
+"value": 12.046081846492608
+},
+"sr.units.potts.c.max": {
+"source": "claim_scope cs.rep.potts.s*.c, max over scored model seeds",
+"text": "18.093",
+"value": 18.09331506724978
+},
+"sr.units.potts.c.min": {
+"source": "claim_scope cs.rep.potts.s*.c, min over scored model seeds",
+"text": "18.052",
+"value": 18.052403864766244
+},
+"sr.units.potts.clo.min": {
+"source": "claim_scope cs.rep.potts.s*.c.lo, min over scored model seeds",
+"text": "17.76",
+"value": 17.755931292493898
 },
 "sto.c.absmax": {
 "source": "studies/stage_order/OUT/max |seed-mean contrast| over periods, orders and the two metrics",
