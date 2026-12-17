@@ -1,0 +1,893 @@
+{
+ "schema": "potts_truth_procedure_v1",
+ "lock_sha": "a73f3747927ef8e77f500f51f8ccb300906026f7317e2da49c4a203d8db48dba",
+ "rule": "one-time stationarity extension (prereg sec. 10 iii): pass 1 = burn + nrec for every cell; cells whose pass-1 status (h2hlib.stationarity.eq_diagnostics, cfg tolerances, truth arrays only) is nonstationary are extended ONCE by APPENDING nrec blocks to the same chains (pass-1 final micro state and generator state continued; batch = extended cells only); the extended cell record is 2 nrec (halves = pass-1 record vs extension); a cell still nonstationary after the extension is UNAVAILABLE (excluded from scoring by the unchanged scorer gate, counted). Non-extended cells keep their pass-1 values. Decided before, and independent of, any method output; the truth manifest is written only after this procedure.",
+ "decision_sha256": "e8c001666399965bdc443d12293a575921c5701048361483031542c2864dcf20",
+ "decision": {
+  "schema": "potts_truth_extension_decision_v2",
+  "lock_sha": "a73f3747927ef8e77f500f51f8ccb300906026f7317e2da49c4a203d8db48dba",
+  "rule": "one-time stationarity extension (prereg sec. 10 iii): pass 1 = burn + nrec for every cell; cells whose pass-1 status (h2hlib.stationarity.eq_diagnostics, cfg tolerances, truth arrays only) is nonstationary are extended ONCE by APPENDING nrec blocks to the same chains (pass-1 final micro state and generator state continued; batch = extended cells only); the extended cell record is 2 nrec (halves = pass-1 record vs extension); a cell still nonstationary after the extension is UNAVAILABLE (excluded from scoring by the unchanged scorer gate, counted). Non-extended cells keep their pass-1 values. Decided before, and independent of, any method output; the truth manifest is written only after this procedure.",
+  "stationarity": {
+   "tol_m2": 0.05,
+   "tol_U4": 0.02,
+   "tol_group_sd": 0.06
+  },
+  "sizes": {
+   "64": {
+    "pass1_sha256": "0c02cc2665ebef6bb90465eaf24257a7cc41ef33fc856229b1704523569ead7b",
+    "pass1_state_sha256": "d18f1c8bd0f1a17eae3fee306472740f551eafa1286022ea1f8604bfe3f1b8de",
+    "status": [
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary",
+     "undetermined",
+     "stationary",
+     "undetermined",
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary"
+    ],
+    "extend_cells": [],
+    "extend_T": [],
+    "cells": [
+     {
+      "T": 0.964637,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.000722813048905624,
+       "dU4": -3.359243990663785e-05,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.0015268625128735083,
+        0.00020712597811402706
+       ],
+       "dU4": [
+        -7.828292392455526e-05,
+        1.658934728249739e-05
+       ],
+       "group_theta": [
+        -2.1809301481809567e-07,
+        9.401014819323322e-08
+       ]
+      }
+     },
+     {
+      "T": 0.975153,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.0011826501197206838,
+       "dU4": 0.0001456912354351747,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.0009761453619766985,
+        0.0032035356674212706
+       ],
+       "dU4": [
+        -3.5698809162507116e-05,
+        0.0003301808470716789
+       ],
+       "group_theta": [
+        -6.768549151464862e-07,
+        3.0093324653960324e-07
+       ]
+      }
+     },
+     {
+      "T": 0.982176,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.0007480529106482776,
+       "dU4": 0.0005036962550185597,
+       "group_sd_rel": 0.001075989221575893
+      },
+      "ci": {
+       "drift_m2": [
+        -0.003879501107722617,
+        0.005567926419916013
+       ],
+       "dU4": [
+        -0.0003061748670730418,
+        0.001329194331259679
+       ],
+       "group_theta": [
+        -3.5071203991098625e-06,
+        4.2563134517626e-06
+       ]
+      }
+     },
+     {
+      "T": 0.983945,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.0016367544235703255,
+       "dU4": -0.00041817167320246096,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.006485122735632738,
+        0.0028584916308696186
+       ],
+       "dU4": [
+        -0.0012528319948782647,
+        0.00033850769420474847
+       ],
+       "group_theta": [
+        -4.096537849537015e-06,
+        3.1406355405344225e-06
+       ]
+      }
+     },
+     {
+      "T": 0.987853,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.004991417680018633,
+       "dU4": 0.0011364109736666794,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.0057008994286644075,
+        0.014538146820791893
+       ],
+       "dU4": [
+        -0.0008901818656464638,
+        0.003044185382411076
+       ],
+       "group_theta": [
+        -1.8592294072603163e-05,
+        1.4701034774544605e-05
+       ]
+      }
+     },
+     {
+      "T": 0.991761,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.0054849687384947434,
+       "dU4": -0.00069424162638132,
+       "group_sd_rel": 0.0049335595893570715
+      },
+      "ci": {
+       "drift_m2": [
+        -0.019967836919110266,
+        0.009957004274300052
+       ],
+       "dU4": [
+        -0.004105179392481751,
+        0.002808602132921956
+       ],
+       "group_theta": [
+        -3.4215021006852016e-05,
+        4.375467743098135e-05
+       ]
+      }
+     },
+     {
+      "T": 0.992738,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.007174381377058158,
+       "dU4": -0.0018177208491861885,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.026968140600659187,
+        0.010925271040398778
+       ],
+       "dU4": [
+        -0.0066821991478396405,
+        0.0021454114216501313
+       ],
+       "group_theta": [
+        -4.0831122352422664e-05,
+        3.596802736598793e-05
+       ]
+      }
+     },
+     {
+      "T": 0.9949729,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.003367209573372663,
+       "dU4": -0.00034672360005116865,
+       "group_sd_rel": 0.0034414042514757824
+      },
+      "ci": {
+       "drift_m2": [
+        -0.015145837771139469,
+        0.02655489400790161
+       ],
+       "dU4": [
+        -0.005829181616287718,
+        0.005448176289407671
+       ],
+       "group_theta": [
+        -5.419337282762102e-05,
+        5.7569677877820544e-05
+       ]
+      }
+     },
+     {
+      "T": 0.995669,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.00966155288529398,
+       "dU4": 0.0018669194648271992,
+       "group_sd_rel": 0.008274750808999917
+      },
+      "ci": {
+       "drift_m2": [
+        -0.013953474944487135,
+        0.03710728924926851
+       ],
+       "dU4": [
+        -0.004706902611589112,
+        0.00914388368885272
+       ],
+       "group_theta": [
+        -4.5610676315054475e-05,
+        6.324374998300714e-05
+       ]
+      }
+     },
+     {
+      "T": 0.9986,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.0019556114338576567,
+       "dU4": 0.0002247278078916226,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.03717679703777056,
+        0.03626032423946343
+       ],
+       "dU4": [
+        -0.01120525700040834,
+        0.010209414763655734
+       ],
+       "group_theta": [
+        -5.1646077469104116e-05,
+        4.4278609935012746e-05
+       ]
+      }
+     },
+     {
+      "T": 1.002507,
+      "status": "undetermined",
+      "point": {
+       "drift_m2": -0.007091235518810785,
+       "dU4": -0.00292339548113163,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.05149318164658267,
+        0.045360067011817586
+       ],
+       "dU4": [
+        -0.014863641097215169,
+        0.012863171891711617
+       ],
+       "group_theta": [
+        -3.0387031112652228e-05,
+        1.778480524471024e-06
+       ]
+      }
+     },
+     {
+      "T": 1.008484,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.0013674872817845969,
+       "dU4": -0.001631935472516055,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.047639775664961824,
+        0.03841765143417411
+       ],
+       "dU4": [
+        -0.015716668870083342,
+        0.011511939613282916
+       ],
+       "group_theta": [
+        -9.55546912786398e-06,
+        8.109775246044551e-06
+       ]
+      }
+     },
+     {
+      "T": 1.0113,
+      "status": "undetermined",
+      "point": {
+       "drift_m2": 0.01824619681976231,
+       "dU4": 0.0019439001813634782,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.022983372457535275,
+        0.06468135485535983
+       ],
+       "dU4": [
+        -0.011394587947474588,
+        0.01452532030599668
+       ],
+       "group_theta": [
+        -6.504038280403637e-06,
+        5.791983454224214e-06
+       ]
+      }
+     },
+     {
+      "T": 1.030408,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.010296971588235478,
+       "dU4": -0.008849957728129576,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.00809558654210138,
+        0.032203325348788586
+       ],
+       "dU4": [
+        -0.01987614204479897,
+        0.0030085263446152154
+       ],
+       "group_theta": [
+        -9.39278873014448e-08,
+        1.2170473399345665e-08
+       ]
+      }
+     },
+     {
+      "T": 1.061101,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.003413196632932055,
+       "dU4": -0.003824144422027387,
+       "group_sd_rel": 0.00445524945211589
+      },
+      "ci": {
+       "drift_m2": [
+        -0.016233066522566193,
+        0.010108194096456689
+       ],
+       "dU4": [
+        -0.010552730670374877,
+        0.0028130510616691073
+       ],
+       "group_theta": [
+        -1.4305246212827696e-08,
+        1.9202847962030657e-08
+       ]
+      }
+     },
+     {
+      "T": 1.096178,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.001993386247840902,
+       "dU4": -0.000386872839716057,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.005374681135261474,
+        0.009166449822014
+       ],
+       "dU4": [
+        -0.004816150495207819,
+        0.003993425298771894
+       ],
+       "group_theta": [
+        -1.8109427685184512e-09,
+        1.1295330673917998e-09
+       ]
+      }
+     },
+     {
+      "T": 1.118102,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.006072313762276533,
+       "dU4": -7.47466556835219e-05,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.0007310729161127738,
+        0.013584072313756704
+       ],
+       "dU4": [
+        -0.0037152332254496907,
+        0.003393966394288287
+       ],
+       "group_theta": [
+        -7.773390185429135e-10,
+        7.734975454699218e-10
+       ]
+      }
+     },
+     {
+      "T": 1.140026,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.0014536506963771854,
+       "dU4": 0.00042044094055804226,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.005839442248121881,
+        0.007901530560293878
+       ],
+       "dU4": [
+        -0.0031463585119475695,
+        0.003884879522252095
+       ],
+       "group_theta": [
+        -3.973504401573314e-10,
+        2.3968939246661226e-10
+       ]
+      }
+     }
+    ]
+   },
+   "128": {
+    "pass1_sha256": "1e9a9e8175c6fe1b2fa5ae751a8b2e04a9abd9a58b5bd5ec462fb7d9e6421119",
+    "pass1_state_sha256": "4936c0f2c97e416f3617539ff798ca6cb6d50e496f43a0d73279398ace071b48",
+    "status": [
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary",
+     "undetermined",
+     "stationary",
+     "undetermined",
+     "undetermined",
+     "undetermined",
+     "undetermined",
+     "stationary",
+     "stationary",
+     "stationary",
+     "stationary"
+    ],
+    "extend_cells": [],
+    "extend_T": [],
+    "cells": [
+     {
+      "T": 0.964637,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 1.389038627546117e-06,
+       "dU4": 4.761297624389371e-06,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.0005080537463349507,
+        0.00040292384649991895
+       ],
+       "dU4": [
+        -5.982856507982804e-06,
+        1.324007042648179e-05
+       ],
+       "group_theta": [
+        -4.866103720695547e-08,
+        4.615805190503097e-08
+       ]
+      }
+     },
+     {
+      "T": 0.982176,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.00017864282889025888,
+       "dU4": 9.644414167508941e-06,
+       "group_sd_rel": 0.000623611521609469
+      },
+      "ci": {
+       "drift_m2": [
+        -0.002050821615376166,
+        0.001716083072768251
+       ],
+       "dU4": [
+        -9.697800901696252e-05,
+        0.00012512214435500546
+       ],
+       "group_theta": [
+        -6.604651733029031e-07,
+        9.095274916363926e-07
+       ]
+      }
+     },
+     {
+      "T": 0.987853,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.0011296360303524858,
+       "dU4": 0.00029295671155038505,
+       "group_sd_rel": 0.003957971628126617
+      },
+      "ci": {
+       "drift_m2": [
+        -0.004555695152273263,
+        0.006975824433621291
+       ],
+       "dU4": [
+        -0.0005302400886578434,
+        0.0013739864743464618
+       ],
+       "group_theta": [
+        -5.570631049449347e-06,
+        1.337625447162136e-05
+       ]
+      }
+     },
+     {
+      "T": 0.991761,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.011359084637996881,
+       "dU4": -0.002334352763460945,
+       "group_sd_rel": 0.01032895175040279
+      },
+      "ci": {
+       "drift_m2": [
+        -0.029821105353268956,
+        0.003807923909394508
+       ],
+       "dU4": [
+        -0.007353040781542042,
+        0.0010866709608907856
+       ],
+       "group_theta": [
+        -1.9219510307942814e-05,
+        5.7875492906758416e-05
+       ]
+      }
+     },
+     {
+      "T": 0.9949729,
+      "status": "undetermined",
+      "point": {
+       "drift_m2": 0.01673519671766636,
+       "dU4": 0.0030906710963243267,
+       "group_sd_rel": 0.031518605694813205
+      },
+      "ci": {
+       "drift_m2": [
+        -0.021086772000199802,
+        0.05494192231693355
+       ],
+       "dU4": [
+        -0.006856638716235835,
+        0.01243021778552056
+       ],
+       "group_theta": [
+        -6.242342723819454e-05,
+        0.0002537441004470286
+       ]
+      }
+     },
+     {
+      "T": 0.995669,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.008711846544597938,
+       "dU4": 0.003235058713440986,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.03431935556826579,
+        0.04816656583362466
+       ],
+       "dU4": [
+        -0.006866864238755207,
+        0.013656128196843094
+       ],
+       "group_theta": [
+        -0.00010136004444634089,
+        3.8513388192003264e-05
+       ]
+      }
+     },
+     {
+      "T": 0.9986,
+      "status": "undetermined",
+      "point": {
+       "drift_m2": -0.029809201647580674,
+       "dU4": -0.003814686611527396,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.10733486724888235,
+        0.051041996174132145
+       ],
+       "dU4": [
+        -0.030138464650586772,
+        0.01897831455706946
+       ],
+       "group_theta": [
+        -7.459823091335504e-05,
+        5.688026774392542e-05
+       ]
+      }
+     },
+     {
+      "T": 1.002507,
+      "status": "undetermined",
+      "point": {
+       "drift_m2": 0.011398195361261972,
+       "dU4": 0.015480261928686012,
+       "group_sd_rel": 0.028334182960744893
+      },
+      "ci": {
+       "drift_m2": [
+        -0.06689209309051086,
+        0.0881838868035985
+       ],
+       "dU4": [
+        -0.009825880211471646,
+        0.04081866310451002
+       ],
+       "group_theta": [
+        -1.672391590694616e-05,
+        2.2560840106934364e-05
+       ]
+      }
+     },
+     {
+      "T": 1.008484,
+      "status": "undetermined",
+      "point": {
+       "drift_m2": 0.005835285296925336,
+       "dU4": -0.0007977164893346878,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.035190069195974054,
+        0.0431375681505886
+       ],
+       "dU4": [
+        -0.026924396397862038,
+        0.028271847823688617
+       ],
+       "group_theta": [
+        -4.0983915069892395e-07,
+        -1.1460179024385085e-08
+       ]
+      }
+     },
+     {
+      "T": 1.030408,
+      "status": "undetermined",
+      "point": {
+       "drift_m2": -0.006673623071640314,
+       "dU4": 0.01110786665720176,
+       "group_sd_rel": 0.0
+      },
+      "ci": {
+       "drift_m2": [
+        -0.021350269188949902,
+        0.009252685242253917
+       ],
+       "dU4": [
+        0.0022069782090350684,
+        0.020747321933350826
+       ],
+       "group_theta": [
+        -7.510206609647438e-09,
+        4.199216582927099e-09
+       ]
+      }
+     },
+     {
+      "T": 1.061101,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.0011617611710542438,
+       "dU4": 0.004015910201988326,
+       "group_sd_rel": 0.0036518477508846597
+      },
+      "ci": {
+       "drift_m2": [
+        -0.009838167480623198,
+        0.009592761788827705
+       ],
+       "dU4": [
+        -0.00020602099278111958,
+        0.009458270175022956
+       ],
+       "group_theta": [
+        -4.94823558811257e-10,
+        7.012773883968777e-10
+       ]
+      }
+     },
+     {
+      "T": 1.096178,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.005596972458268402,
+       "dU4": -0.0017963899149258111,
+       "group_sd_rel": 0.0016120214867662705
+      },
+      "ci": {
+       "drift_m2": [
+        -0.012121121637984613,
+        0.0012442007718461781
+       ],
+       "dU4": [
+        -0.005034498875652912,
+        0.001044766372996312
+       ],
+       "group_theta": [
+        -6.268504148379587e-11,
+        7.596330640745189e-11
+       ]
+      }
+     },
+     {
+      "T": 1.118102,
+      "status": "stationary",
+      "point": {
+       "drift_m2": -0.0019052746097348926,
+       "dU4": 0.0009479133644403337,
+       "group_sd_rel": 0.0013968032980368919
+      },
+      "ci": {
+       "drift_m2": [
+        -0.0074001216030223586,
+        0.0025335364097267177
+       ],
+       "dU4": [
+        -0.002296021985287622,
+        0.003733021028845102
+       ],
+       "group_theta": [
+        -2.57584667824687e-11,
+        3.1862505064985906e-11
+       ]
+      }
+     },
+     {
+      "T": 1.140026,
+      "status": "stationary",
+      "point": {
+       "drift_m2": 0.003463544496438133,
+       "dU4": 0.002662309116183703,
+       "group_sd_rel": 0.0015770556663349642
+      },
+      "ci": {
+       "drift_m2": [
+        -0.002469351594006102,
+        0.008818838804422528
+       ],
+       "dU4": [
+        -0.00010575037780608254,
+        0.005433136075528371
+       ],
+       "group_theta": [
+        -1.4154120050773404e-11,
+        1.9324214624088366e-11
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "code": {
+   "h2hlib/stationarity.py": "584276b85592a0d8cef9fb3ba75500b315781f49ed0e01054e66a792b8d19d10",
+   "potts_eq.py": "c73a35523f586ef8191396f092924dc013905fc90ddc6d250864a524e8982070"
+  },
+  "files_opened": [
+   "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L128.npz",
+   "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L128.npz.sidecar.json",
+   "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L128.state.pt",
+   "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L64.npz",
+   "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L64.npz.sidecar.json",
+   "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L64.state.pt"
+  ]
+ },
+ "sizes": {
+  "64": {
+   "extended_cells": [],
+   "extended_T": [],
+   "unavailable_cells": [],
+   "unavailable_T": [],
+   "final_status": [
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary",
+    "undetermined",
+    "stationary",
+    "undetermined",
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary"
+   ],
+   "pass1_sha256": "0c02cc2665ebef6bb90465eaf24257a7cc41ef33fc856229b1704523569ead7b",
+   "pass1_state_sha256": "d18f1c8bd0f1a17eae3fee306472740f551eafa1286022ea1f8604bfe3f1b8de",
+   "extension_sha256": null,
+   "n_nonstationary_pass1": 0,
+   "n_unavailable": 0
+  },
+  "128": {
+   "extended_cells": [],
+   "extended_T": [],
+   "unavailable_cells": [],
+   "unavailable_T": [],
+   "final_status": [
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary",
+    "undetermined",
+    "stationary",
+    "undetermined",
+    "undetermined",
+    "undetermined",
+    "undetermined",
+    "stationary",
+    "stationary",
+    "stationary",
+    "stationary"
+   ],
+   "pass1_sha256": "1e9a9e8175c6fe1b2fa5ae751a8b2e04a9abd9a58b5bd5ec462fb7d9e6421119",
+   "pass1_state_sha256": "4936c0f2c97e416f3617539ff798ca6cb6d50e496f43a0d73279398ace071b48",
+   "extension_sha256": null,
+   "n_nonstationary_pass1": 0,
+   "n_unavailable": 0
+  }
+ },
+ "files_opened_during_truth": [
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/ckpt/.truth_pass1_L128.ckpt.1341779.tmp",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/runner/eq__truth_pass1__L128.claim",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/runner/eq__truth_pass1__L128.hb",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/runner/eq__truth_pass1__L64.claim",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/runner/eq__truth_pass1__L64.hb",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L128.npz",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L128.npz.sidecar.json",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L128.state.pt",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L64.npz",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L64.npz.sidecar.json",
+  "/home/user/mirror/studies/potts_c12/OUT_p2_eq/work/truth/pass1_L64.state.pt"
+ ],
+ "method_outputs_opened": [],
+ "finalized_utc": "2026-12-14 01:28:23 UTC"
+}

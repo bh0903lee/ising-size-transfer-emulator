@@ -1,6 +1,6 @@
 {
- "name": "N13 drive_structure (claude_next/drive_structure/PLAN.md r2c): driven-task structure control under the information contract",
- "plan": "claude_next/drive_structure/PLAN.md r2c",
+ "name": "N13 drive_structure (studies/drive_structure/PLAN.md r2c): driven-task structure control under the information contract",
+ "plan": "studies/drive_structure/PLAN.md r2c",
  "rng_root": "drive_structure_n13",
  "J2": 0.0,
  "contract": "../headtohead/MAIN_OUT/s0/contract",
@@ -83,7 +83,7 @@
      "selection": "../headtohead/MAIN_OUT/s0/pred/emu_s3_selection.json"
     }
    },
-   "note": "the three AR4-RF5 (C4r5) checkpoints of the I5 main run, contract 0; sha256 as frozen in claude_next/protocol/MAIN_OUT/cfg_effective.json"
+   "note": "the three AR4-RF5 (C4r5) checkpoints of the I5 main run, contract 0; sha256 as frozen in studies/protocol/MAIN_OUT/cfg_effective.json"
   }
  },
  "train": {
@@ -458,7 +458,7 @@
   "owner_read_misses": 3,
   "quarantine_jobs": 2
  },
- "_paths_note": "relative paths resolve from claude_next/drive_structure (dstr.HERE)",
+ "_paths_note": "relative paths resolve from studies/drive_structure (dstr.HERE)",
  "arms": {
   "AR4-RF5-Ltr16": {
    "struct": "AR4-RF5",
@@ -772,13 +772,13 @@
   "test_metric": "E_m2_phase",
   "k_floor": 2.0,
   "min_excl_P": 2,
-  "source": "paper/manuscript/review/external_review_20261126/PROGRESS.md, section '2026-11-27 N13 \uac10\uc0ac \uacb0\uacfc\uc640 \ub0b4\ubd80 \uc120\ud0dd \uaddc\uce59\uc758 \uc218\uce58\ud654'",
+  "source": "paper/manuscript/review/external_review_20261126/PROGRESS.md, section '2026-11-27 audit result and numeric form of the internal selection rule'",
   "note": "reported analysis, flags only; complexity order (rf, hist, ar); tied: delta <= k sqrt(sig_s^2/n_s + sig_b^2/n_b), sig = max(floor SD, seed SD)"
  },
  "matched_control": {
   "depth": 4,
   "target_params": 119941,
-  "note": "r2 (Codex): depth / parameter-matched controls of the RF axis at AR4, H1. rf_mode fixeddepth: always 4 hidden conv layers, the first (RF-1)/2 are 3x3, the rest 1x1. -D4: width 64 (depth matched; parameters still grow with RF). -D4P: width = smallest width with >= target_params parameters (depth and parameter count matched; width then varies). The RF9 member of both families is AR4-RF9 itself (fixeddepth4 at width 64 is exactly the RF9 depth layout)."
+  "note": "r2 (Audit): depth / parameter-matched controls of the RF axis at AR4, H1. rf_mode fixeddepth: always 4 hidden conv layers, the first (RF-1)/2 are 3x3, the rest 1x1. -D4: width 64 (depth matched; parameters still grow with RF). -D4P: width = smallest width with >= target_params parameters (depth and parameter count matched; width then varies). The RF9 member of both families is AR4-RF9 itself (fixeddepth4 at width 64 is exactly the RF9 depth layout)."
  },
  "primary_family": {
   "contrasts": [
@@ -789,7 +789,7 @@
    "E_m2_phase"
   ],
   "alpha": 0.05,
-  "note": "r2 (Codex): the only multiplicity-corrected family of the contract-0 stage (Holm over contrast x metric x period); every other contrast, the ranking and the rule flags are descriptive"
+  "note": "r2 (Audit): the only multiplicity-corrected family of the contract-0 stage (Holm over contrast x metric x period); every other contrast, the ranking and the rule flags are descriptive"
  },
  "confirmation": {
   "cell0": "AR4-RF5-retrain",

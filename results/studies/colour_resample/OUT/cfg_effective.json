@@ -1,6 +1,6 @@
 {
- "name": "E3 colour_resample (claude_next/colour_resample/PLAN.md r2): independent-colour resampling and partial-cut interventions on the N13 AR4-RF5 retrain nets under periodic driving, with the natively trained AR1-RF5 / AR1-RF9 of the same N13 run, contract 0",
- "plan": "claude_next/colour_resample/PLAN.md r2",
+ "name": "E3 colour_resample (studies/colour_resample/PLAN.md r2): independent-colour resampling and partial-cut interventions on the N13 AR4-RF5 retrain nets under periodic driving, with the natively trained AR1-RF5 / AR1-RF9 of the same N13 run, contract 0",
+ "plan": "studies/colour_resample/PLAN.md r2",
  "rng_root": "colour_resample_e3",
  "J2": 0.0,
  "contract": "../headtohead/MAIN_OUT/s0/contract",
@@ -1755,9 +1755,9 @@
   "max_gpu_h": 626,
   "drop_emu_big": false,
   "drop_P": [],
-  "note": "E3: estimated budget (operator stop) 626 GPU-h = 1.5 x the estimated 417 GPU-h; the key name max_gpu_h is kept because code reads it. Includes: all arms x seeds 1-6 at P = 200, 400, 1600 (cut arms by pass ratio), truth ~1.1, small 0.1; no training (N13 checkpoints); retries and slow cards are not in the estimate (the 1.5x margin absorbs them). NOT an automatic kill switch: bench is null, so dxi's pre-run cost check is off and no code watches cumulative GPU-h; the operator writes OUT/STOP when the actual cumulative GPU-h (done records' seconds_this_attempt + failed attempts) exceed the budget. No P / seed is dropped for cost after seeing interim results (Codex final audit 12-05 section 8)."
+  "note": "E3: estimated budget (operator stop) 626 GPU-h = 1.5 x the estimated 417 GPU-h; the key name max_gpu_h is kept because code reads it. Includes: all arms x seeds 1-6 at P = 200, 400, 1600 (cut arms by pass ratio), truth ~1.1, small 0.1; no training (N13 checkpoints); retries and slow cards are not in the estimate (the 1.5x margin absorbs them). NOT an automatic kill switch: bench is null, so dxi's pre-run cost check is off and no code watches cumulative GPU-h; the operator writes OUT/STOP when the actual cumulative GPU-h (done records' seconds_this_attempt + failed attempts) exceed the budget. No P / seed is dropped for cost after seeing interim results (Audit final audit 12-05 section 8)."
  },
- "_paths_note": "relative paths (contract, nets) resolve from claude_next/driven_xi, where the frozen dxi.py lives (dxi.HERE); run through claude_next/colour_resample/crs_dxi.py",
+ "_paths_note": "relative paths (contract, nets) resolve from studies/driven_xi, where the frozen dxi.py lives (dxi.HERE); run through studies/colour_resample/crs_dxi.py",
  "groups": {
   "G": 40,
   "rule": "N14b record: group = (chain // 3) % G, 33 chains per group, 11 of each initial-state stratum"

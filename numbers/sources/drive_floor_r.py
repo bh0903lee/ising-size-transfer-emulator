@@ -1,6 +1,6 @@
 """Noise floor of the loop-area error |r| at period 200, L = 128, for the datasets of main-text fig. 1(c) (fig:F11):
 NN datasets 1 and 3 (protocol/MAIN_OUT, protocol/REP_OUT_s2), J2 = 0.5 datasets 1-3 (protocol_j2/I9_OUT_s0-2) and the
-Potts dataset (potts/MAIN_OUT_proto). NN dataset 2 (REP_OUT_s1) has no scored unit and no floor here.
+Potts datasets 1-3 (potts/MAIN_OUT_proto, potts_c12/OUT_p{1,2}_proto). NN dataset 2 (REP_OUT_s1) has no scored unit and no floor here.
 
 Reads only frozen reference arrays (nothing is written): <out>/truth/truth_hyst_L128.npz and <out>/cfg_effective.json.
 Definition (supplementary section S-sec:noise, the half-split estimate of the period scan, driven_xi/dxi.py noise_half and
@@ -11,7 +11,7 @@ initial-state groups split evenly) of |A_a / A_b - 1|, A = window-mean loop area
 point predictions (time-resolved FSS, relaxation model, crossover closure; n_p = infinity).
 The g1.*.floor.h keys are the floors of the phase-curve error E_m2_phase, not of |r|.
 Keys: dfr.<ds>.hs (half-split |r|), dfr.<ds>.floor (rolled-out methods), dfr.<ds>.floor.pt (point predictions),
-dfr.min / dfr.max (over all six datasets and both kinds), dfr.roll.min / dfr.roll.max (rolled-out methods).
+dfr.min / dfr.max (over all eight datasets and both kinds), dfr.roll.min / dfr.roll.max (rolled-out methods).
 """
 import json
 import math
@@ -24,7 +24,7 @@ import numpy as np
 from _root import ROOT  # data root: ISEMU_DATA_ROOT, default <repo>/results
 NX = ROOT / 'studies'
 DS = {'nn0': 'protocol/MAIN_OUT', 'nn2': 'protocol/REP_OUT_s2', 'j0': 'protocol_j2/I9_OUT_s0', 'j1': 'protocol_j2/I9_OUT_s1',
-      'j2': 'protocol_j2/I9_OUT_s2', 'potts': 'potts/MAIN_OUT_proto'}
+      'j2': 'protocol_j2/I9_OUT_s2', 'potts': 'potts/MAIN_OUT_proto', 'potts1': 'potts_c12/OUT_p1_proto', 'potts2': 'potts_c12/OUT_p2_proto'}
 N_SPLIT = 200
 SEED = 20261215
 _CACHE = {}

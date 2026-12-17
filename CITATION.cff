@@ -12,7 +12,7 @@ version: "2.0.0"
 repository-code: "https://github.com/bh0903lee/ising-size-transfer-emulator"
 preferred-citation:
   type: article
-  title: "A learned stochastic simulator trained on small Ising lattices predicts the suppressed large-system response to periodic temperature driving"
+  title: "Predicting the response of large spin systems to periodic temperature driving with dynamics learned on small lattices"
   authors:
     - family-names: Lee
       given-names: Byounghwa

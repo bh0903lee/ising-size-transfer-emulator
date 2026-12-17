@@ -1,0 +1,33 @@
+{
+ "schema": "h2h_net_manifest_v1",
+ "method": "emu_s2",
+ "type": "p2",
+ "variant": "C4r5",
+ "ar": null,
+ "contract_id": "4582ed93c47079115dfc4e7149cb08f996c6b001f5fbfa7fd7951da0602f9aa6",
+ "contract_J2": 0.5,
+ "contract_sizes": [
+  8,
+  16,
+  24
+ ],
+ "contract_seed": 2,
+ "train_sizes": [
+  16,
+  24
+ ],
+ "train_on_quench": true,
+ "quench_fraction": 0.25,
+ "seed": 2,
+ "lr": 0.02,
+ "iters": 4000,
+ "selection": {
+  "lr": 0.02,
+  "iters": 4000,
+  "val_nll": 0.9460508823394775,
+  "name": "cand_lr0.02_it4000"
+ },
+ "info_tier": "A (contract coarse frames + contract quench frames)",
+ "net_sha256": "9e39d19d7af13f8bc0478bb43e1e2d6306ccf9f67265bd2df9e20761c8905c04",
+ "kernels_sha256": "8a29636c79fc161657ffb611b785d7904b1a3378b5085e257d8109e4df880fff"
+}

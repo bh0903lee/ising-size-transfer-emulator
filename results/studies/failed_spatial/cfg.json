@@ -1,6 +1,6 @@
 {
- "name": "E7 failed_spatial (claude_next/failed_spatial/PLAN.md r2): driven re-run with the 2D spectrum record of the local models that fail under driving (parametric kernels, dilated ResNet) next to the AR4-RF5 retrain nets of N13, contract 0",
- "plan": "claude_next/failed_spatial/PLAN.md r2",
+ "name": "E7 failed_spatial (studies/failed_spatial/PLAN.md r2): driven re-run with the 2D spectrum record of the local models that fail under driving (parametric kernels, dilated ResNet) next to the AR4-RF5 retrain nets of N13, contract 0",
+ "plan": "studies/failed_spatial/PLAN.md r2",
  "rng_root": "failed_spatial_e7",
  "J2": 0.0,
  "contract": "../headtohead/MAIN_OUT/s0/contract",
@@ -358,9 +358,9 @@
   "max_gpu_h": 300,
   "drop_emu_big": false,
   "drop_P": [],
-  "note": "E7: estimated budget (operator stop) 300 GPU-h = 1.5 x the estimated ~200 GPU-h; the key name max_gpu_h is kept because code reads it. Includes: every family at P = 200, 400, 1600 incl. the N16 families added by addn16 (<= ~9.5), truth ~1.1, small 0.1; no training (N3 / I9 / N13 / N16 checkpoints); retries and slow cards are not in the estimate (the 1.5x margin absorbs them). NOT an automatic kill switch: bench is null, so dxi's pre-run cost check is off and no code watches cumulative GPU-h; the operator writes OUT/STOP when the actual cumulative GPU-h (done records' seconds_this_attempt + failed attempts) exceed the budget. No P / seed is dropped for cost after seeing interim results (Codex final audit 12-05 section 8)."
+  "note": "E7: estimated budget (operator stop) 300 GPU-h = 1.5 x the estimated ~200 GPU-h; the key name max_gpu_h is kept because code reads it. Includes: every family at P = 200, 400, 1600 incl. the N16 families added by addn16 (<= ~9.5), truth ~1.1, small 0.1; no training (N3 / I9 / N13 / N16 checkpoints); retries and slow cards are not in the estimate (the 1.5x margin absorbs them). NOT an automatic kill switch: bench is null, so dxi's pre-run cost check is off and no code watches cumulative GPU-h; the operator writes OUT/STOP when the actual cumulative GPU-h (done records' seconds_this_attempt + failed attempts) exceed the budget. No P / seed is dropped for cost after seeing interim results (Audit final audit 12-05 section 8)."
  },
- "_paths_note": "relative paths (contract, nets) resolve from claude_next/driven_xi, where the frozen dxi.py lives (dxi.HERE); run through claude_next/failed_spatial/fsp_dxi.py",
+ "_paths_note": "relative paths (contract, nets) resolve from studies/driven_xi, where the frozen dxi.py lives (dxi.HERE); run through studies/failed_spatial/fsp_dxi.py",
  "n16": {
   "cfg_dxi": "../local_kernel/cfg_dxi.json",
   "include": "gate_passed",

@@ -287,14 +287,138 @@ def values():
     put('rep.ref.zother', max(abs(z) for P, s_, z in tz if s_ != 'N9'), '.2f', 'same, max |z| over the other five reference pairs (P = 200, 400 second-half runs; kernel reference)')
     assert abs(z9) < 1.96 and V['pw.rep.ref.zother']['v'] < 1.96
 
-    # ---- cost of the L = 128 stage (done records)
-    tot = 0.0; n = 0
+    # ---- cost of the L = 128 stage (done records): network and emulator rollouts, references (L = 64, 128, 256) and the
+    # microscopic L = 8-24 runs of the drive; the network share (roles of the variants in n18.role_map) is printed separately
+    # (Audit integration audit 2026-12-16, I-06: most of the stage is the emulator rollouts, not the networks)
+    tot = 0.0; n = 0; tG = 0.0; nG = 0
     for f in (ROOT / K / 'OUT_dxi_A/done').glob('*.json'):
         if '.pending.' in f.name:
             continue
         r = json.loads(f.read_text()); assert r['device'].startswith('NVIDIA RTX PRO 6000 Blackwell'); tot += r['seconds_this_attempt']; n += 1
-    assert n == 36
-    put('gpuh', tot / 3600, '.1f', f'{K}/OUT_dxi_A/done/*.json seconds_this_attempt / 3600 (36 jobs, RTX PRO 6000 Blackwell; selection stage not timed)')
+        role = r['job'].split('_P')[0]
+        if RM.get(role) in GV:
+            tG += r['seconds_this_attempt']; nG += 1
+        else:
+            assert role in ('small', 'truth') or RM[role] in EM, r['job']
+    assert n == 36 and nG == 9
+    put('gpuh', tot / 3600, '.1f', f'{K}/OUT_dxi_A/done/*.json seconds_this_attempt / 3600 (36 jobs, RTX PRO 6000 Blackwell: network and emulator rollouts, references, small-system runs of the drive; selection stage not timed)')
+    put('gpuh.G', tG / 3600, '.1f', 'same, the nine rollout jobs of the three network variants (roles from n18.role_map)')
+    assert tG < 0.1 * tot
+    V.update(dpm_v3(put, rng, V))
+    return V
+
+
+# ======================================================================================================================
+# Conditional diffusion model sampled with DPM-Solver-v3 at 32 network evaluations (docs/145; studies/prior_work_v3,
+# PLAN r2 frozen 392e157d). D-v3 = the conditional diffusion model of the selection rule (D_s2) with DPM-Solver-v3 NFE 32,
+# coefficients (EMS) estimated from the L <= 24 training pairs and averaged over sites. Driven against run A's reference
+# (same truth, windows and emulator roles); scored with v3.py + FIX 01 (v3_score_fix1.py: seed_range of the new role kept in
+# its own family; run A reproduced, deviation <= 1e-9). Keys pw.Dv3.*.
+# ======================================================================================================================
+K3 = 'studies/prior_work_v3'
+PIN3 = {f'{K3}/OUT/dxi/score_v3.json': 'a6086d73ff2c6bcd42cb52bd7558a586e97e92ef337a3dcc9c6b7b95c6f95f2f',
+        f'{K3}/OUT/dxi/score_families_v3.json': 'c4702ac8a43fab74139d3e0de385cf26c6712bdcb9183101a93be145f6403746',
+        f'{K3}/OUT/dxi/LOCK.json': '8f2b5ba170e45bb39395d7220eb0f079c1fa2a81cc785d60098253d3ad7cdfbb',
+        f'{K3}/OUT/gate/D_s2.dpmv3_32.gate.json': '7e7f307fef18bc15f1fbbc474f8a7efeaae1b3a603450e6110f10950541f994d',
+        f'{K3}/OUT/V3_CONVERGENCE.json': '6bc1e2199aabe9bcd8baaf3edc3f24e161173e6fc84c01dfbe2c3ba9cebdae29',
+        # FIX 01 provenance (v3_fix in score_families_v3.json): the fix file and the two frozen scorer files it wraps
+        f'{K3}/v3_score_fix1.py': 'a0586d0e10a9566455a5ca95983f0822c6dacb6f8a5d7754a118ec24037f0392',
+        f'{K3}/v3_score.py': 'b30b337b6caa320bdfdb06237f2fbe225c06cd3ddb69d62ca3ecbadf20431be1',
+        'studies/driven_xi/dxi.py': 'd2fe30f833807cfcc34e170549ae07ddda6346728d9382454f5cae246f6726dc'}
+
+
+def dpm_v3(put0, rng0, V0):
+    V = {}
+
+    def put(k, v, fmt, src):
+        assert f'pw.Dv3.{k}' not in V and f'pw.Dv3.{k}' not in V0, k
+        V[f'pw.Dv3.{k}'] = dict(v=v if isinstance(v, int) and not isinstance(v, bool) else float(v), fmt=fmt, src=src)
+
+    def rng(name, vals, fmt, s):
+        put(f'{name}.min', min(vals), fmt, f'{s}, min'); put(f'{name}.max', max(vals), fmt, 'same, max')
+
+    for p, h in PIN3.items():
+        assert sha(p) == h, f'{p} changed since doc 145'
+    sf = js(f'{K3}/OUT/dxi/score_families_v3.json'); sc = js(f'{K3}/OUT/dxi/score_v3.json')
+    src = f'{K3}/OUT/dxi/score_families_v3.json'
+    # binding: our lock, run A's lock and truth manifest, scorer files; FIX 01 provenance (v3_fix) names the current files
+    # our lock: nothing changed or unlocked (its 'ok' flag is False only because the lock holds no truth file; the truth is
+    # run A's, bound by run A's lock and truth manifest; run A's lock was written on the Blackwell host and is checked after
+    # path relocation, reference_lock_relocation); preflight of the scorer passed (docs/145 section 0)
+    L3 = sf['lock_v3']
+    assert not L3['changed_predictions'] and not L3['unlocked_predictions'] and not L3['code_changed'] and not L3['config_changed'] and not L3['ledger_problems'] and L3['n_predictions'] == 4
+    assert sf['truth_manifest']['ok'] and sf['truth_manifest']['lock_match'] and not sf['lock']['changed_predictions'] and not sf['lock']['unlocked_predictions']
+    assert sf['reference_lock_relocation']['checked']['relocated'] == 125
+    b = sf['binding']
+    assert b['lock_v3_sha256'] == sf['lock_v3']['lock_sha256'] == PIN3[f'{K3}/OUT/dxi/LOCK.json']
+    assert b['lock_sha256'] == PIN[f'{K}/OUT_dxi_A/LOCK.json'] and b['truth_manifest_sha256'] == PIN[f'{K}/OUT_dxi_A/truth/TRUTH_MANIFEST.json']
+    fx = sf['v3_fix']
+    assert fx['fix_sha256'] == PIN3[f'{K3}/v3_score_fix1.py'] and fx['v3_score_sha256'] == PIN3[f'{K3}/v3_score.py'] == b['v3_score_sha256']
+    assert fx['dxi_sha256'] == PIN3['studies/driven_xi/dxi.py'] == b['scorer_sha256']
+    # run A (the networks and emulator seeds of pw.*) reproduced by the v3 scoring within the stated tolerance
+    dev = sf['run_A_reproduced']['deviation']
+    assert dev['max_abs'] < 1e-9 and sf['run_A_reproduced']['rtol'] <= 1e-9
+    assert sf['dropped']['P'] == [] and sc['binding'] == sf['binding']
+    # small-system check with DPM-Solver-v3 (not passed; the model is driven as the best attempted, as the networks)
+    gv = sf['gate_v3']; g = js(f'{K3}/OUT/gate/D_s2.dpmv3_32.gate.json')
+    assert gv['status'] == 'done' and gv['passed'] is False and gv['sha256'] == PIN3[f'{K3}/OUT/gate/D_s2.dpmv3_32.gate.json']
+    assert abs(g['V_eq'] - gv['V_eq']) < 1e-15 and g['cfg']['E_m2'] == 0.05
+    l24 = g['per_size']['L24']['eq']['E_m2']; assert l24 > g['cfg']['E_m2']
+    put('veq', g['V_eq'], '.3f', f'{K3}/OUT/gate/D_s2.dpmv3_32.gate.json V_eq (rollout-validation score, DPM-Solver-v3 NFE 32)')
+    put('l24m2', l24, '.3f', 'same, per_size.L24.eq.E_m2 (L = 24 m^2 error; bound pw.gate.tol.m2)')
+    assert V0['pw.gate.D.veq.max']['v'] < g['V_eq']   # larger than with the 2000-step sampler (text: 'also exceeds')
+    # small-system statistics against DPM-Solver++(2M) NFE 128 (V3_CONVERGENCE.json; margin = half the bound of the check)
+    cv = js(f'{K3}/OUT/V3_CONVERGENCE.json')
+    c32 = cv['summaries']['dpmv3_32_vs_dpmpp2m128']['components']['L24/m2']
+    c64 = cv['summaries']['dpmv3_64_vs_dpmpp2m128']['components']['L24/m2']
+    assert c32['margin'] == c64['margin'] == 0.5 * V0['pw.gate.tol.m2']['v']
+    put('conv.n', c32['n_absd_gt_margin'], 'd', f'{K3}/OUT/V3_CONVERGENCE.json summaries.dpmv3_32_vs_dpmpp2m128 L24/m2 n_absd_gt_margin (|d| > half the m^2 bound)')
+    put('conv.N', c32['n'], 'd', 'same, n (L = 24 m^2 points)')
+    put('conv.max', c32['max_abs_d'], '.3f', 'same, max_abs_d')
+    put('conv.n64', c64['n_absd_gt_margin'], 'w', 'same for DPM-Solver-v3 NFE 64 (dpmv3_64_vs_dpmpp2m128)')
+    # with the uncertainty added (|d| + 2 SE > margin; Audit integration audit 2026-12-16, I-07)
+    put('conv.nse', c32['n_beyond'], 'd', 'same as pw.Dv3.conv.n, n_beyond (|d| + 2 SE > half the m^2 bound)')
+    put('conv.nse64', c64['n_beyond'], 'w', 'same for DPM-Solver-v3 NFE 64, n_beyond')
+    assert c32['n_not_verifiable'] == c64['n_not_verifiable'] == 0 and c32['n_tau_open_candidate'] == c64['n_tau_open_candidate'] == 0
+    assert V['pw.Dv3.conv.nse']['v'] == 10 and V['pw.Dv3.conv.nse64']['v'] == 1
+    assert V['pw.Dv3.conv.n']['v'] == 4 and V['pw.Dv3.conv.n64']['v'] == 0
+    # driven stage, L = 128: D-v3 against run A's reference
+    U = {}
+    for P in PS:
+        m = sf['P'][P]['models']['D-v3_L128']; U[P] = m
+        assert m['stationarity']['passed'] and sf['P'][P]['truth']['128']['stationarity']['passed']   # steady-state comparison
+        for x, kk, fm in (('r', 'r', '+.2f'), ('E_m2', 'E', '.2f'), ('m2_ratio', 'm2r', '.2f')):
+            put(f'p{P}.{kk}', m[x]['point'], fm, f'{src}: P.{P}.models.D-v3_L128.{x}.point')
+            put(f'p{P}.{kk}.lo', m[x]['ci95'][0], fm, 'same, ci95[0]'); put(f'p{P}.{kk}.hi', m[x]['ci95'][1], fm, 'same, ci95[1]')
+        put(f'p{P}.absr', abs(m['r']['point']), '.3f', f'{src}: |r| of D-v3 at P = {P} (figure)')
+        put(f'p{P}.st', int(m['stationarity']['passed']), 'd', 'same: periodic stationarity of the model (1 = steady-state)')
+    rng('m2r', [U[P]['m2_ratio']['point'] for P in PS], '.2f', f'{src}: window-mean m^2 ratio (model / reference) of D-v3 over P = 200, 400, 1600')
+    assert max(PS, key=lambda P: U[P]['m2_ratio']['point']) == '200' and min(U[P]['m2_ratio']['ci95'][0] for P in PS) > 1   # largest excess at P = 200
+    assert all(U[P]['r']['ci95'][0] > 0 for P in PS)
+    # paired contrasts D-v3 minus emulator (seed-wise and with the seed mean), both metrics
+    ctr = []
+    for P in PS:
+        for n, x in sf['P'][P]['model_pairs'].items():
+            if x['a'] != 'D-v3':
+                continue
+            assert x['b'] in EM or x['b'].startswith('C4r5 (pooled')
+            for key in ('dE_m2', 'd_abs_r'):
+                ctr.append((P, x['b'], key, x[key]['point'], x[key]['ci95'], x['eligibility']['scope']))
+    assert len(ctr) == 24 and all(c[4][0] > 0 for c in ctr)          # every interval above zero (D-v3 farther)
+    put('ctr.n', len(ctr), 'd', f'{src}: P.<P>.model_pairs D-v3 vs emulator seeds 1-3 and their mean, x 3 periods x 2 metrics')
+    put('ctr.nfw', sum(c[5] != 'steady_state' for c in ctr), 'd', 'same: finite-window contrasts (emulator seed 1 and the seed mean at P = 200)')
+    assert V['pw.Dv3.ctr.nfw']['v'] == 4 and all(c[0] == '200' for c in ctr if c[5] != 'steady_state')
+    rng('ctr.dE', [c[3] for c in ctr if c[2] == 'dE_m2'], '+.2f', f'{src}: phase-curve error contrast D-v3 minus emulator (seeds and mean)')
+    rng('ctr.dr', [c[3] for c in ctr if c[2] == 'd_abs_r'], '+.2f', f'{src}: |r| contrast D-v3 minus emulator (seeds and mean)')
+    for key in ('dE_m2', 'd_abs_r'):   # largest at P = 200 (text)
+        assert max(ctr, key=lambda c: c[3] if c[2] == key else -1)[0] == '200'
+    # cost of the L = 128 stage (three runs, one Blackwell card)
+    tot = 0.0; n = 0
+    for f in (ROOT / K3 / 'OUT/dxi/done').glob('*.json'):
+        r = json.loads(f.read_text()); assert r['device'].startswith('NVIDIA RTX PRO 6000 Blackwell'); tot += r['seconds_this_attempt']; n += 1
+    assert n == 3
+    put('gpuh', tot / 3600, '.1f', f'{K3}/OUT/dxi/done/*.json seconds_this_attempt / 3600 (3 jobs, RTX PRO 6000 Blackwell)')
+    V['pw.gpuh.all'] = dict(v=V0['pw.gpuh']['v'] + tot / 3600, fmt='.1f', src='pw.gpuh + pw.Dv3.gpuh (L = 128 stages of the networks, the emulator seeds and the diffusion model)')
     return V
 
 

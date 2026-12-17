@@ -245,7 +245,7 @@ def values():
     put('f.h5.lo', np.percentile(bs, 5), '.2f', 'H5 joint seed bootstrap 5th percentile (4000, rng 20261109)')
     put('f.h5.hi', np.percentile(bs, 95), '.2f', 'H5 joint seed bootstrap 95th percentile')
     gi = [i for i, (st, arm) in enumerate(cells) if '_ar4_' in st and not st.startswith('rf3')]
-    put('f.h5.good', stats.spearmanr(nll[gi].mean(1), p64[gi].mean(1)).statistic, '+.2f', 'Spearman over the 24 AR4 RF>=5 cells')
+    put('f.h5.good', stats.spearmanr(nll[gi].mean(1), p64[gi].mean(1)).statistic, 'z+.2f', 'Spearman over the 24 AR4 RF>=5 cells; z: no sign on a rounded zero (Audit postfix M11)')
     a1 = [i for i, (st, arm) in enumerate(cells) if '_ar1_' in st]
     put('f.h5.ar1', stats.spearmanr(nll[a1].mean(1), p64[a1].mean(1)).statistic, '+.2f', 'Spearman over the 32 AR1 cells')
     # within structure: does NLL rank the four arms? (Spearman over arms, mean over 24 structures)

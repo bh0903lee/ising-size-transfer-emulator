@@ -1,6 +1,6 @@
 {
- "name": "N13 drive_structure confirmation stage, contract 2 (claude_next/drive_structure/PLAN.md r2c)",
- "plan": "claude_next/drive_structure/PLAN.md r2c",
+ "name": "N13 drive_structure confirmation stage, contract 2 (studies/drive_structure/PLAN.md r2c)",
+ "plan": "studies/drive_structure/PLAN.md r2c",
  "rng_root": "drive_structure_n13_c2",
  "J2": 0.0,
  "contract": "../headtohead/MAIN_OUT/s2/contract",
@@ -210,7 +210,7 @@
   "owner_read_misses": 3,
   "quarantine_jobs": 2
  },
- "_paths_note": "relative paths resolve from claude_next/drive_structure (dstr.HERE)",
+ "_paths_note": "relative paths resolve from studies/drive_structure (dstr.HERE)",
  "arms": {},
  "small_sizes": [
   8,
@@ -287,7 +287,7 @@
   "test_metric": "E_m2_phase",
   "k_floor": 2.0,
   "min_excl_P": 2,
-  "source": "paper/manuscript/review/external_review_20261126/PROGRESS.md, section '2026-11-27 N13 \uac10\uc0ac \uacb0\uacfc\uc640 \ub0b4\ubd80 \uc120\ud0dd \uaddc\uce59\uc758 \uc218\uce58\ud654'",
+  "source": "paper/manuscript/review/external_review_20261126/PROGRESS.md, section '2026-11-27 audit result and numeric form of the internal selection rule'",
   "note": "reported analysis, flags only; complexity order (rf, hist, ar); tied: delta <= k sqrt(sig_s^2/n_s + sig_b^2/n_b), sig = max(floor SD, seed SD)"
  },
  "stage": {

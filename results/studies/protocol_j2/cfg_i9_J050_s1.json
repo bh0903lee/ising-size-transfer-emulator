@@ -1,0 +1,195 @@
+{
+ "lock_note": "N7 I9-on-J050 contract seed 1 (PREREGISTRATION_DRAFT.md)",
+ "contract": "../protocol_j2/C_OUT/s1/contract",
+ "selection_decision": "kernels = I5 main (b) rollout_val-selected checkpoints (user decision 2026-10-15); delta_phase 0.15 = power-based tolerance from the smoke_r3b pilot null (calib_periodic_r4.md), not a physical one; freeze after I5 main",
+ "kernels": {
+  "emu": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../protocol_j2/C_OUT/s1/pred/net_emu_s1.pt"
+  },
+  "emu_s2": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../protocol_j2/C_OUT/s1/pred/net_emu_s2.pt"
+  },
+  "emu_s3": {
+   "type": "p2",
+   "variant": "C4r5",
+   "net": "../protocol_j2/C_OUT/s1/pred/net_emu_s3.pt"
+  },
+  "m3": {
+   "type": "param",
+   "ar": 1,
+   "net": "../protocol_j2/C_OUT/s1/pred/net_m3.pt"
+  },
+  "m3c4": {
+   "type": "param",
+   "ar": 4,
+   "net": "../protocol_j2/C_OUT/s1/pred/net_m3c4.pt"
+  }
+ },
+ "replication_methods": [
+  "emu",
+  "emu_s2",
+  "emu_s3"
+ ],
+ "protocols": [
+  {
+   "name": "kz_lin_r400",
+   "kind": "linear",
+   "T_start": 5.033956,
+   "T_end": 3.020374,
+   "ramp_sweeps": 400,
+   "hold_sweeps": 200,
+   "rec_every": 2
+  },
+  {
+   "name": "kz_lin_r1000",
+   "kind": "linear",
+   "T_start": 5.033956,
+   "T_end": 3.020374,
+   "ramp_sweeps": 1000,
+   "hold_sweeps": 250,
+   "rec_every": 5
+  },
+  {
+   "name": "kz_lin_r2500",
+   "kind": "linear",
+   "T_start": 5.033956,
+   "T_end": 3.020374,
+   "ramp_sweeps": 2500,
+   "hold_sweeps": 626,
+   "rec_every": 12
+  },
+  {
+   "name": "kz_lin_r6000",
+   "kind": "linear",
+   "T_start": 5.033956,
+   "T_end": 3.020374,
+   "ramp_sweeps": 6000,
+   "hold_sweeps": 1500,
+   "rec_every": 30
+  },
+  {
+   "name": "pow3",
+   "kind": "power",
+   "gamma": 3.0,
+   "T_start": 5.033956,
+   "T_end": 3.020374,
+   "ramp_sweeps": 2500,
+   "hold_sweeps": 600,
+   "rec_every": 10
+  },
+  {
+   "name": "pulse",
+   "kind": "pulse",
+   "T_base": 3.355971,
+   "T_pulse": 4.362762,
+   "s_on": 400,
+   "width": 200,
+   "total_sweeps": 2000,
+   "rec_every": 4
+  },
+  {
+   "name": "hyst",
+   "kind": "periodic",
+   "T_mid": 3.809027,
+   "amp": 0.419496,
+   "period": 200,
+   "n_periods": 24,
+   "rec_every": 2,
+   "burn": 6000,
+   "window_start": 8
+  },
+  {
+   "name": "hystslow",
+   "kind": "periodic",
+   "T_mid": 3.809027,
+   "amp": 0.419496,
+   "period": 400,
+   "n_periods": 16,
+   "rec_every": 2,
+   "burn": 6000,
+   "window_start": 5
+  },
+  {
+   "name": "slowramp",
+   "kind": "linear",
+   "T_start": 4.530561,
+   "T_end": 4.194964,
+   "ramp_sweeps": 4000,
+   "hold_sweeps": 400,
+   "rec_every": 20,
+   "sizes": [
+    64
+   ],
+   "note": "relax control"
+  },
+  {
+   "name": "smallpulse",
+   "kind": "pulse",
+   "T_base": 4.362762,
+   "T_pulse": 4.446662,
+   "s_on": 400,
+   "width": 200,
+   "total_sweeps": 1600,
+   "rec_every": 8,
+   "sizes": [
+    64
+   ],
+   "note": "relax control"
+  }
+ ],
+ "eval": {
+  "sizes": [
+   128
+  ],
+  "chains": 1980,
+  "burn": 2000
+ },
+ "tierB": {
+  "chains": 1980
+ },
+ "periodic": {
+  "min_cycles": 3,
+  "delta_cycle": 0.05,
+  "delta_window": 0.1,
+  "delta_phase": 0.15,
+  "area_floor": 0.005,
+  "nb": 200
+ },
+ "periodic_note": "J050: delta_phase 0.15 and the window/chain rule of the NN I9; n_periods/window_start/chains from precal_j2 (J050 micro truth only, RNG precal_J050|r)",
+ "primary": {
+  "protocol": "hyst",
+  "L": 128,
+  "metric": "A_m_rel",
+  "pair": [
+   "emu",
+   "fss_t"
+  ],
+  "note": "headline = (b)-selected checkpoint of seed 1; distribution over replication_methods"
+ },
+ "gpfss_relative_window": 0.25,
+ "gpfss_scan_points": 161,
+ "nboot": 1000,
+ "status": "N7 DRAFT (not frozen): I9 frozen config on J2 = 0.5 J1, contract seed 1; temperatures x R = 1.677985",
+ "kernel_source": {
+  "contract": "../protocol_j2/C_OUT/s1/contract (J050 contract seed 1)",
+  "nets": "J050 s1 (b) rollout_val-selected checkpoints (h2h.py select/expand with cfg_contract_J050.json); sha256 recorded at freeze",
+  "note": "only contract data and selected checkpoints; no target-size truth is used for training or selection"
+ },
+ "tc_source": {
+  "value": 3.80766,
+  "sd_16_24": 0.00063,
+  "crossing_8_16": 3.80651,
+  "Tref": 3.80738,
+  "file": "claude_tc/out_tc/RESULTS.md (relative to the P3 workspace root)",
+  "file_sha256": "f36fd8a69ba0c7fdf29d0b633c71791c4bdc116cdd6c7f511bb625eb89a50464",
+  "row": "| J050 | 3.80738 | 3.80651 | 3.80766 | 0.00063 | \u2014 |",
+  "estimator": "J050 (16,24) Binder-cumulant crossing of a separate source calibration (microscopic J050 truth, L = 8, 16, 24 only)",
+  "role": "used IN COMMON for the task design: (i) contract training grid T_wide (x R), (ii) contract training quench Tq = Tc* (every learned baseline trains on it, train_on_quench = true), (iii) the I5-style target settings of the contract config (not run for N7), (iv) every I9 protocol temperature (x R). Not a model input beyond these data/schedules.",
+  "information_per_baseline": "learned (emu_s1-3, m3, m3c4): Tc* only through the contract training grid and quench data; relax: the contract GP-FSS Tc (frozen code), not Tc*; fss_t: small-system micro runs of the same Tc*-based schedule; the temperature schedule is identical for all methods.",
+  "uncertainty": "0.00063 is the statistical sd of the (16,24) crossing only. The finite-size shift is not included: (8,16) vs (16,24) differ by 0.00115, and the same estimator on NN is -0.067 % from the exact Onsager value (about -0.0026 at the J050 scale if it transferred). Tc* is NOT the exact infinite-volume Tc; the sd is not an uncertainty of an independent system."
+ }
+}

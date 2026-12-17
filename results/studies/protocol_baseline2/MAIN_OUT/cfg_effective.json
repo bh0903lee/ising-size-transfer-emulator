@@ -189,7 +189,7 @@
    "tie_rel": 0.05,
    "int_tol_dyn": 0.03,
    "tau_min_closed_frac": 0.5,
-   "tau_min_closed_note": "hard gate (Codex N2-01): model-closed tau cells >= this fraction of the data cells and >= 1 per size"
+   "tau_min_closed_note": "hard gate (Audit N2-01): model-closed tau cells >= this fraction of the data cells and >= 1 per size"
   },
   "scales_note": "lm2/U4 (order-parameter statistics, the scored observable) weighted tighter than the local observables ec/q2"
  },
@@ -216,7 +216,7 @@
   "equivalence_margin": 0.1,
   "equivalence_margin_note": "Prespecified before any TDGL main result (2026-10-19, after the I9 result was public): one-sided inferiority margin (T1: ci95_lo(d) > -margin = TDGL inferiority limited to within the margin, better included; NOT an equivalence test; key name is historical) on d = |rel_emu| - |rel_tdgl| (hyst L128 A_m, common truth bootstrap); 0.10 = about the spread of |rel_A_m| over the three published emu seeds plus their CI half-width. PLAN.md section 6. delta = 0.10 and tau_min_closed_frac = 0.5 were set after the I9 result was public (exploratory rules)."
  },
- "status": "FROZEN 2026-10-19 (Codex re-audit REAUDIT_NEW_EXPERIMENTS_2026-10-19: conditional pass, exploratory; T1 wording fixed; FREEZE_MANIFEST.json)",
+ "status": "FROZEN 2026-10-19 (Audit re-audit REAUDIT_NEW_EXPERIMENTS_2026-10-19: conditional pass, exploratory; T1 wording fixed; FREEZE_MANIFEST.json)",
  "predict_max_substeps_L128eq": 4000000.0,
  "predict_max_note": "4e6 x 13.5 ms ~ 15 GPU-h on a shared A6000; above this the predict stage stops and reports (no automatic change)",
  "run_mode": "main"

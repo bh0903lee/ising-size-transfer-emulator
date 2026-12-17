@@ -4,7 +4,7 @@
   "max_extra_pt": 3.0,
   "largest_shift_pt": 3.78
  },
- "finite_window_in_band_c": [
+ "phase_curve_error_finite_window_in_band": [
   [
    1,
    6400,
@@ -492,7 +492,7 @@
    0.819190108240266
   ]
  },
- "panel_c": {
+ "phase_curve_error": {
   "emulator_L128_E_by_seed": [
    [
     0.04894413945592917,
@@ -625,7 +625,7 @@
    0.013951296788286582
   ]
  },
- "panel_d": {
+ "panel_c": {
   "reference_s16_24": [
    [
     0.6685422868333825,

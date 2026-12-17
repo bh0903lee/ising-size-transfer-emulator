@@ -1,0 +1,73 @@
+{
+ "name": "potts_c12: N3 backbones (dilated ResNet, MPNN) on Potts data set 1",
+ "plan": "studies/potts_c12/PLAN.md r2",
+ "lock_note": "N3 backbones on Potts data set 1 (studies/potts_c12/PLAN.md r2)",
+ "reference": {
+  "eq_run": "../potts_c12/OUT_p1_eq",
+  "proto_run": "../potts_c12/OUT_p1_proto",
+  "ref_method": "emu_s1",
+  "emu_of_seed": {
+   "1": "emu",
+   "2": "emu_s2",
+   "3": "emu_s3"
+  },
+  "note": "EMULATOR ENTRY: eq_run = contract + the emulator training / selection settings (method ref_method, incl. its structure variant / hidden for the parameter budget; n_params may be given instead); proto_run = protocols, chains, burn, emulator and classical predictions and the reference. If the main emulator structure is replaced, point both at the new runs."
+ },
+ "model_seeds": [
+  1,
+  2,
+  3
+ ],
+ "families": {
+  "pc1dilres": {
+   "family": "dilres",
+   "width": 28,
+   "dilations": [
+    1,
+    2,
+    4,
+    8,
+    4,
+    2,
+    1
+   ]
+  },
+  "pc1mpnn": {
+   "family": "mpnn",
+   "width": 32,
+   "steps": 7,
+   "compile": true
+  }
+ },
+ "noise_grid": [
+  0.0,
+  0.02
+ ],
+ "param_budget_rel": 0.25,
+ "nboot": 1000,
+ "ledger": "../potts_c12/LOCK_LEDGER_p1.txt",
+ "exec": {
+  "device": "cuda",
+  "ckpt_every_s": 900.0,
+  "max_sites": null,
+  "train_ckpt_sites": 16384
+ },
+ "mem_GiB": {
+  "train_dilres": 5,
+  "roll_dilres": 4,
+  "train_mpnn": 2,
+  "roll_mpnn": 5
+ },
+ "mem_note": "measured on an A5000 (bench_potts.py), bench_a5000.json",
+ "bench_status": "measured",
+ "bench_sha256": "78d761c4982af222f25a048fc04ffe74aaad9a937d41a501fab5e839c6b4fd47",
+ "est_s": {
+  "select_dilres": 17537,
+  "build_dilres": 63697,
+  "select_mpnn": 27378,
+  "build_mpnn": 96870
+ },
+ "est_gpu_h": 670.7,
+ "max_gpu_h": 1006.0,
+ "alias_note": "family keys pc1dilres, pc1mpnn are aliases of the N3 families (the \"family\" field): unit names (= RNG labels of the evaluation rollouts and file prefixes) are unique to this study and this data set."
+}

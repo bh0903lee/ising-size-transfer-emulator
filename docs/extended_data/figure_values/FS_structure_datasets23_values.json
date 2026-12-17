@@ -558,7 +558,7 @@
  "axis_limits": {
   "panel_b": [
    -0.14,
-   0.1
+   0.135
   ]
  },
  "layout": "panel a = rows of datasets 2, 3; panel b = structure minus AR4-RF5 on datasets 1-3"

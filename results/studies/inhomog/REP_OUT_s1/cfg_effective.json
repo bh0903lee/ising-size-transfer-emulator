@@ -1,7 +1,7 @@
 {
  "lock_note": "I8 replication over I5 contract seed 1 (REPLICATION_PLAN.md)",
  "contract": "../headtohead/MAIN_OUT/s1/contract",
- "selection_decision": "decided by user 2026-10-15: kernels are the I5 main run's checkpoints selected by criterion (b) rollout_val (identical rule for every learned baseline); main contrast reported as (c) distribution over checkpoint x model-seed x temperature-prior units via replication_methods; awaiting Codex re-audit before freeze",
+ "selection_decision": "decided by user 2026-10-15: kernels are the I5 main run's checkpoints selected by criterion (b) rollout_val (identical rule for every learned baseline); main contrast reported as (c) distribution over checkpoint x model-seed x temperature-prior units via replication_methods; awaiting Audit re-audit before freeze",
  "kernels": {
   "emu": {
    "type": "p2",

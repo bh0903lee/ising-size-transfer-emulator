@@ -1,0 +1,8 @@
+{
+ "lock_sha": "a74bd3ff042d2842e763b81730e460ece8d3085f5f20b8f35bad265b71f8ad48",
+ "files_opened_during_truth": [
+  "studies/potts_c12/OUT_p1_eq/work/runner/proto__truth.claim",
+  "studies/potts_c12/OUT_p1_eq/work/runner/proto__truth.hb"
+ ],
+ "method_outputs_opened": []
+}

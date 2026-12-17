@@ -1,5 +1,5 @@
 {
- "name": "N11 factorial_drive (claude_next/factorial_drive/PLAN.md r2, 2026-11-27): the I1 factorial models under periodic driving",
+ "name": "N11 factorial_drive (studies/factorial_drive/PLAN.md r2, 2026-11-27): the I1 factorial models under periodic driving",
  "rng_root": "factorial_drive",
  "factorial": {
   "config": "../factorial/configs/full.json",
@@ -16,7 +16,7 @@
   "../driven_xi_long/cfg.json": "3a6d8e78b50898e2e51b1d552fa1c6a85866aaafacea2ce638136544c7f5f2ee",
   "../factorial/configs/full.json": "9f3f8d09c0bc7c99a425ddd9e0bf2714fc3175b46822799313e7417e4ff26ec9"
  },
- "pinned_inputs_note": "r2 (Codex F06): full-content sha256 of every external cfg that determines schedules, burn, scoring windows, stationarity settings (i9_cfg, n9_cfg) or the model list (factorial config). fdrive.pinned_bytes refuses any other content; the files are also in the LOCK code list and must be in FREEZE_MANIFEST.json",
+ "pinned_inputs_note": "r2 (Audit F06): full-content sha256 of every external cfg that determines schedules, burn, scoring windows, stationarity settings (i9_cfg, n9_cfg) or the model list (factorial config). fdrive.pinned_bytes refuses any other content; the files are also in the LOCK code list and must be in FREEZE_MANIFEST.json",
  "chains": 1320,
  "tier1": {
   "protocols": [

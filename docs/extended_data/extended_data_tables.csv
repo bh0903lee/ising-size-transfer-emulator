@@ -124,34 +124,90 @@ Extended Data Table 1,,"dataset: J2=0.5, 3; model seed: 3",dilated ResNet r,valu
 Extended Data Table 1,,"dataset: J2=0.5, 3; model seed: 3",|r_MPNN|-|r_emu| [95% interval],value,g1.j2.mpnn.s3.d,-0.0072400066499063165,-0.007
 Extended Data Table 1,,"dataset: J2=0.5, 3; model seed: 3",|r_MPNN|-|r_emu| [95% interval],lo,g1.j2.mpnn.s3.d.lo,-0.03729606833737725,-0.037
 Extended Data Table 1,,"dataset: J2=0.5, 3; model seed: 3",|r_MPNN|-|r_emu| [95% interval],hi,g1.j2.mpnn.s3.d.hi,0.022816055037564623,+0.023
-Extended Data Table 1,,dataset: Potts; model seed: 1,"emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts.s1.r,-0.03940575607773211,-0.039
-Extended Data Table 1,,dataset: Potts; model seed: 1,time-resolved FSS r,value,cs.rep.potts.fss,18.13272082332751,+18.13
-Extended Data Table 1,,dataset: Potts; model seed: 1,|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts.s1.c,18.09331506724978,18.1
-Extended Data Table 1,,dataset: Potts; model seed: 1,|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts.s1.c.lo,17.79578288858431,17.8
-Extended Data Table 1,,dataset: Potts; model seed: 1,|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts.s1.c.hi,18.39084724591525,18.4
-Extended Data Table 1,,dataset: Potts; model seed: 1,MPNN r,value,g1.potts.mpnn.s1.h.r,-0.07397745410195644,-0.074
-Extended Data Table 1,,dataset: Potts; model seed: 1,dilated ResNet r,value,g1.potts.dilres.s1.h.r,-0.18447664764337268,-0.184
-Extended Data Table 1,,dataset: Potts; model seed: 1,|r_MPNN|-|r_emu| [95% interval],value,g1.potts.mpnn.s1.d,0.03457169802422433,+0.035
-Extended Data Table 1,,dataset: Potts; model seed: 1,|r_MPNN|-|r_emu| [95% interval],lo,g1.potts.mpnn.s1.d.lo,0.01320231163018453,+0.013
-Extended Data Table 1,,dataset: Potts; model seed: 1,|r_MPNN|-|r_emu| [95% interval],hi,g1.potts.mpnn.s1.d.hi,0.05594108441826413,+0.056
-Extended Data Table 1,,dataset: Potts; model seed: 2,"emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts.s2.r,-0.08031695856126564,-0.080
-Extended Data Table 1,,dataset: Potts; model seed: 2,|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts.s2.c,18.052403864766244,18.1
-Extended Data Table 1,,dataset: Potts; model seed: 2,|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts.s2.c.lo,17.755931292493898,17.8
-Extended Data Table 1,,dataset: Potts; model seed: 2,|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts.s2.c.hi,18.34887643703859,18.3
-Extended Data Table 1,,dataset: Potts; model seed: 2,MPNN r,value,g1.potts.mpnn.s2.h.r,-0.05267058124356627,-0.053
-Extended Data Table 1,,dataset: Potts; model seed: 2,dilated ResNet r,value,g1.potts.dilres.s2.h.r,38.99265150803413,+38.993
-Extended Data Table 1,,dataset: Potts; model seed: 2,|r_MPNN|-|r_emu| [95% interval],value,g1.potts.mpnn.s2.d,-0.027646377317699367,-0.028
-Extended Data Table 1,,dataset: Potts; model seed: 2,|r_MPNN|-|r_emu| [95% interval],lo,g1.potts.mpnn.s2.d.lo,-0.04866807613429404,-0.049
-Extended Data Table 1,,dataset: Potts; model seed: 2,|r_MPNN|-|r_emu| [95% interval],hi,g1.potts.mpnn.s2.d.hi,-0.006624678501104694,-0.007
-Extended Data Table 1,,dataset: Potts; model seed: 3,"emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts.s3.r,-0.06027727957046036,-0.060
-Extended Data Table 1,,dataset: Potts; model seed: 3,|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts.s3.c,18.07244354375705,18.1
-Extended Data Table 1,,dataset: Potts; model seed: 3,|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts.s3.c.lo,17.7752410734053,17.8
-Extended Data Table 1,,dataset: Potts; model seed: 3,|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts.s3.c.hi,18.3696460141088,18.4
-Extended Data Table 1,,dataset: Potts; model seed: 3,MPNN r,value,g1.potts.mpnn.s3.h.r,-0.12733363585276425,-0.127
-Extended Data Table 1,,dataset: Potts; model seed: 3,dilated ResNet r,value,g1.potts.dilres.s3.h.r,38.55214085072507,+38.552
-Extended Data Table 1,,dataset: Potts; model seed: 3,|r_MPNN|-|r_emu| [95% interval],value,g1.potts.mpnn.s3.d,0.06705635628230389,+0.067
-Extended Data Table 1,,dataset: Potts; model seed: 3,|r_MPNN|-|r_emu| [95% interval],lo,g1.potts.mpnn.s3.d.lo,0.046582317950023794,+0.047
-Extended Data Table 1,,dataset: Potts; model seed: 3,|r_MPNN|-|r_emu| [95% interval],hi,g1.potts.mpnn.s3.d.hi,0.08753039461458398,+0.088
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1","emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts.s1.r,-0.03940575607773211,-0.039
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1",time-resolved FSS r,value,cs.rep.potts.fss,18.13272082332751,+18.13
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1",|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts.s1.c,18.09331506724978,18.1
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1",|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts.s1.c.lo,17.79578288858431,17.8
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1",|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts.s1.c.hi,18.39084724591525,18.4
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1",MPNN r,value,g1.potts.mpnn.s1.h.r,-0.07397745410195644,-0.074
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1",dilated ResNet r,value,g1.potts.dilres.s1.h.r,-0.18447664764337268,-0.184
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1",|r_MPNN|-|r_emu| [95% interval],value,g1.potts.mpnn.s1.d,0.03457169802422433,+0.035
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1",|r_MPNN|-|r_emu| [95% interval],lo,g1.potts.mpnn.s1.d.lo,0.01320231163018453,+0.013
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 1",|r_MPNN|-|r_emu| [95% interval],hi,g1.potts.mpnn.s1.d.hi,0.05594108441826413,+0.056
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 2","emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts.s2.r,-0.08031695856126564,-0.080
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 2",|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts.s2.c,18.052403864766244,18.1
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 2",|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts.s2.c.lo,17.755931292493898,17.8
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 2",|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts.s2.c.hi,18.34887643703859,18.3
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 2",MPNN r,value,g1.potts.mpnn.s2.h.r,-0.05267058124356627,-0.053
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 2",dilated ResNet r,value,g1.potts.dilres.s2.h.r,38.99265150803413,+38.993
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 2",|r_MPNN|-|r_emu| [95% interval],value,g1.potts.mpnn.s2.d,-0.027646377317699367,-0.028
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 2",|r_MPNN|-|r_emu| [95% interval],lo,g1.potts.mpnn.s2.d.lo,-0.04866807613429404,-0.049
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 2",|r_MPNN|-|r_emu| [95% interval],hi,g1.potts.mpnn.s2.d.hi,-0.006624678501104694,-0.007
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 3","emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts.s3.r,-0.06027727957046036,-0.060
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 3",|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts.s3.c,18.07244354375705,18.1
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 3",|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts.s3.c.lo,17.7752410734053,17.8
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 3",|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts.s3.c.hi,18.3696460141088,18.4
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 3",MPNN r,value,g1.potts.mpnn.s3.h.r,-0.12733363585276425,-0.127
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 3",dilated ResNet r,value,g1.potts.dilres.s3.h.r,38.55214085072507,+38.552
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 3",|r_MPNN|-|r_emu| [95% interval],value,g1.potts.mpnn.s3.d,0.06705635628230389,+0.067
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 3",|r_MPNN|-|r_emu| [95% interval],lo,g1.potts.mpnn.s3.d.lo,0.046582317950023794,+0.047
+Extended Data Table 1,,"dataset: Potts, 1; model seed: 3",|r_MPNN|-|r_emu| [95% interval],hi,g1.potts.mpnn.s3.d.hi,0.08753039461458398,+0.088
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1","emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts1.s1.r,-0.06408940151091969,-0.064
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1",time-resolved FSS r,value,cs.rep.potts1.fss,18.12534610574866,+18.13
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1",|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts1.s1.c,18.06125670423774,18.1
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1",|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts1.s1.c.lo,17.755642701301763,17.8
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1",|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts1.s1.c.hi,18.366870707173714,18.4
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1",MPNN r,value,g1.potts1.mpnn.s1.h.r,-0.057388880029994205,-0.057
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1",dilated ResNet r,value,g1.potts1.dilres.s1.h.r,0.11195014740896836,+0.112
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1",|r_MPNN|-|r_emu| [95% interval],value,g1.potts1.mpnn.s1.d,-0.006700521480925481,-0.007
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1",|r_MPNN|-|r_emu| [95% interval],lo,g1.potts1.mpnn.s1.d.lo,-0.027444584077632735,-0.027
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 1",|r_MPNN|-|r_emu| [95% interval],hi,g1.potts1.mpnn.s1.d.hi,0.014043541115781773,+0.014
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 2","emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts1.s2.r,-0.04438005231000619,-0.044
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 2",|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts1.s2.c,18.08096605343865,18.1
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 2",|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts1.s2.c.lo,17.775449923824016,17.8
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 2",|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts1.s2.c.hi,18.386482183053285,18.4
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 2",MPNN r,value,g1.potts1.mpnn.s2.h.r,0.016765207313545583,+0.017
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 2",dilated ResNet r,value,g1.potts1.dilres.s2.h.r,2.6918616541773948,+2.692
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 2",|r_MPNN|-|r_emu| [95% interval],value,g1.potts1.mpnn.s2.d,-0.027614844996460608,-0.028
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 2",|r_MPNN|-|r_emu| [95% interval],lo,g1.potts1.mpnn.s2.d.lo,-0.0630582690478769,-0.063
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 2",|r_MPNN|-|r_emu| [95% interval],hi,g1.potts1.mpnn.s2.d.hi,0.007828579054955688,+0.008
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 3","emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts1.s3.r,-0.05888651308291637,-0.059
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 3",|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts1.s3.c,18.06645959266574,18.1
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 3",|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts1.s3.c.lo,17.761208248654526,17.8
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 3",|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts1.s3.c.hi,18.371710936676955,18.4
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 3",MPNN r,value,g1.potts1.mpnn.s3.h.r,-0.12234717073184065,-0.122
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 3",dilated ResNet r,value,g1.potts1.dilres.s3.h.r,38.46279041325955,+38.463
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 3",|r_MPNN|-|r_emu| [95% interval],value,g1.potts1.mpnn.s3.d,0.06346065764892428,+0.063
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 3",|r_MPNN|-|r_emu| [95% interval],lo,g1.potts1.mpnn.s3.d.lo,0.04326456162423074,+0.043
+Extended Data Table 1,,"dataset: Potts, 2; model seed: 3",|r_MPNN|-|r_emu| [95% interval],hi,g1.potts1.mpnn.s3.d.hi,0.08365675367361783,+0.084
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1","emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts2.s1.r,-0.06564496606635772,-0.066
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1",time-resolved FSS r,value,cs.rep.potts2.fss,18.345107226259124,+18.35
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1",|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts2.s1.c,18.279462260192766,18.3
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1",|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts2.s1.c.lo,17.960622079890058,18.0
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1",|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts2.s1.c.hi,18.598302440495473,18.6
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1",MPNN r,value,g1.potts2.mpnn.s1.h.r,-0.13418405304326242,-0.134
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1",dilated ResNet r,value,g1.potts2.dilres.s1.h.r,-0.09225420480674373,-0.092
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1",|r_MPNN|-|r_emu| [95% interval],value,g1.potts2.mpnn.s1.d,0.0685390869769047,+0.069
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1",|r_MPNN|-|r_emu| [95% interval],lo,g1.potts2.mpnn.s1.d.lo,0.04819972102839241,+0.048
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 1",|r_MPNN|-|r_emu| [95% interval],hi,g1.potts2.mpnn.s1.d.hi,0.08887845292541699,+0.089
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 2","emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts2.s2.r,-0.06825636654613676,-0.068
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 2",|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts2.s2.c,18.276850859712987,18.3
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 2",|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts2.s2.c.lo,17.95718249092944,18.0
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 2",|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts2.s2.c.hi,18.596519228496533,18.6
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 2",MPNN r,value,g1.potts2.mpnn.s2.h.r,-0.07891363607100654,-0.079
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 2",dilated ResNet r,value,g1.potts2.dilres.s2.h.r,-0.09628829819017493,-0.096
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 2",|r_MPNN|-|r_emu| [95% interval],value,g1.potts2.mpnn.s2.d,0.010657269524869784,+0.011
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 2",|r_MPNN|-|r_emu| [95% interval],lo,g1.potts2.mpnn.s2.d.lo,-0.010018492084584597,-0.010
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 2",|r_MPNN|-|r_emu| [95% interval],hi,g1.potts2.mpnn.s2.d.hi,0.03133303113432416,+0.031
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 3","emulator r (P=200, L=128, cycles 8-23)",value,cs.rep.potts2.s3.r,-0.004294110421751096,-0.004
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 3",|r_FSS|-|r_emu| [95% interval],value,cs.rep.potts2.s3.c,18.340813115837374,18.3
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 3",|r_FSS|-|r_emu| [95% interval],lo,cs.rep.potts2.s3.c.lo,18.032138292790176,18.0
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 3",|r_FSS|-|r_emu| [95% interval],hi,cs.rep.potts2.s3.c.hi,18.649487938884572,18.6
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 3",MPNN r,value,g1.potts2.mpnn.s3.h.r,-0.04704927960478944,-0.047
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 3",dilated ResNet r,value,g1.potts2.dilres.s3.h.r,39.25002586898308,+39.250
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 3",|r_MPNN|-|r_emu| [95% interval],value,g1.potts2.mpnn.s3.d,0.042755169183038344,+0.043
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 3",|r_MPNN|-|r_emu| [95% interval],lo,g1.potts2.mpnn.s3.d.lo,0.020741518290850428,+0.021
+Extended Data Table 1,,"dataset: Potts, 3; model seed: 3",|r_MPNN|-|r_emu| [95% interval],hi,g1.potts2.mpnn.s3.d.hi,0.06476882007522626,+0.065
 Extended Data Table 1,,"dataset: NN, 1; model seed: 1","emulator r, P=200, L=128 (cycles 24-47)",value,n12.c0.p200.l128.s1.r,-0.08087471692517911,-0.081
 Extended Data Table 1,,"dataset: NN, 1; model seed: 1","emulator r, P=200, L=256 (cycles 24-47)",value,n12.c0.p200.l256.s1.r,-0.05170811644923423,-0.052
 Extended Data Table 1,,"dataset: NN, 1; model seed: 1","emulator r, P=400, L=128 (cycles 16-31)",value,n12.c0.p400.l128.s1.r,-0.08306469308863318,-0.083

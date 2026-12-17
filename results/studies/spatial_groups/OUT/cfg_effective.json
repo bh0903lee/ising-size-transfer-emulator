@@ -1,6 +1,6 @@
 {
- "name": "N14b spatial_groups (claude_next/spatial_groups/PLAN.md r1): driven runs with per-chain-group spectrum records, AR4-RF5 (N13 retrain nets seeds 1-6 and I5 nets seeds 1-3) and the microscopic reference, contract 0",
- "plan": "claude_next/spatial_groups/PLAN.md r1",
+ "name": "N14b spatial_groups (studies/spatial_groups/PLAN.md r1): driven runs with per-chain-group spectrum records, AR4-RF5 (N13 retrain nets seeds 1-6 and I5 nets seeds 1-3) and the microscopic reference, contract 0",
+ "plan": "studies/spatial_groups/PLAN.md r1",
  "rng_root": "spatial_groups_n14b",
  "J2": 0.0,
  "contract": "../headtohead/MAIN_OUT/s0/contract",
@@ -187,9 +187,9 @@
   "max_gpu_h": 81,
   "drop_emu_big": false,
   "drop_P": [],
-  "note": "N14b: estimated budget (operator stop) 81 GPU-h = 1.5 x the estimated 54 GPU-h; the key name max_gpu_h is kept because code reads it. Includes: AR4-RF5-retrain seeds 1-6 and I5 AR4-RF5 seeds 1-3 at P = 200, 400, 1600, truth ~1.5, small 0.1; no training (N13 / I5 checkpoints); retries and slow cards are not in the estimate (the 1.5x margin absorbs them). NOT an automatic kill switch: bench is null, so dxi's pre-run cost check is off and no code watches cumulative GPU-h; the operator writes OUT/STOP when the actual cumulative GPU-h (done records' seconds_this_attempt + failed attempts) exceed the budget. No P / seed is dropped for cost after seeing interim results (Codex final audit 12-05 section 8)."
+  "note": "N14b: estimated budget (operator stop) 81 GPU-h = 1.5 x the estimated 54 GPU-h; the key name max_gpu_h is kept because code reads it. Includes: AR4-RF5-retrain seeds 1-6 and I5 AR4-RF5 seeds 1-3 at P = 200, 400, 1600, truth ~1.5, small 0.1; no training (N13 / I5 checkpoints); retries and slow cards are not in the estimate (the 1.5x margin absorbs them). NOT an automatic kill switch: bench is null, so dxi's pre-run cost check is off and no code watches cumulative GPU-h; the operator writes OUT/STOP when the actual cumulative GPU-h (done records' seconds_this_attempt + failed attempts) exceed the budget. No P / seed is dropped for cost after seeing interim results (Audit final audit 12-05 section 8)."
  },
- "_paths_note": "relative paths (contract, nets) resolve from claude_next/driven_xi (dxi.HERE); run through claude_next/spatial_groups/sgr.py",
+ "_paths_note": "relative paths (contract, nets) resolve from studies/driven_xi (dxi.HERE); run through studies/spatial_groups/sgr.py",
  "kernels": {
   "emu_s101": {
    "type": "fmodel",

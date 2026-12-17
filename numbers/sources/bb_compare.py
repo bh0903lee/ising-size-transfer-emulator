@@ -6,7 +6,8 @@ Reads only frozen outputs (nothing is written):
   accuracy, per unit (keys of other sources, which bind the score files by sha256):
     NN training set 0: n3_ml n3.r.p200.{emu,mpnn}.s<j>, n3.r.p400.{emu,mpnn}.s<j>   (ml_baselines/MAIN_OUT/i9/score_i9.json)
     J2 = 0.5 and Potts: g1_backbones g1.<task>.{emu,mpnn}.s<j>.{h,hs}.r and .h.E   (backbone_j2_potts score + phase_metrics_v2)
-      .h.E = phase-curve error (E_m2_phase, cycles 8-23, P = 200). Not computed for NN training set 0 (N3 scorer).
+      .h.E = phase-curve error (E_m2_phase, cycles 8-23, P = 200). NN training set 0: not computed by the N3 scorer;
+      computed post hoc from the stored arrays with the same definition by nn0_phase.py (ph0.*, 2026-12-15).
   one-step held-out NLL (nats per coarse site, same validation split of the small-system data for both models):
     emulator  headtohead/MAIN_OUT/s0/pred, protocol_j2/C_OUT/s<k>/pred, potts/MAIN_OUT_eq/pred: emu_s<j>_selection.json
     MPNN      ml_baselines/MAIN_OUT/s0/pred/mpnn_s<j>_selection.json, backbone_j2_potts/OUT_j2_s<k>/s<k>/pred/j<k>mpnn_s<j>_selection.json,
@@ -21,7 +22,7 @@ Reads only frozen outputs (nothing is written):
     coarse sites (L = 128), training s per iteration at B = 3456, l = 12.
 Means and s.d. over model seeds (ddof = 1); counts are of same-seed pairs.
 Keys: bb.<S>.<m>.<fam>.{m,sd,n}, bb.<S>.<m>.mpnnlower, bb.<S>.dnll[.sel].{m,sd,n,emulower}, per unit bb.<t>.<m>.<fam>.s<j>;
-S in nn0, j2p (J2 pooled), potts; t in nn0, j0, j1, j2, potts; m in r200, r400, eph; bb.par.*, bb.rad.*, bb.cost.*.
+S in nn0, j2p (J2 pooled), pottsp (Potts datasets 1-3 pooled); t in nn0, j0, j1, j2, potts, potts1, potts2; m in r200, r400, eph; bb.par.*, bb.rad.*, bb.cost.*.
 """
 import hashlib
 import json
@@ -36,6 +37,9 @@ BENCH_SHA = '4b246f380f0599127ce4d1fb763b650917e20f74b78cdbffd9568e5963e23adc'  
 SEEDS = (1, 2, 3)
 SEL = {'nn0': (f'{N}/headtohead/MAIN_OUT/s0/pred/emu_s{{j}}_selection.json', f'{N}/ml_baselines/MAIN_OUT/s0/pred/mpnn_s{{j}}_selection.json'),
        'potts': (f'{N}/potts/MAIN_OUT_eq/pred/emu_s{{j}}_selection.json', f'{N}/backbone_j2_potts/OUT_potts/pred/pmpnn_s{{j}}_selection.json')}
+# Potts datasets 2 and 3 (studies/potts_c12, contracts 1 and 2; docs/144)
+SEL.update({f'potts{k}': (f'{N}/potts_c12/OUT_p{k}_eq/pred/emu_s{{j}}_selection.json',
+                          f'{N}/potts_c12/OUT_p{k}_bb/pred/pc{k}mpnn_s{{j}}_selection.json') for k in (1, 2)})
 SEL.update({f'j{k}': (f'{N}/protocol_j2/C_OUT/s{k}/pred/emu_s{{j}}_selection.json',
                       f'{N}/backbone_j2_potts/OUT_j2_s{k}/s{k}/pred/j{k}mpnn_s{{j}}_selection.json') for k in range(3)})
 # MPNN on NN data sets 1 and 2 (nc12, studies/backbone_nn_c12; emulator of the same data set: headtohead/MAIN_OUT/s<k>)
@@ -45,8 +49,10 @@ MAN = {'nn0': f'{N}/ml_baselines/MAIN_OUT/s0/pred/net_mpnn_s{{j}}.manifest.json'
        'potts': f'{N}/backbone_j2_potts/OUT_potts/pred/net_pmpnn_s{{j}}.manifest.json'}
 MAN.update({f'j{k}': f'{N}/backbone_j2_potts/OUT_j2_s{k}/s{k}/pred/net_j{k}mpnn_s{{j}}.manifest.json' for k in range(3)})
 MAN.update({f'nn{k}': f'{N}/backbone_nn_c12/OUT_nc{k}/s{k}/pred/net_n{k}mpnn_s{{j}}.manifest.json' for k in (1, 2)})
-TASKS = ('nn0', 'j0', 'j1', 'j2', 'potts')
-SYS = {'nn0': ('nn0',), 'j2p': ('j0', 'j1', 'j2'), 'potts': ('potts',)}
+MAN.update({f'potts{k}': f'{N}/potts_c12/OUT_p{k}_bb/pred/net_pc{k}mpnn_s{{j}}.manifest.json' for k in (1, 2)})
+POTTS = ('potts', 'potts1', 'potts2')   # Potts datasets 1-3
+TASKS = ('nn0', 'j0', 'j1', 'j2') + POTTS
+SYS = {'nn0': ('nn0',), 'j2p': ('j0', 'j1', 'j2'), 'pottsp': POTTS}   # pottsp: Potts datasets 1-3 pooled (as j2p); 'potts' alone = Potts dataset 1
 
 
 def js(p):
@@ -54,9 +60,9 @@ def js(p):
 
 
 def values():
-    import n3_ml, g1_backbones, t2_meanstd, n16_local_kernel, claim_scope, main_hand
+    import n3_ml, g1_backbones, t2_meanstd, n16_local_kernel, claim_scope, main_hand, nn0_phase
     S = {}
-    for mod in (n3_ml, g1_backbones, t2_meanstd, n16_local_kernel, claim_scope, main_hand):
+    for mod in (n3_ml, g1_backbones, t2_meanstd, n16_local_kernel, claim_scope, main_hand, nn0_phase):
         S.update(mod.values())
     sv = lambda k: S[k]['v']
     V = {}
@@ -72,17 +78,20 @@ def values():
         for f in ('emu', 'mpnn'):
             U['nn0', 'r200', f, j] = abs(sv(f'n3.r.p200.{f}.s{j}'))
             U['nn0', 'r400', f, j] = abs(sv(f'n3.r.p400.{f}.s{j}'))
-            for t in ('j0', 'j1', 'j2', 'potts'):
+            for t in ('j0', 'j1', 'j2') + POTTS:
                 U[t, 'r200', f, j] = abs(sv(f'g1.{t}.{f}.s{j}.h.r'))
                 U[t, 'eph', f, j] = sv(f'g1.{t}.{f}.s{j}.h.E')
-                if t != 'potts':
+                if t not in POTTS:
                     U[t, 'r400', f, j] = abs(sv(f'g1.{t}.{f}.s{j}.hs.r'))
-    assert not any(f'g1.potts.emu.s{j}.hs.r' in S for j in SEEDS)   # Potts: period 400 not scored
+            # NN data set 0: phase-curve error from nn0_phase.py (post hoc 2026-12-15, same definition and window; all
+            # emulator and MPNN units are steady state there)
+            U['nn0', 'eph', f, j] = sv(f'ph0.{f}.s{j}')
+    assert not any(f'g1.{t}.emu.s{j}.hs.r' in S for t in POTTS for j in SEEDS)   # Potts: period 400 not scored
     src = {'r200': '|r|, P = 200, L = 128, cycles 8-23', 'r400': '|r|, P = 400, L = 128, cycles 5-15',
            'eph': 'phase-curve error E_m2_phase, P = 200, L = 128, cycles 8-23'}
-    origin = {'nn0': 'n3.r.p<P>.<fam>.s<j> (ml_baselines/MAIN_OUT/i9/score_i9.json)'}
+    origin = {'nn0': 'n3.r.p<P>.<fam>.s<j> (ml_baselines/MAIN_OUT/i9/score_i9.json)', ('nn0', 'eph'): 'ph0.<fam>.s<j> (nn0_phase.py, post hoc)'}
     for (t, m, f, j), v in U.items():
-        put(f'{t}.{m}.{f}.s{j}', v, '.3f', f"{src[m]}: {origin.get(t, f'g1.{t}.<fam>.s<j> (backbone_j2_potts)')}, {f} model seed {j}")
+        put(f'{t}.{m}.{f}.s{j}', v, '.3f', f"{src[m]}: {origin.get((t, m), origin.get(t, f'g1.{t}.<fam>.s<j> (backbone_j2_potts)'))}, {f} model seed {j}")
 
     # ---- one-step held-out NLL
     NLL = {}
@@ -129,19 +138,19 @@ def values():
         put(f'{Sn}.n', 3 * len(ts), 'd', f'units (training sets x model seeds), {Sn}')
 
     # ---- consistency with existing keys
-    for t in ('j0', 'j1', 'j2', 'potts', 'nn0'):
+    for t in ('j0', 'j1', 'j2', 'nn0') + POTTS:
         for f in ('emu', 'mpnn'):
             x = [U[t, 'r200', f, j] for j in SEEDS]
             assert abs(np.mean(x) - sv(f't2.{t}.{f}.m')) < 1e-12 and abs(np.std(x, ddof=1) - sv(f't2.{t}.{f}.sd')) < 1e-12, (t, f)
     assert V['bb.j2p.r200.mpnnlower']['v'] == sv('g1.h.mpnn.j2.d.neg')
-    assert V['bb.potts.r200.mpnnlower']['v'] == sv('g1.h.mpnn.potts.d.n') - sv('g1.h.mpnn.potts.d.pos')
+    assert V['bb.pottsp.r200.mpnnlower']['v'] == sv('g1.h.mpnn.potts.d.n') - sv('g1.h.mpnn.potts.d.pos')
     assert V['bb.nn0.r200.mpnnlower']['v'] == sv('n3.i9.mpnn.d.n') - sv('n3.i9.mpnn.d.pos')
     # text (docs/137): on J2 the MPNN's lead is confined to |r| at P = 200
     assert V['bb.j2p.r200.mpnnlower']['v'] >= 8 and V['bb.j2p.eph.mpnnlower']['v'] <= 2 and V['bb.j2p.dnll.emulower']['v'] == 9
     assert abs(V['bb.j2p.r400.mpnn.m']['v'] - V['bb.j2p.r400.emu.m']['v']) < V['bb.j2p.r400.emu.sd']['v']   # 'about equal'
     # text: the emulator is more accurate on NN training set 0 and Potts (seed-mean |r| at P = 200; Potts also E_phase)
-    assert V['bb.nn0.r200.emu.m']['v'] < V['bb.nn0.r200.mpnn.m']['v'] and V['bb.potts.r200.emu.m']['v'] < V['bb.potts.r200.mpnn.m']['v']
-    assert V['bb.potts.eph.emu.m']['v'] < V['bb.potts.eph.mpnn.m']['v']
+    assert V['bb.nn0.r200.emu.m']['v'] < V['bb.nn0.r200.mpnn.m']['v'] and V['bb.pottsp.r200.emu.m']['v'] < V['bb.pottsp.r200.mpnn.m']['v']
+    assert V['bb.pottsp.eph.emu.m']['v'] < V['bb.pottsp.eph.mpnn.m']['v']
 
     # ---- parameters and receptive radius
     npar = {}
@@ -150,19 +159,21 @@ def values():
             d = js(p.format(j=j))
             assert d['arch']['family'] == 'mpnn' and d['arch']['steps'] == 7 and d['arch']['width'] == 32 and d['arch']['noise'] == 0.0
             npar.setdefault(t, set()).add(d['n_params'])
-            if t != 'potts':
+            if t not in POTTS:
                 e = d['n_params'] / d['n_params_rel_c4r5']
                 assert abs(e - round(e)) < 1e-6; npar.setdefault('emu', set()).add(round(e))
     assert all(len(v) == 1 for v in npar.values()) and npar['nn0'] == npar['nn1'] == npar['nn2'] == npar['j0'] == npar['j1'] == npar['j2'], npar
-    pe = {js(f'{N}/potts/MAIN_OUT_eq/pred/net_emu_s{j}.manifest.json')['arch']['n_params'] for j in SEEDS}
+    assert npar['potts'] == npar['potts1'] == npar['potts2'], npar
+    pe = {js(f'{N}/{d}/pred/net_emu_s{j}.manifest.json')['arch']['n_params'] for j in SEEDS
+          for d in ('potts/MAIN_OUT_eq', 'potts_c12/OUT_p1_eq', 'potts_c12/OUT_p2_eq')}
     pa = js(f'{N}/potts/MAIN_OUT_eq/pred/net_emu_s1.manifest.json')['arch']
     assert len(pe) == 1 and pa['rf'] == 5 and pa['ar'] == 4 and pa['hist'] == 1
     (emu,), (mp,), (pm,), (pe,) = npar['emu'], npar['nn0'], npar['potts'], pe
     assert emu == sv('n16.gate.ref.np') == 46085
     put('par.emu', emu, ',d', 'MPNN manifests n_params / n_params_rel_c4r5 (= n16 GATE_TABLE C4r5), Ising')
     put('par.mpnn', mp, ',d', 'net_*mpnn_s*.manifest.json n_params (NN training sets 0-2 and J2 training sets 0-2)')
-    put('par.potts.emu', pe, ',d', 'potts/MAIN_OUT_eq/pred/net_emu_s*.manifest.json arch.n_params')
-    put('par.potts.mpnn', pm, ',d', 'backbone_j2_potts/OUT_potts/pred/net_pmpnn_s*.manifest.json n_params')
+    put('par.potts.emu', pe, ',d', 'potts/MAIN_OUT_eq and potts_c12/OUT_p{1,2}_eq pred/net_emu_s*.manifest.json arch.n_params (equal)')
+    put('par.potts.mpnn', pm, ',d', 'backbone_j2_potts/OUT_potts and potts_c12/OUT_p{1,2}_bb pred/net_*mpnn_s*.manifest.json n_params (equal)')
     put('rad.emu', (5 - 1) // 2, 'd', 'coarse-lattice receptive radius of AR4-RF5 per output stage: (RF - 1) / 2')
     put('rad.mpnn', 7, 'd', 'MPNN: seven processor steps of one hop on the eight-neighbour graph (manifest arch.steps)')
     # dilated ResNet (NN training set 0 and J2 training sets 0-2): parameter count and receptive radius from the manifests
@@ -176,6 +187,19 @@ def values():
     assert len(dpar) == 1 and ddil == {(1, 2, 4, 8, 4, 2, 1)}, (dpar, ddil)
     put('par.dilres', dpar.pop(), ',d', 'net_*dilres_s*.manifest.json n_params (NN training set 0 and J2 training sets 0-2)')
     put('rad.dilres', sum(ddil.pop()), 'd', 'dilated ResNet: 3x3 convolutions with dilations 1,2,4,8,4,2,1 (manifest arch.dilations); radius = sum of dilations')
+    # receptive diameter on the coarse lattice (2 x radius + 1) against the side of the coarse training lattices
+    # (author request 2026-12-15, supplementary backbone description; a geometric fact, no causal reading)
+    rad = {k: V[f'bb.rad.{k}']['v'] for k in ('emu', 'mpnn', 'dilres')}   # the keys put above
+    tsz = {tuple(js(p_.format(j=j))['train_settings']['train_sizes'])
+           for p_ in [f'{N}/ml_baselines/MAIN_OUT/s0/pred/net_dilres_s{{j}}.manifest.json'] +
+           [f'{N}/backbone_j2_potts/OUT_j2_s{k}/s{k}/pred/net_j{k}dilres_s{{j}}.manifest.json' for k in range(3)] for j in SEEDS}
+    assert tsz == {(16, 24)}, tsz
+    BLOCK = 2   # coarse field = 2 x 2 block average (main text sec. setup): coarse side = L / 2
+    for L_ in (16, 24):
+        put(f'coarse.side.L{L_}', L_ // BLOCK, 'd', f'side of the coarse training lattice at L = {L_}: L / 2 (train_sizes of the dilated-ResNet manifests)')
+    for k, r in rad.items():
+        put(f'diam.{k}', 2 * r + 1, 'd', f'coarse-lattice receptive diameter = 2 x bb.rad.{k} + 1')
+    assert 2 * rad['dilres'] + 1 > 2 * rad['mpnn'] + 1 > max(16, 24) // BLOCK > 2 * rad['emu'] + 1   # MPNN (15) also exceeds 12
 
     # ---- cost on one GPU (same run)
     assert hashlib.sha256((ROOT / BENCH).read_bytes()).hexdigest() == BENCH_SHA, f'{BENCH} changed'
@@ -189,6 +213,8 @@ def values():
     put('cost.roll.mpnn', rm, '.2f', f'{BENCH} step.mpnn_compiled (B 1320, l 64) s_per_step')
     put('cost.roll.ratio', rm / re_, '.1f', 'same: MPNN / emulator')
     put('cost.roll32.ratio', st['mpnn_compiled'][5184, 32] / st['emu_C4r5'][5184, 32], '.1f', f'{BENCH}: B 5184, l 32 (L 64), MPNN / emulator')
+    assert (5184, 32) in st['emu_C4r5'] and (5184, 32) in st['mpnn_compiled']
+    put('cost.chains32', 5184, ',d', f'{BENCH}: chains of the L = 64 (l = 32) rollout bench (bb.cost.roll32.ratio)')
     put('cost.chains', 1320, ',d', f'{BENCH}: chains of the rollout bench (= chains of the NN training set 0 drive)')
     put('cost.train.emu', te['s_per_iter'], '.2f', f'{BENCH} train.emu_C4r5 s_per_iter (B 3456, l 12)')
     put('cost.train.mpnn', tm['s_per_iter'], '.2f', f'{BENCH} train.mpnn_compiled s_per_iter')
@@ -208,8 +234,8 @@ def values():
 # kernels with their own emulator checkpoint (own reference, cycles 24-47; n16).
 # Status of a (data set, metric, method) cell: 'ok' (values of the steady-state units), 'notrun' (method not trained or
 # protocol not run on this data set), 'refns' (periodic stationarity of the reference not established on the window),
-# 'notcomputed' (the quantity was not computed for this data set: phase-curve error on the NN data sets, NLL of the
-# 18- and 22-parameter kernels). Units whose own periodic stationarity is not established are left out and counted
+# 'notcomputed' (the quantity was not computed for this data set: NLL of the 18- and 22-parameter kernels; the
+# phase-curve error of NN data set 0 was added post hoc on 2026-12-15, nn0_phase.py). Units whose own periodic stationarity is not established are left out and counted
 # in n (n of N planned).
 # Keys: bb.<t>.<m>.<f>.{m,sd,n,N} (learned, three model seeds) or .v (kernel, one fit) and per unit .s<j>;
 #       bb.<t>.<m>.<f>.status (0 ok, 1 not run, 2 reference not steady, 3 not computed) for the figure;
@@ -218,13 +244,14 @@ def values():
 #       bb.lk.<K>.<m> (n16 kernel sub-column; K in C4r5 B1 B2 B3 B3p B4c B4; m r200 r400 eph; .st), bb.lk.<K>.dnll[.sel].
 # t in nn0 nn1 nn2 j0 j1 j2 potts; m in r200 r400 eph; f in emu mpnn dilres m3 m3c4.
 # ======================================================================================================================
-T7 = ('nn0', 'nn1', 'nn2', 'j0', 'j1', 'j2', 'potts')
+T7 = ('nn0', 'nn1', 'nn2', 'j0', 'j1', 'j2', 'potts', 'potts1', 'potts2')
 F5 = ('emu', 'mpnn', 'dilres', 'm3', 'm3c4')
 STATUS = {'ok': 0, 'notrun': 1, 'refns': 2, 'notcomputed': 3}
 REP = {'nn1': f'{N}/protocol/REP_OUT_s1/score.json', 'nn2': f'{N}/protocol/REP_OUT_s2/score.json'}
 LK = ('C4r5', 'B1', 'B2', 'B3', 'B3p', 'B4c', 'B4')
 DSEL = {'nn0': f'{N}/ml_baselines/MAIN_OUT/s0/pred/dilres_s{{j}}_selection.json', 'potts': f'{N}/backbone_j2_potts/OUT_potts/pred/pdilres_s{{j}}_selection.json'}
 DSEL.update({f'j{k}': f'{N}/backbone_j2_potts/OUT_j2_s{k}/s{k}/pred/j{k}dilres_s{{j}}_selection.json' for k in range(3)})
+DSEL.update({f'potts{k}': f'{N}/potts_c12/OUT_p{k}_bb/pred/pc{k}dilres_s{{j}}_selection.json' for k in (1, 2)})
 
 
 def all_models(S, sv, put0, NLL):
@@ -319,11 +346,11 @@ def all_models(S, sv, put0, NLL):
                 if k in S:
                     assert abs(abs(sv(k)) - U['nn2', 'r200', 'emu', j]) < 1e-12
     # ---- J2 = 0.5 data sets 0-2 and Potts (backbone_j2_potts scores with phase_metrics_v2; loaded with g1's binding checks)
-    for t in ('j0', 'j1', 'j2', 'potts'):
+    for t in ('j0', 'j1', 'j2') + POTTS:
         sp, sc, ph, units, emu = g1_backbones.load(t)
         for m, pk in list(PK.items()) + [('eph', 'hyst_L128')]:
             if pk not in sc['protocols']:
-                assert t == 'potts' and m == 'r400'
+                assert t in POTTS and m == 'r400'
                 for f in F5:
                     ST[t, m, f] = 'notrun'
                 continue
@@ -339,7 +366,7 @@ def all_models(S, sv, put0, NLL):
                     raw = cyc['methods'][u]['rel_A_m'] if m != 'eph' else pe[u]['E_m2_phase']
                     assert abs(abs(raw) - U[t, m, f, j]) < 1e-12
             for f in ('m3', 'm3c4'):
-                if t == 'potts':
+                if t in POTTS:
                     ST[t, m, f] = 'notrun'; continue
                 ST[t, m, f] = 'ok'
                 if pe[f]['class'] == 'steady_state':
@@ -349,11 +376,32 @@ def all_models(S, sv, put0, NLL):
             SRC[t, m] = f'{sp} + phase_metrics_v2.json {pk}'
         if t == 'j0':   # the J2 data set 0 kernels equal those of the protocol_j2 score quoted in the text
             assert abs(U['j0', 'r200', 'm3', 0] - abs(sv('mt.j2.r.m3'))) < 1e-12 and abs(U['j0', 'r200', 'm3c4', 0] - abs(sv('mt.j2.r.m3c4'))) < 1e-12
+    # NN data set 0: phase-curve error at P = 200 from nn0_phase.py (post hoc 2026-12-15, after the Audit audit of figure 1:
+    # same definition, reference and window as the other data sets; steady-state classes from score_i9.json)
     for f in F5:
-        ST['nn0', 'eph', f] = 'notcomputed'
+        ST['nn0', 'eph', f] = 'ok'
+        if f in ('m3', 'm3c4'):
+            U['nn0', 'eph', f, 0] = sv(f'ph0.{f}.v'); continue
+        for j in SEEDS:
+            u = EMU[j] if f == 'emu' else f'{f}_s{j}'
+            assert bool(sv(f'ph0.{f}.s{j}.st')) == s9['hyst_L128']['cycles']['methods'][u]['stationary_test']['passed']
+            if sv(f'ph0.{f}.s{j}.st'):
+                U['nn0', 'eph', f, j] = sv(f'ph0.{f}.s{j}')
+    SRC['nn0', 'eph'] = 'nn0_phase.py (ph0.*; ml_baselines/MAIN_OUT/i9 and protocol/MAIN_OUT arrays, post hoc)'
+    NNFLOOR['nn0'] = sv('ph0.floor')
+    # NN data sets 0 and 2 pooled (figure 1(d), introduction): same-seed pairs with both units steady state; the emulator has
+    # the smaller phase-curve error in every pair (asserted: the introduction says 'all')
+    pr = [(t, j) for t in ('nn0', 'nn2') for j in SEEDS if (t, 'eph', 'emu', j) in U and (t, 'eph', 'mpnn', j) in U]
+    assert pr == [('nn0', 1), ('nn0', 2), ('nn0', 3), ('nn2', 2)], pr
+    put('nnp.eph.npairs', len(pr), 'd', 'phase-curve error, P = 200: same-seed pairs of the emulator and the MPNN, NN data sets 0 and 2, both steady state')
+    put('nnp.eph.mpnnhigher', sum(U[t, 'eph', 'mpnn', j] > U[t, 'eph', 'emu', j] for t, j in pr), 'd', 'same: pairs with the MPNN value above the emulator value')
+    assert W['bb.nnp.eph.mpnnhigher']['v'] == W['bb.nnp.eph.npairs']['v']
+    ne = [sum((t, 'eph', f, j) in U for t in ('nn0', 'nn2') for j in SEEDS) for f in ('emu', 'mpnn')]
+    assert ne == [5, 5], ne
+    put('nnp.eph.n', ne[0], 'd', 'phase-curve error, P = 200: steady-state units per model (emulator = MPNN), NN data sets 0 and 2 (figure 1(d))')
     assert all((t, m, f) in ST for t in T7 for m in ('r200', 'r400', 'eph') for f in F5)
     # the learned-simulator values are the t2 / earlier bb keys
-    for t in ('nn0', 'j0', 'j1', 'j2', 'potts'):
+    for t in ('nn0', 'j0', 'j1', 'j2') + POTTS:
         for f in ('emu', 'mpnn', 'dilres'):
             x = [U[t, 'r200', f, j] for j in SEEDS if (t, 'r200', f, j) in U]
             assert abs(np.mean(x) - sv(f't2.{t}.{f}.m')) < 1e-12 and len(x) == sv(f't2.{t}.{f}.n')
@@ -441,10 +489,10 @@ def all_models(S, sv, put0, NLL):
         assert g(f'{t}.r200.mpnn.m') < g(f'{t}.r200.emu.m') and g(f'{t}.eph.mpnn.m') > g(f'{t}.eph.emu.m')
         assert abs(g(f'{t}.r400.mpnn.m') - g(f'{t}.r400.emu.m')) < g(f'{t}.r400.emu.sd')
     put('lk.eph.floor', sv('n16.p200.floor.E'), '.3f', 'n16.p200.floor.E: noise floor of the phase-curve error, P = 200, own reference')
-    for t in ('j0', 'j1', 'j2', 'potts'):
+    for t in ('j0', 'j1', 'j2') + POTTS:
         put(f'{t}.eph.floor', sv(f'g1.{t}.floor.h'), '.3f', f'g1.{t}.floor.h: noise floor of the phase-curve error, P = 200')
     for t, fl in NNFLOOR.items():
-        put(f'{t}.eph.floor', fl, '.3f', f'backbone_nn_c12 nc_post.json phase hyst_L128 noise_floor ({t}): noise floor of the phase-curve error, P = 200')
+        put(f'{t}.eph.floor', fl, '.3f', (f'backbone_nn_c12 nc_post.json phase hyst_L128 noise_floor ({t})' if t != 'nn0' else 'ph0.floor (nn0_phase.py)') + ': noise floor of the phase-curve error, P = 200')
     assert [W[f'bb.lk.{K}.r200.st']['v'] for K in LK] == [1, 1, 1, 1, 0, 1, 1]   # B3' at P = 200: finite-window (open symbol)
     assert all(W[f'bb.lk.{K}.r400.st']['v'] == 1 for K in LK)
     # text: the selected emulator NLLs of the kernel study are the three NN data set 0 emulators of this figure

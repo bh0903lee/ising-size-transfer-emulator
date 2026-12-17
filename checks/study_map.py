@@ -4,7 +4,7 @@ STUDIES = [
     ('Periodic drive on three systems; other protocols; further baselines', [
         ('Temperature-protocol and temperature-gradient studies', ['protocol', 'inhomog', 'driven_addons']),
         ('Transfer to J2 = 0.5', ['protocol_j2']),
-        ('Potts study (equilibrium, periodic drive)', ['potts']),
+        ('Potts study (equilibrium, periodic drive)', ['potts', 'potts_c12']),
         ('TDGL model and phi^6 extension', ['protocol_baseline2', 'protocol_baseline3_preproduction_r6', 'protocol_baseline3_preproduction_r3']),
         ('Likelihood-fitted Ginzburg-Landau model', ['sgle_baseline']),
         ('Crossover closure', ['closure_baseline']),
@@ -22,10 +22,10 @@ STUDIES = [
         ('Head-to-head comparison', ['headtohead']),
     ]),
     ('Other transition models', [
-        ('Alternative learned backbones', ['ml_baselines', 'backbone_nn_c12', 'backbone_j2_potts']),
+        ('Alternative learned backbones', ['ml_baselines', 'backbone_nn_c12', 'backbone_j2_potts', 'potts_c12']),
         ('Receptive radius and parameter count on J2 = 0.5', ['rf_match_j2']),
         ('Non-neural local kernels', ['local_kernel']),
-        ('Transition models of prior work', ['prior_work']),
+        ('Transition models of prior work', ['prior_work', 'prior_work_v3']),
     ]),
     ('Emulator structure', [
         ('Dataset-matched structures', ['drive_structure']),

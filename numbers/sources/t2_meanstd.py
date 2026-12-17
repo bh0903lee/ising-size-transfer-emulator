@@ -4,7 +4,7 @@ over the scored model seeds of |r| per contract, for the emulator, the MPNN and 
 Derived only from keys of other sources (no file read here):
   NN contract 0: n3_ml n3.r.p200.{emu,mpnn,dilres}.s<j>   NN contract 2 (emulator only): claim_scope cs.rep.nn2.s<j>.r
   J2 contracts 0-2 and Potts: g1_backbones g1.<task>.{emu,mpnn,dilres}.s<j>.h.r
-Keys: t2.<c>.<fam>.{m,sd,n}, c in nn0 nn2 j0 j1 j2 potts; fam emu mpnn dilres."""
+Keys: t2.<c>.<fam>.{m,sd,n}, c in nn0 nn2 j0 j1 j2 potts potts1 potts2 (Potts datasets 1-3); fam emu mpnn dilres."""
 import numpy as np
 
 
@@ -31,11 +31,11 @@ def values():
     for fam in ('emu', 'mpnn', 'dilres'):
         grp('nn0', fam, [f'n3.r.p200.{fam}.s{j}' for j in (1, 2, 3)])
     grp('nn2', 'emu', [f'cs.rep.nn2.s{j}.r' for j in (1, 2, 3)])
-    for t in ('j0', 'j1', 'j2', 'potts'):
+    for t in ('j0', 'j1', 'j2', 'potts', 'potts1', 'potts2'):
         for fam in ('emu', 'mpnn', 'dilres'):
             grp(t, fam, [f'g1.{t}.{fam}.s{j}.h.r' for j in (1, 2, 3)])
     # consistency: G1 emulator values equal the claim_scope replication values of the same units
-    for t in ('j0', 'j1', 'j2', 'potts'):
+    for t in ('j0', 'j1', 'j2', 'potts', 'potts1', 'potts2'):
         for j in (1, 2, 3):
             assert abs(S[f'g1.{t}.emu.s{j}.h.r']['v'] - S[f'cs.rep.{t}.s{j}.r']['v']) < 5e-4, (t, j)
     for j in (1, 2, 3):

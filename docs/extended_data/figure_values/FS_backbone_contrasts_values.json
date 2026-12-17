@@ -173,7 +173,7 @@
    },
    {
     "period": 200,
-    "dataset": "Potts",
+    "dataset": "Potts 1",
     "model_seed": 1,
     "contrast": 0.03457169802422433,
     "lo": 0.01320231163018453,
@@ -186,7 +186,7 @@
    },
    {
     "period": 200,
-    "dataset": "Potts",
+    "dataset": "Potts 1",
     "model_seed": 2,
     "contrast": -0.027646377317699367,
     "lo": -0.04866807613429404,
@@ -199,7 +199,7 @@
    },
    {
     "period": 200,
-    "dataset": "Potts",
+    "dataset": "Potts 1",
     "model_seed": 3,
     "contrast": 0.06705635628230389,
     "lo": 0.046582317950023794,
@@ -208,6 +208,84 @@
      "g1.potts.mpnn.s3.d",
      "g1.potts.mpnn.s3.d.lo",
      "g1.potts.mpnn.s3.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "Potts 2",
+    "model_seed": 1,
+    "contrast": -0.006700521480925481,
+    "lo": -0.027444584077632735,
+    "hi": 0.014043541115781773,
+    "keys": [
+     "g1.potts1.mpnn.s1.d",
+     "g1.potts1.mpnn.s1.d.lo",
+     "g1.potts1.mpnn.s1.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "Potts 2",
+    "model_seed": 2,
+    "contrast": -0.027614844996460608,
+    "lo": -0.0630582690478769,
+    "hi": 0.007828579054955688,
+    "keys": [
+     "g1.potts1.mpnn.s2.d",
+     "g1.potts1.mpnn.s2.d.lo",
+     "g1.potts1.mpnn.s2.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "Potts 2",
+    "model_seed": 3,
+    "contrast": 0.06346065764892428,
+    "lo": 0.04326456162423074,
+    "hi": 0.08365675367361783,
+    "keys": [
+     "g1.potts1.mpnn.s3.d",
+     "g1.potts1.mpnn.s3.d.lo",
+     "g1.potts1.mpnn.s3.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "Potts 3",
+    "model_seed": 1,
+    "contrast": 0.0685390869769047,
+    "lo": 0.04819972102839241,
+    "hi": 0.08887845292541699,
+    "keys": [
+     "g1.potts2.mpnn.s1.d",
+     "g1.potts2.mpnn.s1.d.lo",
+     "g1.potts2.mpnn.s1.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "Potts 3",
+    "model_seed": 2,
+    "contrast": 0.010657269524869784,
+    "lo": -0.010018492084584597,
+    "hi": 0.03133303113432416,
+    "keys": [
+     "g1.potts2.mpnn.s2.d",
+     "g1.potts2.mpnn.s2.d.lo",
+     "g1.potts2.mpnn.s2.d.hi"
+    ]
+   },
+   {
+    "period": 200,
+    "dataset": "Potts 3",
+    "model_seed": 3,
+    "contrast": 0.042755169183038344,
+    "lo": 0.020741518290850428,
+    "hi": 0.06476882007522626,
+    "keys": [
+     "g1.potts2.mpnn.s3.d",
+     "g1.potts2.mpnn.s3.d.lo",
+     "g1.potts2.mpnn.s3.d.hi"
     ]
    },
    {
@@ -943,8 +1021,8 @@
    9
   ],
   "emu.Potts": [
-   3,
-   3
+   9,
+   9
   ],
   "mpnn.NN": [
    2,
@@ -955,8 +1033,8 @@
    9
   ],
   "mpnn.Potts": [
-   3,
-   3
+   8,
+   9
   ]
  }
 }

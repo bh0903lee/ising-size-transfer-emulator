@@ -1,0 +1,129 @@
+{
+ "name": "N18 prior_work_v3: the prior-work diffusion method as published - D_s2 with DPM-Solver-v3 at 32 evaluations, using site-pooled EMS estimated from the small-system training pool: convergence check, small-system gate, driven runs at L = 128 (PLAN.md)",
+ "pw_cfg": "../prior_work/cfg_pw.json",
+ "pw_cfg_sha256": "b52143d3c5247da43579214544d579f064504f262362bbfa530c54bd1184b40b",
+ "net": {
+  "name": "D_s2",
+  "family": "D",
+  "seed": 2,
+  "path": "../prior_work/OUT/nets/net_D.pt",
+  "sha256": "39fab950f732bac4624b6907bb05e3c15e264e29d1275471d82648f8a47b33c0",
+  "record": "../prior_work/OUT/sel/D_s2.json",
+  "record_sha256": "c33331b60b356c53a60182d82224e932d246183fd506f6e04c03bb12242bed43",
+  "manifest": "../prior_work/OUT/nets/net_D.manifest.json",
+  "manifest_sha256": "8585fd319504d18fc6b3129bd524ebc0e2440332b39170f685692c9c61770c19",
+  "selection": "../prior_work/OUT/SELECTION.json",
+  "note": "SELECTION.json families.D.chosen = D_s2 (best attempted, V_eq 0.0662); nets.D.sha256 = this sha256. The earlier sampler check used the check seed D_s1 (a53011a2...). SELECTION.json is bound by content (v3.verify), its NAS sha256 is recorded for reference.",
+  "selection_sha256_nas": "04a2a1bef20db36fe74b3ced44f3d0716c0cb3e98a44614b46a9a06c9c5b765f"
+ },
+ "ems": {
+  "grid": 1920,
+  "n_pairs": 4096,
+  "flip": true,
+  "seed": 20261212,
+  "draw_seed": 20261213,
+  "reduce": "sites",
+  "window": 5,
+  "batch": 1024,
+  "note": "training pool of cfg_pw (pw.Ctx.pool: contract-0 TRAIN chains, L = 16 and 24, eq + quench, pool weights) only; n_pairs drawn uniformly without replacement from the whole pool by RandomState(draw_seed), each pair also sign-flipped (Tan S3B training augmentation) -> 2 n_pairs samples; grid 1920 intervals in lambda (divisible by 32 and 64: no step snapping)"
+ },
+ "solver": {
+  "order": 3,
+  "p_pseudo": false,
+  "use_corrector": false,
+  "c_pseudo": false,
+  "lower_order_final": true,
+  "note": "official codebases/edm/sample.py defaults for steps > 6 (order flag default 3, use_corrector = steps <= 6, p_pseudo = steps <= 5, lower_order_final True); logSNR-uniform steps (Tan S5: 32 steps uniform in -log sigma)"
+ },
+ "estimated_budget_operator_stop_blackwell_gpu_h": {
+  "convergence_and_gate": 15,
+  "convergence_and_gate_a6000": 30,
+  "drive": 70,
+  "note": "operator stop, not automatic (PLAN s7). One card only (nodeC GPU 4, RTX PRO 6000 Blackwell; lead decision 2026-12-13). Blackwell GPU-h: EMS 0.3, DPM++128 parts 4.8, v3-32 parts 1.4, v3-64 parts 2.8, gate 1.3; drive v3-32 L = 128, 1320 chains, 4.31 s per kernel step (bench_gpu_20261212T110049) x 10800 / 12400 / 22000 steps = 12.9 / 14.8 / 26.3 h. Stage sum on the one card 64.6 GPU-h; with the return and the NAS CPU steps (lock, scoring about 1.5 h by the NAS replay of tests_v3 test 12) the makespan is about 66-67 h (PLAN s7.1). The A6000 key is historical (nodeD is not used)."
+ },
+ "convergence": {
+  "rng_root": "v3c1",
+  "reference": "dpmpp2m128",
+  "candidates": [
+   "dpmv3_32",
+   "dpmv3_64"
+  ],
+  "pairs_note": "each pair is [reference, candidate]; record key <candidate>_vs_<reference>; d = candidate - reference",
+  "pairs": [
+   [
+    "dpmpp2m128",
+    "dpmv3_32"
+   ],
+   [
+    "dpmpp2m128",
+    "dpmv3_64"
+   ],
+   [
+    "dpmv3_64",
+    "dpmv3_32"
+   ]
+  ],
+  "n_boot": 200,
+  "boot_seed": 20261205,
+  "z": 2.0,
+  "margin_frac": 0.5,
+  "sizes": [
+   16,
+   24
+  ],
+  "odelimit_reference": {
+   "net": "D_s1",
+   "dir": "../prior_work/OUT/check",
+   "pairs": [
+    [
+     "dpmpp2m128",
+     "dpmpp2m64"
+    ],
+    [
+     "dpmpp2m128",
+     "dpmpp2m32"
+    ],
+    [
+     "em2000",
+     "dpmpp2m128"
+    ]
+   ],
+   "note": "descriptive only: existing frozen arrays of the check seed D_s1 (prior_work sampler check, gate seed root); every file's sha256 is recorded in the report"
+  },
+  "rule": "fixed before any run (PLAN.md s4): no decision, no EM-agreement claim. Every sampler runs the frozen gate rollouts (pwlib.scheck.run) of D_s2 with the new rng root 'v3c1' in every RNG label (selroll|<root>|<e>, lkgate|<root>|<e>, (lkgate_tau, <root>, L)); all samplers share start states and the initial noise x0 ~ N(0, Sigma(1)^2) chain by chain. Reported per pair and per size/component: number of points, signed d (median, mean), |d| (median, max), SE (median) from 200 paired chain-bootstrap replicates (seed 20261205), and two counts against the half-tolerance margin of the frozen rule (0.5 x 0.025, 0.01, 0.05, log(1.2)/2): n(|d| > margin) and n(|d| + 2 SE > margin); tau points not verifiable as in the frozen rule. Pairs: v3-32 and v3-64 against DPM-Solver++(2M) NFE 128 (a finite-resolution reference, not the probability-flow ODE limit), v3-32 against v3-64. Counts kept apart: n(|d| > margin) (point difference alone), n(|d| + 2 SE > margin or candidate tau open) (the frozen rule's fail status), of which tau open, and not verifiable; the frozen reason strings' 'EM-2000' is shown as the reference of the pair. Descriptive context (not a calibration of D_s2): the same summary for D_s1 DPM++64 / DPM++32 against DPM++128 and DPM++128 against EM-2000 (existing arrays).",
+  "overrides": null
+ },
+ "gate": {
+  "sampler": "dpmv3_32",
+  "rule": "fixed before any run (PLAN.md s5): the frozen small-system gate (lklib.gate.run_gate with lk.gate_args(ctx, cfg_pw): gate seed, thresholds and tolerances of every other model) on D_s2 with DPM-Solver-v3 NFE 32; run regardless of the convergence result; reported as for the site-independent networks (V_eq, every component, passed yes/no). The gate record of the same net with EM-2000 (prior_work OUT/sel/D_s2.gate.json: V_eq 0.0662, not passed) is shown next to it, descriptively.",
+  "em2000_record": "../prior_work/OUT/sel/D_s2.gate.json"
+ },
+ "drive": {
+  "cfg": "cfg_dxi_v3.json",
+  "role": "emu_s4",
+  "family": "D-v3",
+  "rng_root": "prior_work_v3_c0_B",
+  "reference_dir": "../prior_work/OUT_dxi_A",
+  "reference_sha256": {
+   "LOCK.json": "ca06517ba6653a61467d644809a7c28cdfbe4b3faf82f38bffada031498143a4",
+   "truth/TRUTH_MANIFEST.json": "0179d4e637ec7171c306375afa05da084713c6e26b95bc7299da2627a907914d",
+   "score.json": "58916a729c324b79f73b55db7619722919a8ac2ab6137ae5799ccda7b5e9049d",
+   "score_families.json": "4351fd42f068ed1f53bf38d727dc90ff0e72fe4e964c3affad305bbd8288242a",
+   "cfg_effective.json": "a9a688297481cb3e4269dc9c32255f05efdd6e0499ee761c884800c944cf81b5",
+   "pred/DROPPED.json": "98691075c17e6e4aec0875cee30709ea8dc0beddb46b470175d3cfd3302c246d"
+  },
+  "reference_root": "/home/user/mirror",
+  "reference_root_note": "run A was locked on nodeC in /home/user/mirror: its LOCK.json names code, config and ledgers by absolute paths there. v3_score.verify_reference_lock relocates that root to the running repository root and re-verifies every hash and ledger entry (Audit r1 V3).",
+  "reference_unreturned_ledgers": [
+   "studies/prior_work/LOCK_LEDGER_GLOBAL.txt"
+  ],
+  "reference_unreturned_ledgers_note": "the only itemised exemption: run A's task ledger stayed on nodeC (never returned to the NAS); run A's own OUT_dxi_A/LOCK_LEDGER.txt is returned and must hold exactly the lock digest under the original lock path.",
+  "pairs": [
+   [
+    "D-v3",
+    "C4r5"
+   ]
+  ],
+  "rule": "fixed before any run (PLAN.md s6): run at L = 128, P = 200, 400, 1600 regardless of the convergence and gate results (as the networks); drive, periods, windows, burn, chains, recording and every estimator exactly as run A (cfg_dxi_v3.json = run A cfg_effective.json with only the kernel set, rng root and size lists changed; checked by v3_dxi.check_cfg). Our predictions are locked (frozen dxi lock) before any code of this study opens run A's truth. Scoring = the frozen dxi.score_P with run A's cfg plus one role (emu_s4 = D-v3), run A's truth, small systems, baselines and C4r5 predictions (hash-checked); every run A number must be reproduced within the stated numerical tolerance (structure, keys, strings, integers and booleans identical with exact types; floats |a - b| <= 1e-9 max(1, |b|); refused otherwise); families and paired contrasts by the frozen pw_post / lk_post / lk_pair (D-v3 against C4r5 per seed and pooled over seeds 1-3, shared truth replicates)."
+ }
+}

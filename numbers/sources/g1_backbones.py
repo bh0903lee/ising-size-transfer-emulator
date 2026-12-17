@@ -31,9 +31,13 @@ from pathlib import Path
 
 from _root import ROOT  # data root: ISEMU_DATA_ROOT, default <repo>/results
 G = 'studies/backbone_j2_potts'
-TASKS = {'j0': f'{G}/OUT_j2_s0', 'j1': f'{G}/OUT_j2_s1', 'j2': f'{G}/OUT_j2_s2', 'potts': f'{G}/OUT_potts'}
+TASKS = {'j0': f'{G}/OUT_j2_s0', 'j1': f'{G}/OUT_j2_s1', 'j2': f'{G}/OUT_j2_s2', 'potts': f'{G}/OUT_potts',
+         'potts1': 'studies/potts_c12/OUT_p1_bb', 'potts2': 'studies/potts_c12/OUT_p2_bb'}   # Potts datasets 1-3 (docs/120, 144)
+POTTS = ('potts', 'potts1', 'potts2')
+UPRE = {'potts': 'p', 'potts1': 'pc1', 'potts2': 'pc2'}   # unit-name prefix of the Potts backbone runs
 FAMS = ('dilres', 'mpnn')
-SCORE_SHA = {'j0': 'c4324c09790714bf4cda34d77dc06917555601aceeb00bd8bb7f017efff76304', 'j1': '0e0739e95355388ece4008f01a8d68f0ca7329e7f966603e5bcf8d4962020161', 'j2': '7e7aafd7d09eba35f361829243234964de8c36c3cd1a593671aaa8bab3f20b64', 'potts': '1cee13493a415cef8f9fd6cedf88129e0bd2454a11029f2b6cfd9ef01532b39f'}   # pinned 2026-12-09
+SCORE_SHA = {'j0': 'c4324c09790714bf4cda34d77dc06917555601aceeb00bd8bb7f017efff76304', 'j1': '0e0739e95355388ece4008f01a8d68f0ca7329e7f966603e5bcf8d4962020161', 'j2': '7e7aafd7d09eba35f361829243234964de8c36c3cd1a593671aaa8bab3f20b64', 'potts': '1cee13493a415cef8f9fd6cedf88129e0bd2454a11029f2b6cfd9ef01532b39f',
+             'potts1': '8ce5c06ec8478de76e33bb0a910ab94bc9c3464aff8372bba383fc52bfd62f2a', 'potts2': 'c067f86c5ef12986f0d42dd4b2dd890deda4bf55eb2763207bad604cd1073029'}   # pinned 2026-12-09 (potts1, potts2: 2026-12-16)
 SEEDS = (1, 2, 3)
 PK = {'h': 'hyst_L128', 'hs': 'hystslow_L128'}
 
@@ -44,8 +48,8 @@ def sha(p):
 
 def load(task):
     out = TASKS[task]
-    base = f'{out}/i9' if task != 'potts' else out
-    sp = f'{base}/score_i9.json' if task != 'potts' else f'{base}/score.json'
+    base = f'{out}/i9' if task not in POTTS else out
+    sp = f'{base}/score_i9.json' if task not in POTTS else f'{base}/score.json'
     sc = json.loads((ROOT / sp).read_text())
     ph = json.loads((ROOT / f'{base}/phase_metrics_v2.json').read_text())
     cfg = json.loads((ROOT / f'{out}/cfg_effective.json').read_text())
@@ -61,10 +65,10 @@ def load(task):
     assert pv['analysis_manifest_sha256'] == sha(f'{G}/ANALYSIS_MANIFEST.json') and pv['analysis_files'] == am['files']
     assert all(sha(f) == h for f, h in pv['analysis_files'].items())
     assert pv['phase_metrics_sha256'] == sha(f'{G}/phase_metrics.py') and pv['gate_sha256'] == sha(f'{G}/phase_metrics_gated.py')
-    if task == 'potts':
+    if task in POTTS:
         assert sc['notes'] == [] and sc['training_failed'] == []
         emu = {j: cfg['reference']['emu_of_seed'][str(j)] for j in SEEDS}
-        units = {(f, j): f'p{f}_s{j}' for f in FAMS for j in SEEDS}
+        units = {(f, j): f'{UPRE[task]}{f}_s{j}' for f in FAMS for j in SEEDS}
         assert sorted(sc['protocols']) == ['hyst_L128']
     else:
         # the only note is the frozen mlb label for a protocol subset: here the planned scope A (hyst, hystslow), no eval override
@@ -136,10 +140,10 @@ def values():
             put(f'{p}.{f}.nfinite', sum(U[k]['cls'] != 'steady_state' for k in ks), 'd', 'same: finite-window')
             assert sum(U[k]['st'] for k in ks) == sum(U[k]['cls'] == 'steady_state' for k in ks)   # every reference passed: one-sided = two-sided
     assert all(REF.values()) and all(u['cls'] == 'steady_state' for u in U.values())   # text: every unit (backbones and emulators) is steady-state
-    assert V['g1.nunits']['v'] == 24 and V['g1.h.dilres.n']['v'] == 12 and V['g1.hs.dilres.n']['v'] == 9
+    assert V['g1.nunits']['v'] == 36 and V['g1.h.dilres.n']['v'] == 18 and V['g1.hs.dilres.n']['v'] == 9
 
     # ---- per unit
-    tag = {'j0': 'J2 contract 0', 'j1': 'J2 contract 1', 'j2': 'J2 contract 2', 'potts': 'Potts'}
+    tag = {'j0': 'J2 contract 0', 'j1': 'J2 contract 1', 'j2': 'J2 contract 2', 'potts': 'Potts contract 0', 'potts1': 'Potts contract 1', 'potts2': 'Potts contract 2'}
     for (task, f, j, p), u in U.items():
         b = f'{task}.{f}.s{j}.{p}'
         s = f'{srcs[task]} ({tag[task]}) {PK[p]} {u["u"]}'
@@ -179,12 +183,18 @@ def values():
             rng(f'{p}.{f}.absr', [abs(U[k]['r']) for k in ks], '.3f', f'{src}: |r| of the {f} units on {PK[p]}')
             rng(f'{p}.{f}.E', [U[k]['E'] for k in ks], '.3f', f'{src}: E_m2_phase of the {f} units on {PK[p]}')
             rng(f'{p}.{f}.Efull', [U[k]['Efull'] for k in ks], '.3f', f'{src}: E_m2_full_record of the {f} units on {PK[p]}')
-        # dilated ResNet: two separated groups (text: either |r| <= ~0.2 or a loop area many times the reference)
+        # dilated ResNet: |r| <= ~0.2, a loop area many times the reference (r > 5), or in between (one Potts unit, r = +2.7)
         ks = [k for k in U if k[1] == 'dilres' and k[3] == p]
-        small = [k for k in ks if abs(U[k]['r']) < 1]; big = [k for k in ks if abs(U[k]['r']) >= 1]
-        assert all(abs(U[k]['r']) < 0.2 for k in small) and all(U[k]['r'] > 5 for k in big)
+        small = [k for k in ks if abs(U[k]['r']) < 1]; big = [k for k in ks if U[k]['r'] > 5]
+        mid = [k for k in ks if k not in small and k not in big]
+        assert all(abs(U[k]['r']) < 0.2 for k in small) and all(1 < U[k]['r'] < 5 for k in mid)
+        assert [k[:3] for k in mid] == ([('potts1', 'dilres', 2)] if p == 'h' else [])
         put(f'{p}.dilres.nsmall', len(small), 'd', f'{src}: dilated ResNet units on {PK[p]} with |r| < 1')
         put(f'{p}.dilres.nbig', len(big), 'd', 'same: r > 5 (loop area more than six times the reference)')
+        put(f'{p}.dilres.nmid', len(mid), 'w', 'same: 1 <= |r| <= 5')
+        if mid:
+            put(f'{p}.dilres.mid.r', U[mid[0]]['r'], '+.1f', 'same: r of that unit')
+            put(f'{p}.dilres.mid.ratio', 1 + U[mid[0]]['r'], '.1f', 'same: loop area / reference (1 + r)')
         rng(f'{p}.dilres.small.absr', [abs(U[k]['r']) for k in small], '.3f', 'same: |r| of the |r| < 1 units')
         rng(f'{p}.dilres.small.E', [U[k]['E'] for k in small], '.3f', 'same: E_m2_phase of the |r| < 1 units')
         rng(f'{p}.dilres.big.r', [U[k]['r'] for k in big], '.1f', 'same: r of the r > 5 units')
@@ -198,13 +208,13 @@ def values():
             pass
     hb = {k[:3] for k in U if k[1] == 'dilres' and k[3] == 'h' and U[k]['r'] > 5}
     hsb = {k[:3] for k in U if k[1] == 'dilres' and k[3] == 'hs' and U[k]['r'] > 5}
-    assert hsb == {k for k in hb if k[0] != 'potts'}   # text: same J2 seeds fail on both periods
-    # MPNN: |r| <= 0.13 everywhere (text)
-    assert max(abs(U[k]['r']) for k in U if k[1] == 'mpnn') < 0.13
+    assert hsb == {k for k in hb if k[0] not in POTTS}   # text: same J2 seeds fail on both periods
+    # MPNN: |r| < 0.14 everywhere (largest: Potts dataset 3, model seed 1, 0.134)
+    assert max(abs(U[k]['r']) for k in U if k[1] == 'mpnn') < 0.14
 
     # ---- paired contrast with the emulator (hyst)
     for f in FAMS:
-        for grp, tasks in (('all', TASKS), ('j2', ('j0', 'j1', 'j2')), ('potts', ('potts',))):
+        for grp, tasks in (('all', TASKS), ('j2', ('j0', 'j1', 'j2')), ('potts', POTTS)):
             ks = [k for k in U if k[1] == f and k[3] == 'h' and k[0] in tasks]
             d = [U[k] for k in ks]
             b = f'h.{f}.{grp}.d'
@@ -245,10 +255,13 @@ def values():
             put(f'{p}.{f}.j2.seedspread.max', max(within), '.3f', 'same, max over contracts')
             put(f'{p}.{f}.j2.cspread', max(means) - min(means), '.3f', f'{src}: J2, max - min over contracts of the seed-mean |r|, {PK[p]}')
     assert all(V[f'g1.{p}.{f}.j2.seedspread.max']['v'] > V[f'g1.{p}.{f}.j2.cspread']['v'] for p in PK for f in FAMS + ('emu',))
-    # text: Potts MPNN units with D_emu > 0 all have intervals above 0
-    assert V['g1.h.mpnn.potts.d.pos']['v'] == V['g1.h.mpnn.potts.d.pos.res']['v'] > 0
+    # Potts (three datasets, nine units): by point estimate the MPNN is farther than the emulator in six units; five of
+    # them have intervals above zero (dataset 3, model seed 2: interval includes zero); of the three closer units one has
+    # its interval below zero (docs/144 section 4). The former assert 'every positive Potts contrast has its
+    # interval above zero' (one dataset) no longer holds and is replaced by these counts.
+    assert (V['g1.h.mpnn.potts.d.pos']['v'], V['g1.h.mpnn.potts.d.pos.res']['v'], V['g1.h.mpnn.potts.d.neg.res']['v'], V['g1.h.mpnn.potts.d.unres']['v']) == (6, 5, 1, 3)
     # text: every MPNN unit is closer than fss_t (resolved on hyst); every dilated ResNet unit with |r| < 1 is too
-    assert V['g1.h.mpnn.fss.closer']['v'] == 12 and V['g1.hs.mpnn.fss.closer.pt']['v'] == 9
+    assert V['g1.h.mpnn.fss.closer']['v'] == 18 and V['g1.hs.mpnn.fss.closer.pt']['v'] == 9
     sm = [k for k in U if k[1] == 'dilres' and k[3] == 'h' and abs(U[k]['r']) < 1]
     assert all(U[k]['dfssci'][1] < 0 for k in sm)
     return V

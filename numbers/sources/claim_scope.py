@@ -23,7 +23,8 @@ N = 'studies'
 SEEDS = ('emu', 'emu_s2', 'emu_s3')
 DRIVE = {'nn0': f'{N}/protocol/MAIN_OUT', 'nn1': f'{N}/protocol/REP_OUT_s1', 'nn2': f'{N}/protocol/REP_OUT_s2',
          'j0': f'{N}/protocol_j2/I9_OUT_s0', 'j1': f'{N}/protocol_j2/I9_OUT_s1', 'j2': f'{N}/protocol_j2/I9_OUT_s2',
-         'potts': f'{N}/potts/MAIN_OUT_proto'}
+         'potts': f'{N}/potts/MAIN_OUT_proto', 'potts1': f'{N}/potts_c12/OUT_p1_proto', 'potts2': f'{N}/potts_c12/OUT_p2_proto'}
+POTTS = ('potts', 'potts1', 'potts2')   # Potts datasets 1-3 (contracts 0-2; docs/144); score files pinned in potts_c12.py
 GRAD = {0: f'{N}/inhomog/MAIN_OUT', 1: f'{N}/inhomog/REP_OUT_s1', 2: f'{N}/inhomog/REP_OUT_s2'}
 
 
@@ -54,34 +55,38 @@ def values():
             if 'rel_A_m' in m[s]:
                 put(f'rep.{tag}.s{i}.r', m[s]['rel_A_m'], '+.3f', f'{src}.{s}.rel_A_m')
     # scored units: NN contract 0 three, contract 1 none (reference not periodically stationary), contract 2 two;
-    # J2 = 0.5 nine of nine; Potts three of three
-    assert [len(R[t]['emu']) for t in DRIVE] == [3, 0, 2, 3, 3, 3, 3]
+    # J2 = 0.5 nine of nine; Potts nine of nine
+    assert [len(R[t]['emu']) for t in DRIVE] == [3, 0, 2, 3, 3, 3, 3, 3, 3]
     assert R['nn1']['fss'] is None
     allr = [r for t in DRIVE for r in R[t]['emu']]
     nn = R['nn0']['emu'] + R['nn2']['emu']
     j2 = R['j0']['emu'] + R['j1']['emu'] + R['j2']['emu']
-    put('drive.nscored', len(allr), 'd', 'scored emulator units, period-200 drive: NN contracts 0 and 2, J2 = 0.5 contracts 0-2, Potts')
-    put('drive.nplanned', 3 * len(DRIVE), 'd', 'trained emulator units of the period-200 drive (seven contracts x three model seeds)')
+    pts = [r for t in POTTS for r in R[t]['emu']]
+    put('drive.nscored', len(allr), 'd', 'scored emulator units, period-200 drive: NN contracts 0 and 2, J2 = 0.5 contracts 0-2, Potts contracts 0-2')
+    put('drive.nplanned', 3 * len(DRIVE), 'd', 'trained emulator units of the period-200 drive (nine contracts x three model seeds)')
+    put('drive.ndatasets', len(DRIVE), 'w', 'datasets of the period-200 drive (NN 3, J2 = 0.5 3, Potts 3)')
     put('drive.nn.nscored', len(nn), 'w', 'scored NN units (contracts 0 and 2)')
     put('drive.nn.absmax', max(abs(r) for r in nn), '.2f', 'largest |r| over the scored NN units (contracts 0 and 2); abstract')
     put('drive.j2.nscored', len(j2), 'w', 'scored J2 = 0.5 units')
-    assert len(allr) == 17 and len(nn) == 5 and len(j2) == 9
-    put('drive.nopilot.nscored', len(j2) + len(R['potts']['emu']), 'd', 'scored units on systems that never entered a pilot (J2 = 0.5 and Potts)')
-    assert len(j2) + len(R['potts']['emu']) == 12
-    # text: 'all 17 scored units within 3-11%'
-    assert 0.0295 < min(abs(r) for r in allr) and max(abs(r) for r in allr) < 0.1105
-    # text: the emulator underestimates the area in every scored NN and Potts unit; on J2 = 0.5 the sign varies
-    assert all(r < 0 for r in nn) and all(r < 0 for r in R['potts']['emu'])
+    assert len(allr) == 23 and len(nn) == 5 and len(j2) == 9 and len(pts) == 9
+    put('drive.nopilot.nscored', len(j2) + len(pts), 'd', 'scored units on systems that never entered a pilot (J2 = 0.5 and Potts)')
+    assert len(j2) + len(pts) == 18
+    # text: 'all 23 scored units within 0.004-0.11' (table tab:map)
+    assert 0.0035 < min(abs(r) for r in allr) and max(abs(r) for r in allr) < 0.1105
+    # text: the emulator underestimates the area in every scored NN and Potts unit (point estimates); on J2 = 0.5 the sign varies
+    assert all(r < 0 for r in nn) and all(r < 0 for r in pts)
     npos = sum(r > 0 for r in j2)
     assert 0 < npos < 9
     put('drive.j2.npos', npos, 'w', 'J2 = 0.5 units with a positive loop-area error (of nine)')
     # text: time-resolved FSS overpredicts the area more than twelvefold on every scored contract
     fss = [R[t]['fss'] for t in DRIVE if R[t]['fss'] is not None]
-    assert len(fss) == 6 and min(fss) > 12
-    put('drive.fss.min', min(fss), '+.1f', 'time-resolved FSS rel_A_m, min over the six scored contracts')
-    put('drive.fss.max', max(fss), '+.1f', 'time-resolved FSS rel_A_m, max over the six scored contracts')
-    put('rep.potts.relax', J(DRIVE['potts'])['protocols']['hyst_L128']['cycles']['methods']['relax']['rel_A_m'], '+.2f',
-        f"{DRIVE['potts']}/score.json relax.rel_A_m")
+    assert len(fss) == 8 and min(fss) > 12
+    put('drive.fss.min', min(fss), '+.1f', 'time-resolved FSS rel_A_m, min over the eight scored contracts')
+    put('drive.fss.max', max(fss), '+.1f', 'time-resolved FSS rel_A_m, max over the eight scored contracts')
+    put('drive.fss.ndatasets', len(fss), 'w', 'scored datasets with a time-resolved FSS loop area (v2 revision 2026-12-17)')
+    for t in POTTS:
+        put(f'rep.{t}.relax', J(DRIVE[t])['protocols']['hyst_L128']['cycles']['methods']['relax']['rel_A_m'], '+.2f',
+            f"{DRIVE[t]}/score.json relax.rel_A_m")
     # paired contrast of the periodic drive, manuscript convention: comparator minus emulator, |r_FSS| - |r_emu|
     # (positive = emulator more accurate). The scored files store |r_emu| - |r_FSS|; the keys below are its negation
     # (interval ends swapped), asserted against the stored values.
@@ -121,8 +126,9 @@ def values():
     assert abs(V['cs.rep.nn0.c']['v'] + W['n3.fss.emu']['v']) < 1e-12
     assert V['cs.con.mpnn.fss.lo']['v'] > 0
     # r is reported as a fraction everywhere (never in per cent)
-    for key, xs in (('drive', allr), ('drive.nn0', R['nn0']['emu']), ('drive.nn2', R['nn2']['emu']), ('drive.j2', j2), ('drive.potts', R['potts']['emu'])):
-        put(f'{key}.absmin', min(abs(r) for r in xs), '.2f', f'min |rel_A_m|, {key} (fraction)')
+    for key, xs in (('drive', allr), ('drive.nn0', R['nn0']['emu']), ('drive.nn2', R['nn2']['emu']), ('drive.j2', j2), ('drive.potts', pts)):
+        # the smallest |r| (Potts dataset 3, model seed 3) is printed with three decimals
+        put(f'{key}.absmin', min(abs(r) for r in xs), '.3f' if min(abs(r) for r in xs) < 0.01 else '.2f', f'min |rel_A_m|, {key} (fraction)')
         put(f'{key}.absmax', max(abs(r) for r in xs), '.2f', f'max |rel_A_m|, {key} (fraction)')
     # the four unscored NN units (contract 1, all model seeds; contract 2, model seed 3), described post hoc with the
     # same ratio over the same cycle window, r = sum_w A / sum_w A_ref - 1 (not a scored result: periodic stationarity

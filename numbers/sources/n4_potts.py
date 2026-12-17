@@ -23,9 +23,23 @@ SPR = 'studies/potts/MAIN_OUT_proto/score.json'
 
 
 def values():
+    """Potts dataset 1 (contract 0): keys n4.*."""
+    V = dataset_values(EQ, PR, SEQ, SPR, 'n4')
+    # restricted to the stationary common grid points every positive contrast shrinks (asserted for all three datasets in
+    # potts_c12.py, which also carries the statements about the three Potts datasets together)
+    g = lambda k: V[k]['v']
+    assert all(g(f'n4.e.dstat{L}.s{s}') < g(f'n4.e.d{L}.s{s}') for L in (64, 128) for s in (1, 2, 3) if g(f'n4.e.d{L}.s{s}') > 0)
+    return V
+
+
+def dataset_values(EQ, PR, SEQ, SPR, pre):
+    """Keys <pre>.e.* / <pre>.p.* of one Potts dataset (same definitions for every dataset; potts_c12.py calls this for
+    datasets 2 and 3 with the potts_c12 output directories)."""
     V = {}
 
     def put(k, v, fmt, src):
+        assert k.startswith('n4.')
+        k = pre + k[2:]
         V[k] = dict(v=float(v) if not isinstance(v, int) else v, fmt=fmt, src=src)
 
     # ---------------- equilibrium ----------------
@@ -105,18 +119,13 @@ def values():
         put(f'n4.p.wm2.{tag}', wm2(PR / f'pred/{m}_hyst_L128.npz', 'm2'), '.3f', f'{srcw} pred/{m}')
     emu = ('emu1', 'emu2', 'emu3')
     for base, fmt, scale in (('n4.p.Em2', '.3f', 1), ('n4.p.wm2', '.4f', 1)):
-        xs = [V[f'{base}.{t}']['v'] for t in emu]
+        xs = [V[f'{pre}{base[2:]}.{t}']['v'] for t in emu]
         put(f'{base}.emu.min', min(xs), fmt, f'min over emulator seeds of {base}.*'); put(f'{base}.emu.max', max(xs), fmt, f'max over emulator seeds of {base}.*')
-    under = [-100 * V[f'n4.p.r.{t}']['v'] for t in emu]
+    under = [-100 * V[f'{pre}.p.r.{t}']['v'] for t in emu]
     put('n4.p.underpct.min', min(under), '.0f', 'min over emulator seeds of -100 r'); put('n4.p.underpct.max', max(under), '.0f', 'max over emulator seeds of -100 r')
     for L in (8, 16):
         put(f'n4.p.wm2.L{L}', wm2(PR / f'pred/small_hyst_L{L}.npz'), '.3f', f'{srcw} pred/small_hyst_L{L}')
     w24 = wm2(PR / 'pred/small_hyst_L24.npz'); put('n4.p.wm2.L24', w24, '.3f', f'{srcw} pred/small_hyst_L24')
     put('n4.p.supp', w24 / wt, '.0f', f'{srcw}: L24 / L128 truth')
     put('n4.p.ratio', wt / w24, '.3f', f'{srcw}: L128 truth / L24')
-    # m4 / S6e text (2026-12-09): at L = 64 the m2 contrast favours the emulator in every model seed (interval above zero);
-    # restricted to the stationary common grid points every positive contrast shrinks
-    g = lambda k: V[k]['v']
-    assert all(g(f'n4.e.d64.s{s}.lo') > 0 for s in (1, 2, 3))
-    assert all(g(f'n4.e.dstat{L}.s{s}') < g(f'n4.e.d{L}.s{s}') for L in (64, 128) for s in (1, 2, 3) if g(f'n4.e.d{L}.s{s}') > 0)
     return V

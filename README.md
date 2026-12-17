@@ -2,8 +2,8 @@
 
 Code and processed results for the paper
 
-> Byounghwa Lee and Kyoung-Min Kim, *A learned stochastic simulator trained on small Ising lattices predicts the
-> suppressed large-system response to periodic temperature driving* (2026).
+> Byounghwa Lee and Kyoung-Min Kim, *Predicting the response of large spin systems to periodic temperature driving
+> with dynamics learned on small lattices* (2026).
 
 The repository holds the code of every study in the supplementary study table (reference Monte Carlo, the emulator and
 the alternative learned backbones, the classical, kernel, prior-work, Ginzburg-Landau and closure baselines, scoring
@@ -36,7 +36,7 @@ phi^6 extension also needs a C++ compiler (`g++`).
 | `results/studies/<folder>/` | processed results: score files, summaries, selection records, checksum manifests of predictions and references; files above 100 kB are gzip-compressed (`*.gz`) |
 | `checkpoints/` | trained emulator AR4-RF5 (model seeds 1-3) and 18- and 22-parameter kernels on NN datasets 1-3 and J2 = 0.5 datasets 1-3, Potts emulator, with provenance manifests; `SHA256SUMS`; `install.py` verifies them and copies them (and, with `--results`, the processed results) to where the studies read them |
 | `results/paper_numbers.json` | every number printed in the paper: key, unrounded value, printed text and the result file and computation it comes from |
-| `results/MANIFEST.tsv`, `results/EDITED_FILES.tsv`, `results/REFERENCE_SEEDS.tsv` | size and sha256 of every released result file; result files edited before release (see below) with the sha256 of the original; reference RNG identifiers (see Exact reference regeneration) |
+| `results/MANIFEST.tsv`, `results/EDITED_FILES.tsv`, `results/REFERENCE_SEEDS.tsv` | size and sha256 of every released result file; result files edited before release (see below) with the sha256 of the original; reference RNG labels and reference source of every released run (see Recomputation from stored results and new runs) |
 | `numbers/` | the scripts that computed the paper's numbers from the result files (`numbers/sources/*.py`) and `numbers/recompute.py` |
 | `checks/` | small scripts that read `results/` and print or plot a study's main result |
 | `tests/smoke_cpu.py` | CPU smoke test |
@@ -59,11 +59,11 @@ in `results/paper_numbers.json`. They are simple result checks, not the paper's 
 per result. `check_driven_overview.py` also cross-checks its values against
 `docs/extended_data/figure_values/F11_values.json` when that file is present.
 
-`checks/trace_numbers.py` finds 2,395 of the paper's 2,778 non-integer numbers verbatim in the included result files;
+`checks/trace_numbers.py` finds 2,453 of the paper's 2,897 non-integer numbers verbatim in the included result files;
 the others are derived (differences, ratios, means over seeds, intervals) or come from per-chain arrays.
 `numbers/recompute.py` runs the number scripts against `results/`: those whose inputs are included (period scan,
 second-half window, size scan, long-wavelength structure factor, alternative backbones, TDGL and phi^6 models)
-recompute 673 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
+recompute 662 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
 records or internal planning files that are not released, or because they check the sha256 of code files, which were
 edited for release; they document how each number was computed.
 
@@ -73,7 +73,7 @@ Release test (CPU, about 15 s): `OMP_NUM_THREADS=8 python tests/smoke_cpu.py` ru
 and rollout, the 18-parameter kernel, the checksum and scorer tests, a rollout of the released checkpoints, and the
 periodic-drive result check.
 
-Study unit tests (the tests used while the studies were run): 33 entries, a `tests/` folder or `tests*.py` / `test_*.py`
+Study unit tests (the tests used while the studies were run): 33 entries (measured 2026-12-15; `prior_work_v3` added later, see below), a `tests/` folder or `tests*.py` / `test_*.py`
 scripts in the study folders. Put the checkpoints and processed results in place first, then run each entry from its
 folder:
 
@@ -88,6 +88,13 @@ python tests_<name>.py                          # script-style entries (exit cod
   0 failures; the longest entry takes about 3 minutes.
 - GPU: leave `H2H_DEVICE` unset (CUDA is chosen when available) and pick one card with
   `CUDA_VISIBLE_DEVICES=<index or UUID>`. Measured on one RTX A6000: 1,128 tests, 908 pass, 220 skipped, 0 failures.
+- Studies added in the 2026-12-17 update (not in the counts above): `prior_work_v3/tests_v3.py` (script-style; select
+  tests by name). `H2H_DEVICE=cpu python -B tests_v3.py gauss_exact order em_agree ve_vp ems_estimator degenerate
+  kernel split pipeline` runs tests 1-9 (solver against exact and reference solutions, EMS estimator, kernel, split
+  runs, small pipeline); all pass on the CPU in about 4.5 minutes. Tests 10-13 (`freeze`, `dxi_adapter`, `score`,
+  `integrity`) need unreleased planning files and the unedited files of the original prior-work drive run
+  (`prior_work/OUT_dxi_A`, edited for release) and fail or stop in this repository. `potts_c12` has no released unit
+  tests: its test file tests the cluster copy, card and launch tools, which are not released.
 - Optional: `H2H_DEVICE=cuda` in `ml_baselines` runs its GPU-only sampler and compiled-model tests (and skips its CPU
   process tests); `MLB_LONG_TESTS=1` (ml_baselines), `DSTR_TINY=1`, `DSTR_STAB=1`, `DSTR_LONG=1` (drive_structure),
   `STO_SMOKE=1` (stage_order), `CLK_TINY=1` (clock_rescale) and `TAURF_TINY=1` (tau_rf) run long end-to-end tests.
@@ -143,8 +150,9 @@ marks studies run on the central processing unit and not timed.
 
 ## Studies
 
-In the order of the supplementary study table. Datasets: NN 1-3 and J2 = 0.5 1-3 (contract seeds 0-2 in file names:
-`s0`, `s1`, `s2` or `c0`, `c1`, `c2`), Potts. Chains: per run, equal for the reference and every rollout.
+In the order of the supplementary study table. Datasets: NN 1-3, J2 = 0.5 1-3 and Potts 1-3 (contract seeds 0-2 in
+file names: `s0`, `s1`, `s2` or `c0`, `c1`, `c2`; Potts dataset 1 is the `potts` study, Potts datasets 2 and 3 are
+`p1` and `p2` in `potts_c12`). Chains: per run, equal for the reference and every rollout.
 
 ### Periodic drive on three systems; other protocols; further baselines
 
@@ -152,7 +160,7 @@ In the order of the supplementary study table. Datasets: NN 1-3 and J2 = 0.5 1-3
 |---|---|---|---|---|---|
 | Temperature-protocol and temperature-gradient studies (with the runs that set the reference chain count and cycle window) | `protocol` (ten temperature protocols), `inhomog` (temperature gradient), `driven_addons` (cycle-window eligibility) | `python proto.py kernels/classical/lock/truth/score --cfg cfg_main.json --out MAIN_OUT` (NN 1; `cfg_rep_s1/s2.json` for NN 2, 3); `python inh.py ... --cfg cfg_main.json`; `python eligibility.py --all` (in `driven_addons`, after the drive runs) | `protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}/score.json.gz`, `inhomog/*/score.json`, `driven_addons/out/*/eligibility.json` | 1,320; 192 | 419 |
 | Transfer to J2 = 0.5 | `protocol_j2` (with `headtohead`, `protocol`) | contract and checkpoint selection: `h2h.py contract` / `select` / `expand` with `cfg_contract_J050.json --out ../protocol_j2/C_OUT --contract-seed K`; `build_nets.py C_OUT/s<K>`; protocols: `proto.py` with `cfg_i9_J050_s<K>.json` | `protocol_j2/I9_OUT_s{0,1,2}/score.json.gz`, `C_OUT/s*/` selection records | 1,980 | 301 |
-| Potts study (equilibrium, periodic drive) | `potts` | `python potts_run.py --eq-cfg cfg_main.json --eq-out MAIN_OUT_eq --proto-cfg cfg_proto_main.json --proto-out MAIN_OUT_proto` | `potts/MAIN_OUT_eq/score.json`, `potts/MAIN_OUT_proto/score.json` | 96; 1,320 | 557 |
+| Potts study (equilibrium, periodic drive; Potts 1-3) | `potts` (dataset 1), `potts_c12` (datasets 2, 3: configurations `cfg_p<k>_eq.json`, `cfg_p<k>_proto.json`, `cfg_p<k>_bb.json`, written by `make_cfgs.py`) | `python potts_run.py --eq-cfg cfg_main.json --eq-out MAIN_OUT_eq --proto-cfg cfg_proto_main.json --proto-out MAIN_OUT_proto`; datasets 2, 3: the same `potts_run.py` with `--eq-cfg ../potts_c12/cfg_p<k>_eq.json --eq-out ../potts_c12/OUT_p<k>_eq` (the protocol configuration is completed by `potts_proto.py finalize_cfg` after the emulator selection, as `pc12.py finalize` does) | `potts/MAIN_OUT_eq/score.json`, `potts/MAIN_OUT_proto/score.json`, `potts_c12/OUT_p{1,2}_{eq,proto}/score.json` | 96; 1,320 | 821 |
 | TDGL model and phi^6 extension | `protocol_baseline2` (TDGL), `protocol_baseline3_preproduction_r6` (phi^6, C++ kernel `cpp_phi6.cpp`) | `python b2.py targets/fit/predict/lock/verify/score --cfg cfg_main.json --out MAIN_OUT`; phi^6: `b3.py` and `pre_fit.py` / `pre_convergence.py` (development harness, smoke configuration) | `protocol_baseline2/MAIN_OUT/score.json`, `protocol_baseline3_preproduction_r{3,6}/runs/` comparison files | 1,320; 96 against 1,320 | 6.6 |
 | Likelihood-fitted Ginzburg-Landau model | `sgle_baseline` | `python n17.py <stage> --cfg cfg_main.json --out MAIN_OUT` (fit, gate, emu_gate, select, predict, then lock (checksums), truth (reference) and score; see the docstring of `n17.py`); `pipeline_tiny.py` runs a tiny end-to-end pipeline | `sgle_baseline/MAIN_OUT/score.json` | 1,320 | 75 |
 | Crossover closure | `closure_baseline` | `python closure.py fit` then `python closure.py score` (CPU; `closure_r3.py` for the final form) | `closure_baseline/OUT{,_r3}/score.json` | 1,320 | CPU |
@@ -182,10 +190,10 @@ In the order of the supplementary study table. Datasets: NN 1-3 and J2 = 0.5 1-3
 
 | Study | Code | Entry point | Results | Chains | GPU job-h |
 |---|---|---|---|---|---|
-| Alternative learned backbones (dilated ResNet, message-passing neural network; NN 1-3, J2 = 0.5 1-3, Potts) | `ml_baselines` (models in `mlblib/models.py`), `backbone_nn_c12` (NN 2, 3), `backbone_j2_potts` (J2 = 0.5, Potts) | `python mlb.py <stage> --cfg cfg_main.json --out MAIN_OUT` (stages listed by `mlb.py plan`); `nn_mlb.py`, `j2_mlb.py`, `pbb.py` with their `cfg_*.json` | `ml_baselines/MAIN_OUT/`, `backbone_nn_c12/OUT_nc{1,2}/i9/`, `backbone_j2_potts/OUT_{j2_s*,potts}/` | as above | 3,668 |
+| Alternative learned backbones (dilated ResNet, message-passing neural network; NN 1-3, J2 = 0.5 1-3, Potts 1-3) | `ml_baselines` (models in `mlblib/models.py`), `backbone_nn_c12` (NN 2, 3), `backbone_j2_potts` (J2 = 0.5, Potts 1), `potts_c12` (Potts 2, 3: `cfg_p<k>_bb.json` run by `pbb.py` of `backbone_j2_potts`; `pq.py` is the job driver that was used) | `python mlb.py <stage> --cfg cfg_main.json --out MAIN_OUT` (stages listed by `mlb.py plan`); `nn_mlb.py`, `j2_mlb.py`, `pbb.py` with their `cfg_*.json` | `ml_baselines/MAIN_OUT/`, `backbone_nn_c12/OUT_nc{1,2}/i9/`, `backbone_j2_potts/OUT_{j2_s*,potts}/`, `potts_c12/OUT_p{1,2}_bb/` | as above | 4,333 |
 | Receptive radius and parameter count on J2 = 0.5 | `rf_match_j2` | `python rf_mlb.py select/build/i9roll/lock/score --cfg cfg_<arm>.json --out OUT_<arm>` (`make_cfgs.py` writes the configurations) | `rf_match_j2/OUT_*/` | 1,980 | 262 |
 | Non-neural local kernels | `local_kernel` | selection: `python -B lk.py jobs/cand/select --cfg cfg_lk.json --out OUT`; drive: `python -B lk_dxi.py <dxi stage> --cfg cfg_dxi.json --out OUT_dxi` | `local_kernel/OUT/SELECTION.json`, `OUT/sel/`, `OUT_dxi/score*.json` | 1,320 | not timed |
-| Transition models of prior work | `prior_work` (models in `pwlib/models.py`) | selection: `python -B pw.py jobs ... --cfg cfg_pw.json --out OUT`; drive: `python -B pw_dxi.py <dxi stage> --cfg cfg_dxi_A.json --out OUT_dxi_A` | `prior_work/OUT/`, `OUT_dxi_A/score*.json` | 1,320 | 10.1 (L = 128 runs) |
+| Transition models of prior work | `prior_work` (models in `pwlib/models.py`), `prior_work_v3` (DPM-Solver-v3 sampler of the conditional diffusion model, `v3lib/`; see its third-party notice) | selection: `python -B pw.py jobs ... --cfg cfg_pw.json --out OUT`; drive: `python -B pw_dxi.py <dxi stage> --cfg cfg_dxi_A.json --out OUT_dxi_A`; DPM-Solver-v3 (in `prior_work_v3`): `python -B v3.py jobs` lists the jobs and `python -B v3.py run --job <id>` runs one (`ems` model statistics, `convergence` sampler check, `gate` small-system check, `drive_<k>` drive through `v3_dxi.py` with `cfg_dxi_v3.json`, `lock`, `score`; scored against the reference of `prior_work/OUT_dxi_A`) | `prior_work/OUT/`, `OUT_dxi_A/score*.json`, `prior_work_v3/OUT/` | 1,320 | 73.7 (L = 128 stage only) |
 
 ### Emulator structure
 
@@ -214,7 +222,7 @@ rollout, checksums, scorer, GP-FSS wrapper), `studies/pilot2/p2.py` (coarse emul
 per-condition tables behind the paper's summaries (9 tables), with every entry taken from `results/paper_numbers.json`.
 
 - `extended_data_tables.pdf` (17 pages) and its source `extended_data_tables.tex`.
-- `extended_data_tables.csv`: one row per table entry (1,850 rows). Columns:
+- `extended_data_tables.csv`: one row per table entry (1,906 rows). Columns:
   - `table`: Extended Data Table number;
   - `block`: sub-table or panel inside the table (empty if none);
   - `row`, `column`: row and column labels as printed (dataset, model seed, method, condition; quantity);
@@ -250,29 +258,45 @@ Folder, method and protocol names inside configurations and result files are tho
 - Folder names: the study folders are under `studies/` and earlier modules under `shared/`; machine paths were made
   relative, the interpreter path became `python`, and host names, user names and internal addresses in code and result
   files were replaced by placeholders (`nodeA`, `/home/user`, `198.51.100.x`). Multi-host launch scripts, GPU card
-  assignment and copy scripts of the computing cluster, internal planning and review documents, and orchestration
-  helpers were not released.
-- Result files that contained such strings were edited in these strings only; `results/EDITED_FILES.tsv` lists them
+  assignment and copy scripts of the computing cluster (including the multi-site port of `factorial_drive`, which ran
+  its workers on remote hosts), internal planning and review documents, and orchestration helpers were not released.
+- Result files that contained such strings, the name of the external audit tool used during the project or untranslated
+  (Korean) note text were edited in these strings only (audit-tool name -> `Audit`, notes translated); `results/EDITED_FILES.tsv` lists them
   with the sha256 of the original, so that hash records inside the results (checksum and reference manifests, score bindings)
   can be related to the released files. The other result files are byte-identical to the originals; path strings
   inside them use the original folder names (`claude_next/<folder>` for `studies/<folder>`, `claude_scale`,
-  `claude_main`, `audit_experiments` for `shared/scale`, `shared/main`, `shared/fss`), and some note strings name the
-  internal audit rounds of the project. Code hashes recorded in the results refer to the code as run and do not match the
+  `claude_main`, `audit_experiments` for `shared/scale`, `shared/main`, `shared/fss`), and some note strings refer to
+  internal audit rounds or planning documents of the project (not released). Code hashes recorded in the results refer to the code as run and do not match the
   edited copies.
 
-## Exact reference regeneration
+## Recomputation from stored results and new runs
 
-The random streams of each reference Monte Carlo run are seeded from an identifier in the run's shipped record: the
-`truth` stage derives its RNG label from the sha256 of the run's `LOCK.json` (`'truth|'` + its first 16 hex digits,
-`lock.current_sha` in `studies/headtohead/h2hlib/lock.py`; the drive studies add the protocol, size and chain-group
-labels of their configuration). The `LOCK.json` and truth manifests of every released run are in
-`results/studies/<folder>/<run>/` (with `.gz` where large); `results/REFERENCE_SEEDS.tsv` lists, for each of them, the
-original digest and the resulting label. Because these files were edited for release (machine paths), `lock.sha256`
-maps their released digest to the original one through `results/EDITED_FILES.tsv`, so after
-`python checkpoints/install.py --results` the `truth` stage of a run uses the original label. Changing or re-creating
-`LOCK.json` (for example by rerunning the `lock` stage) changes the reference streams; the result is then an
-independent reference that agrees with the released one within its intervals, not bitwise. The dynamic-exponent
-study seeds its runs from fixed labels in its configuration and needs no record.
+Two kinds of check are possible with this repository, and they should not be confused.
+
+- Recomputation from the stored results (exact, CPU, minutes): `numbers/recompute.py`, `checks/trace_numbers.py` and
+  the check scripts read only `results/` and reproduce the printed numbers that depend on the included result files
+  (see Quick checks). The ED CSV and `results/paper_numbers.json` give every printed number with its unrounded value.
+- New runs (statistical agreement, GPU): running a study's stages in a new output folder trains or loads the models,
+  rolls them out, writes a new `LOCK.json`, generates a new reference Monte Carlo run and scores it. The `truth` stage
+  derives the RNG label of the reference from the sha256 of the run's own `LOCK.json` (`'truth|'` + its first 16 hex
+  digits, `lock.current_sha` in `studies/headtohead/h2hlib/lock.py`; the drive studies add the protocol, size and
+  chain-group labels of their configuration), so a new run uses new random streams. Its predictions and reference are
+  independent of the released ones and agree with them within their intervals, not bitwise.
+
+The released results cannot be regenerated bit for bit from this repository: the `truth` and `score` stages first
+verify every prediction file listed in the run's `LOCK.json`, and the prediction arrays are not released, so running
+`truth` on a released run folder (after `python checkpoints/install.py --results`) stops in this verification. Run the
+prediction stages of the study (for example `kernels`, `classical` and `lock` of `proto.py`) in a new output folder
+first, then `truth` and `score`.
+
+`results/REFERENCE_SEEDS.tsv` documents the provenance of the released references: for every released `LOCK.json`
+(`results/studies/<folder>/<run>/`, with `.gz` where large) the sha256 of the original file, the reference RNG label
+derived from it, and the source of the reference the run was scored against (`own` if the run generated its own
+reference; otherwise the run whose reference it used, e.g. the TDGL run of `protocol_baseline2` is scored by `b2.py`
+against the reference of `cfg ref_dir` = `studies/protocol/MAIN_OUT`, and `prior_work_v3` against that of
+`prior_work/OUT_dxi_A`). The released `LOCK.json` files were edited (machine paths); `lock.sha256` maps their digest to
+the original one through `results/EDITED_FILES.tsv`, which is how the table's labels were checked (66 of 66). The
+dynamic-exponent study seeds its runs from fixed labels in its configuration.
 
 ## Data
 
@@ -281,9 +305,13 @@ datasets (`checkpoints/`, 33 state dicts with provenance manifests, 3.9 MB; the 
 variants and other studies' models are retrained by their stages). Not deposited: per-chain trajectories and reference
 arrays (about 0.4 TB over all studies) and training contracts. They are regenerated by running the studies (training
 data by the `contract` stage of the head-to-head comparison and of the J2 = 0.5 and Potts studies; references by each
-study's `truth` stage). Bitwise equality with the original runs additionally needs the same GPU type, software
-versions and the original random-stream labels recorded in the result files. Raw arrays of specific runs are available from the authors on reasonable request.
+study's `truth` stage). Rerunning gives new random streams and therefore an independent sample that agrees with the
+released results within their intervals; it does not reproduce the original arrays bit for bit (see Recomputation
+from stored results and new runs). Raw arrays of specific runs are available from the authors on reasonable request.
 
 ## License and citation
 
-Code: MIT (`LICENSE`). Processed result files and checkpoints: CC BY 4.0 (`LICENSE-DATA`). Please cite the paper (`CITATION.cff`).
+Code: MIT (`LICENSE`). Processed result files and checkpoints: CC BY 4.0 (`LICENSE-DATA`). Third-party code:
+`studies/prior_work_v3/v3lib/solver.py` and `ems.py` are ported from DPM-Solver-v3
+(https://github.com/thu-ml/DPM-Solver-v3, MIT); notice in `studies/prior_work_v3/v3lib/LICENSE.DPM-Solver-v3`.
+Please cite the paper (`CITATION.cff`).

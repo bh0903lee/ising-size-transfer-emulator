@@ -162,6 +162,11 @@ def values():
                     continue
                 grp.setdefault(g, []).append((P, v['r']['point'], v['m2_ratio']['point']))
         assert set(grp) == ({'ar1', 'ar4rf3', 'ar4ge5'} if tag == 'c0' else {'ar4ge5'})
+        if tag == 'c0':
+            # supplement (reduction pass 2026-12-15): denominator of the AR4, RF >= 5 window-mean m^2 range
+            nall = sum(1 for P in PS for v in d['P'][P]['units'].values() if (v['key'] in GE5 and v['key'] != 'AR4-RF5') or v['key'] == cell)
+            put('c0.m2r.ar4ge5.n', len(grp['ar4ge5']), 'd', f'{sp} P[*].units: steady-state units of group ar4ge5 (AR4, RF >= 5, H1 and H2; three periods)')
+            put('c0.m2r.ar4ge5.nall', nall, 'd', f'{sp} P[*].units: all units of group ar4ge5')
         for g, L in grp.items():
             if tag == 'c0':
                 put(f'c0.m2r.{g}.min', min(x[2] for x in L), '.2f', f'{sp} P[*].units m2_ratio, steady state, group {g}')
@@ -174,7 +179,7 @@ def values():
         if tag == 'c0':
             # text: AR1 and AR4-RF3 window-mean m^2 more than twice the reference at every period; AR4 RF >= 5 within 20 %
             assert min(x[2] for x in grp['ar1'] + grp['ar4rf3']) > 2
-            assert all(0.8 < x[2] < 1.2 for x in grp['ar4ge5'])
+            assert all(0.8 < x[2] < 1.2 for x in grp['ar4ge5'])   # main text m5: 'tracks the reference in the steady-state comparisons'
             assert min(x[1] for x in grp['ar1'] + grp['ar4rf3'] if x[0] in ('200', '400')) > 0.5
         if tag == 'c0':
             c0_extra(d, sp, put, V)
@@ -271,7 +276,7 @@ def c0_extra(d, sp, put, V):
                 assert st['class'] == 'steady_state' and n == 3 and abs(mu - st['seed_t']['point']) < 1e-12 and abs(lo - st['seed_t']['ci95'][0]) < 1e-9
                 assert lo < 0 < hi, (a, P, m)          # text: every interval includes zero
                 k = f'c0.{a}.d.p{P}.{x}'; s = f'{src0}.{cn}.{m}.mean.seed_t (df 2)'
-                put(k, mu, '+.3f', s); put(k + '.lo', lo, '+.3f', s); put(k + '.hi', hi, '+.3f', s); put(k + '.n', n, 'd', s)
+                put(k, mu, 'z+.3f', s + '; z: no sign on a rounded zero'); put(k + '.lo', lo, '+.3f', s); put(k + '.hi', hi, '+.3f', s); put(k + '.n', n, 'd', s)
     # ---- small-system extrapolations with the same L <= 16 information (drive runs at L = 8, 16)
     BN = {'fss_t': 'fss', 'sa': 'sa', 'two': 'two', 'cross': 'cross'}
     Es, Es_st = [], []
