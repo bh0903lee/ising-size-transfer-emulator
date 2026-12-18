@@ -59,11 +59,11 @@ in `results/paper_numbers.json`. They are simple result checks, not the paper's 
 per result. `check_driven_overview.py` also cross-checks its values against
 `docs/extended_data/figure_values/F11_values.json` when that file is present.
 
-`checks/trace_numbers.py` finds 2,453 of the paper's 2,897 non-integer numbers verbatim in the included result files;
+`checks/trace_numbers.py` finds 2,455 of the paper's 2,898 non-integer numbers verbatim in the included result files;
 the others are derived (differences, ratios, means over seeds, intervals) or come from per-chain arrays.
 `numbers/recompute.py` runs the number scripts against `results/`: those whose inputs are included (period scan,
 second-half window, size scan, long-wavelength structure factor, alternative backbones, TDGL and phi^6 models)
-recompute 662 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
+recompute 658 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
 records or internal planning files that are not released, or because they check the sha256 of code files, which were
 edited for release; they document how each number was computed.
 

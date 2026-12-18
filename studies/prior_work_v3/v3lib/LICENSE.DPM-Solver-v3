@@ -6,8 +6,7 @@ The files solver.py and ems.py in this folder contain code ported from the offic
              codebases/edm/samplers/dpm_solver_v3.py (solver.py) and compute_EMS_scoresde.py (ems.py)
   Paper:     K. Zheng, C. Lu, J. Chen, J. Zhu, "DPM-Solver-v3: Improved Diffusion ODE Solver with Empirical Model
              Statistics", NeurIPS 2023, arXiv:2310.13268
-  Copyright: the DPM-Solver-v3 authors (copyright line as stated in the LICENSE file of the repository above at
-             commit b615d707)
+  Copyright: Copyright (c) 2023 TSAIL group
   Licence:   MIT License
 
 The MIT License applies to the ported portions and reads:

@@ -109,16 +109,6 @@
 "text": "6",
 "value": 6
 },
-"bb.j2p.eph.emu.n": {
-"source": "phase-curve error E_m2_phase, P = 200, L = 128, cycles 8-23, emu, j2p; units",
-"text": "9",
-"value": 9
-},
-"bb.j2p.eph.mpnnhigher": {
-"source": "phase-curve error E_m2_phase, P = 200, L = 128, cycles 8-23, j2p: same-seed pairs with the MPNN value above the emulator value",
-"text": "7",
-"value": 7
-},
 "bb.nnp.eph.n": {
 "source": "phase-curve error, P = 200: steady-state units per model (emulator = MPNN), NN data sets 0 and 2 (figure 1(d))",
 "text": "5",
@@ -158,16 +148,6 @@
 "source": "backbone_j2_potts/OUT_potts and potts_c12/OUT_p{1,2}_bb pred/net_*mpnn_s*.manifest.json n_params (equal)",
 "text": "48,111",
 "value": 48111
-},
-"bb.pottsp.eph.emu.n": {
-"source": "phase-curve error E_m2_phase, P = 200, L = 128, cycles 8-23, emu, pottsp; units",
-"text": "9",
-"value": 9
-},
-"bb.pottsp.eph.mpnnhigher": {
-"source": "phase-curve error E_m2_phase, P = 200, L = 128, cycles 8-23, pottsp: same-seed pairs with the MPNN value above the emulator value",
-"text": "7",
-"value": 7
 },
 "bb.rad.dilres": {
 "source": "dilated ResNet: 3x3 convolutions with dilations 1,2,4,8,4,2,1 (manifest arch.dilations); radius = sum of dilations",
@@ -668,11 +648,6 @@
 "source": "min |rel_A_m|, drive.j2 (fraction)",
 "text": "0.04",
 "value": 0.0409495772389743
-},
-"cs.drive.j2.npos": {
-"source": "J2 = 0.5 units with a positive loop-area error (of nine)",
-"text": "six",
-"value": 6
 },
 "cs.drive.ndatasets": {
 "source": "datasets of the period-200 drive (NN 3, J2 = 0.5 3, Potts 3)",
@@ -1544,11 +1519,6 @@
 "text": "0.030",
 "value": 0.029627825092787965
 },
-"cs.tp.nn0.nlowest": {
-"source": "studies/protocol/MAIN_OUT/score.json: protocols on which every emulator seed has a lower E^log_m2 than every baseline",
-"text": "10",
-"value": 10
-},
 "cs.tp.nn1.hyst.emu.max": {
 "source": "same, max",
 "text": "0.084",
@@ -2174,6 +2144,16 @@
 "text": "-1.80",
 "value": -1.8012715247751918
 },
+"e3.m2r.ar1.max": {
+"source": "same, max",
+"text": "25.63",
+"value": 25.63126535556444
+},
+"e3.m2r.ar1.min": {
+"source": "studies/colour_resample/OUT/score.json P.{200,400,1600}: models.emu_s{801-806,901-906}_L128.m2w.point / truth.128.m2w.point (AR1-RF5, AR1-RF9, six model seeds), min over P and seeds",
+"text": "8.92",
+"value": 8.915314809056007
+},
 "e3.m2r.fail.max": {
 "source": "studies/colour_resample/OUT/e3_score.json same, max",
 "text": "25.65",
@@ -2193,6 +2173,16 @@
 "source": "studies/colour_resample/OUT/e3_score.json m2w / reference m2w, intact AR4-RF5, min over P and seeds",
 "text": "0.88",
 "value": 0.8795887657247934
+},
+"e3.m2r.rep.max": {
+"source": "studies/colour_resample/OUT/e3_score.json same, max",
+"text": "25.65",
+"value": 25.64774785826673
+},
+"e3.m2r.rep.min": {
+"source": "studies/colour_resample/OUT/e3_score.json m2w / reference m2w, cut-rep, min over P and seeds",
+"text": "10.22",
+"value": 10.224261186558065
 },
 "e3.p1600.F": {
 "source": "studies/colour_resample/OUT/e3_score.json P.1600.primary.point (F_rep, E_m2_phase)",
@@ -5034,16 +5024,6 @@
 "text": "-0.0052",
 "value": -0.005211094526808714
 },
-"g1.h.dilres.big.ratio.max": {
-"source": "same, max",
-"text": "40",
-"value": 40.25002586898308
-},
-"g1.h.dilres.big.ratio.min": {
-"source": "same: loop area / reference (1 + r) of the r > 5 units, min",
-"text": "14",
-"value": 13.744589636111247
-},
 "g1.h.dilres.mid.r": {
 "source": "same: r of that unit",
 "text": "+2.7",
@@ -5098,11 +5078,6 @@
 "source": "same: D_emu < 0 (backbone closer to the reference)",
 "text": "8",
 "value": 8
-},
-"g1.h.mpnn.j2.d.neg.res": {
-"source": "same: interval below 0",
-"text": "6",
-"value": 6
 },
 "g1.h.mpnn.n": {
 "source": "studies/backbone_j2_potts/OUT_*/(i9/)score*.json + phase_metrics_v2.json: mpnn units on hyst_L128",
@@ -5738,11 +5713,6 @@
 "source": "same, as a word",
 "text": "two",
 "value": 2
-},
-"lp.absr.max": {
-"source": "same, max",
-"text": "0.15",
-"value": 0.1501619623539684
 },
 "lp.bandlo.max": {
 "source": "same, max",
@@ -7558,11 +7528,6 @@
 "source": "studies/driven_short_long/OUT_c<k>/score.json + driven_addons/out/N12/OUT_c<k>/eligibility.json: steady-state units (reference and model periodic-stationary)",
 "text": "31",
 "value": 31
-},
-"n12.nunits": {
-"source": "studies/driven_short_long/OUT_c<k>/score.json + driven_addons/out/N12/OUT_c<k>/eligibility.json: emulator units (3 contracts x 2 periods x 2 sizes x 3 model seeds)",
-"text": "36",
-"value": 36
 },
 "n12.pair.steady": {
 "source": "same: steady-state (reference, model and extrapolation curve stationary)",
@@ -11004,11 +10969,6 @@
 "text": "-0.107",
 "value": -0.10744880794456588
 },
-"n16.base.B1.n": {
-"source": "studies/local_kernel/OUT_dxi/score.json: P.<P>.baselines.128.<b>.paired.emu_s4_L128 labels, steady-state units (4 extrapolations x 2 metrics)",
-"text": "24",
-"value": 24
-},
 "n16.gate.B0.lam": {
 "source": "studies/local_kernel/OUT/SELECTION.json: families.B0.chosen.lam",
 "text": "0",
@@ -11913,16 +11873,6 @@
 "source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.smallpulse_L64.summary.mpnn_s*.E_m2 (min)",
 "text": "0.038",
 "value": 0.03834449127316475
-},
-"n3.r.p200.dilres.max": {
-"source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.hyst_L128.cycles.methods.dilres*.rel_A_m (max)",
-"text": "+15.1",
-"value": 15.138413575289185
-},
-"n3.r.p200.dilres.min": {
-"source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.hyst_L128.cycles.methods.dilres*.rel_A_m (min)",
-"text": "+12.9",
-"value": 12.875348657534234
 },
 "n3.r.p200.dilres.s2": {
 "source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.hyst_L128.cycles.methods.dilres_s2.rel_A_m",
@@ -16858,6 +16808,16 @@
 "source": "studies/protocol_j2/make_configs.py TC_J050 (J050 (16,24) Binder crossing) = shared/tc/out_tc/RESULTS.md J050 row; tc_source of cfg_i9_J050_s{0,1,2}.json and cfg_contract_J050.json",
 "text": "3.8077",
 "value": 3.80766
+},
+"sys.j2.tc.lit": {
+"source": "Bloete, Compagner & Hoogland 1987, Table II: 1/K_c with K_c = 0.262808 at L/K = 0.5",
+"text": "3.8051",
+"value": 3.805059206721257
+},
+"sys.j2.tc.litdiff.pct": {
+"source": "100*(sys.j2.tc / sys.j2.tc.lit - 1)",
+"text": "0.07",
+"value": 0.06835092799999387
 },
 "sys.j2.tc.sd": {
 "source": "studies/protocol_j2/make_configs.py TC_ROW sd(16,24) column = RESULTS.md J050 row; statistical SD of the (16,24) crossing only",

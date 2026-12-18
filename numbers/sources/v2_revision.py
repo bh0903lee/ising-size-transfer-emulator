@@ -15,6 +15,11 @@ is pinned by sha256. (cs.drive.fss.ndatasets of the same judgement is computed i
   bb.par.j2.emu              parameters of the J2 = 0.5 emulator: n_params / n_params_rel_c4r5 of the nine J2 MPNN manifests;
                              the nine J2 emulator manifests are asserted to be variant C4r5 and bound to their network files
                              (net_sha256). A one-off CPU count of the nine network state dicts gave 46,085 each (docs/146).
+  e3.m2r.ar1.min, .max       window-mean m^2 / reference of the natively trained one-stage structures AR1-RF5 and AR1-RF9
+                             (six model seeds, periods 200, 400, 1600, L = 128) in the same run as independent colour
+                             resampling (studies/colour_resample/OUT/score.json, roles emu_s8xx / emu_s9xx as in
+                             e3_colour_resample.py); added 2026-12-17 (audit/manuscript_review_20261217 B-17) so that
+                             "comparable to the one-stage models" is asserted against the one-stage models only.
 """
 import hashlib
 import json
@@ -65,6 +70,7 @@ PIN = {   # sha256 of every input (2026-12-17)
     N / 'backbone_j2_potts/OUT_j2_s2/s2/pred/net_j2mpnn_s1.manifest.json': '9c04bf6f29638654a3245b14522c4bd49404e638d63608aea3c8a3f2587a9b1c',
     N / 'backbone_j2_potts/OUT_j2_s2/s2/pred/net_j2mpnn_s2.manifest.json': 'adf1f508b0ab66af5f2103bd9444199c3365c4de20b9b3254b8bb481ee6f88eb',
     N / 'backbone_j2_potts/OUT_j2_s2/s2/pred/net_j2mpnn_s3.manifest.json': '5e2cdfe7044948319824f207ab529ada572b4afef4bfe1fb658c9126d42e7f79',
+    N / 'colour_resample/OUT/score.json': '2a6c0964b49e3e49db3faed2d6ea3f17833f2be5e42eb9a31e10abf752b7c746',
 }
 CONTRACTS = (0, 1, 2)
 SEEDS = (1, 2, 3)
@@ -130,6 +136,16 @@ def values():
     put('sys.j2.tc.sd', sd, '.4f', 'studies/protocol_j2/make_configs.py TC_ROW sd(16,24) column = RESULTS.md J050 row; '
         'statistical SD of the (16,24) crossing only')
 
+    # ---- J2 = 0.5: literature critical coupling (Bloete, Compagner & Hoogland, Physica A 141, 375 (1987), Table II:
+    #      K = 0.262808, L = 0.131404 = K/2 on the ferromagnetic critical line, series result of Oitmaa as tabulated there)
+    kc_lit = 0.262808
+    assert abs(0.131404 / kc_lit - 0.5) < 1e-6
+    tc_lit = 1.0 / kc_lit
+    dpct = 100.0 * (tc / tc_lit - 1.0)
+    assert abs(tc_lit - 3.80506) < 1e-4 and 0.05 < dpct < 0.08
+    put('sys.j2.tc.lit', tc_lit, '.4f', 'Bloete, Compagner & Hoogland 1987, Table II: 1/K_c with K_c = 0.262808 at L/K = 0.5')
+    put('sys.j2.tc.litdiff.pct', dpct, '.2f', '100*(sys.j2.tc / sys.j2.tc.lit - 1)')
+
     # ---- J2 = 0.5 emulator parameter count
     for k in range(3):
         for j in SEEDS:
@@ -147,4 +163,18 @@ def values():
     assert npar == {46085}, npar
     put('bb.par.j2.emu', npar.pop(), ',d', 'studies/backbone_j2_potts/OUT_j2_s{0,1,2}/s*/pred/net_j*mpnn_s*.manifest.json '
         'n_params / n_params_rel_c4r5 (J2 = 0.5); protocol_j2/C_OUT/s*/pred/net_emu_s*.manifest.json variant C4r5')
+
+    # ---- one-stage structures in the colour-resampling run (codes as e3_colour_resample.ARMS: AR1-RF5 = 8, AR1-RF9 = 9)
+    S = js(N / 'colour_resample/OUT/score.json')
+    rr = []
+    for P in (200, 400, 1600):
+        ref = S['P'][str(P)]['truth']['128']['m2w']['point']
+        for code in (8, 9):
+            for s in range(1, 7):
+                rr.append(S['P'][str(P)]['models'][f'emu_s{100 * code + s}_L128']['m2w']['point'] / ref)
+    assert len(rr) == 36 and 8.5 < min(rr) and max(rr) < 26   # ordered branch, as e3.m2r.fail (8.92-25.65)
+    src = ('studies/colour_resample/OUT/score.json P.{200,400,1600}: models.emu_s{801-806,901-906}_L128.m2w.point / '
+           'truth.128.m2w.point (AR1-RF5, AR1-RF9, six model seeds)')
+    put('e3.m2r.ar1.min', min(rr), '.2f', f'{src}, min over P and seeds')
+    put('e3.m2r.ar1.max', max(rr), '.2f', 'same, max')
     return V
