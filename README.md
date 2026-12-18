@@ -1,5 +1,9 @@
 # ising-size-transfer-emulator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25367419.svg)](https://doi.org/10.5281/zenodo.25367419)
+
+Archived on Zenodo: release v2.0.0, https://doi.org/10.5281/zenodo.25367420 (all versions: https://doi.org/10.5281/zenodo.25367419).
+
 Code and processed results for the paper
 
 > Byounghwa Lee and Kyoung-Min Kim, *Predicting the response of large spin systems to periodic temperature driving
