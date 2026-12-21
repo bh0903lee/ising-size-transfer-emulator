@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25367419.svg)](https://doi.org/10.5281/zenodo.25367419)
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25367419 (all versions; resolves to the latest release, v2.0.1).
-Release v2.0.0: https://doi.org/10.5281/zenodo.25367420.
+Release v2.0.1: https://doi.org/10.5281/zenodo.25473581; release v2.0.0: https://doi.org/10.5281/zenodo.25367420.
 
 v2.0.1 (2026-12-21): paper numbers (`results/paper_numbers.json`, `numbers/sources/`) and Extended Data Tables
 synchronised with the revised manuscript; the equilibrium finite-size-scaling baseline is named "equilibrium FSS" as in
