@@ -8,8 +8,9 @@ authors:
   - family-names: Kim
     given-names: Kyoung-Min
 license: MIT
-version: "2.0.0"
-doi: "10.5281/zenodo.25367420"
+version: "2.0.1"
+date-released: "2026-12-21"
+doi: "10.5281/zenodo.25367419"
 repository-code: "https://github.com/bh0903lee/ising-size-transfer-emulator"
 preferred-citation:
   type: article

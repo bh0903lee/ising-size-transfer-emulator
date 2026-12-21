@@ -197,4 +197,10 @@ def values():
     put('cl2.hyst.r', R2[('hyst', 128)]['r'], '+.2f', 'studies/closure_baseline/OUT/score.json (r2, I9 hyst, L = 128): r')
     E2 = [R2[(f'P{P}', 128)]['E_m2'] for P in PS]
     put('cl2.l128.E.min', min(E2), '.2f', 'same (r2): min E^log_m2 at L = 128'); put('cl2.l128.E.max', max(E2), '.2f', 'same, max')
+    # S2 crossover-closure item (2026-12-21, full_review JUDGE_SCI R02-e, author decision): 'In a form whose size exponent for
+    # l << L is tied to kappa_cl, ... the fitted exponents miss the L^-2 regime, and at L = 128 the phase-curve error is
+    # larger at every period': r2 map <m2> ~ l^kappa L^(-kappa-eta), fitted kappa + eta at least 0.25 from 2 in every L = 128 row
+    # (scan periods and the period-200 drive), and r2 E^log_m2 > r3 E^log_m2 at every scan period at L = 128
+    assert all(R2[(f'P{P}', 128)]['E_m2'] > R[(f'P{P}', 128)]['E_m2'] for P in PS)
+    assert all(abs(R2[k]['theta']['kappa'] + 0.25 - 2) >= 0.25 for k in R2 if k[1] == 128)
     return V

@@ -977,16 +977,16 @@ Extended Data Table 6,,"dataset: J2=0.5, 3; model seed: 3",|r| radius-2 MPNN - |
 Extended Data Table 6,,"dataset: J2=0.5, 3; model seed: 3",|r| radius-2 MPNN - |r| AR4-RF5 [95% interval],value,rfm.b.dremu.d2.s3,0.007083657225616435,+0.007
 Extended Data Table 6,,"dataset: J2=0.5, 3; model seed: 3",|r| radius-2 MPNN - |r| AR4-RF5 [95% interval],lo,rfm.b.dremu.d2.s3.lo,-0.045102692385132113,-0.045
 Extended Data Table 6,,"dataset: J2=0.5, 3; model seed: 3",|r| radius-2 MPNN - |r| AR4-RF5 [95% interval],hi,rfm.b.dremu.d2.s3.hi,0.059270006836364984,+0.059
-Extended Data Table 6,,"|r|, mean SD",|r| AR4-RF9 width 64 - |r| AR4-RF5 [95% interval],m,rfm.a.dremu.m,-0.021026993377517504,-0.021
-Extended Data Table 6,,"|r|, mean SD",|r| AR4-RF9 width 64 - |r| AR4-RF5 [95% interval],sd,rfm.a.dremu.sd,0.07692001566551018,0.077
-Extended Data Table 6,,"|r|, mean SD",|r| AR4-RF9 width 40 - |r| AR4-RF5 [95% interval],m,rfm.ap.dremu.m,-0.0415914259430665,-0.042
-Extended Data Table 6,,"|r|, mean SD",|r| AR4-RF9 width 40 - |r| AR4-RF5 [95% interval],sd,rfm.ap.dremu.sd,0.02990336117115712,0.030
-Extended Data Table 6,,"|r|, mean SD",|r| AR4-RF9 width 40 - |r| MPNN [95% interval],m,rfm.ap.drmp7.m,0.005365630320921924,+0.005
-Extended Data Table 6,,"|r|, mean SD",|r| AR4-RF9 width 40 - |r| MPNN [95% interval],sd,rfm.ap.drmp7.sd,0.022969008114271567,0.023
-Extended Data Table 6,,"|r|, mean SD",|r| radius-2 MPNN - |r| MPNN [95% interval],m,rfm.b.drmp7.m,0.014149120071212088,+0.014
-Extended Data Table 6,,"|r|, mean SD",|r| radius-2 MPNN - |r| MPNN [95% interval],sd,rfm.b.drmp7.sd,0.021259847954705036,0.021
-Extended Data Table 6,,"|r|, mean SD",|r| radius-2 MPNN - |r| AR4-RF5 [95% interval],m,rfm.b.dremu.m,-0.027098159761759985,-0.027
-Extended Data Table 6,,"|r|, mean SD",|r| radius-2 MPNN - |r| AR4-RF5 [95% interval],sd,rfm.b.dremu.sd,0.03787201267099745,0.038
+Extended Data Table 6,,"Contrast, mean SD",|r| AR4-RF9 width 64 - |r| AR4-RF5 [95% interval],m,rfm.a.dremu.m,-0.021026993377517504,-0.021
+Extended Data Table 6,,"Contrast, mean SD",|r| AR4-RF9 width 64 - |r| AR4-RF5 [95% interval],sd,rfm.a.dremu.sd,0.07692001566551018,0.077
+Extended Data Table 6,,"Contrast, mean SD",|r| AR4-RF9 width 40 - |r| AR4-RF5 [95% interval],m,rfm.ap.dremu.m,-0.0415914259430665,-0.042
+Extended Data Table 6,,"Contrast, mean SD",|r| AR4-RF9 width 40 - |r| AR4-RF5 [95% interval],sd,rfm.ap.dremu.sd,0.02990336117115712,0.030
+Extended Data Table 6,,"Contrast, mean SD",|r| AR4-RF9 width 40 - |r| MPNN [95% interval],m,rfm.ap.drmp7.m,0.005365630320921924,+0.005
+Extended Data Table 6,,"Contrast, mean SD",|r| AR4-RF9 width 40 - |r| MPNN [95% interval],sd,rfm.ap.drmp7.sd,0.022969008114271567,0.023
+Extended Data Table 6,,"Contrast, mean SD",|r| radius-2 MPNN - |r| MPNN [95% interval],m,rfm.b.drmp7.m,0.014149120071212088,+0.014
+Extended Data Table 6,,"Contrast, mean SD",|r| radius-2 MPNN - |r| MPNN [95% interval],sd,rfm.b.drmp7.sd,0.021259847954705036,0.021
+Extended Data Table 6,,"Contrast, mean SD",|r| radius-2 MPNN - |r| AR4-RF5 [95% interval],m,rfm.b.dremu.m,-0.027098159761759985,-0.027
+Extended Data Table 6,,"Contrast, mean SD",|r| radius-2 MPNN - |r| AR4-RF5 [95% interval],sd,rfm.b.dremu.sd,0.03787201267099745,0.038
 Extended Data Table 6,,"negative; below, above zero",|r| AR4-RF9 width 64 - |r| AR4-RF5 [95% interval],value,rfm.a.dremu.neg,8,8
 Extended Data Table 6,,"negative; below, above zero",|r| AR4-RF9 width 64 - |r| AR4-RF5 [95% interval],n,rfm.a.dremu.n,9,9
 Extended Data Table 6,,"negative; below, above zero",|r| AR4-RF9 width 64 - |r| AR4-RF5 [95% interval],value,rfm.a.dremu.below,5,5

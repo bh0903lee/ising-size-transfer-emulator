@@ -124,6 +124,9 @@ def values():
     put('fin.ncomp', len(Cf), 'd', 'comparisons of the final measurement (shorter-length emulator runs at P >= 1600 dropped)')
     put('fin.ndrop', len(C) - len(Cf), 'd', 'dropped comparisons (emulator, driven_xi/OUT, P >= 1600)')
     family_keys([c for c in Cf if c['stationary_both']], 'emu', 'emu', pre='fin.')
+    # m5 "(periods 200--6400, $L=128$ and 256)" describes the fin.emu set
+    _fe = [c for c in Cf if c['stationary_both'] and c['family'] == 'emu']
+    assert {c['P'] for c in _fe} == {200, 400, 800, 1600, 3200, 6400} and {c['L'] for c in _fe} == {128, 256}
 
     # size dependence of the reference L^2 <m^2> (window): local slope d ln I_L / d ln L
     sl = {}

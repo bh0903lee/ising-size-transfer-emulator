@@ -47,6 +47,6 @@ def plt():
 # names used in result files -> names used in the paper
 NAMES = {'emu': 'emulator (AR4-RF5), seed 1', 'emu_s1': 'emulator, seed 1', 'emu_s2': 'emulator, seed 2', 'emu_s3': 'emulator, seed 3',
          'm3': '18-parameter kernel', 'm3c4': '22-parameter kernel', 'relax': 'relaxation model', 'fss_t': 'time-resolved FSS',
-         'gpfss': 'GP-FSS', 'm4': 'dynamic scaling', 'tdgl': 'TDGL model', 'truth': 'reference Monte Carlo',
+         'gpfss': 'equilibrium FSS', 'm4': 'dynamic scaling', 'tdgl': 'TDGL model', 'truth': 'reference Monte Carlo',
          'sa': 'single-term scaling extrapolation', 'two': 'two-term extrapolation', 'cross': 'crossover form',
          'mpnn_s1': 'MPNN, seed 1', 'mpnn_s2': 'MPNN, seed 2', 'mpnn_s3': 'MPNN, seed 3', 'dilres_s1': 'dilated ResNet, seed 1'}

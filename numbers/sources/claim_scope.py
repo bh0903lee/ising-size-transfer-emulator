@@ -84,6 +84,11 @@ def values():
     put('drive.fss.min', min(fss), '+.1f', 'time-resolved FSS rel_A_m, min over the eight scored contracts')
     put('drive.fss.max', max(fss), '+.1f', 'time-resolved FSS rel_A_m, max over the eight scored contracts')
     put('drive.fss.ndatasets', len(fss), 'w', 'scored datasets with a time-resolved FSS loop area (v2 revision 2026-12-17)')
+    # abstract (2026-12-21, co-author comment coverage: size of the advantage): 'predicts 13.6--19.3 times the reference loop
+    # area on all eight scored datasets' (fold = 1 + r, the same eight contracts as drive.fss.min/max)
+    put('drive.fss.fold.min', 1 + min(fss), '.1f', 'time-resolved FSS predicted / reference loop area (1 + r), min over the eight scored contracts')
+    put('drive.fss.fold.max', 1 + max(fss), '.1f', 'time-resolved FSS predicted / reference loop area (1 + r), max over the eight scored contracts')
+    assert 1 + min(fss) > 13 and 1 + max(fss) < 20
     for t in POTTS:
         put(f'rep.{t}.relax', J(DRIVE[t])['protocols']['hyst_L128']['cycles']['methods']['relax']['rel_A_m'], '+.2f',
             f"{DRIVE[t]}/score.json relax.rel_A_m")
@@ -130,6 +135,25 @@ def values():
         # the smallest |r| (Potts dataset 3, model seed 3) is printed with three decimals
         put(f'{key}.absmin', min(abs(r) for r in xs), '.3f' if min(abs(r) for r in xs) < 0.01 else '.2f', f'min |rel_A_m|, {key} (fraction)')
         put(f'{key}.absmax', max(abs(r) for r in xs), '.2f', f'max |rel_A_m|, {key} (fraction)')
+    # window-mean m^2 of the scored units over the reference (cycles 8-23), main-text Table 1, first row
+    # (2026-12-21, audit/structure_review_20261221/JUDGE_SCI.md M1)
+    import numpy as np
+    m2r = []
+    for tag, path in DRIVE.items():
+        h = J(path)['protocols']['hyst_L128']; sc = [s for s in SEEDS if 'rel_A_m' in h['cycles']['methods'][s]]
+        if tag in POTTS:   # |m|^2 chain mean from the locked npz, as n4_potts.py / potts_c12.py (window cycles 8-23)
+            def wm(f):
+                with np.load(ROOT / path / f) as z:
+                    cyc = ((z['t'].astype(float) - 1) // 200).astype(int); w = (cyc >= 8) & (cyc <= 23)
+                    return float((z['m'].astype(np.float64) ** 2).mean(1)[w].mean())
+            tr = wm('truth/truth_hyst_L128.npz'); m2r += [wm(f'pred/{s}_hyst_L128.npz') / tr for s in sc]
+        else:   # Ising: score.json curves, same window as main_hand.py mt.drv.wm2.*
+            cv = h['curves']; t = np.array(cv['t']); w = (t > 8 * 200) & (t <= 24 * 200)
+            assert w.sum() == 800
+            tr = float(np.mean(np.array(cv['truth_m2'])[w])); m2r += [float(np.mean(np.array(cv[f'{s}_m2'])[w])) / tr for s in sc]
+    assert len(m2r) == len(allr) == 23 and 0.9 < min(m2r) and max(m2r) < 1.2
+    put('drive.m2r.min', min(m2r), '.2f', 'window-mean m^2 / reference window-mean m^2 (cycles 8-23, L = 128, period 200), scored units, min')
+    put('drive.m2r.max', max(m2r), '.2f', 'same, max')
     # the four unscored NN units (contract 1, all model seeds; contract 2, model seed 3), described post hoc with the
     # same ratio over the same cycle window, r = sum_w A / sum_w A_ref - 1 (not a scored result: periodic stationarity
     # of the reference or the unit is not established). The same formula reproduces every scored rel_A_m.

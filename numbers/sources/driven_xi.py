@@ -254,6 +254,10 @@ def values():
     for P in LOW:
         e = max(rng(P, 'emu', 'E_m2'))
         assert all(d['P'][str(P)]['models'][m]['E_m2']['point'] > e for m in MPNN[:2])
+    m4 = d['P']['400']['models']
+    # S3d: at P = 400 only marginally for MPNN seed 1, whose |r| is the smallest of the six model seeds
+    assert 0 < m4['mpnn_s1_L128']['E_m2']['point'] - max(rng(400, 'emu', 'E_m2')) < 1e-3
+    assert abs(m4['mpnn_s1_L128']['r']['point']) < min(abs(m4[m]['r']['point']) for m in EMU + MPNN[1:])
     for P in HIGH:
         e, m = rng(P, 'emu', 'E_m2'), rng(P, 'mpnn', 'E_m2')
         assert min(m) <= max(e) and min(e) <= max(m)
@@ -337,4 +341,11 @@ def values():
     put('repro.n', len(R), 'd', 'reproducibility_I9 (rows)')
     put('repro.within', sum(r['within'] for r in R), 'd', 'reproducibility_I9 (rows within the combined 95% interval)')
     assert [(r['P'], r['method'], r['quantity']) for r in R if not r['within']] == [(200, 'fss_t', 'E_m2')]
+    RI = [r for r in R if r.get('halfwidth95') is not None]
+    RF = [r for r in R if r.get('halfwidth95') is None]
+    put('repro.nci', len(RI), 'd', 'reproducibility_I9 (rows with a combined 95% interval)')
+    put('repro.within.ci', sum(r['within'] for r in RI), 'd', 'reproducibility_I9 (interval rows within the combined 95% interval)')
+    # S2: the two rows without an interval are file checks of the recomputed time-resolved FSS curve
+    assert [r['quantity'] for r in RF] == ['recomputed I9 curve equals pred/fss_t npz'] * 2 and all(r['within'] for r in RF)
+    assert len(RI) == len(R) - 2 and [(r['P'], r['method'], r['quantity']) for r in RI if not r['within']] == [(200, 'fss_t', 'E_m2')]
     return V

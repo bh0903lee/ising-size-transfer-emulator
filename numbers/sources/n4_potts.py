@@ -102,6 +102,10 @@ def dataset_values(EQ, PR, SEQ, SPR, pre):
     put('n4.p.c.spread', max(dd) - min(dd), '.2f', f'{SPR} primary_result units (max - min)')
     proto = q['protocol']; Tc = proto['T_mid']
     put('n4.p.amp', proto['amp'] / Tc, '.2f', f'{SPR} protocol.amp / T_mid')
+    # S3b Potts drive written with its actual coefficients (2026-12-21, full_review JUDGE_SCI R01-e): centre = exact Potts Tc
+    assert abs(proto['T_mid'] - 1 / np.log(1 + np.sqrt(3))) < 1e-4
+    put('n4.p.tmid', proto['T_mid'], '.3f', f'{SPR} protocol.T_mid')
+    put('n4.p.ampabs', proto['amp'], '.4f', f'{SPR} protocol.amp')
     W = np.arange(proto['window_start'], proto['n_periods'])
     put('n4.p.Aref.e3', 1e3 * float(np.mean(np.array(q['cycles']['truth_A_m'])[W])), '.1f',
         f'{SPR} cycles.truth_A_m mean over cycles {W[0]}-{W[-1]}, x1e3')

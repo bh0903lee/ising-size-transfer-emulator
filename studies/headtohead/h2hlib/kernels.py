@@ -395,7 +395,8 @@ def _edges(lrs, its, lr, it):
 def select_and_train(factory, data, sel, seed, quench_fraction=.25, cache=None, only=None):
     """Prespecified candidate grid sel = dict(lr=[...], iters=[...], val_frac, eval_every, split_seed, expand_on_edge):
     every (lr, iters) candidate is trained from the same initialisation on the TRAIN chains only, with its held-out NLL
-    curve recorded; the lowest final validation NLL wins (no refit on validation chains). EDGE POLICY (round-3 N7): if
+    curve recorded; the candidate with the best value of the configured criterion wins (main comparison: rollout-validation
+    score on the small-lattice validation chains; no refit on validation chains). EDGE POLICY (round-3 N7): if
     the winner lies on the edge of a grid dimension with more than one value (largest/smallest lr, largest iters), it
     is flagged and - with expand_on_edge (default True) - ONE prespecified expansion round is run (lr x4 or /4, iters x2,
     from the winner) and the selection repeated over all candidates; flags remain in the record.

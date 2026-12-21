@@ -479,6 +479,16 @@
 "text": "0.12",
 "value": 0.11707645858311863
 },
+"cl2.l128.E.max": {
+"source": "same, max",
+"text": "1.28",
+"value": 1.2841386229260308
+},
+"cl2.l128.E.min": {
+"source": "same (r2): min E^log_m2 at L = 128",
+"text": "0.81",
+"value": 0.8105892148438818
+},
 "cost.dec.all": {
 "source": "sum of every timed row of the merged study table: cost.dec.{tp,scan,bb,fact,h2h,win,sens,struct,clock,fdrive,tau,colour,spatial,long12,rfm,order} + cost.{n7,n4,n2,n5.rep} + sgl.gpuh + pw.gpuh + pw.Dv3.gpuh + pc.cost.p1 + pc.cost.p2 (h)",
 "text": "26,600",
@@ -624,6 +634,16 @@
 "text": "0.004",
 "value": 0.004294110421751096
 },
+"cs.drive.fss.fold.max": {
+"source": "time-resolved FSS predicted / reference loop area (1 + r), max over the eight scored contracts",
+"text": "19.3",
+"value": 19.345107226259124
+},
+"cs.drive.fss.fold.min": {
+"source": "time-resolved FSS predicted / reference loop area (1 + r), min over the eight scored contracts",
+"text": "13.6",
+"value": 13.556185300777239
+},
 "cs.drive.fss.max": {
 "source": "time-resolved FSS rel_A_m, max over the eight scored contracts",
 "text": "+18.3",
@@ -648,6 +668,16 @@
 "source": "min |rel_A_m|, drive.j2 (fraction)",
 "text": "0.04",
 "value": 0.0409495772389743
+},
+"cs.drive.m2r.max": {
+"source": "same, max",
+"text": "1.15",
+"value": 1.151934311380405
+},
+"cs.drive.m2r.min": {
+"source": "window-mean m^2 / reference window-mean m^2 (cycles 8-23, L = 128, period 200), scored units, min",
+"text": "0.92",
+"value": 0.9207533685982557
 },
 "cs.drive.ndatasets": {
 "source": "datasets of the period-200 drive (NN 3, J2 = 0.5 3, Potts 3)",
@@ -2124,15 +2154,15 @@
 "text": "0.38",
 "value": 0.37500621012415775
 },
-"dxi.repro.n": {
-"source": "studies/driven_xi/OUT/score.json reproducibility_I9 (rows)",
-"text": "48",
-"value": 48
+"dxi.repro.nci": {
+"source": "studies/driven_xi/OUT/score.json reproducibility_I9 (rows with a combined 95% interval)",
+"text": "46",
+"value": 46
 },
-"dxi.repro.within": {
-"source": "studies/driven_xi/OUT/score.json reproducibility_I9 (rows within the combined 95% interval)",
-"text": "47",
-"value": 47
+"dxi.repro.within.ci": {
+"source": "studies/driven_xi/OUT/score.json reproducibility_I9 (interval rows within the combined 95% interval)",
+"text": "45",
+"value": 45
 },
 "e3.g.rep.max": {
 "source": "studies/colour_resample/OUT/e3_score.json same, max",
@@ -7544,6 +7574,16 @@
 "text": "1.97",
 "value": 1.9655387539474327
 },
+"n12.s.emu.n": {
+"source": "same: number of (contract, period, seed)",
+"text": "13",
+"value": 13
+},
+"n12.s.emu.nall": {
+"source": "all (contract, period, seed) combinations of the longer cycle window (m3 self-averaging sentence)",
+"text": "18",
+"value": 18
+},
 "n12.s.ref.max": {
 "source": "same, max",
 "text": "2.02",
@@ -12954,10 +12994,10 @@
 "text": "0.054",
 "value": 0.05399949476122856
 },
-"pc.p.amp": {
-"source": "drive amplitude / Tc: p.amp of the three datasets, equal at the printed precision (0.1102, 0.1102, 0.1102)",
-"text": "0.11",
-"value": 0.11015075376884423
+"pc.p.ampabs": {
+"source": "drive amplitude: p.ampabs of the three datasets, equal at the printed precision (0.1096, 0.1096, 0.1096)",
+"text": "0.1096",
+"value": 0.1096
 },
 "pc.p.c.spread.max": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): max over datasets of (max - min over model seeds) of |r_FSS| - |r_emu|",
@@ -13013,6 +13053,11 @@
 "source": "L24 / L128 window-mean m^2 (suppression factor): p.supp of the three datasets, equal at the printed precision (26.6, 26.54, 26.52)",
 "text": "27",
 "value": 26.600527057239823
+},
+"pc.p.tmid": {
+"source": "drive centre: p.tmid of the three datasets, equal at the printed precision (0.995, 0.995, 0.995)",
+"text": "0.995",
+"value": 0.995
 },
 "pc.p.wm2.L24.max": {
 "source": "same, max",
@@ -16064,20 +16109,35 @@
 "text": "2.19",
 "value": 2.1910297445581004
 },
-"sx.gp.nn.nu": {
-"source": "shared/fss/runs/e2_NN_fit001.json model.parameters.nu",
-"text": "0.982",
-"value": 0.9822317805094599
+"sx.fss.nn.nu.max": {
+"source": "same, max",
+"text": "0.958",
+"value": 0.9575978248178674
 },
-"sx.gp.nn.p": {
-"source": "shared/fss/runs/e2_NN_fit001.json 2 x model.parameters.beta_over_nu",
-"text": "0.256",
-"value": 0.2563985628074334
+"sx.fss.nn.nu.min": {
+"source": "studies/headtohead/MAIN_OUT/s{c}/pred/gpfss.json (c = 0, 1, 2) model.parameters.nu, min over the three NN datasets",
+"text": "0.868",
+"value": 0.8681872504887994
 },
-"sx.gp.nn.tc": {
-"source": "shared/fss/runs/e2_NN_fit001.json model.parameters.Tc",
-"text": "2.26951",
-"value": 2.269513150070244
+"sx.fss.nn.p.max": {
+"source": "same, max",
+"text": "0.335",
+"value": 0.3354567863680293
+},
+"sx.fss.nn.p.min": {
+"source": "studies/headtohead/MAIN_OUT/s{c}/pred/gpfss.json (c = 0, 1, 2) model.parameters.2 x beta_over_nu, min over the three NN datasets",
+"text": "0.253",
+"value": 0.25328312704380235
+},
+"sx.fss.nn.tc.max": {
+"source": "same, max",
+"text": "2.27693",
+"value": 2.276927049803338
+},
+"sx.fss.nn.tc.min": {
+"source": "studies/headtohead/MAIN_OUT/s{c}/pred/gpfss.json (c = 0, 1, 2) model.parameters.Tc, min over the three NN datasets",
+"text": "2.26882",
+"value": 2.268822013490602
 },
 "sx.grad.bond.max": {
 "source": "same, max",

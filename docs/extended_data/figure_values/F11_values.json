@@ -3083,7 +3083,7 @@
   "emu_s3": "model seed 3",
   "m3": "18-parameter kernel",
   "m3c4": "22-parameter kernel",
-  "relax": "relaxation model (GP-FSS curve)",
+  "relax": "relaxation model (equilibrium FSS curve)",
   "fss_t": "time-resolved FSS from L=8,16,24 runs",
   "tdgl": "TDGL model (model A)",
   "mpnn_s1": "MPNN model seed 1 (GNS-style, 8-neighbour graph)",

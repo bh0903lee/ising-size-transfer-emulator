@@ -2,7 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25367419.svg)](https://doi.org/10.5281/zenodo.25367419)
 
-Archived on Zenodo: release v2.0.0, https://doi.org/10.5281/zenodo.25367420 (all versions: https://doi.org/10.5281/zenodo.25367419).
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25367419 (all versions; resolves to the latest release, v2.0.1).
+Release v2.0.0: https://doi.org/10.5281/zenodo.25367420.
+
+v2.0.1 (2026-12-21): paper numbers (`results/paper_numbers.json`, `numbers/sources/`) and Extended Data Tables
+synchronised with the revised manuscript; the equilibrium finite-size-scaling baseline is named "equilibrium FSS" as in
+the paper (file keys `gpfss` unchanged); one check label and two docstrings corrected. Processed results in
+`results/studies/`, checkpoints and the code paths that produced them are unchanged.
 
 Code and processed results for the paper
 
@@ -36,7 +42,7 @@ phi^6 extension also needs a C++ compiler (`g++`).
 | Path | Content |
 |---|---|
 | `studies/<folder>/` | code and configurations of each study (one folder per study or per shared component; see the table below) |
-| `shared/` | earlier modules the studies import: GP-FSS (`shared/fss/fss.py`), the microscopic simulator and calibration helpers (`shared/main/src`), and the quench measurement and dynamic-scaling fit (`shared/scale/src/b1`) |
+| `shared/` | earlier modules the studies import: equilibrium FSS (Chebyshev polynomial or Gaussian process; `shared/fss/fss.py`), the microscopic simulator and calibration helpers (`shared/main/src`), and the quench measurement and dynamic-scaling fit (`shared/scale/src/b1`) |
 | `results/studies/<folder>/` | processed results: score files, summaries, selection records, checksum manifests of predictions and references; files above 100 kB are gzip-compressed (`*.gz`) |
 | `checkpoints/` | trained emulator AR4-RF5 (model seeds 1-3) and 18- and 22-parameter kernels on NN datasets 1-3 and J2 = 0.5 datasets 1-3, Potts emulator, with provenance manifests; `SHA256SUMS`; `install.py` verifies them and copies them (and, with `--results`, the processed results) to where the studies read them |
 | `results/paper_numbers.json` | every number printed in the paper: key, unrounded value, printed text and the result file and computation it comes from |
@@ -63,11 +69,11 @@ in `results/paper_numbers.json`. They are simple result checks, not the paper's 
 per result. `check_driven_overview.py` also cross-checks its values against
 `docs/extended_data/figure_values/F11_values.json` when that file is present.
 
-`checks/trace_numbers.py` finds 2,455 of the paper's 2,898 non-integer numbers verbatim in the included result files;
+`checks/trace_numbers.py` finds 2,459 of the paper's 2,908 non-integer numbers verbatim in the included result files;
 the others are derived (differences, ratios, means over seeds, intervals) or come from per-chain arrays.
 `numbers/recompute.py` runs the number scripts against `results/`: those whose inputs are included (period scan,
 second-half window, size scan, long-wavelength structure factor, alternative backbones, TDGL and phi^6 models)
-recompute 658 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
+recompute 662 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
 records or internal planning files that are not released, or because they check the sha256 of code files, which were
 edited for release; they document how each number was computed.
 
@@ -188,7 +194,7 @@ file names: `s0`, `s1`, `s2` or `c0`, `c1`, `c2`; Potts dataset 1 is the `potts`
 
 | Study | Code | Entry point | Results | Chains | GPU job-h |
 |---|---|---|---|---|---|
-| Head-to-head comparison (NN 1-3) | `headtohead` (library `h2hlib`), `shared/fss` (GP-FSS), `shared/scale/src/b1/fits.py` (dynamic scaling) | `python h2h.py contract/classical/kernels/lock/truth/score --cfg cfg_main.json --out MAIN_OUT --contract-seed K` (K = 0, 1, 2; `main_runner.py` lists the jobs) | `headtohead/MAIN_OUT/s{0,1,2}/score.json`, selection records in `pred/` | 192; 1,024 | 1,002 |
+| Head-to-head comparison (NN 1-3) | `headtohead` (library `h2hlib`), `shared/fss` (equilibrium FSS), `shared/scale/src/b1/fits.py` (dynamic scaling) | `python h2h.py contract/classical/kernels/lock/truth/score --cfg cfg_main.json --out MAIN_OUT --contract-seed K` (K = 0, 1, 2; `main_runner.py` lists the jobs) | `headtohead/MAIN_OUT/s{0,1,2}/score.json`, selection records in `pred/` | 192; 1,024 | 1,002 |
 
 ### Other transition models
 
@@ -215,7 +221,7 @@ file names: `s0`, `s1`, `s2` or `c0`, `c1`, `c2`; Potts dataset 1 is the `potts`
 | Chain groups; local transition models against one shared reference | `failed_spatial`, `spatial_groups` | `python -B fsp_dxi.py <dxi stage> --cfg cfg.json --out OUT`; `python -B sgr.py <dxi stage> --cfg cfg.json --out OUT` | `failed_spatial/{OUT,SPAT}/`, `spatial_groups/{OUT,SGR}/` | 1,320 | 142 |
 
 Shared components: `studies/headtohead/h2hlib` (contract, reference simulator `sim.py`, kernels and training,
-rollout, checksums, scorer, GP-FSS wrapper), `studies/pilot2/p2.py` (coarse emulator AR4-RF5 = variant `C4r5`),
+rollout, checksums, scorer, equilibrium FSS wrapper), `studies/pilot2/p2.py` (coarse emulator AR4-RF5 = variant `C4r5`),
 `studies/protocol/proto.py` (temperature protocols, time-resolved FSS, relaxation model, loop-area scorer),
 `studies/driven_xi/dxi.py` (driven-run scheduler, worker, checksums, reference and scorer used by the later drive studies),
 `studies/factorial/fmodel.py` (structure family AR a-RF r-H h).
@@ -248,7 +254,7 @@ Folder, method and protocol names inside configurations and result files are tho
 | `emu`, `emu_s1`-`emu_s3`, `C4r5` | the emulator AR4-RF5 (model seeds 1-3) |
 | `F3`, `F5`, `C2`, `C4`, `AR<a>-RF<r>`, suffix `h2` / `-H2` | structures AR1-RF3, AR1-RF5, AR2-RF3, AR4-RF3, AR a-RF r; two history frames |
 | `m3`, `m3c4` | 18-parameter kernel, 22-parameter kernel |
-| `fss_t`, `gpfss`, `m4`, `relax`, `tdgl` | time-resolved FSS, GP-FSS, dynamic scaling, relaxation model, TDGL model |
+| `fss_t`, `gpfss`, `m4`, `relax`, `tdgl` | time-resolved FSS, equilibrium FSS (Chebyshev polynomial or Gaussian process), dynamic scaling, relaxation model, TDGL model |
 | `sa`, `two`, `cross` | single-term and two-term scaling extrapolations, crossover form |
 | `dilres_s<k>`, `mpnn_s<k>` | dilated ResNet, message-passing neural network (model seed k) |
 | `truth` | reference Monte Carlo |

@@ -28,7 +28,7 @@ def main():
                 report(f"{ds} {prot} r[{m}]{'' if e.get('rel_A_m') is not None else ' (finite window)'}", r)
         pr = s['primary_result']
         if 'point' in pr:
-            report(f'{ds} |r_emu| - |r_FSS| (per cent points), hyst_L128', pr['point'])
+            report(f'{ds} |r_FSS| - |r_emu| (fraction; model seed 1), hyst_L128', -pr['point'])
     p = plt()
     fig, ax = p.subplots(1, 2, figsize=(10, 3.6))
     cv = S['NN 1']['protocols']['hyst_L128']['curves']

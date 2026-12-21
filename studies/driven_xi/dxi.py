@@ -1252,7 +1252,8 @@ def score_P(cfg, P, drop, load, locked):
 def repro(cfg, res):
     """s7 reproducibility check (report, not a verdict): the same estimators applied to the frozen I9 files
     (studies/protocol/MAIN_OUT; truth, emulators, small systems -> FSS_t) and to N3's I9 MPNN rollouts
-    (studies/ml_baselines/MAIN_OUT/i9/pred) for P = 200, 400; 'within' = |N8 - I9| <= 1.96 sqrt(sd_N8^2 + sd_I9^2)."""
+    (studies/ml_baselines/MAIN_OUT/i9/pred) for P = 200, 400; 'within' = |N8 - I9| <= 1.96 sqrt(sd_N8^2 + sd_I9^2);
+    rows without halfwidth95 are file checks, not interval comparisons."""
     rp = cfg.get('repro'); rows = []
     if not rp:
         return rows

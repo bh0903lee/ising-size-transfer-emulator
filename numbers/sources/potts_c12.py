@@ -121,6 +121,8 @@ def values():
         assert ces[d]['targets']['chains'] == 96 and cps[d]['eval']['chains'] == cps[d]['tierB']['chains'] == 1320
         assert cps[d]['periodic'] == cps['d0']['periodic'] and cps[d]['protocols'] == cps['d0']['protocols']
     same('p.amp', 'p.amp', '.2f', 'drive amplitude / Tc')
+    same('p.tmid', 'p.tmid', '.3f', 'drive centre')
+    same('p.ampabs', 'p.ampabs', '.4f', 'drive amplitude')
 
     # ---------------- periodic drive (period 200, L = 128, cycles 8-23)
     r = {(d, s): g(d, f'p.r.{EMU[s]}') for d in DD for s in SEEDS}
