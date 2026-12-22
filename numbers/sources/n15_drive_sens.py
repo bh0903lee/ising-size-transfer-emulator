@@ -134,4 +134,28 @@ def values():
     # the only reference without periodic stationarity in the scan: P = 1600, L = 16 (finite-window by design)
     nst = {k: x['nst'] for k, x in M.items() if x['nst'] is not None}
     assert [k for k, v in nst.items() if v < 3] == [(1600, 16)] and nst[1600, 16] == 0
+    # P = 200, all six sizes: window-mean m^2 ratio over the units in which the reference and the model are both
+    # periodic-stationary (full review 2026-12-22, R-15b; main-text table of the size scan). L = 16-64: eligibility.json
+    # of the two E8 runs; L = 128, 256: eligibility.json of N12 contract 0 (its score_sha256 bound to the score read above).
+    raw12 = (ROOT / 'studies/driven_short_long/OUT_c0/score.json').read_bytes()
+    e12 = json.loads((ROOT / 'studies/driven_addons/out/N12/OUT_c0/eligibility.json').read_text())
+    assert e12['source']['score_sha256'] == hashlib.sha256(raw12).hexdigest() and e12['experiment'] == 'N12'
+    st200 = {}
+    for tag, Ls in E8.items():
+        d, e = load(tag)
+        for L in Ls:
+            st200[L] = [d['P']['200']['models'][f'emu_s{s}_L{L}']['m2_ratio']['point'] for s in SEEDS if e['P']['200']['models'][f'emu_s{s}_L{L}']['eligible']]
+    for L in (128, 256):
+        q = e12['P']['200']['models']
+        assert all(q[f'emu_s{s}_L{L}']['eligible'] == (q[f'emu_s{s}_L{L}']['class'] == 'steady_state') for s in SEEDS)
+        st200[L] = [n12['models'][f'emu_s{s}_L{L}']['m2_ratio']['point'] for s in SEEDS if q[f'emu_s{s}_L{L}']['eligible']]
+    # 17 of 18 units; the one left out is model seed 3 at L = 128 (its own periodic stationarity is not established)
+    assert {L: len(v) for L, v in st200.items()} == {16: 3, 24: 3, 32: 3, 64: 3, 128: 2, 256: 3}
+    assert not e12['P']['200']['models']['emu_s3_L128']['eligible']
+    allst200 = [x for v in st200.values() for x in v]
+    put('ls.p200.st.m2r.min', min(allst200), '.3f', 'E8 (L = 16-64) and N12 contract 0 (L = 128, 256), P = 200: window-mean m^2 ratio, units with reference and model periodic-stationary (17 of 18), min')
+    put('ls.p200.st.m2r.max', max(allst200), '.3f', 'same, max')
+    put('ls.p200.st.n', len(allst200), 'd', 'same: number of units (of 18)')
+    assert abs(min(allst200) - 0.94817) < 1e-5 and abs(max(allst200) - 1.02461) < 1e-5   # review report 5.1.1
+    assert min(allst200) == min(st200[64]) and max(allst200) == max(st200[64])           # both ends at L = 64
     return V

@@ -140,6 +140,8 @@ def values():
     put('m2w.fail.max', max(hi), '.2f', 'same, max')
     assert min(hi) > 0.5 and max(m2w(P, 'intact')[i] for P in PS for i in range(6)) < 0.06
     # the same as multiples of the reference of each period (manuscript form, two decimals as n13.c0.m2r.*): failure arms and intact
+    # m5 sec:mechanism-structure "At L=128 and periods 200, 400 and 1600 the suppression is lost" (integrated_review_20261221 B-5)
+    assert PS == (200, 400, 1600) and all(str(P) in S['P'] for P in PS)
     rr = lambda arms: [x / S['P'][str(P)]['truth']['128']['m2w']['point'] for P in PS for a in arms for x in m2w(P, a)]
     put('m2r.rep.min', min(rr(('cut-rep',))), '.2f', 'm2w / reference m2w, cut-rep, min over P and seeds')
     put('m2r.rep.max', max(rr(('cut-rep',))), '.2f', 'same, max')

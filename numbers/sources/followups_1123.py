@@ -191,7 +191,7 @@ def values():
     x = R[('P3200', 128)]; assert abs(x['r']) < 0.06 and x['m2w_ratio'] > 2.5
     put('cl.p3200.m2w', x['m2w_ratio'], '.1f', f'{src} (N8 P3200, L = 128): window-mean m2 ratio')
     assert [P for P in PS if abs(R[(f'P{P}', 128)]['r']) < 0.11] == [3200]
-    put('cl.boot.warm.hyst', h['boot_from_point_fit'], 'd', f'{src} (I9 hyst): refits that returned to the point-fit solution')
+    put('cl.boot.warm.hyst', h['boot_from_point_fit'], 'd', f'{src} (I9 hyst): bootstrap refits in which the start at the point fit (one of nine starts) gave the lowest final cost')
     # r2 (disclosed): free L-exponent
     c2 = json.loads(CL2.read_text()); R2 = {(x['proto'], x['L']): x for x in c2['rows']}
     put('cl2.hyst.r', R2[('hyst', 128)]['r'], '+.2f', 'studies/closure_baseline/OUT/score.json (r2, I9 hyst, L = 128): r')

@@ -175,6 +175,11 @@ def values():
     fss1 = window_r(DRIVE['nn1'], 'fss_t')
     assert fss1 > 12
     put('unsc.nn1.fss', fss1, '+.1f', 'same ratio for time-resolved FSS on NN contract 1 (descriptive)')
+    # NN dataset 2 alone (row of the supplementary unit table; full review 2026-12-22, R-20a): range over its three model seeds
+    r1 = uns[:3]
+    put('unsc.nn1.r.min', min(r1), '+.3f', 'protocol REP_OUT_s1 score.json cycles: sum_w A_m / sum_w truth_A_m - 1, model seeds 1-3 (finite-window values), min')
+    put('unsc.nn1.r.max', max(r1), '+.3f', 'same, max')
+    assert abs(min(r1) + 0.0707) < 5e-5 and abs(max(r1) + 0.0624) < 5e-5   # review report R-20a: -0.0707, -0.0624, -0.0638
     # period-400 drive on the three NN contracts (scored units; contract 1 has a periodically stationary reference here)
     p4 = []
     for tag in ('nn0', 'nn1', 'nn2'):

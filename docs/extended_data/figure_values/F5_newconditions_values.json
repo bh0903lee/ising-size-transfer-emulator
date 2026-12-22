@@ -494,8 +494,8 @@
   },
   "encoding": "seeded methods: range line over all units (emulator, MPNN: NN datasets 1-3, nine units; dilated ResNet: dataset 1), one tick per unit, one marker at the median; every method its own sub-row",
   "residual_overlaps": {
-   "marker_pairs_overlapping": 1,
-   "min_centre_pt": 4.21,
+   "marker_pairs_overlapping": 2,
+   "min_centre_pt": 4.19,
    "markers": 80
   }
  },

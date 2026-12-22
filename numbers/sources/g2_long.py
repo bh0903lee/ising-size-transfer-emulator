@@ -100,6 +100,41 @@ def values():
     assert all(v['pred_state_at_phase'] == 'valid' and v['ci95'][1] < 1 for v in x)
     put('xi256.min', min(v['point'] for v in x), '.2f', f'{src}: xi ratio at L = 256 at the reference maximum phase, min over 27 units')
     put('xi256.max', max(v['point'] for v in x), '.2f', 'same, max')
+    # the same ratio split by period (full review 2026-12-22, R-15c, R-24a): at P = 1600 every phase of the L = 256
+    # reference is validated; at P = 3200 and 6400 the reference xi exceeds L/4 on part of the cycle, so its largest
+    # validated value (and the emulator's) sits at that limit
+    xp = {P: [M[(k, P, 256, s)]['xi_ratio']['point'] for k in (0, 1, 2) for s in SEEDS] for P in BIG}
+    put('xi256.p1600.min', min(xp[1600]), '.2f', f'{src}: xi ratio at L = 256 at the reference maximum phase, P = 1600, min over 9 units (3 datasets x 3 model seeds)')
+    put('xi256.p1600.max', max(xp[1600]), '.2f', 'same, max')
+    lim = xp[3200] + xp[6400]
+    put('xi256.lim.min', min(lim), '.2f', f'{src}: xi ratio at L = 256 at the reference maximum phase, P = 3200 and 6400 (reference maximum limited by L/4), min over 18 units')
+    put('xi256.lim.max', max(lim), '.2f', 'same, max')
+    assert len(xp[1600]) == 9 and len(lim) == 18
+    assert abs(min(xp[1600]) - 0.8668) < 5e-5 and abs(max(xp[1600]) - 0.8995) < 5e-5 and abs(min(lim) - 0.7531) < 5e-5 and abs(max(lim) - 0.8491) < 5e-5   # review report 5.1.1
+    assert min(min(xp[1600]), min(lim)) == V['lp.xi256.min']['v'] and max(max(xp[1600]), max(lim)) == V['lp.xi256.max']['v']
+    assert max(lim) < min(xp[1600])   # the two ranges do not overlap
+    sc = {(k, P): T[(k, P, 256)]['state_counts'] for k in (0, 1, 2) for P in BIG}
+    assert all(sum(c.values()) == 100 and len(T[kp + (256,)]['xi_state']) == 100 for kp, c in sc.items())   # 100 phases per cycle
+    assert all(c['l128_l256_disagree'] == c['noisy'] == c['undefined_low'] == 0 for c in sc.values())
+    # P = 1600: all 100 phases validated for the reference and for every emulator unit at L = 256
+    assert all(sc[k, 1600]['valid'] == 100 for k in (0, 1, 2)) and all(M[(k, 1600, 256, s)]['state_counts']['valid'] == 100 for k in (0, 1, 2) for s in SEEDS)
+    # at P = 1600 the emulator's own largest validated xi over the reference's prints the same range as the ratio at the
+    # reference maximum phase (the two differ by at most one phase of the maximum)
+    own = [M[(k, 1600, 256, s)]['xi_valid_max']['point'] / T[(k, 1600, 256)]['xi_valid_max']['point'] for k in (0, 1, 2) for s in SEEDS]
+    assert format(min(own), '.2f') == format(min(xp[1600]), '.2f') and format(max(own), '.2f') == format(max(xp[1600]), '.2f')
+    for P in (3200, 6400):
+        no = [sc[k, P]['over_quarter'] for k in (0, 1, 2)]
+        put(f'xi256.p{P}.nover.min', min(no), 'd', f'{src}: truth.256.state_counts.over_quarter (phases of 100 with the reference xi above L/4), P = {P}, min over the three datasets')
+        put(f'xi256.p{P}.nover.max', max(no), 'd', 'same, max')
+        # the reference maximum is the largest validated value below L/4 = 64, and the emulator's own largest validated
+        # value lies in the same band (within 6% of the reference's)
+        assert all(0.9 * 64 < T[(k, P, 256)]['xi_valid_max']['point'] < 64 for k in (0, 1, 2))
+        assert all(abs(M[(k, P, 256, s)]['xi_valid_max']['point'] / T[(k, P, 256)]['xi_valid_max']['point'] - 1) < 0.06 for k in (0, 1, 2) for s in SEEDS)
+    nu = [sc[k, 6400]['undefined_nonOZ'] for k in (0, 1, 2)]
+    put('xi256.p6400.nundef.min', min(nu), 'd', f'{src}: truth.256.state_counts.undefined_nonOZ (phases of 100 without a defined xi), P = 6400, min over the three datasets')
+    put('xi256.p6400.nundef.max', max(nu), 'd', 'same, max')
+    assert all(sc[k, 3200]['undefined_nonOZ'] == 0 for k in (0, 1, 2))
+    assert (V['lp.xi256.p3200.nover.min']['v'], V['lp.xi256.p3200.nover.max']['v'], V['lp.xi256.p6400.nover.min']['v'], V['lp.xi256.p6400.nover.max']['v'], min(nu), max(nu)) == (13, 14, 8, 9, 29, 30)   # review report 5.1.1
     # effective size exponents between L = 128 and 256
     se = [S[k]['P'][str(P)]['s'][f'emu_s{s}_128_256']['window']['point'] for k in (0, 1, 2) for P in BIG for s in SEEDS]
     put('s.emu.min', min(se), '.2f', f'{src}: emulator s_128,256, min over 27 (data set, period, seed)'); put('s.emu.max', max(se), '.2f', 'same, max')

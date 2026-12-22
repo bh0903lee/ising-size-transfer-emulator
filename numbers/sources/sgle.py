@@ -96,6 +96,7 @@ def values():
     veq = [G[c]['V_eq'] for c in CANDS]
     assert min(veq) == G['A3']['V_eq']
     put('nvar', len(CANDS), 'w', f'{K}/selection.json: number of variants')
+    put('nvar.n', len(CANDS), 'd', f'{K}/selection.json: number of variants (numeral, table S6)')
     put('npass', sum(sel['candidates'][c]['passed'] for c in CANDS), 'd', 'same: variants passing the small-system check')
     rng('veq', veq, '.2f', f'{K}/gate_A1..A5.json V_eq (rollout-validation score) over the five variants')
     put('veq.sel', G['A3']['V_eq'], '.3f', f'{K}/gate_A3.json V_eq (variant used)')

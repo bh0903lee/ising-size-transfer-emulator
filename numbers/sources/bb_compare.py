@@ -225,7 +225,74 @@ def values():
     global V_OLD
     V_OLD = dict(V)
     V.update(all_models(S, sv, put, NLL))
+    V.update(rollval())
     return V
+
+
+# ======================================================================================================================
+# Rollout-validation score of the selected (rolled-out) checkpoints (full review 2026-12-22, R-09c): the selection
+# criterion itself, E_U4 + E_m2 averaged over L = 16 and 24 against the validation chains, as stored at selection time.
+#   emulator                 <emu>_selection.json  rollout_val[chosen.name].score
+#   MPNN, dilated ResNet     <m>_selection.json    per_noise[chosen.noise].score (= its rollout_val[chosen.name].score)
+# Keys bb.veq.<S>.<f>.{min,max} over the units of system S (nn0: NN dataset 1, 3 model seeds; j2: J2 = 0.5 datasets 1-3,
+# 9 units; potts: Potts datasets 1-3, 9 units), f in emu, dilres, mpnn.
+VEQ_SYS = {'nn0': ('nn0',), 'j2': ('j0', 'j1', 'j2'), 'potts': POTTS}
+# review report section 5.3.2 (min, max per system and family, four decimals)
+VEQ_REPORT = {('nn0', 'emu'): (0.0136, 0.0164), ('nn0', 'dilres'): (0.0160, 0.0174), ('nn0', 'mpnn'): (0.0177, 0.0197),
+              ('j2', 'emu'): (0.0179, 0.0252), ('j2', 'dilres'): (0.0145, 0.0216), ('j2', 'mpnn'): (0.0170, 0.0233),
+              ('potts', 'emu'): (0.0099, 0.0126), ('potts', 'dilres'): (0.0104, 0.0153), ('potts', 'mpnn'): (0.0117, 0.0204)}
+
+
+def rollval():
+    W = {}
+    sc, vsha, nsplit = {}, {}, {}
+    for t in TASKS:
+        for j in SEEDS:
+            for f, path in (('emu', SEL[t][0]), ('mpnn', SEL[t][1]), ('dilres', DSEL[t])):
+                s = js(path.format(j=j)); ch = s['chosen']
+                if f == 'emu':
+                    rv, split = s['rollout_val'], s['split']
+                    assert s['criterion'] == 'rollout_val' and 'per_noise' not in s
+                else:
+                    pn = [v for k, v in s['per_noise'].items() if float(k) == float(ch['noise'])]
+                    assert len(pn) == 1 and pn[0]['chosen']['name'] == ch['name'] and pn[0]['chosen']['val_nll'] == ch['val_nll']
+                    # overall rule: the training-noise level with the lower rollout-validation score
+                    assert pn[0]['score'] == min(v['score'] for v in s['per_noise'].values())
+                    rv, split = pn[0]['rollout_val'], pn[0].get('split')
+                    assert abs(pn[0]['score'] - rv[ch['name']]['score']) < 1e-12
+                x = rv[ch['name']]
+                # same criterion for every family: two validation entries (L = 16, 24), score = mean over the two sizes of E_U4 + E_m2
+                assert sorted(x['detail']) == ['entry0_L16', 'entry1_L24']
+                assert abs(x['score'] - sum(e['E_U4'] + e['E_m2'] for e in x['detail'].values()) / 2) < 1e-9
+                # the selected checkpoint has the lowest score of its candidate grid, or is tied with it within the rule
+                assert x['score'] <= min(v['score'] for v in rv.values()) + 1e-12 or ch['name'] in (s if f == 'emu' else pn[0]).get('tied_within_k_se', (s if f == 'emu' else pn[0]).get('tied', [])), (t, f, j)
+                if split is not None:   # same validation split sizes for every family where the file records them
+                    assert [(e['kind'], e['n_train'], e['n_val'], e['overlap']) for e in split if e['kind'] == 'eq'] == [('eq', 3456, 1152, 0)] * 2, (t, f, j)
+                    # and the same validation chains for every family and model seed of a dataset
+                    assert vsha.setdefault(t, [e['val_idx_sha256'] for e in split]) == [e['val_idx_sha256'] for e in split], (t, f, j)
+                    nsplit[f] = nsplit.get(f, 0) + 1
+                    assert f == 'emu' or t in POTTS
+                sc[t, f, j] = x['score']
+    # the emulator files record the split for every unit; the backbone files record it on the Potts datasets only (there
+    # it is identical to the emulator's). On NN and J2 = 0.5 the backbone selection files carry no split record, so the
+    # identity of the validation chains is not checked here for those units.
+    assert nsplit == {'emu': 21, 'mpnn': 9, 'dilres': 9}, nsplit
+    for S_, ts in VEQ_SYS.items():
+        for f in ('emu', 'dilres', 'mpnn'):
+            v = [sc[t, f, j] for t in ts for j in SEEDS]
+            src = {'emu': 'emu_s*_selection.json rollout_val[chosen].score', 'mpnn': '*mpnn_s*_selection.json per_noise[chosen.noise].score',
+                   'dilres': '*dilres_s*_selection.json per_noise[chosen.noise].score'}[f]
+            for q, fn in (('min', min), ('max', max)):
+                assert f'bb.veq.{S_}.{f}.{q}' not in W
+                W[f'bb.veq.{S_}.{f}.{q}'] = dict(v=float(fn(v)), fmt='.4f', src=f'rollout-validation score of the selected checkpoints, {S_} ({len(v)} units), {src}: {q}')
+            lo, hi = VEQ_REPORT[S_, f]
+            assert abs(min(v) - lo) < 5.1e-5 and abs(max(v) - hi) < 5.1e-5, (S_, f, min(v), max(v))
+    # text: the scores do not separate the backbones from the emulator - the dilated ResNet range overlaps the emulator
+    # range on every system, and lies below the emulator's largest value on J2 = 0.5
+    g = lambda S_, f, q: W[f'bb.veq.{S_}.{f}.{q}']['v']
+    assert all(g(S_, 'dilres', 'min') < g(S_, 'emu', 'max') for S_ in VEQ_SYS)
+    assert g('j2', 'dilres', 'max') < g('j2', 'emu', 'max')
+    return W
 
 
 # ======================================================================================================================

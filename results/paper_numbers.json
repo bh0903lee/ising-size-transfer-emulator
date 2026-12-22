@@ -164,6 +164,96 @@
 "text": "7",
 "value": 7
 },
+"bb.veq.j2.dilres.max": {
+"source": "rollout-validation score of the selected checkpoints, j2 (9 units), *dilres_s*_selection.json per_noise[chosen.noise].score: max",
+"text": "0.0216",
+"value": 0.02157551934942603
+},
+"bb.veq.j2.dilres.min": {
+"source": "rollout-validation score of the selected checkpoints, j2 (9 units), *dilres_s*_selection.json per_noise[chosen.noise].score: min",
+"text": "0.0145",
+"value": 0.014518426381982863
+},
+"bb.veq.j2.emu.max": {
+"source": "rollout-validation score of the selected checkpoints, j2 (9 units), emu_s*_selection.json rollout_val[chosen].score: max",
+"text": "0.0252",
+"value": 0.025191188091412187
+},
+"bb.veq.j2.emu.min": {
+"source": "rollout-validation score of the selected checkpoints, j2 (9 units), emu_s*_selection.json rollout_val[chosen].score: min",
+"text": "0.0179",
+"value": 0.017888925038278103
+},
+"bb.veq.j2.mpnn.max": {
+"source": "rollout-validation score of the selected checkpoints, j2 (9 units), *mpnn_s*_selection.json per_noise[chosen.noise].score: max",
+"text": "0.0233",
+"value": 0.023330078227445483
+},
+"bb.veq.j2.mpnn.min": {
+"source": "rollout-validation score of the selected checkpoints, j2 (9 units), *mpnn_s*_selection.json per_noise[chosen.noise].score: min",
+"text": "0.0170",
+"value": 0.01704404246993363
+},
+"bb.veq.nn0.dilres.max": {
+"source": "rollout-validation score of the selected checkpoints, nn0 (3 units), *dilres_s*_selection.json per_noise[chosen.noise].score: max",
+"text": "0.0174",
+"value": 0.017396200681105256
+},
+"bb.veq.nn0.dilres.min": {
+"source": "rollout-validation score of the selected checkpoints, nn0 (3 units), *dilres_s*_selection.json per_noise[chosen.noise].score: min",
+"text": "0.0160",
+"value": 0.016004945384338498
+},
+"bb.veq.nn0.emu.max": {
+"source": "rollout-validation score of the selected checkpoints, nn0 (3 units), emu_s*_selection.json rollout_val[chosen].score: max",
+"text": "0.0164",
+"value": 0.016405689530074596
+},
+"bb.veq.nn0.emu.min": {
+"source": "rollout-validation score of the selected checkpoints, nn0 (3 units), emu_s*_selection.json rollout_val[chosen].score: min",
+"text": "0.0136",
+"value": 0.013561101164668798
+},
+"bb.veq.nn0.mpnn.max": {
+"source": "rollout-validation score of the selected checkpoints, nn0 (3 units), *mpnn_s*_selection.json per_noise[chosen.noise].score: max",
+"text": "0.0197",
+"value": 0.019663956481963396
+},
+"bb.veq.nn0.mpnn.min": {
+"source": "rollout-validation score of the selected checkpoints, nn0 (3 units), *mpnn_s*_selection.json per_noise[chosen.noise].score: min",
+"text": "0.0177",
+"value": 0.017712789122015238
+},
+"bb.veq.potts.dilres.max": {
+"source": "rollout-validation score of the selected checkpoints, potts (9 units), *dilres_s*_selection.json per_noise[chosen.noise].score: max",
+"text": "0.0153",
+"value": 0.015316919566314365
+},
+"bb.veq.potts.dilres.min": {
+"source": "rollout-validation score of the selected checkpoints, potts (9 units), *dilres_s*_selection.json per_noise[chosen.noise].score: min",
+"text": "0.0104",
+"value": 0.010371670109157852
+},
+"bb.veq.potts.emu.max": {
+"source": "rollout-validation score of the selected checkpoints, potts (9 units), emu_s*_selection.json rollout_val[chosen].score: max",
+"text": "0.0126",
+"value": 0.012593048577910068
+},
+"bb.veq.potts.emu.min": {
+"source": "rollout-validation score of the selected checkpoints, potts (9 units), emu_s*_selection.json rollout_val[chosen].score: min",
+"text": "0.0099",
+"value": 0.00987219873730037
+},
+"bb.veq.potts.mpnn.max": {
+"source": "rollout-validation score of the selected checkpoints, potts (9 units), *mpnn_s*_selection.json per_noise[chosen.noise].score: max",
+"text": "0.0204",
+"value": 0.020411452669591754
+},
+"bb.veq.potts.mpnn.min": {
+"source": "rollout-validation score of the selected checkpoints, potts (9 units), *mpnn_s*_selection.json per_noise[chosen.noise].score: min",
+"text": "0.0117",
+"value": 0.011705064587951605
+},
 "chains.clock": {
 "source": "studies/clock_rescale/OUT/cfg_effective.json chains; done records",
 "text": "1,320",
@@ -325,9 +415,14 @@
 "value": 1320
 },
 "cl.boot.warm.hyst": {
-"source": "studies/closure_baseline/OUT_r3/score.json rows (I9 hyst): refits that returned to the point-fit solution",
+"source": "studies/closure_baseline/OUT_r3/score.json rows (I9 hyst): bootstrap refits in which the start at the point fit (one of nine starts) gave the lowest final cost",
 "text": "3",
 "value": 3
+},
+"cl.hyst.fold": {
+"source": "studies/closure_baseline/OUT_r3/score.json rows (I9 hyst, L = 128): predicted / reference loop area",
+"text": "1.9",
+"value": 1.931535213213348
 },
 "cl.hyst.r": {
 "source": "studies/closure_baseline/OUT_r3/score.json rows (I9 hyst, L = 128): r",
@@ -644,16 +739,6 @@
 "text": "13.6",
 "value": 13.556185300777239
 },
-"cs.drive.fss.max": {
-"source": "time-resolved FSS rel_A_m, max over the eight scored contracts",
-"text": "+18.3",
-"value": 18.345107226259124
-},
-"cs.drive.fss.min": {
-"source": "time-resolved FSS rel_A_m, min over the eight scored contracts",
-"text": "+12.6",
-"value": 12.556185300777239
-},
 "cs.drive.fss.ndatasets": {
 "source": "scored datasets with a time-resolved FSS loop area (v2 revision 2026-12-17)",
 "text": "eight",
@@ -668,16 +753,6 @@
 "source": "min |rel_A_m|, drive.j2 (fraction)",
 "text": "0.04",
 "value": 0.0409495772389743
-},
-"cs.drive.m2r.max": {
-"source": "same, max",
-"text": "1.15",
-"value": 1.151934311380405
-},
-"cs.drive.m2r.min": {
-"source": "window-mean m^2 / reference window-mean m^2 (cycles 8-23, L = 128, period 200), scored units, min",
-"text": "0.92",
-"value": 0.9207533685982557
 },
 "cs.drive.ndatasets": {
 "source": "datasets of the period-200 drive (NN 3, J2 = 0.5 3, Potts 3)",
@@ -1569,11 +1644,6 @@
 "text": "0.063",
 "value": 0.06302665919065475
 },
-"cs.tp.nn1.nlowest": {
-"source": "studies/protocol/REP_OUT_s1/score.json: protocols on which every emulator seed has a lower E^log_m2 than every baseline",
-"text": "10",
-"value": 10
-},
 "cs.tp.nn1.pow3.emu.max": {
 "source": "same, max",
 "text": "0.063",
@@ -1674,11 +1744,6 @@
 "text": "0.064",
 "value": 0.0644858330488205
 },
-"cs.tp.nn2.nlowest": {
-"source": "studies/protocol/REP_OUT_s2/score.json: protocols on which every emulator seed has a lower E^log_m2 than every baseline",
-"text": "10",
-"value": 10
-},
 "cs.tp.nn2.pow3.emu.max": {
 "source": "same, max",
 "text": "0.107",
@@ -1778,6 +1843,16 @@
 "source": "same ratio for time-resolved FSS on NN contract 1 (descriptive)",
 "text": "+12.5",
 "value": 12.476275302336544
+},
+"cs.unsc.nn1.r.max": {
+"source": "same, max",
+"text": "-0.062",
+"value": -0.062414312161109486
+},
+"cs.unsc.nn1.r.min": {
+"source": "protocol REP_OUT_s1 score.json cycles: sum_w A_m / sum_w truth_A_m - 1, model seeds 1-3 (finite-window values), min",
+"text": "-0.071",
+"value": -0.07067372325390109
 },
 "dfr.max": {
 "source": "max of the same",
@@ -5099,30 +5174,10 @@
 "text": "18",
 "value": 18
 },
-"g1.h.mpnn.j2.d.n": {
-"source": "studies/backbone_j2_potts/OUT_*/(i9/)score*.json + phase_metrics_v2.json: D_emu contrasts, mpnn, j2",
-"text": "9",
-"value": 9
-},
-"g1.h.mpnn.j2.d.neg": {
-"source": "same: D_emu < 0 (backbone closer to the reference)",
-"text": "8",
-"value": 8
-},
 "g1.h.mpnn.n": {
 "source": "studies/backbone_j2_potts/OUT_*/(i9/)score*.json + phase_metrics_v2.json: mpnn units on hyst_L128",
 "text": "18",
 "value": 18
-},
-"g1.h.mpnn.potts.d.n": {
-"source": "studies/backbone_j2_potts/OUT_*/(i9/)score*.json + phase_metrics_v2.json: D_emu contrasts, mpnn, potts",
-"text": "9",
-"value": 9
-},
-"g1.h.mpnn.potts.d.pos": {
-"source": "same: D_emu > 0 (emulator closer)",
-"text": "6",
-"value": 6
 },
 "g1.j0.dilres.s1.h.r": {
 "source": "studies/backbone_j2_potts/OUT_j2_s0/i9/score_i9.json (J2 contract 0) hyst_L128 j0dilres_s1: cycles.methods.rel_A_m",
@@ -6434,15 +6489,45 @@
 "text": "0.11",
 "value": 0.10967915309389897
 },
-"lp.xi256.max": {
+"lp.xi256.lim.max": {
+"source": "same, max",
+"text": "0.85",
+"value": 0.8491108740760699
+},
+"lp.xi256.lim.min": {
+"source": "studies/driven_xi_long/OUT/score.json (data set 0), studies/driven_long_c12/OUT_c1/score.json, studies/driven_long_c12/OUT_c2/score.json: xi ratio at L = 256 at the reference maximum phase, P = 3200 and 6400 (reference maximum limited by L/4), min over 18 units",
+"text": "0.75",
+"value": 0.7530823185372918
+},
+"lp.xi256.p1600.max": {
 "source": "same, max",
 "text": "0.90",
 "value": 0.8995494828577618
 },
-"lp.xi256.min": {
-"source": "studies/driven_xi_long/OUT/score.json (data set 0), studies/driven_long_c12/OUT_c1/score.json, studies/driven_long_c12/OUT_c2/score.json: xi ratio at L = 256 at the reference maximum phase, min over 27 units",
-"text": "0.75",
-"value": 0.7530823185372918
+"lp.xi256.p1600.min": {
+"source": "studies/driven_xi_long/OUT/score.json (data set 0), studies/driven_long_c12/OUT_c1/score.json, studies/driven_long_c12/OUT_c2/score.json: xi ratio at L = 256 at the reference maximum phase, P = 1600, min over 9 units (3 datasets x 3 model seeds)",
+"text": "0.87",
+"value": 0.8667962484901582
+},
+"lp.xi256.p3200.nover.max": {
+"source": "same, max",
+"text": "14",
+"value": 14
+},
+"lp.xi256.p3200.nover.min": {
+"source": "studies/driven_xi_long/OUT/score.json (data set 0), studies/driven_long_c12/OUT_c1/score.json, studies/driven_long_c12/OUT_c2/score.json: truth.256.state_counts.over_quarter (phases of 100 with the reference xi above L/4), P = 3200, min over the three datasets",
+"text": "13",
+"value": 13
+},
+"lp.xi256.p6400.nover.max": {
+"source": "same, max",
+"text": "9",
+"value": 9
+},
+"lp.xi256.p6400.nover.min": {
+"source": "studies/driven_xi_long/OUT/score.json (data set 0), studies/driven_long_c12/OUT_c1/score.json, studies/driven_long_c12/OUT_c2/score.json: truth.256.state_counts.over_quarter (phases of 100 with the reference xi above L/4), P = 6400, min over the three datasets",
+"text": "8",
+"value": 8
 },
 "mt.cost.max": {
 "source": "same, max",
@@ -10609,6 +10694,16 @@
 "text": "0.0917",
 "value": 0.09169388563645006
 },
+"n15.ls.p200.st.m2r.max": {
+"source": "same, max",
+"text": "1.025",
+"value": 1.0246105108616794
+},
+"n15.ls.p200.st.m2r.min": {
+"source": "E8 (L = 16-64) and N12 contract 0 (L = 128, 256), P = 200: window-mean m^2 ratio, units with reference and model periodic-stationary (17 of 18), min",
+"text": "0.948",
+"value": 0.9481716815864001
+},
 "n15.main.supp": {
 "source": "studies/driven_short_long/OUT_c0/score.json P.200: small.24.m2w / truth.128.m2w (A = 0.25, centre 2.27)",
 "text": "15.6",
@@ -11008,6 +11103,31 @@
 "source": "same, ci95[0]",
 "text": "-0.107",
 "value": -0.10744880794456588
+},
+"n16.base.B1.n": {
+"source": "studies/local_kernel/OUT_dxi/score.json: P.<P>.baselines.128.<b>.paired.emu_s4_L128 labels, steady-state units (4 extrapolations x 2 metrics)",
+"text": "24",
+"value": 24
+},
+"n16.base.B3p.n": {
+"source": "studies/local_kernel/OUT_dxi/score.json: P.<P>.baselines.128.<b>.paired.emu_s5_L128 labels, steady-state units (4 extrapolations x 2 metrics)",
+"text": "16",
+"value": 16
+},
+"n16.base.B3p.nworse": {
+"source": "same: label \"baseline worse\" (model closer to the reference)",
+"text": "15",
+"value": 15
+},
+"n16.base.B4.n": {
+"source": "studies/local_kernel/OUT_dxi/score.json: P.<P>.baselines.128.<b>.paired.emu_s2_L128 labels, steady-state units (4 extrapolations x 2 metrics)",
+"text": "24",
+"value": 24
+},
+"n16.base.B4.nworse": {
+"source": "same: label \"baseline worse\" (model closer to the reference)",
+"text": "7",
+"value": 7
 },
 "n16.gate.B0.lam": {
 "source": "studies/local_kernel/OUT/SELECTION.json: families.B0.chosen.lam",
@@ -13899,6 +14019,76 @@
 "text": "+0.215",
 "value": 0.21549623375433813
 },
+"refh.area.chi2": {
+"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains); loop area of the scorer (cycle-mean shoelace area of the chain-mean m^2), stratified chain bootstrap, 2,000 replicates: pooled chi^2 of the loop area about the weighted set means",
+"text": "107.4",
+"value": 107.40510558081365
+},
+"refh.area.dof": {
+"source": "same: degrees of freedom (runs - sets)",
+"text": "89",
+"value": 89
+},
+"refh.area.loo.chi2": {
+"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains); loop area of the scorer (cycle-mean shoelace area of the chain-mean m^2), stratified chain bootstrap, 2,000 replicates: pooled chi^2 without the chain-group reference at P = 1600, L = 128 (103 runs)",
+"text": "91.0",
+"value": 91.0362440364412
+},
+"refh.area.loo.dof": {
+"source": "same: degrees of freedom",
+"text": "88",
+"value": 88
+},
+"refh.area.loo.p": {
+"source": "same: chi-square survival probability",
+"text": "0.39",
+"value": 0.39111214772271574
+},
+"refh.area.p": {
+"source": "same: chi-square survival probability",
+"text": "0.09",
+"value": 0.08952948627611451
+},
+"refh.area.p1600.l128.z.sg": {
+"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains); loop area of the scorer (cycle-mean shoelace area of the chain-mean m^2), stratified chain bootstrap, 2,000 replicates: z of the loop area of spatial_groups/OUT about the weighted mean of the set P = 1600, L = 128",
+"text": "-3.9",
+"value": -3.8764791685014606
+},
+"refh.chi2": {
+"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains): pooled chi^2 of the window-mean m^2 about the weighted set means (chain standard errors)",
+"text": "91.0",
+"value": 90.98949131483543
+},
+"refh.dof": {
+"source": "same: degrees of freedom (runs - sets)",
+"text": "89",
+"value": 89
+},
+"refh.ngroups": {
+"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains): sets (period 200-6400 x L = 64, 128, 256; same cycles, cycle window, burn-in, chains)",
+"text": "15",
+"value": 15
+},
+"refh.nruns": {
+"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains): reference runs in sets of the same design",
+"text": "104",
+"value": 104
+},
+"refh.p": {
+"source": "same: chi-square survival probability",
+"text": "0.42",
+"value": 0.421551820523705
+},
+"refh.p1600.l128.chi2": {
+"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains): chi^2 of the set P = 1600, L = 128 (12 runs)",
+"text": "21.9",
+"value": 21.861247405863622
+},
+"refh.p1600.l128.dof": {
+"source": "same: degrees of freedom",
+"text": "11",
+"value": 11
+},
 "rfm.a.absr.m": {
 "source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: |r_new| over steady-state units, mean",
 "text": "0.043",
@@ -14153,6 +14343,11 @@
 "source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: |r_new| over steady-state units, mean",
 "text": "0.024",
 "value": 0.02373875338547378
+},
+"rfm.ap.absr.n": {
+"source": "same, n",
+"text": "8",
+"value": 8
 },
 "rfm.ap.absr.sd": {
 "source": "same, SD (ddof 1)",
@@ -14979,6 +15174,11 @@
 "text": "0.023",
 "value": 0.02266366882650593
 },
+"rfm.mp7.absr.n": {
+"source": "same, n",
+"text": "9",
+"value": 9
+},
 "rfm.mp7.absr.sd": {
 "source": "same, SD (ddof 1)",
 "text": "0.017",
@@ -15149,6 +15349,11 @@
 "text": "five",
 "value": 5
 },
+"sgl.nvar.n": {
+"source": "studies/sgle_baseline/MAIN_OUT/selection.json: number of variants (numeral, table S6)",
+"text": "5",
+"value": 5
+},
 "sgl.p1600.E": {
 "source": "studies/sgle_baseline/MAIN_OUT/score.json primary.P.1600.units.sgle_A3_L128.raw.E_m2",
 "text": "0.70",
@@ -15183,6 +15388,16 @@
 "source": "same: emulator phase-curve error over the three model seeds, min",
 "text": "0.076",
 "value": 0.07563692092335844
+},
+"sgl.p1600.emu.r.m": {
+"source": "same: emulator r, mean over the steady-state model seeds",
+"text": "-0.094",
+"value": -0.0936720647528317
+},
+"sgl.p1600.emu.r.sd": {
+"source": "same, SD (ddof 1)",
+"text": "0.016",
+"value": 0.01577190301395729
 },
 "sgl.p1600.m2r": {
 "source": "studies/sgle_baseline/MAIN_OUT/score.json primary.P.1600.units.sgle_A3_L128.raw.m2_ratio",
@@ -16863,6 +17078,171 @@
 "source": "studies/protocol_baseline2/MAIN_OUT/score.json over studies/protocol/MAIN_OUT/score.json: TDGL E_m2 over seed-mean emulator E_m2, min",
 "text": "19",
 "value": 18.752136367252863
+},
+"sxe.ising.base.absr.max": {
+"source": "same, max",
+"text": "0.58",
+"value": 0.576548526288972
+},
+"sxe.ising.base.absr.min": {
+"source": "smallest |r| of the four small-system extrapolations per dataset, NN 1-3 (dataset 2 finite-window) and J2 = 0.5 1-3: min",
+"text": "0.56",
+"value": 0.5574064805236936
+},
+"sxe.j0.chi": {
+"source": "studies/protocol_j2/I9_OUT_s0: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
+"text": "0.580",
+"value": 0.5795306754743179
+},
+"sxe.j0.sa.r": {
+"source": "studies/protocol_j2/I9_OUT_s0: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
+"text": "-0.575",
+"value": -0.5750180939788345
+},
+"sxe.j1.chi": {
+"source": "studies/protocol_j2/I9_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
+"text": "0.576",
+"value": 0.5764008904604092
+},
+"sxe.j1.sa.r": {
+"source": "studies/protocol_j2/I9_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
+"text": "-0.576",
+"value": -0.5755688841360607
+},
+"sxe.j2.chi": {
+"source": "studies/protocol_j2/I9_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
+"text": "0.578",
+"value": 0.5776284277226788
+},
+"sxe.j2.chi.max": {
+"source": "same, max",
+"text": "0.580",
+"value": 0.5795306754743179
+},
+"sxe.j2.chi.min": {
+"source": "chi_24 / chi_128 over the three j2 datasets, min",
+"text": "0.576",
+"value": 0.5764008904604092
+},
+"sxe.j2.sa.r": {
+"source": "studies/protocol_j2/I9_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
+"text": "-0.577",
+"value": -0.576548526288972
+},
+"sxe.nn.chi.max": {
+"source": "same, max",
+"text": "0.540",
+"value": 0.5401347418056941
+},
+"sxe.nn.chi.min": {
+"source": "chi_24 / chi_128 over the three nn datasets, min",
+"text": "0.538",
+"value": 0.5375209276723882
+},
+"sxe.nn0.chi": {
+"source": "studies/protocol/MAIN_OUT: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
+"text": "0.538",
+"value": 0.5375209276723882
+},
+"sxe.nn0.sa.absr": {
+"source": "studies/protocol/MAIN_OUT: |r| of the L^-2 rescaling of the L = 24 run (the smallest of the four extrapolations)",
+"text": "0.56",
+"value": 0.5574064805236936
+},
+"sxe.nn0.sa.r": {
+"source": "studies/protocol/MAIN_OUT: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
+"text": "-0.557",
+"value": -0.5574064805236936
+},
+"sxe.nn1.chi": {
+"source": "studies/protocol/REP_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
+"text": "0.539",
+"value": 0.5387450762461264
+},
+"sxe.nn1.sa.r": {
+"source": "studies/protocol/REP_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
+"text": "-0.562",
+"value": -0.5615314368638884
+},
+"sxe.nn2.chi": {
+"source": "studies/protocol/REP_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
+"text": "0.540",
+"value": 0.5401347418056941
+},
+"sxe.nn2.sa.r": {
+"source": "studies/protocol/REP_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
+"text": "-0.559",
+"value": -0.5589314526723224
+},
+"sxe.potts.chi": {
+"source": "studies/potts/MAIN_OUT_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
+"text": "0.935",
+"value": 0.9351747793560875
+},
+"sxe.potts.chi.max": {
+"source": "same, max",
+"text": "0.935",
+"value": 0.9351747793560875
+},
+"sxe.potts.chi.min": {
+"source": "chi_24 / chi_128 over the three potts datasets, min",
+"text": "0.932",
+"value": 0.9324659854302464
+},
+"sxe.potts.sa.E.max": {
+"source": "same, max",
+"text": "0.052",
+"value": 0.051862645505618456
+},
+"sxe.potts.sa.E.min": {
+"source": "Potts datasets 1-3: phase-curve error of the L^-2 rescaling of the L = 24 run, min",
+"text": "0.050",
+"value": 0.04979885690207039
+},
+"sxe.potts.sa.emucloser.E": {
+"source": "Potts units with a phase-curve error of the emulator below that of the L^-2 rescaling of the L = 24 run (point estimates; exception: dataset 2, model seed 3)",
+"text": "eight",
+"value": 8
+},
+"sxe.potts.sa.emucloser.r.res": {
+"source": "same: units whose paired contrast |r_sa| - |r_emu| has its interval above zero (stratified chain bootstrap, 400 replicates, point +- 1.96 SD)",
+"text": "nine",
+"value": 9
+},
+"sxe.potts.sa.r": {
+"source": "studies/potts/MAIN_OUT_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
+"text": "-0.135",
+"value": -0.1348604866171168
+},
+"sxe.potts.sa.r.max": {
+"source": "same, max",
+"text": "-0.130",
+"value": -0.12965689422228732
+},
+"sxe.potts.sa.r.min": {
+"source": "Potts datasets 1-3: r of the L^-2 rescaling of the L = 24 run, min",
+"text": "-0.135",
+"value": -0.1351939603052934
+},
+"sxe.potts1.chi": {
+"source": "studies/potts_c12/OUT_p1_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
+"text": "0.933",
+"value": 0.9331161397421238
+},
+"sxe.potts1.sa.r": {
+"source": "studies/potts_c12/OUT_p1_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
+"text": "-0.135",
+"value": -0.1351939603052934
+},
+"sxe.potts2.chi": {
+"source": "studies/potts_c12/OUT_p2_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
+"text": "0.932",
+"value": 0.9324659854302464
+},
+"sxe.potts2.sa.r": {
+"source": "studies/potts_c12/OUT_p2_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
+"text": "-0.130",
+"value": -0.12965689422228732
 },
 "sys.j2.tc": {
 "source": "studies/protocol_j2/make_configs.py TC_J050 (J050 (16,24) Binder crossing) = shared/tc/out_tc/RESULTS.md J050 row; tc_source of cfg_i9_J050_s{0,1,2}.json and cfg_contract_J050.json",
