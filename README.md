@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25367419.svg)](https://doi.org/10.5281/zenodo.25367419)
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25367419 (all versions; resolves to the latest release).
-Release v2.0.1: https://doi.org/10.5281/zenodo.25473581; release v2.0.0: https://doi.org/10.5281/zenodo.25367420.
+Release v2.0.2: https://doi.org/10.5281/zenodo.25551971; release v2.0.1: https://doi.org/10.5281/zenodo.25473581; release v2.0.0: https://doi.org/10.5281/zenodo.25367420.
 
 v2.0.2 (2026-12-23): paper numbers (`results/paper_numbers.json`, 3,395 keys) and number scripts synchronised with
 the final manuscript: the comparison with the closest of the four small-system extrapolations ($L^{-2}$ rescaling of the
