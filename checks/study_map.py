@@ -29,7 +29,7 @@ STUDIES = [
     ]),
     ('Emulator structure', [
         ('Dataset-matched structures', ['drive_structure']),
-        ('Sampling-time interventions', ['colour_resample']),
+        ('Sampling-time interventions', ['colour_resample', 'colour_resample_small']),
         ('Stage order of AR4-RF5', ['stage_order']),
         ('Dynamic-exponent measurement', ['dynamics_z', 'observables']),
         ('Time-scale correction', ['clock_rescale']),

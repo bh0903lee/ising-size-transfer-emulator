@@ -414,11 +414,6 @@
 "text": "1,320",
 "value": 1320
 },
-"cl.boot.warm.hyst": {
-"source": "studies/closure_baseline/OUT_r3/score.json rows (I9 hyst): bootstrap refits in which the start at the point fit (one of nine starts) gave the lowest final cost",
-"text": "3",
-"value": 3
-},
 "cl.hyst.fold": {
 "source": "studies/closure_baseline/OUT_r3/score.json rows (I9 hyst, L = 128): predicted / reference loop area",
 "text": "1.9",
@@ -574,20 +569,10 @@
 "text": "0.12",
 "value": 0.11707645858311863
 },
-"cl2.l128.E.max": {
-"source": "same, max",
-"text": "1.28",
-"value": 1.2841386229260308
-},
-"cl2.l128.E.min": {
-"source": "same (r2): min E^log_m2 at L = 128",
-"text": "0.81",
-"value": 0.8105892148438818
-},
 "cost.dec.all": {
 "source": "sum of every timed row of the merged study table: cost.dec.{tp,scan,bb,fact,h2h,win,sens,struct,clock,fdrive,tau,colour,spatial,long12,rfm,order} + cost.{n7,n4,n2,n5.rep} + sgl.gpuh + pw.gpuh + pw.Dv3.gpuh + pc.cost.p1 + pc.cost.p2 (h)",
-"text": "26,600",
-"value": 26599.65343298528
+"text": "26,682",
+"value": 26681.99016964621
 },
 "cost.dec.bb": {
 "source": "cost.n3 + cost.dec.nc12 + cost.dec.bjp + cost.dec.pc12bb: alternative learned backbones, all data sets (with cost.dec.nc12, cost.dec.bjp and cost.dec.pc12bb) (h)",
@@ -600,9 +585,9 @@
 "value": 229.2286311860217
 },
 "cost.dec.colour": {
-"source": "studies/colour_resample/OUT/done/*.json: sum of seconds_this_attempt (or seconds) over the GPU records of 180 done records (0 CPU records excluded) (h); independent colour resampling",
-"text": "461",
-"value": 460.94171683761806
+"source": "studies/colour_resample/OUT/done/*.json + colour_resample_small/OUT/done/*.json: sum of seconds_this_attempt (or seconds) over the GPU records of 278 done records (0 CPU records excluded) (h); independent colour resampling (L=128; L=16 and 24)",
+"text": "543",
+"value": 543.278453498549
 },
 "cost.dec.cpu": {
 "source": "timed CPU-only jobs: cost.cpu (N2, N3, N4, N5 analysis) + the gpu == cpu done records of nc12,bjp,rfm,pc12bb + pc.cost.p1.cpu + pc.cost.p2.cpu + the DPM-Solver-v3 scoring (score_families_v3.json wall_s) (CPU job-hours; not in the GPU column)",
@@ -2748,6 +2733,126 @@
 "source": "studies/colour_resample/OUT/e3_score.json non-intact arm x period rows, all with I(4) excess resolved (first resolved R = 4)",
 "text": "24",
 "value": 24
+},
+"e3s.eq.t227.l16.int": {
+"source": "studies/colour_resample_small/OUT/score.json: equilibrium T=2.27, L=16: seed-mean m2 ratio, intact",
+"text": "1.00",
+"value": 1.0014241521889875
+},
+"e3s.eq.t227.l16.rep": {
+"source": "studies/colour_resample_small/OUT/score.json: equilibrium T=2.27, L=16: seed-mean m2 ratio, cut-rep",
+"text": "1.27",
+"value": 1.2683077336910416
+},
+"e3s.eq.t227.l24.rep": {
+"source": "studies/colour_resample_small/OUT/score.json: equilibrium T=2.27, L=24: seed-mean m2 ratio, cut-rep",
+"text": "1.40",
+"value": 1.4023474102721736
+},
+"e3s.eq.t252.l16.rep": {
+"source": "studies/colour_resample_small/OUT/score.json: equilibrium T=2.52, L=16: seed-mean m2 ratio, cut-rep",
+"text": "1.90",
+"value": 1.8960510989276125
+},
+"e3s.eq.t252.l24.int": {
+"source": "studies/colour_resample_small/OUT/score.json: equilibrium T=2.52, L=24: seed-mean m2 ratio, intact",
+"text": "0.99",
+"value": 0.9925122744481144
+},
+"e3s.eq.t252.l24.rep": {
+"source": "studies/colour_resample_small/OUT/score.json: equilibrium T=2.52, L=24: seed-mean m2 ratio, cut-rep",
+"text": "3.31",
+"value": 3.309485661523919
+},
+"e3s.m2r.int.l16.max": {
+"source": "studies/colour_resample_small/OUT/score.json: same, max",
+"text": "1.01",
+"value": 1.0055627369717517
+},
+"e3s.m2r.int.l16.min": {
+"source": "studies/colour_resample_small/OUT/score.json: window-mean m2 / reference of the same size, intact, L=16, min over P and seeds",
+"text": "0.99",
+"value": 0.988917819692861
+},
+"e3s.m2r.int.l24.max": {
+"source": "studies/colour_resample_small/OUT/score.json: same, max",
+"text": "1.00",
+"value": 1.0030266180210423
+},
+"e3s.m2r.int.l24.min": {
+"source": "studies/colour_resample_small/OUT/score.json: window-mean m2 / reference of the same size, intact, L=24, min over P and seeds",
+"text": "0.96",
+"value": 0.9601061771364386
+},
+"e3s.m2r.rep.l16.max": {
+"source": "studies/colour_resample_small/OUT/score.json: same, max",
+"text": "1.32",
+"value": 1.3238771164446246
+},
+"e3s.m2r.rep.l16.min": {
+"source": "studies/colour_resample_small/OUT/score.json: window-mean m2 / reference of the same size, cut-rep, L=16, min over P and seeds",
+"text": "1.24",
+"value": 1.2374170586079107
+},
+"e3s.m2r.rep.l24.max": {
+"source": "studies/colour_resample_small/OUT/score.json: same, max",
+"text": "1.73",
+"value": 1.7344197000142538
+},
+"e3s.m2r.rep.l24.min": {
+"source": "studies/colour_resample_small/OUT/score.json: window-mean m2 / reference of the same size, cut-rep, L=24, min over P and seeds",
+"text": "1.38",
+"value": 1.379350166301345
+},
+"e3s.m2r.rep.max": {
+"source": "studies/colour_resample_small/OUT/score.json: same, max",
+"text": "1.73",
+"value": 1.7344197000142538
+},
+"e3s.m2r.rep.min": {
+"source": "studies/colour_resample_small/OUT/score.json: window-mean m2 / reference, cut-rep, min over L=16,24, P and seeds",
+"text": "1.24",
+"value": 1.2374170586079107
+},
+"e3s.m2w.ref.l128.max": {
+"source": "studies/colour_resample_small/OUT/score.json: same, max",
+"text": "0.06",
+"value": 0.05994261666192024
+},
+"e3s.m2w.ref.l128.min": {
+"source": "studies/colour_resample_small/OUT/score.json: window-mean m2 of the reference, L=128, min over P",
+"text": "0.02",
+"value": 0.023661499624206415
+},
+"e3s.m2w.ref.l16.max": {
+"source": "studies/colour_resample_small/OUT/score.json: same, max",
+"text": "0.52",
+"value": 0.5179754298817028
+},
+"e3s.m2w.ref.l16.min": {
+"source": "studies/colour_resample_small/OUT/score.json: window-mean m2 of the reference, L=16, min over P",
+"text": "0.49",
+"value": 0.4911631773361052
+},
+"e3s.m2w.rep.max": {
+"source": "studies/colour_resample_small/OUT/score.json: same, max",
+"text": "0.65",
+"value": 0.6502396909155027
+},
+"e3s.m2w.rep.min": {
+"source": "studies/colour_resample_small/OUT/score.json: window-mean m2, cut-rep, min over L=16,24,128, P and seeds (L=128: colour_resample/OUT/score.json)",
+"text": "0.60",
+"value": 0.5978787641478137
+},
+"e3s.n": {
+"source": "studies/colour_resample_small/OUT/score.json: driven comparisons (2 rules x 6 seeds x 2 sizes x 3 periods)",
+"text": "72",
+"value": 72
+},
+"e3s.nsteady": {
+"source": "studies/colour_resample_small/OUT/score.json: of them steady-state comparisons",
+"text": "58",
+"value": 58
 },
 "e4.cell.nbelowfloor": {
 "source": "studies/tau_rf/OUT/score.json: cells whose steady-state seed mean |r| is at or below the |r| noise floor",
@@ -4989,16 +5094,6 @@
 "text": "0.0090",
 "value": 0.00898629566654563
 },
-"f.flag.n": {
-"source": "studies/factorial/out_full/summary.json models nonstationary",
-"text": "102",
-"value": 102
-},
-"f.flag.nle64": {
-"source": "studies/factorial/out_full/summary.json models nonstationary at L<=64",
-"text": "96",
-"value": 96
-},
 "f.floor128": {
 "source": "studies/factorial/out_full/summary.json models floor at L128",
 "text": "0.0032",
@@ -5629,11 +5724,6 @@
 "text": "-0.047",
 "value": -0.04704927960478944
 },
-"grad.kern.steep.undet": {
-"source": "inhomog score.json geometries.steep.method_stationarity: kernel cases (of six) with undetermined stationarity",
-"text": "three",
-"value": 3
-},
 "grad.ratio.max": {
 "source": "same, largest over nine units, rounded down",
 "text": "30",
@@ -5663,11 +5753,6 @@
 "source": "same, 95% interval (lower)",
 "text": "-0.032",
 "value": -0.03230153728367538
-},
-"h2h.kern.edge": {
-"source": "studies/headtohead/MAIN_OUT/s*/pred/m3*_selection.json: kernel selections (of six) with a final grid-edge flag",
-"text": "three",
-"value": 3
 },
 "h2h.pilot.nchains": {
 "source": "studies/headtohead/paired_val_nll_r4.json emu.table n_chains (validation chains; equal for every candidate)",
@@ -5738,21 +5823,6 @@
 "source": "studies/headtohead/MAIN_OUT/s2/score.json equilibrium.pair_contrasts.emu_s*__vs__gpfss.E_m2_L128.delta < 0 (units favouring the emulator)",
 "text": "two",
 "value": 2
-},
-"lgx.h2h.emu.edge": {
-"source": "studies/headtohead/MAIN_OUT/s*/pred/emu_s*_selection.json edge_flags_final non-empty (of nine)",
-"text": "three",
-"value": 3
-},
-"lgx.h2h.emu.edge.iter": {
-"source": "same, flag iters_max",
-"text": "two",
-"value": 2
-},
-"lgx.h2h.emu.edge.lr": {
-"source": "same, flag lr_max",
-"text": "one",
-"value": 1
 },
 "lgx.h2h.fail.emus1": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s1.n_fail_L64/L128.per_contract (sum)",
@@ -6023,11 +6093,6 @@
 "source": "same: E^log_m2 min",
 "text": "0.069",
 "value": 0.06867811044094069
-},
-"lp.d1.p6400.l128.bandlo": {
-"source": "same: train_band.lo_max",
-"text": "28.1",
-"value": 28.14228993457071
 },
 "lp.d1.p6400.l128.base.max": {
 "source": "same, max",
@@ -7284,30 +7349,10 @@
 "text": "-1.36",
 "value": -1.3609114083270806
 },
-"n11.p16b.cell.mr.rf5h1.rsd": {
-"source": "same: mean over seeds of the per-run bootstrap SD of r (rollout and reference chain sampling)",
-"text": "0.016",
-"value": 0.01636814170756425
-},
-"n11.p16b.cell.mr.rf5h1.ssd": {
-"source": "same: SD of r over the 5 seeds",
-"text": "0.018",
-"value": 0.01760238422673293
-},
 "n11.p16b.cell.mr.rf9h2": {
 "source": "studies/factorial_drive/OUT/score/P1600_L256.json runs rf9_ar4_h2_nllm_r1_s*: mean |r| over 5 seeds",
 "text": "0.013",
 "value": 0.013203723141504442
-},
-"n11.p16b.cell.mr.rf9h2.rsd": {
-"source": "same: mean over seeds of the per-run bootstrap SD of r (rollout and reference chain sampling)",
-"text": "0.017",
-"value": 0.01716832102747451
-},
-"n11.p16b.cell.mr.rf9h2.ssd": {
-"source": "same: SD of r over the 5 seeds",
-"text": "0.018",
-"value": 0.01756393912999334
 },
 "n11.p16b.floor.r": {
 "source": "studies/factorial_drive/OUT/score/P1600_L256.json noise_floor.scaled_n_ref.abs_r",
@@ -9134,100 +9179,10 @@
 "text": "0.067",
 "value": 0.06669949492541938
 },
-"n13.c0.rr.p1600.E": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.E_m2_phase.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.010",
-"value": -0.010313431759888395
-},
-"n13.c0.rr.p1600.E.hi": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.E_m2_phase.per_seed (eligible seeds), seed-level 95% t",
-"text": "+0.017",
-"value": 0.0168673358265541
-},
-"n13.c0.rr.p1600.E.lo": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.E_m2_phase.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.037",
-"value": -0.03749419934633089
-},
-"n13.c0.rr.p1600.r": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.012",
-"value": -0.011812013714544026
-},
-"n13.c0.rr.p1600.r.hi": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
-"text": "+0.021",
-"value": 0.021395750045190065
-},
-"n13.c0.rr.p1600.r.lo": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.045",
-"value": -0.045019777474278114
-},
-"n13.c0.rr.p200.E": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.E_m2_phase.per_seed (eligible seeds), seed-level 95% t",
-"text": "+0.004",
-"value": 0.004117611063595171
-},
-"n13.c0.rr.p200.E.hi": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.E_m2_phase.per_seed (eligible seeds), seed-level 95% t",
-"text": "+0.092",
-"value": 0.09207436892379242
-},
-"n13.c0.rr.p200.E.lo": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.E_m2_phase.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.084",
-"value": -0.08383914679660207
-},
-"n13.c0.rr.p200.r": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
-"text": "+0.015",
-"value": 0.014962590651118324
-},
-"n13.c0.rr.p200.r.hi": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
-"text": "+0.082",
-"value": 0.08203992255014177
-},
-"n13.c0.rr.p200.r.lo": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.052",
-"value": -0.05211474124790512
-},
 "n13.c0.rr.p200.r.n": {
 "source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
 "text": "2",
 "value": 2
-},
-"n13.c0.rr.p400.E": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.E_m2_phase.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.007",
-"value": -0.006728504500654997
-},
-"n13.c0.rr.p400.E.hi": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.E_m2_phase.per_seed (eligible seeds), seed-level 95% t",
-"text": "+0.027",
-"value": 0.026687645019097258
-},
-"n13.c0.rr.p400.E.lo": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.E_m2_phase.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.040",
-"value": -0.040144654020407254
-},
-"n13.c0.rr.p400.r": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.010",
-"value": -0.010419899058657292
-},
-"n13.c0.rr.p400.r.hi": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
-"text": "+0.050",
-"value": 0.04986970299854852
-},
-"n13.c0.rr.p400.r.lo": {
-"source": "studies/drive_structure/OUT/score.json P[*].contrasts.retrain_minus_reused.abs_r.per_seed (eligible seeds), seed-level 95% t",
-"text": "-0.071",
-"value": -0.0707095011158631
 },
 "n13.c0.val.ar4rf3.mean": {
 "source": "studies/drive_structure/OUT/score.json selection_rule (criterion selection, steady state)",
@@ -10264,40 +10219,10 @@
 "text": "+4.4",
 "value": 4.401865216211687
 },
-"n14b.xref.p1600.r.max": {
-"source": "studies/spatial_groups/SGR/sgr.json same, max",
-"text": "-0.052",
-"value": -0.0524345468307168
-},
-"n14b.xref.p1600.r.min": {
-"source": "studies/spatial_groups/SGR/sgr.json score.json P.1600 emu_s101-106 r, min",
-"text": "-0.090",
-"value": -0.0903891096596594
-},
-"n14b.xref.p1600.r7.max": {
-"source": "studies/spatial_groups/SGR/sgr.json same, max",
-"text": "-0.095",
-"value": -0.0954637302987793
-},
-"n14b.xref.p1600.r7.min": {
-"source": "studies/spatial_groups/SGR/sgr.json failed_spatial score.json same nets, r, min",
-"text": "-0.133",
-"value": -0.13328974420788464
-},
 "n14b.xref.p1600.z": {
 "source": "studies/spatial_groups/SGR/sgr.json difference / sqrt(sd_a^2 + sd_b^2) (chain-bootstrap SDs)",
 "text": "+3.2",
 "value": 3.1938428360266977
-},
-"n14b.xref.p200.z": {
-"source": "studies/spatial_groups/SGR/sgr.json difference / sqrt(sd_a^2 + sd_b^2) (chain-bootstrap SDs)",
-"text": "+1.0",
-"value": 0.9706743434951116
-},
-"n14b.xref.p400.z": {
-"source": "studies/spatial_groups/SGR/sgr.json difference / sqrt(sd_a^2 + sd_b^2) (chain-bootstrap SDs)",
-"text": "-0.5",
-"value": -0.5268493140370422
 },
 "n15.amp015.E.max": {
 "source": "same, max",
@@ -11399,11 +11324,6 @@
 "text": "+0.008",
 "value": 0.007885976810488915
 },
-"n2.fit.int.dlm2": {
-"source": "studies/protocol_baseline2/MAIN_OUT/fit/fit.json kinetic.integrator_check.dyn_mean_abs_dlm2_half_h (L=8 quench)",
-"text": "0.013",
-"value": 0.012978555209355773
-},
 "n2.fit.quench.max": {
 "source": "studies/protocol_baseline2/MAIN_OUT/fit/fit.json kinetic.quench_resid_rms (max over L=8,16,24)",
 "text": "6.4",
@@ -11798,16 +11718,6 @@
 "source": "Spearman(val_nll, E_m2_L128) over the nine selected checkpoints (no ties)",
 "text": "0.82",
 "value": 0.8166666666666667
-},
-"n3.noise.ratio.max": {
-"source": "studies/ml_baselines/MAIN_OUT/s0/pred/*_selection.json per_noise rollout_val 0.02/0 (max)",
-"text": "7.2",
-"value": 7.168948441431008
-},
-"n3.noise.ratio.min": {
-"source": "studies/ml_baselines/MAIN_OUT/s0/pred/*_selection.json per_noise rollout_val 0.02/0 (min)",
-"text": "6.6",
-"value": 6.604610563719236
 },
 "n3.p.emulower": {
 "source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols where the emulator seed-mean E_m2 < MPNN seed-mean",
@@ -12879,11 +12789,6 @@
 "text": "0.012",
 "value": 0.011813336408483359
 },
-"pc.e.edge": {
-"source": "potts{,_c12} OUT eq pred/emu_s*_selection.json edge_flags_final non-empty (of nine)",
-"text": "five",
-"value": 5
-},
 "pc.e.floor128.d1": {
 "source": "n4.e.floor128: noise floor of E_m2 at L = 128, dataset 1",
 "text": "0.007",
@@ -13099,11 +13004,6 @@
 "text": "0.016",
 "value": 0.015620636958375804
 },
-"pc.p.Aref.e3": {
-"source": "reference loop area x 1e3: p.Aref.e3 of the three datasets, equal at the printed precision (2.431, 2.432, 2.44)",
-"text": "2.4",
-"value": 2.430800206518126
-},
 "pc.p.Em2.emu.max": {
 "source": "same, max",
 "text": "0.069",
@@ -13143,11 +13043,6 @@
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): relaxation model predicted / reference loop area; min",
 "text": "31",
 "value": 30.72322528328709
-},
-"pc.p.fss.dwm2.pct": {
-"source": "window-mean m^2 of time-resolved FSS, dataset 3 / dataset 1 - 1, x 100",
-"text": "1",
-"value": 1.0484638769402643
 },
 "pc.p.r.belowres": {
 "source": "same: 95% interval below zero",
@@ -13294,31 +13189,6 @@
 "text": "800",
 "value": 800.0
 },
-"pw.Dv3.conv.N": {
-"source": "same, n (L = 24 m^2 points)",
-"text": "36",
-"value": 36
-},
-"pw.Dv3.conv.max": {
-"source": "same, max_abs_d",
-"text": "0.038",
-"value": 0.03796350955963135
-},
-"pw.Dv3.conv.n": {
-"source": "studies/prior_work_v3/OUT/V3_CONVERGENCE.json summaries.dpmv3_32_vs_dpmpp2m128 L24/m2 n_absd_gt_margin (|d| > half the m^2 bound)",
-"text": "4",
-"value": 4
-},
-"pw.Dv3.conv.nse": {
-"source": "same as pw.Dv3.conv.n, n_beyond (|d| + 2 SE > half the m^2 bound)",
-"text": "10",
-"value": 10
-},
-"pw.Dv3.conv.nse64": {
-"source": "same for DPM-Solver-v3 NFE 64, n_beyond",
-"text": "one",
-"value": 1
-},
 "pw.Dv3.ctr.dE.max": {
 "source": "same, max",
 "text": "+1.13",
@@ -13348,11 +13218,6 @@
 "source": "same: finite-window contrasts (emulator seed 1 and the seed mean at P = 200)",
 "text": "4",
 "value": 4
-},
-"pw.Dv3.gpuh": {
-"source": "studies/prior_work_v3/OUT/dxi/done/*.json seconds_this_attempt / 3600 (3 jobs, RTX PRO 6000 Blackwell)",
-"text": "63.6",
-"value": 63.57528518968158
 },
 "pw.Dv3.l24m2": {
 "source": "same, per_size.L24.eq.E_m2 (L = 24 m^2 error; bound pw.gate.tol.m2)",
@@ -13794,16 +13659,6 @@
 "text": "0.024",
 "value": 0.023768104472413842
 },
-"pw.gpuh": {
-"source": "studies/prior_work/OUT_dxi_A/done/*.json seconds_this_attempt / 3600 (36 jobs, RTX PRO 6000 Blackwell: network and emulator rollouts, references, small-system runs of the drive; selection stage not timed)",
-"text": "10.1",
-"value": 10.124692244993316
-},
-"pw.gpuh.G": {
-"source": "same, the nine rollout jobs of the three network variants (roles from n18.role_map)",
-"text": "0.5",
-"value": 0.5230834395355648
-},
 "pw.gpuh.all": {
 "source": "pw.gpuh + pw.Dv3.gpuh (L = 128 stages of the networks, the emulator seeds and the diffusion model)",
 "text": "73.7",
@@ -13859,75 +13714,10 @@
 "text": "0.634",
 "value": 0.6336453678632022
 },
-"pw.rep.n": {
-"source": "replicate comparisons (r, phase-curve error, window-mean m^2 ratio) of the emulator seeds against the second-half, period-scan and kernel references of the same window",
-"text": "36",
-"value": 36
-},
-"pw.rep.ref.z1600": {
-"source": "window-mean m^2 of the L = 128 reference at P = 1600: this reference vs the period-scan reference, z",
-"text": "-1.92",
-"value": -1.9238865976554864
-},
-"pw.rep.ref.zother": {
-"source": "same, max |z| over the other five reference pairs (P = 200, 400 second-half runs; kernel reference)",
-"text": "1.14",
-"value": 1.1428175396998699
-},
-"pw.rep.within": {
-"source": "same: |z| < 1.96 (difference within the combined 95% interval)",
-"text": "34",
-"value": 34
-},
-"pw.rep.zmax": {
-"source": "same: max |z|",
-"text": "2.05",
-"value": 2.0516980914586678
-},
-"pw.rep.zout.min": {
-"source": "same: smaller |z| of the two comparisons outside the combined 95% interval (the larger = rep.zmax)",
-"text": "2.04",
-"value": 2.0353319069732874
-},
 "pw.sc.em.gpuh": {
 "source": "studies/prior_work/OUT/sel/D_samplercheck.json part_wall_s.em2000 (eq + tau + quench) / 3600: GPU-h of the 2000-step sampler for the small-system check of one model seed",
 "text": "74",
 "value": 73.91887980487611
-},
-"pw.sc.m2big.max": {
-"source": "same, max",
-"text": "29",
-"value": 29
-},
-"pw.sc.m2big.min": {
-"source": "same: m^2 points whose |relative difference| to the 2000-step sampler exceeds the check bound on the m^2 error (0.05 = pw.gate.tol.m2), per solver, min",
-"text": "23",
-"value": 23
-},
-"pw.sc.m2d.max": {
-"source": "same, max",
-"text": "0.21",
-"value": 0.2122664451599121
-},
-"pw.sc.m2d.min": {
-"source": "same: max |relative m^2 difference| per solver, min",
-"text": "0.13",
-"value": 0.12978088855743408
-},
-"pw.sc.m2res.max": {
-"source": "same, max",
-"text": "56",
-"value": 56
-},
-"pw.sc.m2res.min": {
-"source": "same: m^2 points whose relative difference to the 2000-step sampler has its interval excluding zero (solvers with 32, 64, 128 evaluations), min",
-"text": "51",
-"value": 51
-},
-"pw.sc.nm2": {
-"source": "same: m^2 points (temperatures x L = 16, 24)",
-"text": "72",
-"value": 72
 },
 "pw.u.p1600.r": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: P.1600.models.G-ce_L128.r.point",
@@ -14019,41 +13809,6 @@
 "text": "+0.215",
 "value": 0.21549623375433813
 },
-"refh.area.chi2": {
-"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains); loop area of the scorer (cycle-mean shoelace area of the chain-mean m^2), stratified chain bootstrap, 2,000 replicates: pooled chi^2 of the loop area about the weighted set means",
-"text": "107.4",
-"value": 107.40510558081365
-},
-"refh.area.dof": {
-"source": "same: degrees of freedom (runs - sets)",
-"text": "89",
-"value": 89
-},
-"refh.area.loo.chi2": {
-"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains); loop area of the scorer (cycle-mean shoelace area of the chain-mean m^2), stratified chain bootstrap, 2,000 replicates: pooled chi^2 without the chain-group reference at P = 1600, L = 128 (103 runs)",
-"text": "91.0",
-"value": 91.0362440364412
-},
-"refh.area.loo.dof": {
-"source": "same: degrees of freedom",
-"text": "88",
-"value": 88
-},
-"refh.area.loo.p": {
-"source": "same: chi-square survival probability",
-"text": "0.39",
-"value": 0.39111214772271574
-},
-"refh.area.p": {
-"source": "same: chi-square survival probability",
-"text": "0.09",
-"value": 0.08952948627611451
-},
-"refh.area.p1600.l128.z.sg": {
-"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains); loop area of the scorer (cycle-mean shoelace area of the chain-mean m^2), stratified chain bootstrap, 2,000 replicates: z of the loop area of spatial_groups/OUT about the weighted mean of the set P = 1600, L = 128",
-"text": "-3.9",
-"value": -3.8764791685014606
-},
 "refh.chi2": {
 "source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains): pooled chi^2 of the window-mean m^2 about the weighted set means (chain standard errors)",
 "text": "91.0",
@@ -14078,16 +13833,6 @@
 "source": "same: chi-square survival probability",
 "text": "0.42",
 "value": 0.421551820523705
-},
-"refh.p1600.l128.chi2": {
-"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains): chi^2 of the set P = 1600, L = 128 (12 runs)",
-"text": "21.9",
-"value": 21.861247405863622
-},
-"refh.p1600.l128.dof": {
-"source": "same: degrees of freedom",
-"text": "11",
-"value": 11
 },
 "rfm.a.absr.m": {
 "source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: |r_new| over steady-state units, mean",
@@ -14333,11 +14078,6 @@
 "source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: E_m2_phase_new (phase-curve error, all units), mean",
 "text": "0.069",
 "value": 0.0686608916672001
-},
-"rfm.a.ncand.min": {
-"source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: number of candidate checkpoints, min",
-"text": "6",
-"value": 6
 },
 "rfm.ap.absr.m": {
 "source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: |r_new| over steady-state units, mean",
@@ -14723,11 +14463,6 @@
 "source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: E_m2_phase_new (phase-curve error, all units), mean",
 "text": "0.074",
 "value": 0.07414211133458465
-},
-"rfm.ap.ncand.max": {
-"source": "same, max",
-"text": "8",
-"value": 8
 },
 "rfm.b.absr.m": {
 "source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: |r_new| over steady-state units, mean",
@@ -15139,16 +14874,6 @@
 "text": "0.080",
 "value": 0.07952855235023691
 },
-"rfm.b.ncand.max": {
-"source": "same, max",
-"text": "16",
-"value": 16
-},
-"rfm.b.ncand.min": {
-"source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: number of candidate checkpoints, min",
-"text": "13",
-"value": 13
-},
 "rfm.emu.absr.m": {
 "source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: |r_emu| (AR4-RF5), all steady state, mean",
 "text": "0.064",
@@ -15318,16 +15043,6 @@
 "source": "studies/sgle_baseline/MAIN_OUT: fit_A*.json fit_s + gate_*.json s + log.txt prediction stage and reference runs (h)",
 "text": "75",
 "value": 74.88631563451555
-},
-"sgl.lik.gtol": {
-"source": "studies/sgle_baseline/MAIN_OUT/fit_A3.json likelihood: gradient tolerance",
-"text": "1.0\\times10^{-4}",
-"value": 0.0001
-},
-"sgl.lik.l2grad": {
-"source": "same: largest gradient component at the end of the moment-closure likelihood",
-"text": "3.8\\times10^{-3}",
-"value": 0.0037595583209667797
 },
 "sgl.ncoef": {
 "source": "studies/sgle_baseline/MAIN_OUT/fit_A3.json th: coefficients of the fitted model (cubic polynomials of v2, ln v4, kappa1, ln Gamma; v6, v8; kappa2 = 0)",
@@ -15588,11 +15303,6 @@
 "source": "studies/sgle_baseline/MAIN_OUT/gate_A3.json rollout_val per_T: model m^2(L=24)/m^2(L=16), T = 2.261-2.340 (nine grid temperatures), min",
 "text": "0.99",
 "value": 0.993361693139377
-},
-"sgl.veq.d": {
-"source": "same: difference to the second-smallest score (A5)",
-"text": "1.2\\times10^{-4}",
-"value": 0.0001160893589258194
 },
 "sgl.veq.emu": {
 "source": "studies/sgle_baseline/MAIN_OUT/gate_emu_s1.json recorded_rollout_val.score (emulator, model seed 1, same definition)",

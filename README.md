@@ -5,13 +5,15 @@
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25367419 (all versions; resolves to the latest release).
 Release v2.0.1: https://doi.org/10.5281/zenodo.25473581; release v2.0.0: https://doi.org/10.5281/zenodo.25367420.
 
-v2.0.2 (2026-12-22): paper numbers (`results/paper_numbers.json`, 3,453 keys) and number scripts synchronised with
+v2.0.2 (2026-12-23): paper numbers (`results/paper_numbers.json`, 3,395 keys) and number scripts synchronised with
 the final manuscript: the comparison with the closest of the four small-system extrapolations ($L^{-2}$ rescaling of the
 $L=24$ run; `numbers/sources/small_extrap_systems.py`, values of Fig. 1(c) in
 `docs/extended_data/figure_values/F11_values.json`), rollout-validation scores of the alternative learned backbones and
 the reference checks (`ref_homogeneity.py`, `exc_loop_area.py`). The three new scripts read per-chain arrays that are
-not released; they document how the numbers were computed. Extended Data Tables re-exported (one caption). Processed
-results in `results/studies/`, checkpoints and study code are unchanged.
+not released; they document how the numbers were computed. New study `colour_resample_small`: independent colour
+resampling of AR4-RF5 at the training sizes $L=16$ and 24 (code, configuration, `score.json`;
+`numbers/sources/e3_colour_small.py`). Extended Data Tables re-exported (one caption). The other processed results in
+`results/studies/`, the checkpoints and the code of the other studies are unchanged.
 
 v2.0.1 (2026-12-21): paper numbers (`results/paper_numbers.json`, `numbers/sources/`) and Extended Data Tables
 synchronised with the revised manuscript; the equilibrium finite-size-scaling baseline is named "equilibrium FSS" as in
@@ -77,11 +79,11 @@ in `results/paper_numbers.json`. They are simple result checks, not the paper's 
 per result. `check_driven_overview.py` also cross-checks its values against
 `docs/extended_data/figure_values/F11_values.json` when that file is present.
 
-`checks/trace_numbers.py` finds 2,479 of the paper's 2,970 non-integer numbers verbatim in the included result files;
+`checks/trace_numbers.py` finds 2,470 of the paper's 2,937 non-integer numbers verbatim in the included result files;
 the others are derived (differences, ratios, means over seeds, intervals) or come from per-chain arrays.
 `numbers/recompute.py` runs the number scripts against `results/`: those whose inputs are included (period scan,
-second-half window, size scan, long-wavelength structure factor, alternative backbones, TDGL and phi^6 models)
-recompute 671 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
+second-half window, size scan, long-wavelength structure factor, alternative backbones, TDGL and phi^6 models, colour
+resampling at the training sizes) recompute 688 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
 records or internal planning files that are not released, or because they check the sha256 of code files, which were
 edited for release; they document how each number was computed.
 
@@ -218,7 +220,7 @@ file names: `s0`, `s1`, `s2` or `c0`, `c1`, `c2`; Potts dataset 1 is the `potts`
 | Study | Code | Entry point | Results | Chains | GPU job-h |
 |---|---|---|---|---|---|
 | Dataset-matched structures (NN 1-3) | `drive_structure` (with `factorial/fmodel.py`) | `python dstr.py plan/worker/driver --cfg cfg.json --out OUT` (`cfg_confirm_c1.json`, `cfg_confirm_c2.json` for NN 2, 3) | `drive_structure/OUT{,_c1,_c2}/score.json.gz`, model selection records | 1,320 | 2,061 |
-| Sampling-time interventions | `colour_resample` | `python crs.py` / `crs_dxi.py` stages with `cfg.json` | `colour_resample/OUT/score.json.gz`, `e3_score.json` | 1,320 | 461 |
+| Sampling-time interventions | `colour_resample` (L = 128), `colour_resample_small` (L = 16, 24) | `python crs.py` / `crs_dxi.py` stages with `cfg.json`; `python -B crs_small.py run --out OUT`, then `crs_small_post.py score` | `colour_resample/OUT/score.json.gz`, `e3_score.json`; `colour_resample_small/OUT/score.json.gz` | 1,320 | 543 |
 | Stage order of AR4-RF5 | `stage_order` | `python -B sto.py plan/worker/driver --cfg cfg.json --out OUT` | `stage_order/OUT/sto_score.json` | 1,320 | 48 |
 | Dynamic-exponent measurement | `dynamics_z` (with `observables/obs.py`) | `python dz.py` jobs (`worker.py` runs them), `analyze_main.py` | `dynamics_z/results_main.json` | 192; 6,144 | 56 |
 | Time-scale correction | `clock_rescale` | `python clk.py plan/worker/driver/score --cfg cfg.json --out OUT` | `clock_rescale/OUT/score.json.gz` | 1,320 | 229 |

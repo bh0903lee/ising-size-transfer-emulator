@@ -1,0 +1,27 @@
+{
+ "name": "EXP-2 colour_resample_small: independent colour resampling at the training sizes",
+  "base": {
+  "note": "the frozen E3 experiment (L = 128): drive, periods, windows, burn, chains, J2, contract, nets, net hashes, arm definitions, rng_root, bootstrap settings are READ from its cfg_effective.json; nothing is redefined here",
+  "out": "../colour_resample/OUT",
+  "cfg": "../colour_resample/OUT/cfg_effective.json",
+  "cfg_sha256": "bf32f7a5dcfc065d67a75e409ddd09a5d022831f61900005197b65e087051dec",
+  "lock": "../colour_resample/OUT/LOCK.json",
+  "lock_sha256": "df2cae9f1f16cb60c9742cefc03cb97139a23702f952643c5ab1bd662e0965f5"
+ },
+ "arms": ["intact", "cut-rep"],
+ "seeds": [1, 2, 3, 4, 5, 6],
+ "sizes": [16, 24],
+ "periods": [200, 400, 1600],
+ "chains": 1320,
+ "reference": "pred/small_P{P}_L{L}.npz",
+ "eq": {
+  "T": [2.27, 2.52],
+  "chains": 1320,
+  "burn": 6000,
+  "nrec": 2000,
+  "label": "colour_resample_small_eq",
+  "note": "blocks of TAU = 2 sweeps; chains per temperature; burn equals the drive burn; reference = microscopic run of the same size, temperatures, chains, burn and record length (h2hlib.rollout.eq_curve kind 'truth')"
+ },
+ "decision": {"ratio_gt": 1.2, "df": 5, "level": 0.95},
+ "boot_label_eq": "colour_resample_small_eq_boot"
+}
