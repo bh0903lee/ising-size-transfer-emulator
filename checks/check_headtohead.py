@@ -1,4 +1,4 @@
-"""Head-to-head comparison (equilibrium and critical quench; NN datasets 1-3).
+"""Comparison with equilibrium FSS and dynamic scaling (head-to-head comparison: equilibrium and critical quench; NN datasets 1-3).
 
 Prints the mean relative m^2 error E_m2 and the Binder-cumulant error E_U4 at L = 64 and 128 for each method, and the
 quench error, marks values printed in the paper, and plots E_m2 at L = 128 per method and dataset.

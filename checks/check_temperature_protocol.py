@@ -1,4 +1,4 @@
-"""Temperature-protocol study (periodic drive, L = 128; NN datasets 1-3).
+"""Temperature-history study (folder `protocol`; periodic drive, L = 128; NN datasets 1-3).
 
 Prints the relative loop-area error r of each method for the period-200 and period-400 drives on the three NN datasets
 and the paired contrast |r_emulator| - |r_time-resolved FSS|; marks every value that the paper prints. Plots the

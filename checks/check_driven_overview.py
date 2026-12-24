@@ -1,5 +1,5 @@
 """Periodic temperature drive at L = 128 (period 200 sweeps, T = 2.27 +- 0.25): simple result checks of the driven
-overview results. Not the paper's figure: one plain matplotlib plot per result, written to checks/out/.
+response at L = 128 (Figure 2 and Table 1 of the paper). Not the paper's figure: one plain matplotlib plot per result, written to checks/out/.
 
   driven_overview_m2_t.png    chain-mean m^2(t) of the reference and each method (NN dataset 1)
   driven_overview_loop.png    window-averaged loop m^2 against the applied temperature (NN dataset 1, cycles of the

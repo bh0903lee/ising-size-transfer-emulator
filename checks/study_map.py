@@ -1,8 +1,8 @@
 """Studies of the supplementary study table, in its order, with their folders under studies/ (code) and results/studies/
 (processed results)."""
 STUDIES = [
-    ('Periodic drive on three systems; other protocols; further baselines', [
-        ('Temperature-protocol and temperature-gradient studies', ['protocol', 'inhomog', 'driven_addons']),
+    ('Periodic drive on three spin models; other temperature histories; further baselines', [
+        ('Temperature-history and temperature-gradient studies', ['protocol', 'inhomog', 'driven_addons']),
         ('Transfer to J2 = 0.5', ['protocol_j2']),
         ('Potts study (equilibrium, periodic drive)', ['potts', 'potts_c12']),
         ('TDGL model and phi^6 extension', ['protocol_baseline2', 'protocol_baseline3_preproduction_r6', 'protocol_baseline3_preproduction_r3']),
@@ -18,19 +18,19 @@ STUDIES = [
         ('Period scan P = 1600-6400 and L = 256 (NN 2, 3)', ['driven_long_c12', 'driven_xi_long']),
         ('Long-wavelength structure factor (period-scan records)', ['driven_xi_long', 'driven_long_c12']),
     ]),
-    ('Equilibrium and quench control', [
-        ('Head-to-head comparison', ['headtohead']),
+    ('Equilibrium and critical quench', [
+        ('Comparison with equilibrium FSS and dynamic scaling', ['headtohead']),
     ]),
     ('Other transition models', [
         ('Alternative learned backbones', ['ml_baselines', 'backbone_nn_c12', 'backbone_j2_potts', 'potts_c12']),
         ('Receptive radius and parameter count on J2 = 0.5', ['rf_match_j2']),
-        ('Non-neural local kernels', ['local_kernel']),
+        ('Logistic models', ['local_kernel']),
         ('Transition models of prior work', ['prior_work', 'prior_work_v3']),
     ]),
-    ('Emulator structure', [
-        ('Dataset-matched structures', ['drive_structure']),
-        ('Sampling-time interventions', ['colour_resample', 'colour_resample_small']),
-        ('Stage order of AR4-RF5', ['stage_order']),
+    ('Network structure', [
+        ('Network structures', ['drive_structure']),
+        ('Altered sampling of trained emulators', ['colour_resample', 'colour_resample_small']),
+        ('Order of the stages', ['stage_order']),
         ('Dynamic-exponent measurement', ['dynamics_z', 'observables']),
         ('Time-scale correction', ['clock_rescale']),
         ('Coarse time step (equilibrium; periodic drive)', ['tau_rf', 'observables']),

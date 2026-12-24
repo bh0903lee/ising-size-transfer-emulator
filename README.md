@@ -5,6 +5,18 @@
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25367419 (all versions; resolves to the latest release).
 Release v2.0.2: https://doi.org/10.5281/zenodo.25551971; release v2.0.1: https://doi.org/10.5281/zenodo.25473581; release v2.0.0: https://doi.org/10.5281/zenodo.25367420.
 
+Unreleased (branch `main`, after v2.0.2): update for the revised manuscript, now titled *Predicting the driven response
+of large spin lattices from local dynamics learned on small ones*. `results/paper_numbers.json` now holds the 3,166
+numbers cited by the revised manuscript, its supplementary material and the Extended Data Tables: 170 added (the four
+small-lattice extrapolations on the ten temperature histories, `numbers/sources/history_extrap.py`; the window-mean
+$m^2$ and loop areas of Table 1, `numbers/sources/focus_main.py`; further per-dataset extrapolation and backbone ranges),
+399 that are no longer cited removed, the 2,996 others unchanged in value and printed text. The two new scripts read
+per-chain arrays that are not released; they document how the numbers were computed. Study names, terms and figure
+numbers in this README and in the check scripts follow the revised manuscript (code identifiers, folder names and file
+keys are unchanged). The processed results in `results/studies/`, the checkpoints, the study code and the Extended Data
+Tables are unchanged; the archived release remains v2.0.2 (DOIs above). The notes on earlier versions below quote the
+figure numbers of the manuscript at that time.
+
 v2.0.2 (2026-12-23): paper numbers (`results/paper_numbers.json`, 3,395 keys) and number scripts synchronised with
 the final manuscript: the comparison with the closest of the four small-system extrapolations ($L^{-2}$ rescaling of the
 $L=24$ run; `numbers/sources/small_extrap_systems.py`, values of Fig. 1(c) in
@@ -22,8 +34,8 @@ the paper (file keys `gpfss` unchanged); one check label and two docstrings corr
 
 Code and processed results for the paper
 
-> Byounghwa Lee and Kyoung-Min Kim, *Predicting the response of large spin systems to periodic temperature driving
-> with dynamics learned on small lattices* (2026).
+> Byounghwa Lee and Kyoung-Min Kim, *Predicting the driven response of large spin lattices from local dynamics learned
+> on small ones* (2026).
 
 The repository holds the code of every study in the supplementary study table (reference Monte Carlo, the emulator and
 the alternative learned backbones, the classical, kernel, prior-work, Ginzburg-Landau and closure baselines, scoring
@@ -66,9 +78,9 @@ phi^6 extension also needs a C++ compiler (`g++`).
 
 ```
 OMP_NUM_THREADS=8 python tests/smoke_cpu.py          # simulator, emulator training and rollout, a baseline, scorer tests, checkpoint rollout, a result check (seconds)
-python checks/check_temperature_protocol.py          # periodic drive, L = 128: r per method on NN datasets 1-3, m^2(t)
+python checks/check_temperature_protocol.py          # temperature-history study, periodic drive, L = 128: r per method on NN datasets 1-3, m^2(t)
 python checks/check_period_scan.py                   # r against the drive period (P = 100-6400)
-python checks/check_headtohead.py                    # equilibrium and quench errors of the head-to-head comparison
+python checks/check_headtohead.py                    # equilibrium and quench errors of the comparison with equilibrium FSS and dynamic scaling
 python checks/check_driven_overview.py               # periodic drive, L = 128: m^2(t), loop, |r| per method and unit with the noise floor
 python checks/trace_numbers.py                       # per study: paper numbers found verbatim in its result files
 python numbers/recompute.py                          # recompute paper numbers from the result files and compare
@@ -79,11 +91,11 @@ in `results/paper_numbers.json`. They are simple result checks, not the paper's 
 per result. `check_driven_overview.py` also cross-checks its values against
 `docs/extended_data/figure_values/F11_values.json` when that file is present.
 
-`checks/trace_numbers.py` finds 2,470 of the paper's 2,937 non-integer numbers verbatim in the included result files;
+`checks/trace_numbers.py` finds 2,204 of the paper's 2,731 non-integer numbers verbatim in the included result files;
 the others are derived (differences, ratios, means over seeds, intervals) or come from per-chain arrays.
 `numbers/recompute.py` runs the number scripts against `results/`: those whose inputs are included (period scan,
 second-half window, size scan, long-wavelength structure factor, alternative backbones, TDGL and phi^6 models, colour
-resampling at the training sizes) recompute 688 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
+resampling at the training sizes) recompute 649 printed numbers, all equal to the paper. The other scripts stop because they read per-chain arrays, job
 records or internal planning files that are not released, or because they check the sha256 of code files, which were
 edited for release; they document how each number was computed.
 
@@ -140,7 +152,7 @@ Common rules:
 - Configurations (`cfg*.json`) are the configurations that were run; `cfg_smoke*.json` are tiny versions for testing an
   installation. Paths inside configurations are relative to the study folder or to the repository root.
 - Pipeline of every study: plan the runs; train and select the models on the small lattices (L <= 24); roll them out
-  at the target sizes and protocols; generate the reference Monte Carlo data (`truth` stage); score the predictions
+  at the target sizes and temperature histories; generate the reference Monte Carlo data (`truth` stage); score the predictions
   against the reference. The `lock` stage writes `LOCK.json`, the sha256 checksums of the prediction files, and the
   scorer checks the files it reads against these checksums (an integrity check of the scored files). The random
   streams of a fresh run are new, so its results agree with the released ones within their intervals, not bitwise.
@@ -170,16 +182,18 @@ marks studies run on the central processing unit and not timed.
 
 ## Studies
 
-In the order of the supplementary study table. Datasets: NN 1-3, J2 = 0.5 1-3 and Potts 1-3 (contract seeds 0-2 in
+In the order of the supplementary study table, with its study names (the study folders keep the names used when the
+studies were run; "head-to-head comparison" below is the comparison with equilibrium FSS and dynamic scaling in
+equilibrium and after a critical quench, folder `headtohead`). Datasets: NN 1-3, J2 = 0.5 1-3 and Potts 1-3 (contract seeds 0-2 in
 file names: `s0`, `s1`, `s2` or `c0`, `c1`, `c2`; Potts dataset 1 is the `potts` study, Potts datasets 2 and 3 are
 `p1` and `p2` in `potts_c12`). Chains: per run, equal for the reference and every rollout.
 
-### Periodic drive on three systems; other protocols; further baselines
+### Periodic drive on three spin models; other temperature histories; further baselines
 
 | Study | Code (studies/...) | Entry point and stages | Processed results (results/studies/...) | Chains | GPU job-h |
 |---|---|---|---|---|---|
-| Temperature-protocol and temperature-gradient studies (with the runs that set the reference chain count and cycle window) | `protocol` (ten temperature protocols), `inhomog` (temperature gradient), `driven_addons` (cycle-window eligibility) | `python proto.py kernels/classical/lock/truth/score --cfg cfg_main.json --out MAIN_OUT` (NN 1; `cfg_rep_s1/s2.json` for NN 2, 3); `python inh.py ... --cfg cfg_main.json`; `python eligibility.py --all` (in `driven_addons`, after the drive runs) | `protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}/score.json.gz`, `inhomog/*/score.json`, `driven_addons/out/*/eligibility.json` | 1,320; 192 | 419 |
-| Transfer to J2 = 0.5 | `protocol_j2` (with `headtohead`, `protocol`) | contract and checkpoint selection: `h2h.py contract` / `select` / `expand` with `cfg_contract_J050.json --out ../protocol_j2/C_OUT --contract-seed K`; `build_nets.py C_OUT/s<K>`; protocols: `proto.py` with `cfg_i9_J050_s<K>.json` | `protocol_j2/I9_OUT_s{0,1,2}/score.json.gz`, `C_OUT/s*/` selection records | 1,980 | 301 |
+| Temperature-history and temperature-gradient studies (with the runs that set the reference chain count and cycle window) | `protocol` (ten temperature histories), `inhomog` (temperature gradient), `driven_addons` (cycle-window eligibility) | `python proto.py kernels/classical/lock/truth/score --cfg cfg_main.json --out MAIN_OUT` (NN 1; `cfg_rep_s1/s2.json` for NN 2, 3); `python inh.py ... --cfg cfg_main.json`; `python eligibility.py --all` (in `driven_addons`, after the drive runs) | `protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}/score.json.gz`, `inhomog/*/score.json`, `driven_addons/out/*/eligibility.json` | 1,320; 192 | 419 |
+| Transfer to J2 = 0.5 | `protocol_j2` (with `headtohead`, `protocol`) | contract and checkpoint selection: `h2h.py contract` / `select` / `expand` with `cfg_contract_J050.json --out ../protocol_j2/C_OUT --contract-seed K`; `build_nets.py C_OUT/s<K>`; temperature histories: `proto.py` with `cfg_i9_J050_s<K>.json` | `protocol_j2/I9_OUT_s{0,1,2}/score.json.gz`, `C_OUT/s*/` selection records | 1,980 | 301 |
 | Potts study (equilibrium, periodic drive; Potts 1-3) | `potts` (dataset 1), `potts_c12` (datasets 2, 3: configurations `cfg_p<k>_eq.json`, `cfg_p<k>_proto.json`, `cfg_p<k>_bb.json`, written by `make_cfgs.py`) | `python potts_run.py --eq-cfg cfg_main.json --eq-out MAIN_OUT_eq --proto-cfg cfg_proto_main.json --proto-out MAIN_OUT_proto`; datasets 2, 3: the same `potts_run.py` with `--eq-cfg ../potts_c12/cfg_p<k>_eq.json --eq-out ../potts_c12/OUT_p<k>_eq` (the protocol configuration is completed by `potts_proto.py finalize_cfg` after the emulator selection, as `pc12.py finalize` does) | `potts/MAIN_OUT_eq/score.json`, `potts/MAIN_OUT_proto/score.json`, `potts_c12/OUT_p{1,2}_{eq,proto}/score.json` | 96; 1,320 | 821 |
 | TDGL model and phi^6 extension | `protocol_baseline2` (TDGL), `protocol_baseline3_preproduction_r6` (phi^6, C++ kernel `cpp_phi6.cpp`) | `python b2.py targets/fit/predict/lock/verify/score --cfg cfg_main.json --out MAIN_OUT`; phi^6: `b3.py` and `pre_fit.py` / `pre_convergence.py` (development harness, smoke configuration) | `protocol_baseline2/MAIN_OUT/score.json`, `protocol_baseline3_preproduction_r{3,6}/runs/` comparison files | 1,320; 96 against 1,320 | 6.6 |
 | Likelihood-fitted Ginzburg-Landau model | `sgle_baseline` | `python n17.py <stage> --cfg cfg_main.json --out MAIN_OUT` (fit, gate, emu_gate, select, predict, then lock (checksums), truth (reference) and score; see the docstring of `n17.py`); `pipeline_tiny.py` runs a tiny end-to-end pipeline | `sgle_baseline/MAIN_OUT/score.json` | 1,320 | 75 |
@@ -200,11 +214,11 @@ file names: `s0`, `s1`, `s2` or `c0`, `c1`, `c2`; Potts dataset 1 is the `potts`
 | Period scan P = 1600-6400 and L = 256 (NN 2, 3) | `driven_long_c12` (configurations, `g2_worker.py`), `driven_xi_long` | `dxi.py` with `driven_long_c12/cfg_c1.json`, `cfg_c2.json` (`make_cfgs.py` writes them) | `driven_long_c12/OUT_c{1,2}/score.json`, `driven_xi_long/OUT/score.json` | 1,320 | 190 |
 | Long-wavelength structure factor (period-scan records) | `driven_xi_long/sk_long.py`, `driven_long_c12/sk_c012.py` | `python -B sk_long.py`, `python -B sk_c012.py` (CPU, reads the period-scan outputs) | included in the score files above | 1,320 | CPU |
 
-### Equilibrium and quench control
+### Equilibrium and critical quench
 
 | Study | Code | Entry point | Results | Chains | GPU job-h |
 |---|---|---|---|---|---|
-| Head-to-head comparison (NN 1-3) | `headtohead` (library `h2hlib`), `shared/fss` (equilibrium FSS), `shared/scale/src/b1/fits.py` (dynamic scaling) | `python h2h.py contract/classical/kernels/lock/truth/score --cfg cfg_main.json --out MAIN_OUT --contract-seed K` (K = 0, 1, 2; `main_runner.py` lists the jobs) | `headtohead/MAIN_OUT/s{0,1,2}/score.json`, selection records in `pred/` | 192; 1,024 | 1,002 |
+| Comparison with equilibrium FSS and dynamic scaling (head-to-head comparison; NN 1-3) | `headtohead` (library `h2hlib`), `shared/fss` (equilibrium FSS), `shared/scale/src/b1/fits.py` (dynamic scaling) | `python h2h.py contract/classical/kernels/lock/truth/score --cfg cfg_main.json --out MAIN_OUT --contract-seed K` (K = 0, 1, 2; `main_runner.py` lists the jobs) | `headtohead/MAIN_OUT/s{0,1,2}/score.json`, selection records in `pred/` | 192; 1,024 | 1,002 |
 
 ### Other transition models
 
@@ -212,16 +226,16 @@ file names: `s0`, `s1`, `s2` or `c0`, `c1`, `c2`; Potts dataset 1 is the `potts`
 |---|---|---|---|---|---|
 | Alternative learned backbones (dilated ResNet, message-passing neural network; NN 1-3, J2 = 0.5 1-3, Potts 1-3) | `ml_baselines` (models in `mlblib/models.py`), `backbone_nn_c12` (NN 2, 3), `backbone_j2_potts` (J2 = 0.5, Potts 1), `potts_c12` (Potts 2, 3: `cfg_p<k>_bb.json` run by `pbb.py` of `backbone_j2_potts`; `pq.py` is the job driver that was used) | `python mlb.py <stage> --cfg cfg_main.json --out MAIN_OUT` (stages listed by `mlb.py plan`); `nn_mlb.py`, `j2_mlb.py`, `pbb.py` with their `cfg_*.json` | `ml_baselines/MAIN_OUT/`, `backbone_nn_c12/OUT_nc{1,2}/i9/`, `backbone_j2_potts/OUT_{j2_s*,potts}/`, `potts_c12/OUT_p{1,2}_bb/` | as above | 4,333 |
 | Receptive radius and parameter count on J2 = 0.5 | `rf_match_j2` | `python rf_mlb.py select/build/i9roll/lock/score --cfg cfg_<arm>.json --out OUT_<arm>` (`make_cfgs.py` writes the configurations) | `rf_match_j2/OUT_*/` | 1,980 | 262 |
-| Non-neural local kernels | `local_kernel` | selection: `python -B lk.py jobs/cand/select --cfg cfg_lk.json --out OUT`; drive: `python -B lk_dxi.py <dxi stage> --cfg cfg_dxi.json --out OUT_dxi` | `local_kernel/OUT/SELECTION.json`, `OUT/sel/`, `OUT_dxi/score*.json` | 1,320 | not timed |
+| Logistic models (non-neural local kernels) | `local_kernel` | selection: `python -B lk.py jobs/cand/select --cfg cfg_lk.json --out OUT`; drive: `python -B lk_dxi.py <dxi stage> --cfg cfg_dxi.json --out OUT_dxi` | `local_kernel/OUT/SELECTION.json`, `OUT/sel/`, `OUT_dxi/score*.json` | 1,320 | not timed |
 | Transition models of prior work | `prior_work` (models in `pwlib/models.py`), `prior_work_v3` (DPM-Solver-v3 sampler of the conditional diffusion model, `v3lib/`; see its third-party notice) | selection: `python -B pw.py jobs ... --cfg cfg_pw.json --out OUT`; drive: `python -B pw_dxi.py <dxi stage> --cfg cfg_dxi_A.json --out OUT_dxi_A`; DPM-Solver-v3 (in `prior_work_v3`): `python -B v3.py jobs` lists the jobs and `python -B v3.py run --job <id>` runs one (`ems` model statistics, `convergence` sampler check, `gate` small-system check, `drive_<k>` drive through `v3_dxi.py` with `cfg_dxi_v3.json`, `lock`, `score`; scored against the reference of `prior_work/OUT_dxi_A`) | `prior_work/OUT/`, `OUT_dxi_A/score*.json`, `prior_work_v3/OUT/` | 1,320 | 73.7 (L = 128 stage only) |
 
-### Emulator structure
+### Network structure
 
 | Study | Code | Entry point | Results | Chains | GPU job-h |
 |---|---|---|---|---|---|
-| Dataset-matched structures (NN 1-3) | `drive_structure` (with `factorial/fmodel.py`) | `python dstr.py plan/worker/driver --cfg cfg.json --out OUT` (`cfg_confirm_c1.json`, `cfg_confirm_c2.json` for NN 2, 3) | `drive_structure/OUT{,_c1,_c2}/score.json.gz`, model selection records | 1,320 | 2,061 |
-| Sampling-time interventions | `colour_resample` (L = 128), `colour_resample_small` (L = 16, 24) | `python crs.py` / `crs_dxi.py` stages with `cfg.json`; `python -B crs_small.py run --out OUT`, then `crs_small_post.py score` | `colour_resample/OUT/score.json.gz`, `e3_score.json`; `colour_resample_small/OUT/score.json.gz` | 1,320 | 543 |
-| Stage order of AR4-RF5 | `stage_order` | `python -B sto.py plan/worker/driver --cfg cfg.json --out OUT` | `stage_order/OUT/sto_score.json` | 1,320 | 48 |
+| Network structures (NN 1-3) | `drive_structure` (with `factorial/fmodel.py`) | `python dstr.py plan/worker/driver --cfg cfg.json --out OUT` (`cfg_confirm_c1.json`, `cfg_confirm_c2.json` for NN 2, 3) | `drive_structure/OUT{,_c1,_c2}/score.json.gz`, model selection records | 1,320 | 2,061 |
+| Altered sampling of trained emulators | `colour_resample` (L = 128), `colour_resample_small` (L = 16, 24) | `python crs.py` / `crs_dxi.py` stages with `cfg.json`; `python -B crs_small.py run --out OUT`, then `crs_small_post.py score` | `colour_resample/OUT/score.json.gz`, `e3_score.json`; `colour_resample_small/OUT/score.json.gz` | 1,320 | 543 |
+| Order of the stages | `stage_order` | `python -B sto.py plan/worker/driver --cfg cfg.json --out OUT` | `stage_order/OUT/sto_score.json` | 1,320 | 48 |
 | Dynamic-exponent measurement | `dynamics_z` (with `observables/obs.py`) | `python dz.py` jobs (`worker.py` runs them), `analyze_main.py` | `dynamics_z/results_main.json` | 192; 6,144 | 56 |
 | Time-scale correction | `clock_rescale` | `python clk.py plan/worker/driver/score --cfg cfg.json --out OUT` | `clock_rescale/OUT/score.json.gz` | 1,320 | 229 |
 | Coarse time step (equilibrium; periodic drive) | `tau_rf` (with `observables`) | `python taurf.py plan/worker/driver/score --cfg cfg.json --out OUT` | `tau_rf/OUT/score.json.gz`, `observables/results.json` | 192, 1,024; 1,320 | 1,181 |
@@ -232,7 +246,7 @@ file names: `s0`, `s1`, `s2` or `c0`, `c1`, `c2`; Potts dataset 1 is the `potts`
 
 Shared components: `studies/headtohead/h2hlib` (contract, reference simulator `sim.py`, kernels and training,
 rollout, checksums, scorer, equilibrium FSS wrapper), `studies/pilot2/p2.py` (coarse emulator AR4-RF5 = variant `C4r5`),
-`studies/protocol/proto.py` (temperature protocols, time-resolved FSS, relaxation model, loop-area scorer),
+`studies/protocol/proto.py` (temperature histories, time-resolved FSS, relaxation model, loop-area scorer),
 `studies/driven_xi/dxi.py` (driven-run scheduler, worker, checksums, reference and scorer used by the later drive studies),
 `studies/factorial/fmodel.py` (structure family AR a-RF r-H h).
 
@@ -240,6 +254,10 @@ rollout, checksums, scorer, equilibrium FSS wrapper), `studies/pilot2/p2.py` (co
 
 `docs/extended_data/` is a repository document, not part of the submitted supplementary material: per-unit and
 per-condition tables behind the paper's summaries (9 tables), with every entry taken from `results/paper_numbers.json`.
+The tables were typeset for the manuscript version of release v2.0.2: their values are unchanged and equal to
+`results/paper_numbers.json`, but the title and the figure and section numbers of the paper quoted in their header and
+captions are those of that version (its figure 4 is the period scan, now Figure 6; its figure 5(a) shows the ten
+temperature histories, now Figure 5).
 
 - `extended_data_tables.pdf` (17 pages) and its source `extended_data_tables.tex`.
 - `extended_data_tables.csv`: one row per table entry (1,906 rows). Columns:
@@ -251,9 +269,16 @@ per-condition tables behind the paper's summaries (9 tables), with every entry t
   - `key`: key of the number in `results/paper_numbers.json`;
   - `value`: unrounded value;
   - `printed`: the value as printed in the table.
-- `figure_values/*.json`: the numbers behind the paper's figures (one file per figure, e.g. `F11_values.json` for
-  Figure 1), as computed by the figure scripts; `checks/check_driven_overview.py` cross-checks against
-  `F11_values.json`.
+- `figure_values/*.json`: the numbers behind the paper's figures (one file per figure), as computed by the figure
+  scripts. Main text: `F11_values.json` Figure 2 (driven response at $P=200$), `F19_values.json` Figure 3 (size
+  dependence), `F6_control_values.json` Figure 4 (equilibrium and critical quench), `F5_newconditions_values.json`
+  Figure 5 (other temperature histories: its `panel_a`; `panels_bcd` belong to the supplementary figures on the spatial
+  temperature gradient), `F15_values.json` Figure 6 (period scan). The other files belong to supplementary figures
+  (alternative backbones `F21`, `FS_backbone_contrasts`; network structures `F17`, `FS_structure_datasets23`,
+  `FS_structure_factors`; factorial `F13`; altered sampling `FS_interventions`; time step and time-scale correction
+  `FS_time_scale`; spatial decomposition `F18`; drive amplitude `FS_amplitude`; temperature gradient
+  `FS_gradient_contrasts`). Panel letters and notes inside the files are those of the figure scripts.
+  `checks/check_driven_overview.py` cross-checks against `F11_values.json`.
 
 ## Names used in files
 
@@ -265,11 +290,12 @@ Folder, method and protocol names inside configurations and result files are tho
 | `F3`, `F5`, `C2`, `C4`, `AR<a>-RF<r>`, suffix `h2` / `-H2` | structures AR1-RF3, AR1-RF5, AR2-RF3, AR4-RF3, AR a-RF r; two history frames |
 | `m3`, `m3c4` | 18-parameter kernel, 22-parameter kernel |
 | `fss_t`, `gpfss`, `m4`, `relax`, `tdgl` | time-resolved FSS, equilibrium FSS (Chebyshev polynomial or Gaussian process), dynamic scaling, relaxation model, TDGL model |
-| `sa`, `two`, `cross` | single-term and two-term scaling extrapolations, crossover form |
+| `sa`, `two`, `cross` | extrapolations from the small lattices under the same drive: $L^{-2}$ rescaling of the $L=24$ run, constant plus $L^{-2}$, crossover form |
 | `dilres_s<k>`, `mpnn_s<k>` | dilated ResNet, message-passing neural network (model seed k) |
-| `truth` | reference Monte Carlo |
+| `truth` | reference (direct Monte Carlo simulation at the target size) |
 | `hyst`, `hystslow`, `P<n>` | periodic drive with period 200, 400, n sweeps |
-| `rel_A_m`, `r` | relative loop-area error r |
+| `protocol`, `protocols` | temperature history (the ten temperature histories of the NN Ising model) |
+| `rel_A_m`, `r` | relative loop-area error r (loop area relative to the reference = 1 + r) |
 | `E_m2`, `E_U4_L<L>`, `Eq_L<L>` | mean absolute log ratio of m^2 (drives) or mean relative m^2 error (equilibrium), Binder-cumulant error, quench error |
 | `NN`, `J050` | nearest-neighbour Ising model, J2 = 0.5 |
 
