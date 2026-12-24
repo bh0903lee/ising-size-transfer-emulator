@@ -89,6 +89,8 @@ def values():
     h = J(R7)['hyst']
     put('mt.drv.wm2.ref', h['truth_mean_m2_window'], '.3f', f'{R7} hyst.truth_mean_m2_window (cycles 8-23)', '0.024')
     put('mt.drv.wm2.l24', h['small_L24']['mean_m2'], '.2f', f'{R7} hyst.small_L24.mean_m2', '0.37')
+    put('mt.drv.chi.l24', 24**2 * h['small_L24']['mean_m2'], '.0f', f'24^2 x {R7} hyst.small_L24.mean_m2', '212')
+    put('mt.drv.chi.ref', 128**2 * h['truth_mean_m2_window'], '.0f', f'128^2 x {R7} hyst.truth_mean_m2_window', '395')
     put('mt.drv.supp', h['small_L24']['mean_m2'] / h['truth_mean_m2_window'], '.0f', f'{R7}: ratio of the two window means', '15')
     put('mt.drv.eqscal', (128 / 24) ** -0.25, '.2f', 'leading equilibrium scaling (128/24)^(-1/4) (2 beta/nu = 1/4)', '0.66')
     cv = s['hyst_L128']['curves']; t = np.array(cv['t']); w = (t > 8 * 200) & (t <= 24 * 200)

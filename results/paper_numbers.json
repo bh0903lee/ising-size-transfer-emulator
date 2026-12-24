@@ -414,11 +414,6 @@
 "text": "1,320",
 "value": 1320
 },
-"cl.hyst.fold": {
-"source": "studies/closure_baseline/OUT_r3/score.json rows (I9 hyst, L = 128): predicted / reference loop area",
-"text": "1.9",
-"value": 1.931535213213348
-},
 "cl.hyst.r": {
 "source": "studies/closure_baseline/OUT_r3/score.json rows (I9 hyst, L = 128): r",
 "text": "+0.93",
@@ -443,11 +438,6 @@
 "source": "studies/closure_baseline/OUT_r3/score.json rows: min E^log_m2 at L = 128 over P = 100-6400",
 "text": "0.39",
 "value": 0.38556601601034807
-},
-"cl.nb": {
-"source": "studies/closure_baseline/OUT_r3/score.json rows: bootstrap refits",
-"text": "100",
-"value": 100
 },
 "cl.ngood": {
 "source": "studies/closure_baseline/OUT_r3/score.json rows: periods whose small-system fit passes the 0.05 threshold",
@@ -684,16 +674,6 @@
 "text": "+12.58",
 "value": 12.580389319483984
 },
-"cs.con.mpnn.fss.hi": {
-"source": "-n3.fss.mpnn.lo (n3_ml.py; |r_FSS| - |r_MPNN|, sign flipped)",
-"text": "12.96",
-"value": 12.95827527425604
-},
-"cs.con.mpnn.fss.lo": {
-"source": "-n3.fss.mpnn.hi (n3_ml.py; |r_FSS| - |r_MPNN|, sign flipped)",
-"text": "12.20",
-"value": 12.202503364711928
-},
 "cs.con.mpnn.fss.max": {
 "source": "-n3.fss.mpnn.min (n3_ml.py; |r_FSS| - |r_MPNN|, sign flipped)",
 "text": "12.58",
@@ -703,31 +683,6 @@
 "source": "-n3.fss.mpnn.max (n3_ml.py; |r_FSS| - |r_MPNN|, sign flipped)",
 "text": "12.34",
 "value": 12.339867989530825
-},
-"cs.drive.absmax": {
-"source": "max |rel_A_m|, drive (fraction)",
-"text": "0.11",
-"value": 0.11041327264243328
-},
-"cs.drive.absmin": {
-"source": "min |rel_A_m|, drive (fraction)",
-"text": "0.004",
-"value": 0.004294110421751096
-},
-"cs.drive.fss.fold.max": {
-"source": "time-resolved FSS predicted / reference loop area (1 + r), max over the eight scored contracts",
-"text": "19.3",
-"value": 19.345107226259124
-},
-"cs.drive.fss.fold.min": {
-"source": "time-resolved FSS predicted / reference loop area (1 + r), min over the eight scored contracts",
-"text": "13.6",
-"value": 13.556185300777239
-},
-"cs.drive.fss.ndatasets": {
-"source": "scored datasets with a time-resolved FSS loop area (v2 revision 2026-12-17)",
-"text": "eight",
-"value": 8
 },
 "cs.drive.j2.absmax": {
 "source": "max |rel_A_m|, drive.j2 (fraction)",
@@ -744,26 +699,6 @@
 "text": "nine",
 "value": 9
 },
-"cs.drive.nn0.absmax": {
-"source": "max |rel_A_m|, drive.nn0 (fraction)",
-"text": "0.08",
-"value": 0.08266137850328448
-},
-"cs.drive.nn0.absmin": {
-"source": "min |rel_A_m|, drive.nn0 (fraction)",
-"text": "0.03",
-"value": 0.029957560962715735
-},
-"cs.drive.nn0.fss.fold": {
-"source": "NN contract 0: time-resolved FSS predicted/reference loop area (1 + r)",
-"text": "13.6",
-"value": 13.603055313420537
-},
-"cs.drive.nn2.absmax": {
-"source": "max |rel_A_m|, drive.nn2 (fraction)",
-"text": "0.09",
-"value": 0.08962871629257207
-},
 "cs.drive.nplanned": {
 "source": "trained emulator units of the period-200 drive (nine contracts x three model seeds)",
 "text": "27",
@@ -773,96 +708,6 @@
 "source": "scored emulator units, period-200 drive: NN contracts 0 and 2, J2 = 0.5 contracts 0-2, Potts contracts 0-2",
 "text": "23",
 "value": 23
-},
-"cs.grad.c0.d": {
-"source": "studies/inhomog/MAIN_OUT/score.json geometries.gentle.primary.paired_vs_classical.lea_fair.emu.delta (E_a(LEA) - E_a(emu), model seed 1)",
-"text": "+0.060",
-"value": 0.05978207693204972
-},
-"cs.grad.c0.d.hi": {
-"source": "same, ci95[1]",
-"text": "0.062",
-"value": 0.062110063349945684
-},
-"cs.grad.c0.d.lo": {
-"source": "same, ci95[0]",
-"text": "0.057",
-"value": 0.057454090514153754
-},
-"cs.grad.c0.emu.max": {
-"source": "studies/inhomog/MAIN_OUT/score.json geometries.gentle.primary.summary.emu*.E_a (max over model seeds)",
-"text": "0.008",
-"value": 0.008041889406740665
-},
-"cs.grad.c0.emu.min": {
-"source": "studies/inhomog/MAIN_OUT/score.json geometries.gentle.primary.summary.emu*.E_a (min over model seeds)",
-"text": "0.002",
-"value": 0.002361190039664507
-},
-"cs.grad.c0.lea": {
-"source": "studies/inhomog/MAIN_OUT/score.json geometries.gentle.primary.summary.lea_fair.E_a",
-"text": "0.068",
-"value": 0.06782396633879038
-},
-"cs.grad.c1.d": {
-"source": "studies/inhomog/REP_OUT_s1/score.json geometries.gentle.primary.paired_vs_classical.lea_fair.emu.delta (E_a(LEA) - E_a(emu), model seed 1)",
-"text": "+0.095",
-"value": 0.09506977207968413
-},
-"cs.grad.c1.d.hi": {
-"source": "same, ci95[1]",
-"text": "0.097",
-"value": 0.09734080833066262
-},
-"cs.grad.c1.d.lo": {
-"source": "same, ci95[0]",
-"text": "0.093",
-"value": 0.09279873582870564
-},
-"cs.grad.c1.emu.max": {
-"source": "studies/inhomog/REP_OUT_s1/score.json geometries.gentle.primary.summary.emu*.E_a (max over model seeds)",
-"text": "0.008",
-"value": 0.008245747536420822
-},
-"cs.grad.c1.emu.min": {
-"source": "studies/inhomog/REP_OUT_s1/score.json geometries.gentle.primary.summary.emu*.E_a (min over model seeds)",
-"text": "0.005",
-"value": 0.005230910610407591
-},
-"cs.grad.c1.lea": {
-"source": "studies/inhomog/REP_OUT_s1/score.json geometries.gentle.primary.summary.lea_fair.E_a",
-"text": "0.100",
-"value": 0.10030068269009172
-},
-"cs.grad.c2.d": {
-"source": "studies/inhomog/REP_OUT_s2/score.json geometries.gentle.primary.paired_vs_classical.lea_fair.emu.delta (E_a(LEA) - E_a(emu), model seed 1)",
-"text": "+0.061",
-"value": 0.06078832581913993
-},
-"cs.grad.c2.d.hi": {
-"source": "same, ci95[1]",
-"text": "0.062",
-"value": 0.061976658485949174
-},
-"cs.grad.c2.d.lo": {
-"source": "same, ci95[0]",
-"text": "0.060",
-"value": 0.05959999315233068
-},
-"cs.grad.c2.emu.max": {
-"source": "studies/inhomog/REP_OUT_s2/score.json geometries.gentle.primary.summary.emu*.E_a (max over model seeds)",
-"text": "0.005",
-"value": 0.0048912279307842255
-},
-"cs.grad.c2.emu.min": {
-"source": "studies/inhomog/REP_OUT_s2/score.json geometries.gentle.primary.summary.emu*.E_a (min over model seeds)",
-"text": "0.002",
-"value": 0.0020747364033013582
-},
-"cs.grad.c2.lea": {
-"source": "studies/inhomog/REP_OUT_s2/score.json geometries.gentle.primary.summary.lea_fair.E_a",
-"text": "0.063",
-"value": 0.06336005878909454
 },
 "cs.grad.emu.max": {
 "source": "gentle-profile E_a of the emulator, max over nine units",
@@ -898,16 +743,6 @@
 "source": "studies/inhomog/MAIN_OUT/score.json geometries: E_a(smooth comparator) - E_a(emulator seed 1), contract 0",
 "text": "+0.048",
 "value": 0.04810901478606941
-},
-"cs.grad.rob.smooth.hi": {
-"source": "same, ci95[1]",
-"text": "0.050",
-"value": 0.05004085594453584
-},
-"cs.grad.rob.smooth.lo": {
-"source": "same, ci95[0]",
-"text": "0.046",
-"value": 0.04617717362760298
 },
 "cs.grad.rob.steep": {
 "source": "studies/inhomog/MAIN_OUT/score.json geometries: E_a(steep comparator) - E_a(emulator seed 1), contract 0",
@@ -1199,16 +1034,6 @@
 "text": "+12.57",
 "value": 12.573097752457821
 },
-"cs.rep.nn0.c.hi": {
-"source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.cycles.primary (stored as |r_emu| - |r_FSS|; sign flipped): -ci95[0]",
-"text": "13.00",
-"value": 13.003092405955421
-},
-"cs.rep.nn0.c.lo": {
-"source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.cycles.primary (stored as |r_emu| - |r_FSS|; sign flipped): -ci95[1]",
-"text": "12.14",
-"value": 12.143103098960221
-},
 "cs.rep.nn0.fss": {
 "source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.cycles.methods.fss_t.rel_A_m",
 "text": "+12.60",
@@ -1348,16 +1173,6 @@
 "source": "studies/protocol/REP_OUT_s2/score.json protocols.hyst_L128.cycles.methods.emu_s2.rel_A_m",
 "text": "-0.087",
 "value": -0.08663134554695384
-},
-"cs.rep.nn2.s3.phase": {
-"source": "paper/figures/T_replication_numbers.json I9_NN contract 2 phase_change_m_upper.emu_s3 (upper 95% limit)",
-"text": "0.1505",
-"value": 0.1504640877073306
-},
-"cs.rep.phase.bound": {
-"source": "same file, reference_test.tolerances.delta_phase",
-"text": "0.15",
-"value": 0.15
 },
 "cs.rep.potts.fss": {
 "source": "studies/potts/MAIN_OUT_proto/score.json protocols.hyst_L128.cycles.methods.fss_t.rel_A_m",
@@ -1824,11 +1639,6 @@
 "text": "four",
 "value": 4
 },
-"cs.unsc.nn1.fss": {
-"source": "same ratio for time-resolved FSS on NN contract 1 (descriptive)",
-"text": "+12.5",
-"value": 12.476275302336544
-},
 "cs.unsc.nn1.r.max": {
 "source": "same, max",
 "text": "-0.062",
@@ -2004,25 +1814,10 @@
 "text": "14.7",
 "value": 14.716944176545171
 },
-"dxi.p200.l128.xi.hi": {
-"source": "studies/driven_xi/OUT/score.json P.200.truth.128.xi_valid_max.ci95[1]",
-"text": "15.1",
-"value": 15.082883702360801
-},
-"dxi.p200.l128.xi.lo": {
-"source": "studies/driven_xi/OUT/score.json P.200.truth.128.xi_valid_max.ci95[0]",
-"text": "14.4",
-"value": 14.369351542909843
-},
 "dxi.p200.l128.xi24": {
 "source": "studies/driven_xi/OUT/score.json P.200.truth.128.ratios.train_L.point (xi_valid_max/24)",
 "text": "0.61",
 "value": 0.6132060073560488
-},
-"dxi.p200.l256.band.hi": {
-"source": "studies/driven_xi/OUT/score.json P.200.truth.256.train_band.hi_max",
-"text": "15.9",
-"value": 15.872273310790304
 },
 "dxi.p200.l256.xi": {
 "source": "studies/driven_xi/OUT/score.json P.200.truth.256.xi_valid_max.point",
@@ -2049,30 +1844,10 @@
 "text": "0.69",
 "value": 0.6912099218076868
 },
-"dxi.p200.s1624.hi": {
-"source": "studies/driven_xi/OUT/score.json P.200.s.16_24.window.ci95[1]",
-"text": "0.71",
-"value": 0.7073974046496904
-},
-"dxi.p200.s1624.lo": {
-"source": "studies/driven_xi/OUT/score.json P.200.s.16_24.window.ci95[0]",
-"text": "0.67",
-"value": 0.6740185517227675
-},
 "dxi.p200.s64128": {
 "source": "studies/driven_xi/OUT/score.json P.200.s.64_128.window.point",
 "text": "1.99",
 "value": 1.9891201039363353
-},
-"dxi.p200.s64128.hi": {
-"source": "studies/driven_xi/OUT/score.json P.200.s.64_128.window.ci95[1]",
-"text": "2.04",
-"value": 2.038668559933133
-},
-"dxi.p200.s64128.lo": {
-"source": "studies/driven_xi/OUT/score.json P.200.s.64_128.window.ci95[0]",
-"text": "1.94",
-"value": 1.9422600459386208
 },
 "dxi.p3200.mpnn.E.max": {
 "source": "studies/driven_xi/OUT/score.json P.3200.models.mpnn_s*_L128.E_m2.point (max)",
@@ -2214,16 +1989,6 @@
 "text": "0.38",
 "value": 0.37500621012415775
 },
-"dxi.repro.nci": {
-"source": "studies/driven_xi/OUT/score.json reproducibility_I9 (rows with a combined 95% interval)",
-"text": "46",
-"value": 46
-},
-"dxi.repro.within.ci": {
-"source": "studies/driven_xi/OUT/score.json reproducibility_I9 (interval rows within the combined 95% interval)",
-"text": "45",
-"value": 45
-},
 "e3.g.rep.max": {
 "source": "studies/colour_resample/OUT/e3_score.json same, max",
 "text": "-0.92",
@@ -2241,16 +2006,6 @@
 },
 "e3.m2r.ar1.min": {
 "source": "studies/colour_resample/OUT/score.json P.{200,400,1600}: models.emu_s{801-806,901-906}_L128.m2w.point / truth.128.m2w.point (AR1-RF5, AR1-RF9, six model seeds), min over P and seeds",
-"text": "8.92",
-"value": 8.915314809056007
-},
-"e3.m2r.fail.max": {
-"source": "studies/colour_resample/OUT/e3_score.json same, max",
-"text": "25.65",
-"value": 25.64774785826673
-},
-"e3.m2r.fail.min": {
-"source": "studies/colour_resample/OUT/e3_score.json m2w / reference m2w, cut-rep, AR1-RF5, AR1-RF9, min over P and seeds",
 "text": "8.92",
 "value": 8.915314809056007
 },
@@ -2803,16 +2558,6 @@
 "source": "studies/colour_resample_small/OUT/score.json: window-mean m2 / reference of the same size, cut-rep, L=24, min over P and seeds",
 "text": "1.38",
 "value": 1.379350166301345
-},
-"e3s.m2r.rep.max": {
-"source": "studies/colour_resample_small/OUT/score.json: same, max",
-"text": "1.73",
-"value": 1.7344197000142538
-},
-"e3s.m2r.rep.min": {
-"source": "studies/colour_resample_small/OUT/score.json: window-mean m2 / reference, cut-rep, min over L=16,24, P and seeds",
-"text": "1.24",
-"value": 1.2374170586079107
 },
 "e3s.m2w.ref.l128.max": {
 "source": "studies/colour_resample_small/OUT/score.json: same, max",
@@ -4264,11 +4009,6 @@
 "text": "5",
 "value": 5
 },
-"e4.rf5.t2best.nw": {
-"source": "e4.rf5.t2best.n as a word (main text)",
-"text": "five",
-"value": 5
-},
 "e4.rfs.t1.n5l": {
 "source": "number of the 4 (P = 400, 1600; metric) combinations with RF* = 5 at tau 1",
 "text": "three",
@@ -4299,60 +4039,20 @@
 "text": "-0.086",
 "value": -0.08604400862567918
 },
-"e4.w.t2.h2rf5.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.069",
-"value": -0.06866932668506914
-},
-"e4.w.t2.h2rf5.p1600.r.lo": {
-"source": "same, seed-level 95% t interval, ci95[0]",
-"text": "-0.103",
-"value": -0.10341869056628922
-},
 "e4.w.t4.rf9vrf5d4p.p400.r": {
 "source": "studies/tau_rf/OUT/score.json: tau.4.P.400.contrasts.RF9vRF5D4P.abs_r.steady_state.seed_t.point (seed-paired, steady-state seeds)",
 "text": "-0.089",
 "value": -0.08855123360700609
-},
-"e4.w.t4.rf9vrf5d4p.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.042",
-"value": -0.04223637695818806
-},
-"e4.w.t4.rf9vrf5d4p.p400.r.lo": {
-"source": "same, seed-level 95% t interval, ci95[0]",
-"text": "-0.135",
-"value": -0.13486609025582413
 },
 "e4.x.lc3.p400.r": {
 "source": "studies/tau_rf/OUT/score.json: cross.LC3_tau4_RF9v7.P.400.steady_state.abs_r.mean (tau 4: RF9 - RF7; seed-paired, steady-state seeds)",
 "text": "+0.018",
 "value": 0.018166738382399534
 },
-"e4.x.lc3.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.041",
-"value": 0.04080944099049783
-},
-"e4.x.lc3.p400.r.lo": {
-"source": "same, seed-level 95% t interval, ci95[0]",
-"text": "-0.004",
-"value": -0.004475964225698764
-},
 "e5.clk.rf5.c": {
 "source": "studies/clock_rescale/OUT/score.json: clock_by_structure.AR4-RF5.c_geomean (geometric mean over 6 seeds)",
 "text": "0.896",
 "value": 0.8962652391145782
-},
-"e5.clk.rf5.c.hi": {
-"source": "same, ci95[1]",
-"text": "0.915",
-"value": 0.9149329610546316
-},
-"e5.clk.rf5.c.lo": {
-"source": "same, seed-level t interval of log c, ci95[0]",
-"text": "0.878",
-"value": 0.8779784017390393
 },
 "e5.clk.rf5.q1": {
 "source": "studies/clock_rescale/OUT/score.json: clock.AR4-RF5_s*.quench.<L>.rms_log_c1 (critical quench, c = 1), mean over seeds and L = 16, 24",
@@ -4369,45 +4069,15 @@
 "text": "1.009",
 "value": 1.0090076878008805
 },
-"e5.clk.rf5h2.c.hi": {
-"source": "same, ci95[1]",
-"text": "1.016",
-"value": 1.0159185489169456
-},
-"e5.clk.rf5h2.c.lo": {
-"source": "same, seed-level t interval of log c, ci95[0]",
-"text": "1.002",
-"value": 1.0021438383290229
-},
 "e5.clk.rf9.c": {
 "source": "studies/clock_rescale/OUT/score.json: clock_by_structure.AR4-RF9.c_geomean (geometric mean over 6 seeds)",
 "text": "0.899",
 "value": 0.8993417056164607
 },
-"e5.clk.rf9.c.hi": {
-"source": "same, ci95[1]",
-"text": "0.911",
-"value": 0.9105554358474003
-},
-"e5.clk.rf9.c.lo": {
-"source": "same, seed-level t interval of log c, ci95[0]",
-"text": "0.888",
-"value": 0.8882660754294521
-},
 "e5.clk.rf9h2.c": {
 "source": "studies/clock_rescale/OUT/score.json: clock_by_structure.AR4-RF9-H2.c_geomean (geometric mean over 6 seeds)",
 "text": "1.003",
 "value": 1.0029831007806267
-},
-"e5.clk.rf9h2.c.hi": {
-"source": "same, ci95[1]",
-"text": "1.023",
-"value": 1.023153283308792
-},
-"e5.clk.rf9h2.c.lo": {
-"source": "same, seed-level t interval of log c, ci95[0]",
-"text": "0.983",
-"value": 0.9832105480796405
 },
 "e5.d.rf5.p1600.n": {
 "source": "studies/clock_rescale/clk_decomp_boot.json: steady_state RF5.P1600: number of common seeds",
@@ -4448,16 +4118,6 @@
 "source": "studies/clock_rescale/clk_decomp_boot.json (reading steady_state, common seeds): RF5.P1600|abs_r.h2_clock.mean",
 "text": "+0.005",
 "value": 0.004972466139434473
-},
-"e5.d.rf5.p1600.r.h2c.hi": {
-"source": "same, ci95[1]",
-"text": "+0.019",
-"value": 0.018524627468566396
-},
-"e5.d.rf5.p1600.r.h2c.lo": {
-"source": "same, seed-level t interval, ci95[0]",
-"text": "-0.009",
-"value": -0.008579695189697449
 },
 "e5.d.rf5.p1600.r.raw": {
 "source": "studies/clock_rescale/clk_decomp_boot.json (reading steady_state, common seeds): RF5.P1600|abs_r.raw.mean",
@@ -4563,16 +4223,6 @@
 "source": "studies/clock_rescale/clk_decomp_boot.json (reading steady_state, common seeds): RF5.P400|abs_r.h2_clock.mean",
 "text": "+0.001",
 "value": 0.0011677732212338292
-},
-"e5.d.rf5.p400.r.h2c.hi": {
-"source": "same, ci95[1]",
-"text": "+0.023",
-"value": 0.023166880057976125
-},
-"e5.d.rf5.p400.r.h2c.lo": {
-"source": "same, seed-level t interval, ci95[0]",
-"text": "-0.021",
-"value": -0.020831333615508464
 },
 "e5.d.rf5.p400.r.raw": {
 "source": "studies/clock_rescale/clk_decomp_boot.json (reading steady_state, common seeds): RF5.P400|abs_r.raw.mean",
@@ -4754,16 +4404,6 @@
 "text": "+0.021",
 "value": 0.021179749870464986
 },
-"e5.x.rf5.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.051",
-"value": 0.051041965974805245
-},
-"e5.x.rf5.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.009",
-"value": -0.008682466233875277
-},
 "e5.x.rf5.p400.r.n": {
 "source": "same, n_seeds",
 "text": "6",
@@ -4778,16 +4418,6 @@
 "source": "studies/failed_spatial/SPAT/fsp_compare.json B3 minus AR4-RF5 I_all log-ratio difference, P 400",
 "text": "-0.044",
 "value": -0.04378239849589668
-},
-"e7.b3.p400.vs.il.hi": {
-"source": "studies/failed_spatial/SPAT/fsp_compare.json same, hi",
-"text": "-0.007",
-"value": -0.007270329129477664
-},
-"e7.b3.p400.vs.il.lo": {
-"source": "studies/failed_spatial/SPAT/fsp_compare.json same, lo",
-"text": "-0.080",
-"value": -0.0802944678623157
 },
 "e7.chains": {
 "source": "studies/failed_spatial/SPAT/fsp_compare.json chains per run",
@@ -4914,16 +4544,6 @@
 "text": "0.011",
 "value": 0.010693507534298954
 },
-"e7.n16.r4.n": {
-"source": "studies/failed_spatial/SPAT/fsp_compare.json B1-B3prime rows",
-"text": "12",
-"value": 12
-},
-"e7.n16.r4.nres": {
-"source": "studies/failed_spatial/SPAT/fsp_compare.json same: I_R4 label deficit or excess",
-"text": "11",
-"value": 11
-},
 "f.a.ar1.max": {
 "source": "max over RF of f.a.r*.ar1",
 "text": "0.38",
@@ -4934,30 +4554,10 @@
 "text": "0.35",
 "value": 0.3520290613174438
 },
-"f.a.r3.ar4": {
-"source": "studies/factorial/out_full/summary.json models rf3_ar{1,4}_h{1,2}_nllm_s*_L64 P1, mean over seeds and history",
-"text": "0.1860",
-"value": 0.18601485192775724
-},
 "f.a.r3.x": {
 "source": "studies/factorial/out_full/summary.json models rf3_ar{1,4}_h{1,2}_nllm_s*_L64 P1, mean over seeds and history (AR1 / AR4)",
 "text": "2.0",
 "value": 1.9783047764165562
-},
-"f.a.r5.ar4": {
-"source": "studies/factorial/out_full/summary.json models rf5_ar{1,4}_h{1,2}_nllm_s*_L64 P1, mean over seeds and history",
-"text": "0.0066",
-"value": 0.006572259566746652
-},
-"f.a.r7.ar4": {
-"source": "studies/factorial/out_full/summary.json models rf7_ar{1,4}_h{1,2}_nllm_s*_L64 P1, mean over seeds and history",
-"text": "0.0128",
-"value": 0.012780493125319481
-},
-"f.a.r9.ar4": {
-"source": "studies/factorial/out_full/summary.json models rf9_ar{1,4}_h{1,2}_nllm_s*_L64 P1, mean over seeds and history",
-"text": "0.0038",
-"value": 0.003757304383907467
 },
 "f.a.x.good.max": {
 "source": "max over RF>=5 of AR1/AR4",
@@ -4984,55 +4584,20 @@
 "text": "-0.0171",
 "value": -0.01706514518300537
 },
-"f.c1.hi": {
-"source": "studies/factorial/out_full/summary.json analysis.C1 (8-structure mean nllm_r1 - nllm, L128, P1)",
-"text": "-0.0159",
-"value": -0.015916597595034318
-},
-"f.c1.lo": {
-"source": "studies/factorial/out_full/summary.json analysis.C1 (8-structure mean nllm_r1 - nllm, L128, P1)",
-"text": "-0.0182",
-"value": -0.018213692770976425
-},
 "f.c3.F": {
 "source": "studies/factorial/out_full/summary.json analysis.C3.F",
 "text": "357",
 "value": 356.79478018701354
-},
-"f.c3.p": {
-"source": "studies/factorial/out_full/summary.json analysis.C3.p",
-"text": "3.1\\times10^{-22}",
-"value": 3.073999825731527e-22
 },
 "f.c4.eff": {
 "source": "studies/factorial/out_full/summary.json analysis.C4 (hist2 - hist1, AR4, RF5-9, nllm, L64)",
 "text": "-0.0003",
 "value": -0.0003381356208895644
 },
-"f.c4.hi": {
-"source": "studies/factorial/out_full/summary.json analysis.C4 (hist2 - hist1, AR4, RF5-9, nllm, L64)",
-"text": "+0.0012",
-"value": 0.0012404048610684506
-},
-"f.c4.lo": {
-"source": "studies/factorial/out_full/summary.json analysis.C4 (hist2 - hist1, AR4, RF5-9, nllm, L64)",
-"text": "-0.0019",
-"value": -0.0019166761028475794
-},
 "f.c4.nll.eff": {
 "source": "studies/verification/factorial_completion/results.json C4_sens.nll",
 "text": "-0.0003",
 "value": -0.00034299672891696306
-},
-"f.c4.nll.hi": {
-"source": "studies/verification/factorial_completion/results.json C4_sens.nll",
-"text": "+0.0026",
-"value": 0.0025518118186368104
-},
-"f.c4.nll.lo": {
-"source": "studies/verification/factorial_completion/results.json C4_sens.nll",
-"text": "-0.0032",
-"value": -0.0032378052764707368
 },
 "f.ctl.fd3": {
 "source": "studies/factorial/out_full/summary.json models rf3_ar4_h1_fixeddepth4_nllm_s*_L64 P1 seed mean",
@@ -5119,16 +4684,6 @@
 "text": "-0.0050",
 "value": -0.004952939494978636
 },
-"f.h3.hi": {
-"source": "studies/factorial/out_full/summary.json analysis.H3_NI (RF>=5, 6 structures)",
-"text": "-0.0028",
-"value": -0.002754486061832717
-},
-"f.h3.lo": {
-"source": "studies/factorial/out_full/summary.json analysis.H3_NI (RF>=5, 6 structures)",
-"text": "-0.0072",
-"value": -0.007151392928124556
-},
 "f.h5.ar1": {
 "source": "Spearman over the 32 AR1 cells",
 "text": "-0.01",
@@ -5138,16 +4693,6 @@
 "source": "Spearman over the 24 AR4 RF>=5 cells; z: no sign on a rounded zero (Audit postfix M11)",
 "text": "0.00",
 "value": 0.0017391304347826085
-},
-"f.h5.hi": {
-"source": "H5 joint seed bootstrap 95th percentile",
-"text": "0.91",
-"value": 0.9078676071622355
-},
-"f.h5.lo": {
-"source": "H5 joint seed bootstrap 5th percentile (4000, rng 20261109)",
-"text": "0.90",
-"value": 0.9025908844275637
 },
 "f.h5.n": {
 "source": "H5 cells",
@@ -5169,40 +4714,15 @@
 "text": "21",
 "value": 21
 },
-"f.nll.seTc.med": {
-"source": "fine markers val_nll_Tc_se, median over 480 runs",
-"text": "0.0058",
-"value": 0.005763546654371229
-},
 "f.sec.all.eff": {
 "source": "secondary contrast r1 - nll, L64 P1, seed-wise mean over 24 structures",
 "text": "-0.0606",
 "value": -0.060630519637682775
 },
-"f.sec.all.hi": {
-"source": "90% t interval (df 4)",
-"text": "-0.0562",
-"value": -0.05622584640723083
-},
-"f.sec.all.lo": {
-"source": "90% t interval (df 4)",
-"text": "-0.0650",
-"value": -0.06503519286813472
-},
 "f.sec.good.eff": {
 "source": "secondary contrast r1 - nll, L64 P1, seed-wise mean over 6 structures",
 "text": "-0.0044",
 "value": -0.004387518623843789
-},
-"f.sec.good.hi": {
-"source": "90% t interval (df 4)",
-"text": "-0.0024",
-"value": -0.002352286412361516
-},
-"f.sec.good.lo": {
-"source": "90% t interval (df 4)",
-"text": "-0.0064",
-"value": -0.006422750835326062
 },
 "f.sel.nllrange.max": {
 "source": "selection.json: max over structures of the range of nll_Tc over the four arms",
@@ -5214,20 +4734,105 @@
 "text": "-0.0016",
 "value": -0.0015590104352061949
 },
-"f.sens.c4.hi": {
-"source": "90% t",
-"text": "+0.0021",
-"value": 0.002093073656396325
+"fm.cross.ar": {
+"source": "studies/protocol/MAIN_OUT: loop area over the reference at L = 128 (cycles 8-23), cross",
+"text": "2.2",
+"value": 2.244350028660115
 },
-"f.sens.c4.lo": {
-"source": "90% t",
-"text": "-0.0052",
-"value": -0.005211094526808714
+"fm.cross.wm2": {
+"source": "studies/protocol/MAIN_OUT: window-mean <m^2> at L = 128 (cycles 8-23), crossover form 1/(c0 + c1 L^2)",
+"text": "0.033",
+"value": 0.03297834368714246
 },
-"g1.h.dilres.mid.r": {
-"source": "same: r of that unit",
-"text": "+2.7",
-"value": 2.6918616541773948
+"fm.emu.adev": {
+"source": "largest |r| of the emulator, L = 128, period 200, 3 models x 3 datasets x 3 seeds, per cent",
+"text": "11",
+"value": 11.041326970318321
+},
+"fm.emu.wm2.max": {
+"source": "paper/figures/F11_values.json window_mean_m2 (emu, three seeds, max)",
+"text": "0.025",
+"value": 0.024896912162615498
+},
+"fm.emu.wm2.min": {
+"source": "paper/figures/F11_values.json window_mean_m2 (emu, three seeds, min)",
+"text": "0.023",
+"value": 0.02293745105305799
+},
+"fm.fss.ar": {
+"source": "studies/protocol/MAIN_OUT: loop area over the reference at L = 128 (cycles 8-23), fss",
+"text": "13.6",
+"value": 13.6030544518929
+},
+"fm.fss.wm2": {
+"source": "studies/protocol/MAIN_OUT: window-mean <m^2> at L = 128 (cycles 8-23), time-resolved FSS",
+"text": "0.20",
+"value": 0.19833254194103433
+},
+"fm.m2dev.nn": {
+"source": "largest deviation of that ratio from 1, per cent; nn",
+"text": "5",
+"value": 4.857338678137902
+},
+"fm.mpnn.ar.max": {
+"source": "paper/figures/F11_values.json 1 + loop_area_rel_error_r (mpnn, three seeds, max)",
+"text": "1.26",
+"value": 1.2631873269311704
+},
+"fm.mpnn.ar.min": {
+"source": "paper/figures/F11_values.json 1 + loop_area_rel_error_r (mpnn, three seeds, min)",
+"text": "0.88",
+"value": 0.884879262456528
+},
+"fm.mpnn.wm2.max": {
+"source": "paper/figures/F11_values.json window_mean_m2 (mpnn, three seeds, max)",
+"text": "0.031",
+"value": 0.030667233367408203
+},
+"fm.mpnn.wm2.min": {
+"source": "paper/figures/F11_values.json window_mean_m2 (mpnn, three seeds, min)",
+"text": "0.023",
+"value": 0.023477152254940438
+},
+"fm.s1624": {
+"source": "F19_values.json: reference exponent between L = 16 and 24, period 200",
+"text": "0.69",
+"value": 0.686513018459297
+},
+"fm.s64128": {
+"source": "F19_values.json: reference exponent between L = 64 and 128, period 200",
+"text": "1.94",
+"value": 1.9393503963319085
+},
+"fm.sa.ar": {
+"source": "studies/protocol/MAIN_OUT: loop area over the reference at L = 128 (cycles 8-23), sa",
+"text": "0.44",
+"value": 0.44259351947630643
+},
+"fm.sa.wm2": {
+"source": "studies/protocol/MAIN_OUT: window-mean <m^2> at L = 128 (cycles 8-23), L^-2 rescaling of the L = 24 run",
+"text": "0.013",
+"value": 0.012958813425210191
+},
+"fm.two.wm2": {
+"source": "studies/protocol/MAIN_OUT: window-mean <m^2> at L = 128 (cycles 8-23), c2 + c3 L^-2",
+"text": "0.38",
+"value": 0.37992939014133376
+},
+"g1.h.dilres.big.ratio.max": {
+"source": "same, max",
+"text": "40",
+"value": 40.25002586898308
+},
+"g1.h.dilres.big.ratio.min": {
+"source": "same: loop area / reference (1 + r) of the r > 5 units, min",
+"text": "14",
+"value": 13.744589636111247
+},
+"g1.h.dilres.mid.ratio": {
+"source": "same: loop area / reference (1 + r)",
+"text": "3.7",
+"value": 3.6918616541773948
 },
 "g1.h.dilres.n": {
 "source": "studies/backbone_j2_potts/OUT_*/(i9/)score*.json + phase_metrics_v2.json: dilres units on hyst_L128",
@@ -5288,6 +4893,16 @@
 "source": "studies/backbone_j2_potts/OUT_j2_s0/i9/score_i9.json (J2 contract 0) hyst_L128 j0dilres_s3: cycles.methods.rel_A_m",
 "text": "+13.152",
 "value": 13.151828895018122
+},
+"g1.j0.mpnn.h.r.max": {
+"source": "same, max",
+"text": "+0.032",
+"value": 0.03200119172581961
+},
+"g1.j0.mpnn.h.r.min": {
+"source": "studies/backbone_j2_potts/OUT_j2_s0/i9/score_i9.json hyst_L128: r over the three model seeds, min",
+"text": "-0.057",
+"value": -0.05698803492213855
 },
 "g1.j0.mpnn.s1.d": {
 "source": "studies/backbone_j2_potts/OUT_j2_s0/i9/score_i9.json (J2 contract 0) hyst_L128 j0mpnn_s1: primaries.j0mpnn_s1_vs_emu*.primary.point (D_emu = |r_unit| - |r_emu|)",
@@ -5364,6 +4979,16 @@
 "text": "+13.366",
 "value": 13.365512798028634
 },
+"g1.j1.mpnn.h.r.max": {
+"source": "same, max",
+"text": "+0.018",
+"value": 0.017735909932562244
+},
+"g1.j1.mpnn.h.r.min": {
+"source": "studies/backbone_j2_potts/OUT_j2_s1/i9/score_i9.json hyst_L128: r over the three model seeds, min",
+"text": "+0.011",
+"value": 0.01069637130256762
+},
 "g1.j1.mpnn.s1.d": {
 "source": "studies/backbone_j2_potts/OUT_j2_s1/i9/score_i9.json (J2 contract 1) hyst_L128 j1mpnn_s1: primaries.j1mpnn_s1_vs_emu*.primary.point (D_emu = |r_unit| - |r_emu|)",
 "text": "-0.067",
@@ -5438,6 +5063,16 @@
 "source": "studies/backbone_j2_potts/OUT_j2_s2/i9/score_i9.json (J2 contract 2) hyst_L128 j2dilres_s3: cycles.methods.rel_A_m",
 "text": "+12.745",
 "value": 12.744589636111247
+},
+"g1.j2.mpnn.h.r.max": {
+"source": "same, max",
+"text": "+0.034",
+"value": 0.03370957058906798
+},
+"g1.j2.mpnn.h.r.min": {
+"source": "studies/backbone_j2_potts/OUT_j2_s2/i9/score_i9.json hyst_L128: r over the three model seeds, min",
+"text": "-0.031",
+"value": -0.030577338818900457
 },
 "g1.j2.mpnn.s1.d": {
 "source": "studies/backbone_j2_potts/OUT_j2_s2/i9/score_i9.json (J2 contract 2) hyst_L128 j2mpnn_s1: primaries.j2mpnn_s1_vs_emu*.primary.point (D_emu = |r_unit| - |r_emu|)",
@@ -5514,6 +5149,16 @@
 "text": "+38.552",
 "value": 38.55214085072507
 },
+"g1.potts.mpnn.h.r.max": {
+"source": "same, max",
+"text": "-0.053",
+"value": -0.05267058124356627
+},
+"g1.potts.mpnn.h.r.min": {
+"source": "studies/backbone_j2_potts/OUT_potts/score.json hyst_L128: r over the three model seeds, min",
+"text": "-0.127",
+"value": -0.12733363585276425
+},
 "g1.potts.mpnn.s1.d": {
 "source": "studies/backbone_j2_potts/OUT_potts/score.json (Potts contract 0) hyst_L128 pmpnn_s1: primaries.pmpnn_s1_vs_emu*.primary.point (D_emu = |r_unit| - |r_emu|)",
 "text": "+0.035",
@@ -5588,6 +5233,16 @@
 "source": "studies/potts_c12/OUT_p1_bb/score.json (Potts contract 1) hyst_L128 pc1dilres_s3: cycles.methods.rel_A_m",
 "text": "+38.463",
 "value": 38.46279041325955
+},
+"g1.potts1.mpnn.h.r.max": {
+"source": "same, max",
+"text": "+0.017",
+"value": 0.016765207313545583
+},
+"g1.potts1.mpnn.h.r.min": {
+"source": "studies/potts_c12/OUT_p1_bb/score.json hyst_L128: r over the three model seeds, min",
+"text": "-0.122",
+"value": -0.12234717073184065
 },
 "g1.potts1.mpnn.s1.d": {
 "source": "studies/potts_c12/OUT_p1_bb/score.json (Potts contract 1) hyst_L128 pc1mpnn_s1: primaries.pc1mpnn_s1_vs_emu*.primary.point (D_emu = |r_unit| - |r_emu|)",
@@ -5664,6 +5319,16 @@
 "text": "+39.250",
 "value": 39.25002586898308
 },
+"g1.potts2.mpnn.h.r.max": {
+"source": "same, max",
+"text": "-0.047",
+"value": -0.04704927960478944
+},
+"g1.potts2.mpnn.h.r.min": {
+"source": "studies/potts_c12/OUT_p2_bb/score.json hyst_L128: r over the three model seeds, min",
+"text": "-0.134",
+"value": -0.13418405304326242
+},
 "g1.potts2.mpnn.s1.d": {
 "source": "studies/potts_c12/OUT_p2_bb/score.json (Potts contract 2) hyst_L128 pc2mpnn_s1: primaries.pc2mpnn_s1_vs_emu*.primary.point (D_emu = |r_unit| - |r_emu|)",
 "text": "+0.069",
@@ -5739,21 +5404,6 @@
 "text": "0.041",
 "value": 0.041179756013055645
 },
-"h2h.head.d": {
-"source": "studies/headtohead/MAIN_OUT/s0/score.json pair_contrasts emu_s1__vs__gpfss E_m2_L128 (sign flipped: GP-FSS minus emulator)",
-"text": "-0.026",
-"value": -0.025969803317361685
-},
-"h2h.head.hi": {
-"source": "same (upper)",
-"text": "-0.020",
-"value": -0.019638069351047994
-},
-"h2h.head.lo": {
-"source": "same, 95% interval (lower)",
-"text": "-0.032",
-"value": -0.03230153728367538
-},
 "h2h.pilot.nchains": {
 "source": "studies/headtohead/paired_val_nll_r4.json emu.table n_chains (validation chains; equal for every candidate)",
 "text": "396",
@@ -5768,16 +5418,6 @@
 "source": "studies/headtohead/README.md checkpoint-effect note: L=48 E_m2 of the other checkpoint on the same reference",
 "text": "0.152",
 "value": 0.152
-},
-"h2h.pilot.zmax": {
-"source": "studies/headtohead/paired_val_nll_r4.json emu.table z (largest)",
-"text": "68",
-"value": 68.28550311696806
-},
-"h2h.pilot.zmin": {
-"source": "studies/headtohead/paired_val_nll_r4.json emu.table z (smallest of the seven non-minimum candidates)",
-"text": "12",
-"value": 12.151759407475259
 },
 "h2h.q.L128.ds": {
 "source": "studies/headtohead/MAIN_OUT/s*/score.json quench.summary: units (of nine) in which dynamic scaling has lower E_q than the emulator, L=128",
@@ -5799,20 +5439,550 @@
 "text": "six",
 "value": 6
 },
-"h2h.res.emu": {
-"source": "studies/headtohead/MAIN_OUT/s*/score.json: units whose 95% interval of Delta_HH (E_m2, L=128) lies above zero",
-"text": "four",
-"value": 4
+"hx.hyst_l128.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.38",
+"value": 0.38017641798236745
 },
-"h2h.res.gp": {
-"source": "studies/headtohead/MAIN_OUT/s*/score.json: units whose 95% interval of Delta_HH (E_m2, L=128) lies below zero",
-"text": "three",
-"value": 3
+"hx.hyst_l128.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.38",
+"value": 0.37660953114797985
 },
-"h2h.res.unres": {
-"source": "studies/headtohead/MAIN_OUT/s*/score.json: units whose 95% interval of Delta_HH (E_m2, L=128) includes zero",
-"text": "two",
-"value": 2
+"hx.hyst_l128.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.10",
+"value": 0.0952325483300125
+},
+"hx.hyst_l128.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.04",
+"value": 0.0388135936321591
+},
+"hx.hyst_l128.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.70",
+"value": 1.7002163682498737
+},
+"hx.hyst_l128.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.69",
+"value": 1.6853030400046956
+},
+"hx.hyst_l128.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.77",
+"value": 0.7731963831112711
+},
+"hx.hyst_l128.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.76",
+"value": 0.7577262080169305
+},
+"hx.hyst_l128.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.59",
+"value": 2.5884786314545862
+},
+"hx.hyst_l128.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.57",
+"value": 2.5730084563602458
+},
+"hx.hystslow_l128.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.59",
+"value": 0.588598896833191
+},
+"hx.hystslow_l128.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.58",
+"value": 0.579585138207085
+},
+"hx.hystslow_l128.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.09",
+"value": 0.08523121499455172
+},
+"hx.hystslow_l128.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.06",
+"value": 0.06302662735086818
+},
+"hx.hystslow_l128.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.88",
+"value": 1.8792973416062164
+},
+"hx.hystslow_l128.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.86",
+"value": 1.8627616545914412
+},
+"hx.hystslow_l128.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.63",
+"value": 0.6285510944672338
+},
+"hx.hystslow_l128.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.61",
+"value": 0.6110181033872762
+},
+"hx.hystslow_l128.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.72",
+"value": 2.7199699842681917
+},
+"hx.hystslow_l128.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.70",
+"value": 2.702436993188235
+},
+"hx.j2.best.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.93",
+"value": 0.9268853656405922
+},
+"hx.j2.best.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.15",
+"value": 0.1544866377764793
+},
+"hx.j2.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.22",
+"value": 0.2245259691436118
+},
+"hx.j2.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.02",
+"value": 0.021830565770869035
+},
+"hx.kz_lin_r1000_l128.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.86",
+"value": 0.8619272256946651
+},
+"hx.kz_lin_r1000_l128.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.85",
+"value": 0.8464577790909682
+},
+"hx.kz_lin_r1000_l128.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.12",
+"value": 0.1228909943199981
+},
+"hx.kz_lin_r1000_l128.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.07",
+"value": 0.0712834517538407
+},
+"hx.kz_lin_r1000_l128.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.52",
+"value": 1.5187661149064005
+},
+"hx.kz_lin_r1000_l128.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.51",
+"value": 1.5076185081274596
+},
+"hx.kz_lin_r1000_l128.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.59",
+"value": 0.5904764784836314
+},
+"hx.kz_lin_r1000_l128.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.58",
+"value": 0.578195973220958
+},
+"hx.kz_lin_r1000_l128.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.42",
+"value": 2.4207898420353184
+},
+"hx.kz_lin_r1000_l128.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.41",
+"value": 2.410169326876755
+},
+"hx.kz_lin_r2500_l128.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.61",
+"value": 0.6090437237511459
+},
+"hx.kz_lin_r2500_l128.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.59",
+"value": 0.5870896991490908
+},
+"hx.kz_lin_r2500_l128.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.13",
+"value": 0.13127841777523536
+},
+"hx.kz_lin_r2500_l128.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.05",
+"value": 0.04873342838215993
+},
+"hx.kz_lin_r2500_l128.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.20",
+"value": 1.200320619954892
+},
+"hx.kz_lin_r2500_l128.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.18",
+"value": 1.1769285271613388
+},
+"hx.kz_lin_r2500_l128.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.98",
+"value": 0.9826997003761219
+},
+"hx.kz_lin_r2500_l128.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.96",
+"value": 0.9647579950274217
+},
+"hx.kz_lin_r2500_l128.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.04",
+"value": 2.035820523806781
+},
+"hx.kz_lin_r2500_l128.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.01",
+"value": 2.0127206445448187
+},
+"hx.kz_lin_r400_l128.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.89",
+"value": 0.8899008835461605
+},
+"hx.kz_lin_r400_l128.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.81",
+"value": 0.8083518567853913
+},
+"hx.kz_lin_r400_l128.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.15",
+"value": 0.14685173677395316
+},
+"hx.kz_lin_r400_l128.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.05",
+"value": 0.05082988466259093
+},
+"hx.kz_lin_r400_l128.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.79",
+"value": 1.7946951349509632
+},
+"hx.kz_lin_r400_l128.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.71",
+"value": 1.7135258610034332
+},
+"hx.kz_lin_r400_l128.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.43",
+"value": 0.4336931939880501
+},
+"hx.kz_lin_r400_l128.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.36",
+"value": 0.359889619424154
+},
+"hx.kz_lin_r400_l128.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.65",
+"value": 2.6494000365757784
+},
+"hx.kz_lin_r400_l128.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.57",
+"value": 2.5684831718583405
+},
+"hx.kz_lin_r6000_l128.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.26",
+"value": 0.26260327443022946
+},
+"hx.kz_lin_r6000_l128.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.24",
+"value": 0.24051914421066875
+},
+"hx.kz_lin_r6000_l128.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.11",
+"value": 0.10653433109281142
+},
+"hx.kz_lin_r6000_l128.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.05",
+"value": 0.053601809610079175
+},
+"hx.kz_lin_r6000_l128.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.84",
+"value": 0.843778462939752
+},
+"hx.kz_lin_r6000_l128.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.82",
+"value": 0.8221225277867682
+},
+"hx.kz_lin_r6000_l128.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.36",
+"value": 1.3593652754217482
+},
+"hx.kz_lin_r6000_l128.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.34",
+"value": 1.3357219957943667
+},
+"hx.kz_lin_r6000_l128.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.67",
+"value": 1.6730092448193212
+},
+"hx.kz_lin_r6000_l128.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.65",
+"value": 1.651353309666338
+},
+"hx.l128.best.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.06",
+"value": 1.0555618200067993
+},
+"hx.l128.best.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.24",
+"value": 0.24051914421066875
+},
+"hx.l128.bestratio.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "15",
+"value": 14.73493358085292
+},
+"hx.l128.bestratio.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "2.6",
+"value": 2.5922970845144837
+},
+"hx.potts.s1624": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.12",
+"value": 1.1206234280239098
+},
+"hx.pow3_l128.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.52",
+"value": 0.5210732500159347
+},
+"hx.pow3_l128.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.49",
+"value": 0.49365631875117627
+},
+"hx.pow3_l128.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.11",
+"value": 0.10707610480745816
+},
+"hx.pow3_l128.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.05",
+"value": 0.054065214521627755
+},
+"hx.pow3_l128.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.92",
+"value": 0.915496352412822
+},
+"hx.pow3_l128.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.89",
+"value": 0.8907323718978977
+},
+"hx.pow3_l128.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.49",
+"value": 0.49143405912285243
+},
+"hx.pow3_l128.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.47",
+"value": 0.46857724876750256
+},
+"hx.pow3_l128.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.95",
+"value": 1.9544583462278795
+},
+"hx.pow3_l128.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.93",
+"value": 1.9288586184518572
+},
+"hx.pulse_l128.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.06",
+"value": 1.0555618200067993
+},
+"hx.pulse_l128.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.01",
+"value": 1.0101684595687679
+},
+"hx.pulse_l128.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.16",
+"value": 0.16247935179217474
+},
+"hx.pulse_l128.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.07",
+"value": 0.06676525136917649
+},
+"hx.pulse_l128.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.37",
+"value": 1.3731143184991834
+},
+"hx.pulse_l128.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.32",
+"value": 1.3218504185271374
+},
+"hx.pulse_l128.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.80",
+"value": 1.7990798300786406
+},
+"hx.pulse_l128.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.75",
+"value": 1.748881698288904
+},
+"hx.pulse_l128.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.57",
+"value": 1.5663094800922144
+},
+"hx.pulse_l128.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.52",
+"value": 1.5158400176785327
+},
+"hx.slowramp_l64.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.07",
+"value": 0.07402040593727217
+},
+"hx.slowramp_l64.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.07",
+"value": 0.06757122747389083
+},
+"hx.slowramp_l64.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.05",
+"value": 0.0526652968670202
+},
+"hx.slowramp_l64.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.04",
+"value": 0.037731350096731765
+},
+"hx.slowramp_l64.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.50",
+"value": 0.5019583627501716
+},
+"hx.slowramp_l64.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.49",
+"value": 0.48877949466860604
+},
+"hx.slowramp_l64.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.05",
+"value": 0.04829669189695689
+},
+"hx.slowramp_l64.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.04",
+"value": 0.042447081280226194
+},
+"hx.slowramp_l64.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.61",
+"value": 1.6084206771899985
+},
+"hx.slowramp_l64.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.60",
+"value": 1.595241809108433
+},
+"hx.smallpulse_l64.cross.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.07",
+"value": 0.06508929121236001
+},
+"hx.smallpulse_l64.cross.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.05",
+"value": 0.05186192444672801
+},
+"hx.smallpulse_l64.emu.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.05",
+"value": 0.0532482860003228
+},
+"hx.smallpulse_l64.emu.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.04",
+"value": 0.036415916675709877
+},
+"hx.smallpulse_l64.fss.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.46",
+"value": 0.45831317032777863
+},
+"hx.smallpulse_l64.fss.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.44",
+"value": 0.4400497207459839
+},
+"hx.smallpulse_l64.sa.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.04",
+"value": 0.041098683096730176
+},
+"hx.smallpulse_l64.sa.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "0.04",
+"value": 0.037856326258666965
+},
+"hx.smallpulse_l64.two.max": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.60",
+"value": 1.6022967191773525
+},
+"hx.smallpulse_l64.two.min": {
+"source": "studies/protocol/{MAIN_OUT,REP_OUT_s1,REP_OUT_s2}: small_*.npz, score.json (history_extrap.py)",
+"text": "1.58",
+"value": 1.5840332695955575
 },
 "lgx.fact.Wtau.min": {
 "source": "studies/factorial/configs/full.json train.r1.K over studies/factorial/gate/tau_r4.jsonl tau_max (min over micro/F3/C4r5 x L = 8, 16)",
@@ -5863,26 +6033,6 @@
 "source": "studies/headtohead/MAIN_OUT/s*/score.json equilibrium.summary.<emu,m3,m3c4>.n_cells_L64 (min over contracts)",
 "text": "24",
 "value": 24
-},
-"lgx.rep.nn2.nbetter.w": {
-"source": "same, as a word",
-"text": "two",
-"value": 2
-},
-"lp.bandlo.max": {
-"source": "same, max",
-"text": "58.1",
-"value": 58.118725400360326
-},
-"lp.bandlo.min": {
-"source": "studies/driven_xi_long/OUT/score.json (data set 0), studies/driven_long_c12/OUT_c1/score.json, studies/driven_long_c12/OUT_c2/score.json: truth.256.train_band.lo_max, min over 9 (data set, period)",
-"text": "31.5",
-"value": 31.480890668820923
-},
-"lp.ctr.fav": {
-"source": "same: contrasts favouring the emulator with intervals above zero",
-"text": "525",
-"value": 525
 },
 "lp.ctr.finite": {
 "source": "same: finite-window comparisons",
@@ -6604,11 +6754,6 @@
 "text": "26.6",
 "value": 26.630263745120242
 },
-"mt.drv.eqscal": {
-"source": "leading equilibrium scaling (128/24)^(-1/4) (2 beta/nu = 1/4)",
-"text": "0.66",
-"value": 0.6580370064762462
-},
 "mt.drv.r.fsst": {
 "source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.cycles.methods.fss_t.rel_A_m (one decimal, prose)",
 "text": "+12.6",
@@ -6633,16 +6778,6 @@
 "source": "studies/verification/h2h_inh_proto/round7/r7_primary.json: ratio of the two window means",
 "text": "15",
 "value": 15.2894856596644
-},
-"mt.drv.wm2.emu.max": {
-"source": "same, max",
-"text": "0.025",
-"value": 0.024896911311661826
-},
-"mt.drv.wm2.emu.min": {
-"source": "studies/protocol/MAIN_OUT/score.json protocols.hyst_L128.curves emu*_m2: mean over cycles 8-23, min",
-"text": "0.023",
-"value": 0.022937450379831716
 },
 "mt.drv.wm2.l24": {
 "source": "studies/verification/h2h_inh_proto/round7/r7_primary.json hyst.small_L24.mean_m2",
@@ -6719,20 +6854,10 @@
 "text": "-0.069",
 "value": -0.06913645563917717
 },
-"mt.hh.m2.L128.sd": {
-"source": "same, sd over the nine units",
-"text": "0.048",
-"value": 0.04797923837518292
-},
 "mt.hh.m2.L64.mean": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json ... E_m2_L64.mean (sign flipped)",
 "text": "+0.0001",
 "value": 7.498353288045958e-05
-},
-"mt.hh.m2.L64.sd": {
-"source": "same, sd over the nine units",
-"text": "0.021",
-"value": 0.020923502878140432
 },
 "mt.hh.q.ds": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.m4.Eq_L128.mean (dynamic scaling)",
@@ -6758,11 +6883,6 @@
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.m3*.Eq_L128.mean, min",
 "text": "0.43",
 "value": 0.42764192819595337
-},
-"mt.j2.r.fsst": {
-"source": "studies/protocol_j2/I9_OUT_s0/score.json protocols.hyst_L128.cycles.methods.fss_t.rel_A_m",
-"text": "+12.8",
-"value": 12.813778206901645
 },
 "mt.j2.r.m3": {
 "source": "studies/protocol_j2/I9_OUT_s0/score.json protocols.hyst_L128.cycles.methods.m3.rel_A_m",
@@ -7284,11 +7404,6 @@
 "text": "223.5",
 "value": 223.5227350496351
 },
-"n11.hs.qb.r.p": {
-"source": "same: p",
-"text": "7.7\\times10^{-20}",
-"value": 7.678087255952893e-20
-},
 "n11.hs.qb.r.rho": {
 "source": "studies/factorial_drive/OUT/score/hystslow_L128.json grid runs arm nllm; factorial/analysis.py c3_interaction (y = log(abs_r + floor)) vs studies/factorial/out_full/summary.json analysis.C3.interaction_table: Spearman rho of the 12 residuals",
 "text": "+0.70",
@@ -7313,16 +7428,6 @@
 "source": "studies/factorial_drive/OUT/score/P1600_L128.json runs rf9_ar4_h2_nllm_r1_s* vs rf5_ar4_h1_nllm_r1_s*: mean D of y_r = log(|r| + f_r) over 5 seeds",
 "text": "-0.61",
 "value": -0.61164928129775
-},
-"n11.p16.qa.mr.yr.bhi": {
-"source": "same",
-"text": "-0.23",
-"value": -0.23100153078511976
-},
-"n11.p16.qa.mr.yr.blo": {
-"source": "same, Bonferroni 98.75% t interval (df 4)",
-"text": "-0.99",
-"value": -0.9922970318103802
 },
 "n11.p16.qa.mr.yr.hi": {
 "source": "same",
@@ -7369,30 +7474,10 @@
 "text": "-0.89",
 "value": -0.8941779199798748
 },
-"n11.p16b.qa.mr.yE.hi": {
-"source": "same",
-"text": "-0.60",
-"value": -0.5973332439419453
-},
-"n11.p16b.qa.mr.yE.lo": {
-"source": "same, 95% t interval (df 4)",
-"text": "-1.19",
-"value": -1.1910225960178042
-},
 "n11.p16b.qa.mr.yr": {
 "source": "studies/factorial_drive/OUT/score/P1600_L256.json runs rf9_ar4_h2_nllm_r1_s* vs rf5_ar4_h1_nllm_r1_s*: mean D of y_r = log(|r| + f_r) over 5 seeds",
 "text": "-0.67",
 "value": -0.668457843355194
-},
-"n11.p16b.qa.mr.yr.hi": {
-"source": "same",
-"text": "+0.09",
-"value": 0.08718211131371334
-},
-"n11.p16b.qa.mr.yr.lo": {
-"source": "same, 95% t interval (df 4)",
-"text": "-1.42",
-"value": -1.4240977980241012
 },
 "n11.p16b.qa.mr.yr.neg": {
 "source": "same: seeds with D < 0",
@@ -7404,70 +7489,20 @@
 "text": "-0.22",
 "value": -0.22300264102901224
 },
-"n11.p16b.qx.m.rf5h2_a.hi": {
-"source": "same",
-"text": "+0.86",
-"value": 0.8622257426745197
-},
-"n11.p16b.qx.m.rf5h2_a.lo": {
-"source": "same, 95% t interval (df 4)",
-"text": "-1.31",
-"value": -1.3082310247325442
-},
 "n11.p16b.qx.m.rf9h2_rf9h1": {
 "source": "studies/factorial_drive/OUT/score/P1600_L256.json runs rf9_ar4_h2_nllm_s* vs rf9_ar4_h1_nllm_s*: mean D of y_r",
 "text": "-1.22",
 "value": -1.2209858649977778
-},
-"n11.p16b.qx.m.rf9h2_rf9h1.hi": {
-"source": "same",
-"text": "-0.81",
-"value": -0.8087115166527038
-},
-"n11.p16b.qx.m.rf9h2_rf9h1.lo": {
-"source": "same, 95% t interval (df 4)",
-"text": "-1.63",
-"value": -1.6332602133428518
 },
 "n11.p64.qa.mr.yr": {
 "source": "studies/factorial_drive/OUT/score/P6400_L128.json runs rf9_ar4_h2_nllm_r1_s* vs rf5_ar4_h1_nllm_r1_s*: mean D of y_r = log(|r| + f_r) over 5 seeds",
 "text": "-0.41",
 "value": -0.40538830621188654
 },
-"n11.p64.qa.mr.yr.bhi": {
-"source": "same",
-"text": "+0.20",
-"value": 0.20100674307744376
-},
-"n11.p64.qa.mr.yr.blo": {
-"source": "same, Bonferroni 98.75% t interval (df 4)",
-"text": "-1.01",
-"value": -1.0117833555012168
-},
-"n11.p64.qa.mr.yr.hi": {
-"source": "same",
-"text": "-0.02",
-"value": -0.01517816029746033
-},
-"n11.p64.qa.mr.yr.lo": {
-"source": "same, 95% t interval (df 4)",
-"text": "-0.80",
-"value": -0.7955984521263127
-},
 "n11.p64.qx.mr.rf9h2_rf9h1": {
 "source": "studies/factorial_drive/OUT/score/P6400_L128.json runs rf9_ar4_h2_nllm_r1_s* vs rf9_ar4_h1_nllm_r1_s*: mean D of y_r",
 "text": "-1.24",
 "value": -1.243104810944332
-},
-"n11.p64.qx.mr.rf9h2_rf9h1.hi": {
-"source": "same",
-"text": "-0.96",
-"value": -0.957700322896923
-},
-"n11.p64.qx.mr.rf9h2_rf9h1.lo": {
-"source": "same, 95% t interval (df 4)",
-"text": "-1.53",
-"value": -1.5285092989917408
 },
 "n11.t2.h2h1.mr.n": {
 "source": "studies/factorial_drive/OUT/score/P1600_L128.json, P6400_L128.json: H2 - H1 seed-mean contrasts of y_r, RF 3/5/7/9 x 2 periods, arm nllm_r1",
@@ -7979,30 +8014,10 @@
 "text": "-1.47",
 "value": -1.4655552647880354
 },
-"n13.c0.dint.p1600.E.hi": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P1600|E_m2_phase'] (steady-state seeds, seed-level 95% t)",
-"text": "-1.31",
-"value": -1.3115309733846723
-},
-"n13.c0.dint.p1600.E.lo": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P1600|E_m2_phase'] (steady-state seeds, seed-level 95% t)",
-"text": "-1.62",
-"value": -1.6195795561913986
-},
 "n13.c0.dint.p1600.r": {
 "source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P1600|abs_r'] (steady-state seeds, seed-level 95% t)",
 "text": "-1.45",
 "value": -1.4525334528872502
-},
-"n13.c0.dint.p1600.r.hi": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P1600|abs_r'] (steady-state seeds, seed-level 95% t)",
-"text": "-1.28",
-"value": -1.2755801612639996
-},
-"n13.c0.dint.p1600.r.lo": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P1600|abs_r'] (steady-state seeds, seed-level 95% t)",
-"text": "-1.63",
-"value": -1.6294867445105008
 },
 "n13.c0.dint.p1600.r.n": {
 "source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P1600|abs_r'] (steady-state seeds, seed-level 95% t)",
@@ -8014,30 +8029,10 @@
 "text": "-3.04",
 "value": -3.041519276852013
 },
-"n13.c0.dint.p200.E.hi": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P200|E_m2_phase'] (steady-state seeds, seed-level 95% t)",
-"text": "-2.98",
-"value": -2.975043209435882
-},
-"n13.c0.dint.p200.E.lo": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P200|E_m2_phase'] (steady-state seeds, seed-level 95% t)",
-"text": "-3.11",
-"value": -3.107995344268144
-},
 "n13.c0.dint.p200.r": {
 "source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P200|abs_r'] (steady-state seeds, seed-level 95% t)",
 "text": "-8.16",
 "value": -8.157128966052333
-},
-"n13.c0.dint.p200.r.hi": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P200|abs_r'] (steady-state seeds, seed-level 95% t)",
-"text": "-7.42",
-"value": -7.424807632021168
-},
-"n13.c0.dint.p200.r.lo": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P200|abs_r'] (steady-state seeds, seed-level 95% t)",
-"text": "-8.89",
-"value": -8.889450300083498
 },
 "n13.c0.dint.p200.r.n": {
 "source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P200|abs_r'] (steady-state seeds, seed-level 95% t)",
@@ -8049,30 +8044,10 @@
 "text": "-2.81",
 "value": -2.809711519998689
 },
-"n13.c0.dint.p400.E.hi": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P400|E_m2_phase'] (steady-state seeds, seed-level 95% t)",
-"text": "-2.70",
-"value": -2.698246436523894
-},
-"n13.c0.dint.p400.E.lo": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P400|E_m2_phase'] (steady-state seeds, seed-level 95% t)",
-"text": "-2.92",
-"value": -2.921176603473484
-},
 "n13.c0.dint.p400.r": {
 "source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P400|abs_r'] (steady-state seeds, seed-level 95% t)",
 "text": "-5.97",
 "value": -5.970010313691454
-},
-"n13.c0.dint.p400.r.hi": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P400|abs_r'] (steady-state seeds, seed-level 95% t)",
-"text": "-5.41",
-"value": -5.409126670923909
-},
-"n13.c0.dint.p400.r.lo": {
-"source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P400|abs_r'] (steady-state seeds, seed-level 95% t)",
-"text": "-6.53",
-"value": -6.530893956459
 },
 "n13.c0.dint.p400.r.n": {
 "source": "studies/drive_structure/OUT/score.json primary_family.tests['D_int|P400|abs_r'] (steady-state seeds, seed-level 95% t)",
@@ -9214,30 +9189,15 @@
 "text": "0.0157",
 "value": 0.01565243640435201
 },
-"n13.c0.val.floor.sd": {
-"source": "studies/drive_structure/OUT/score.json selection_summary[AR4-RF5-retrain]",
-"text": "0.0011",
-"value": 0.0010959939230452624
-},
 "n13.c0.val.rf5.mean": {
 "source": "studies/drive_structure/OUT/score.json selection_rule (criterion selection, steady state)",
 "text": "0.0146",
 "value": 0.014602953606906036
 },
-"n13.c0.val.rf5.sd": {
-"source": "studies/drive_structure/OUT/score.json selection_rule (criterion selection, steady state)",
-"text": "0.0012",
-"value": 0.0012099005599919238
-},
 "n13.c0.val.rf5h2.mean": {
 "source": "studies/drive_structure/OUT/score.json selection_rule (criterion selection, steady state)",
 "text": "0.0143",
 "value": 0.014326521311886609
-},
-"n13.c0.val.rf5h2.sd": {
-"source": "studies/drive_structure/OUT/score.json selection_rule (criterion selection, steady state)",
-"text": "0.0014",
-"value": 0.0014292530642058495
 },
 "n13.c0.val.rf7.mean": {
 "source": "studies/drive_structure/OUT/score.json selection_rule (criterion selection, steady state)",
@@ -9504,30 +9464,15 @@
 "text": "0.0163",
 "value": 0.016250845277583043
 },
-"n13.c1.val.floor.sd": {
-"source": "studies/drive_structure/OUT_c1/score.json selection_summary[AR4-RF5]",
-"text": "0.0009",
-"value": 0.0008569412221506056
-},
 "n13.c1.val.rf5.mean": {
 "source": "studies/drive_structure/OUT_c1/score.json selection_rule (criterion selection, steady state)",
 "text": "0.0152",
 "value": 0.015246505053558698
 },
-"n13.c1.val.rf5.sd": {
-"source": "studies/drive_structure/OUT_c1/score.json selection_rule (criterion selection, steady state)",
-"text": "0.0006",
-"value": 0.0006109289630538635
-},
 "n13.c1.val.rf5h2.mean": {
 "source": "studies/drive_structure/OUT_c1/score.json selection_rule (criterion selection, steady state)",
 "text": "0.0148",
 "value": 0.01481557235820219
-},
-"n13.c1.val.rf5h2.sd": {
-"source": "studies/drive_structure/OUT_c1/score.json selection_rule (criterion selection, steady state)",
-"text": "0.0009",
-"value": 0.0009080801995055087
 },
 "n13.c1.val.rf7.mean": {
 "source": "studies/drive_structure/OUT_c1/score.json selection_rule (criterion selection, steady state)",
@@ -9794,30 +9739,15 @@
 "text": "0.0161",
 "value": 0.01611878442033416
 },
-"n13.c2.val.floor.sd": {
-"source": "studies/drive_structure/OUT_c2/score.json selection_summary[AR4-RF5]",
-"text": "0.0008",
-"value": 0.0008132732525977809
-},
 "n13.c2.val.rf5.mean": {
 "source": "studies/drive_structure/OUT_c2/score.json selection_rule (criterion selection, steady state)",
 "text": "0.0166",
 "value": 0.016607979972225923
 },
-"n13.c2.val.rf5.sd": {
-"source": "studies/drive_structure/OUT_c2/score.json selection_rule (criterion selection, steady state)",
-"text": "0.0004",
-"value": 0.00039567835364190407
-},
 "n13.c2.val.rf5h2.mean": {
 "source": "studies/drive_structure/OUT_c2/score.json selection_rule (criterion selection, steady state)",
 "text": "0.0166",
 "value": 0.016636438900604844
-},
-"n13.c2.val.rf5h2.sd": {
-"source": "studies/drive_structure/OUT_c2/score.json selection_rule (criterion selection, steady state)",
-"text": "0.0012",
-"value": 0.0011853874056663286
 },
 "n13.c2.val.rf7.mean": {
 "source": "studies/drive_structure/OUT_c2/score.json selection_rule (criterion selection, steady state)",
@@ -9843,26 +9773,6 @@
 "source": "studies/drive_structure/OUT, OUT_c1, OUT_c2 (contracts 0, 1, 2)",
 "text": "three",
 "value": 3
-},
-"n14.cal.hi": {
-"source": "studies/why_spatial/SPAT_OUT/why_spatial.json checks.calibration_IL.hi",
-"text": "1.12",
-"value": 1.1153
-},
-"n14.cal.lo": {
-"source": "studies/why_spatial/SPAT_OUT/why_spatial.json checks.calibration_IL.lo",
-"text": "0.91",
-"value": 0.914051
-},
-"n14.cal.n": {
-"source": "studies/why_spatial/SPAT_OUT/why_spatial.json checks.calibration_IL.n",
-"text": "195",
-"value": 195
-},
-"n14.cal.rms": {
-"source": "studies/why_spatial/SPAT_OUT/why_spatial.json checks.calibration_IL.rms (half-split / bootstrap SE, expected 1)",
-"text": "1.00",
-"value": 1.00463
 },
 "n14.fin.emu.first.none": {
 "source": "studies/why_spatial/SPAT_OUT/why_spatial.json first_R.window.first_resolved undefined (no R resolved)",
@@ -10049,11 +9959,6 @@
 "text": "5.0",
 "value": 5.035588533835211
 },
-"n14b.gdf": {
-"source": "studies/spatial_groups/SGR/sgr.json degrees of freedom per run of the group variance (G - 1); the half-split has 1",
-"text": "39",
-"value": 39
-},
 "n14b.gsize": {
 "source": "studies/spatial_groups/SGR/sgr.json chains per group",
 "text": "33",
@@ -10073,16 +9978,6 @@
 "source": "studies/spatial_groups/SGR/sgr.json total deficit 100 x (1 - exp(I_all log ratio)), %",
 "text": "4.7",
 "value": 4.671438647456955
-},
-"n14b.null2k.fp.max": {
-"source": "studies/spatial_groups/SGR/sgr.json same, max",
-"text": "0.06",
-"value": 0.058
-},
-"n14b.null2k.fp.min": {
-"source": "studies/spatial_groups/SGR/sgr.json studies/verification/e7_n14b_20261209/v4_null_width.log: I(R) false-positive rate, 2000 splits, both studies, min over P and R",
-"text": "0.04",
-"value": 0.042
 },
 "n14b.nunits": {
 "source": "studies/spatial_groups/SGR/sgr.json model units per period (6 + 3 seeds)",
@@ -10123,16 +10018,6 @@
 "source": "studies/spatial_groups/SGR/sgr.json P 1600: families.emu.sk.window[j = 1].mean (log ratio)",
 "text": "-0.027",
 "value": -0.027452672050613993
-},
-"n14b.p1600.sk1.hi": {
-"source": "studies/spatial_groups/SGR/sgr.json same, hi",
-"text": "-0.013",
-"value": -0.0127847
-},
-"n14b.p1600.sk1.lo": {
-"source": "studies/spatial_groups/SGR/sgr.json same, lo",
-"text": "-0.042",
-"value": -0.0421207
 },
 "n14b.p1600.skmid.max": {
 "source": "studies/spatial_groups/SGR/sgr.json same, max",
@@ -10179,16 +10064,6 @@
 "text": "-0.042",
 "value": -0.042401607042520356
 },
-"n14b.p400.sk1.hi": {
-"source": "studies/spatial_groups/SGR/sgr.json same, hi",
-"text": "-0.023",
-"value": -0.0234331
-},
-"n14b.p400.sk1.lo": {
-"source": "studies/spatial_groups/SGR/sgr.json same, lo",
-"text": "-0.061",
-"value": -0.0613701
-},
 "n14b.p400.skmid.max": {
 "source": "studies/spatial_groups/SGR/sgr.json same, max",
 "text": "+0.038",
@@ -10209,20 +10084,10 @@
 "text": "+4.7",
 "value": 4.679135383503041
 },
-"n14b.xref.p1600.az": {
-"source": "studies/spatial_groups/SGR/sgr.json same, z (chain-bootstrap SDs)",
-"text": "+3.2",
-"value": 3.2334947907715565
-},
 "n14b.xref.p1600.dpct": {
 "source": "studies/spatial_groups/SGR/sgr.json E7 / N14b reference window <m^2> - 1, %",
 "text": "+4.4",
 "value": 4.401865216211687
-},
-"n14b.xref.p1600.z": {
-"source": "studies/spatial_groups/SGR/sgr.json difference / sqrt(sd_a^2 + sd_b^2) (chain-bootstrap SDs)",
-"text": "+3.2",
-"value": 3.1938428360266977
 },
 "n15.amp015.E.max": {
 "source": "same, max",
@@ -10619,16 +10484,6 @@
 "text": "0.0917",
 "value": 0.09169388563645006
 },
-"n15.ls.p200.st.m2r.max": {
-"source": "same, max",
-"text": "1.025",
-"value": 1.0246105108616794
-},
-"n15.ls.p200.st.m2r.min": {
-"source": "E8 (L = 16-64) and N12 contract 0 (L = 128, 256), P = 200: window-mean m^2 ratio, units with reference and model periodic-stationary (17 of 18), min",
-"text": "0.948",
-"value": 0.9481716815864001
-},
 "n15.main.supp": {
 "source": "studies/driven_short_long/OUT_c0/score.json P.200: small.24.m2w / truth.128.m2w (A = 0.25, centre 2.27)",
 "text": "15.6",
@@ -10719,315 +10574,105 @@
 "text": "-0.163",
 "value": -0.1631202623744521
 },
-"n16.B1.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.139",
-"value": -0.13860151432913206
-},
-"n16.B1.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.188",
-"value": -0.18763901041977213
-},
 "n16.B1.p200.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.200.models.B1_L128.r.point",
 "text": "-0.175",
 "value": -0.17527209881477002
-},
-"n16.B1.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.147",
-"value": -0.14653900258765692
-},
-"n16.B1.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.204",
-"value": -0.2040051950418831
 },
 "n16.B1.p400.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.400.models.B1_L128.r.point",
 "text": "-0.183",
 "value": -0.18277087185401297
 },
-"n16.B1.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.158",
-"value": -0.1580447598203627
-},
-"n16.B1.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.207",
-"value": -0.20749698388766324
-},
 "n16.B2.p1600.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.1600.models.B2_L128.r.point",
 "text": "+0.046",
 "value": 0.04578172014898674
-},
-"n16.B2.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.074",
-"value": 0.07381640541045885
-},
-"n16.B2.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.018",
-"value": 0.017747034887514626
 },
 "n16.B2.p200.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.200.models.B2_L128.r.point",
 "text": "+0.106",
 "value": 0.10585131172745132
 },
-"n16.B2.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.144",
-"value": 0.1439655639568147
-},
-"n16.B2.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.068",
-"value": 0.06773705949808795
-},
 "n16.B2.p400.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.400.models.B2_L128.r.point",
 "text": "+0.031",
 "value": 0.03144795154894919
-},
-"n16.B2.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.062",
-"value": 0.062066632284556965
-},
-"n16.B2.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.001",
-"value": 0.000829270813341422
 },
 "n16.B3.p1600.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.1600.models.B3_L128.r.point",
 "text": "-0.098",
 "value": -0.09843440050811869
 },
-"n16.B3.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.072",
-"value": -0.07206188494767389
-},
-"n16.B3.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.125",
-"value": -0.12480691606856349
-},
 "n16.B3.p200.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.200.models.B3_L128.r.point",
 "text": "-0.095",
 "value": -0.0946373658058437
-},
-"n16.B3.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.064",
-"value": -0.06362021628592783
-},
-"n16.B3.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.126",
-"value": -0.12565451532575955
 },
 "n16.B3.p400.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.400.models.B3_L128.r.point",
 "text": "-0.105",
 "value": -0.10528377591533333
 },
-"n16.B3.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.080",
-"value": -0.08004797704880875
-},
-"n16.B3.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.131",
-"value": -0.1305195747818579
-},
 "n16.B3p.p1600.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.1600.models.B3p_L128.r.point",
 "text": "+0.269",
 "value": 0.2689257774663891
-},
-"n16.B3p.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.304",
-"value": 0.3037067669531474
-},
-"n16.B3p.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.234",
-"value": 0.23414478797963084
 },
 "n16.B3p.p200.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.200.models.B3p_L128.r.point",
 "text": "+0.610",
 "value": 0.610303658286905
 },
-"n16.B3p.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.667",
-"value": 0.6669793589186166
-},
-"n16.B3p.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.554",
-"value": 0.5536279576551935
-},
 "n16.B3p.p400.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.400.models.B3p_L128.r.point",
 "text": "+0.343",
 "value": 0.3425761742106752
-},
-"n16.B3p.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.383",
-"value": 0.3831018049323542
-},
-"n16.B3p.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.302",
-"value": 0.30205054348899624
 },
 "n16.B4.p1600.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.1600.models.B4_L128.r.point",
 "text": "-0.439",
 "value": -0.4389604374897019
 },
-"n16.B4.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.425",
-"value": -0.42542540989983835
-},
-"n16.B4.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.452",
-"value": -0.4524954650795655
-},
 "n16.B4.p200.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.200.models.B4_L128.r.point",
 "text": "+3.263",
 "value": 3.263440660437719
-},
-"n16.B4.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "+3.371",
-"value": 3.3706273533819524
-},
-"n16.B4.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "+3.156",
-"value": 3.1562539674934853
 },
 "n16.B4.p400.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.400.models.B4_L128.r.point",
 "text": "+1.414",
 "value": 1.4136553461600738
 },
-"n16.B4.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+1.468",
-"value": 1.4675068788224832
-},
-"n16.B4.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "+1.360",
-"value": 1.3598038134976644
-},
 "n16.B4c.p1600.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.1600.models.B4c_L128.r.point",
 "text": "-0.299",
 "value": -0.2993381987216531
-},
-"n16.B4c.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.282",
-"value": -0.2824736837563227
-},
-"n16.B4c.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.316",
-"value": -0.31620271368698355
 },
 "n16.B4c.p200.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.200.models.B4c_L128.r.point",
 "text": "+3.751",
 "value": 3.7508792049728052
 },
-"n16.B4c.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "+3.870",
-"value": 3.8703638592967584
-},
-"n16.B4c.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "+3.631",
-"value": 3.631394550648852
-},
 "n16.B4c.p400.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.400.models.B4c_L128.r.point",
 "text": "+1.722",
 "value": 1.722438453771216
-},
-"n16.B4c.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+1.785",
-"value": 1.785228456493423
-},
-"n16.B4c.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "+1.660",
-"value": 1.659648451049009
 },
 "n16.C4r5.p1600.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.1600.models.C4r5_L128.r.point",
 "text": "-0.103",
 "value": -0.10305974633815262
 },
-"n16.C4r5.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.077",
-"value": -0.07730988190095027
-},
-"n16.C4r5.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.129",
-"value": -0.12880961077535497
-},
 "n16.C4r5.p200.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.200.models.C4r5_L128.r.point",
 "text": "-0.054",
 "value": -0.054006227114904104
 },
-"n16.C4r5.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.020",
-"value": -0.01998443843678689
-},
-"n16.C4r5.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.088",
-"value": -0.08802801579302132
-},
 "n16.C4r5.p400.r": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.400.models.C4r5_L128.r.point",
 "text": "-0.078",
 "value": -0.07838672298174687
-},
-"n16.C4r5.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.049",
-"value": -0.04932463801892786
-},
-"n16.C4r5.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.107",
-"value": -0.10744880794456588
 },
 "n16.base.B1.n": {
 "source": "studies/local_kernel/OUT_dxi/score.json: P.<P>.baselines.128.<b>.paired.emu_s4_L128 labels, steady-state units (4 extrapolations x 2 metrics)",
@@ -11284,45 +10929,15 @@
 "text": "-0.047",
 "value": -0.04686399428024297
 },
-"n16.pair.B2_C4r5.p1600.dE.hi": {
-"source": "same, ci95[1]",
-"text": "-0.018",
-"value": -0.018432713752761756
-},
-"n16.pair.B2_C4r5.p1600.dE.lo": {
-"source": "same, ci95[0]",
-"text": "-0.075",
-"value": -0.07529527480772417
-},
 "n16.pair.B2_C4r5.p1600.dr": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.1600.model_pairs.B2_vs_C4r5.d_abs_r.point",
 "text": "-0.057",
 "value": -0.05727802618916589
 },
-"n16.pair.B2_C4r5.p1600.dr.hi": {
-"source": "same, ci95[1]",
-"text": "-0.011",
-"value": -0.011104495576034934
-},
-"n16.pair.B2_C4r5.p1600.dr.lo": {
-"source": "same, ci95[0]",
-"text": "-0.103",
-"value": -0.10345155680229684
-},
 "n16.pair.B3_C4r5.p200.dr": {
 "source": "studies/local_kernel/OUT_dxi/score_families.json: P.200.model_pairs.B3_vs_C4r5.d_abs_r.point",
 "text": "+0.041",
 "value": 0.040631138690939594
-},
-"n16.pair.B3_C4r5.p200.dr.hi": {
-"source": "same, ci95[1]",
-"text": "+0.073",
-"value": 0.07337630057139027
-},
-"n16.pair.B3_C4r5.p200.dr.lo": {
-"source": "same, ci95[0]",
-"text": "+0.008",
-"value": 0.007885976810488915
 },
 "n2.fit.quench.max": {
 "source": "studies/protocol_baseline2/MAIN_OUT/fit/fit.json kinetic.quench_resid_rms (max over L=8,16,24)",
@@ -11589,56 +11204,6 @@
 "text": "1.3",
 "value": 1.3009534530857663
 },
-"n3.i5.dilres.s1": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_dilres_vs_emu units[0].delta",
-"text": "0.958",
-"value": 0.958435095846653
-},
-"n3.i5.dilres.s1.hi": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_dilres_vs_emu units[0].ci95[1]",
-"text": "0.970",
-"value": 0.9695594486376338
-},
-"n3.i5.dilres.s1.lo": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_dilres_vs_emu units[0].ci95[0]",
-"text": "0.947",
-"value": 0.9473107430556722
-},
-"n3.i5.dilres.s2": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_dilres_vs_emu units[1].delta",
-"text": "2.983",
-"value": 2.982532328926027
-},
-"n3.i5.dilres.s3": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_dilres_vs_emu units[2].delta",
-"text": "4.228",
-"value": 4.227835536003113
-},
-"n3.i5.mpnn.s1": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_mpnn_vs_emu units[0].delta",
-"text": "0.096",
-"value": 0.09551448374986649
-},
-"n3.i5.mpnn.s1.hi": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_mpnn_vs_emu units[0].ci95[1]",
-"text": "0.102",
-"value": 0.10202945796268706
-},
-"n3.i5.mpnn.s1.lo": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_mpnn_vs_emu units[0].ci95[0]",
-"text": "0.089",
-"value": 0.08899950953704591
-},
-"n3.i5.mpnn.s2": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_mpnn_vs_emu units[1].delta",
-"text": "0.140",
-"value": 0.1401486312970519
-},
-"n3.i5.mpnn.s3": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I5_mpnn_vs_emu units[2].delta",
-"text": "0.019",
-"value": 0.019045837223529816
-},
 "n3.i9.dilres.s2": {
 "source": "studies/ml_baselines/MAIN_OUT/decision.json I9_dilres_vs_emu units[1].delta",
 "text": "15.08",
@@ -11648,11 +11213,6 @@
 "source": "studies/ml_baselines/MAIN_OUT/decision.json I9_dilres_vs_emu units[2].delta",
 "text": "12.79",
 "value": 12.79268727903095
-},
-"n3.i9.mpnn.s1": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I9_mpnn_vs_emu units[0].delta",
-"text": "-0.01",
-"value": -0.007291567026162293
 },
 "n3.i9.mpnn.s1.hi": {
 "source": "studies/ml_baselines/MAIN_OUT/decision.json I9_mpnn_vs_emu units[0].ci95[1]",
@@ -11669,11 +11229,6 @@
 "text": "-0.007",
 "value": -0.007291567026162293
 },
-"n3.i9.mpnn.s2": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I9_mpnn_vs_emu units[1].delta",
-"text": "0.21",
-"value": 0.209354391045656
-},
 "n3.i9.mpnn.s2.hi": {
 "source": "studies/ml_baselines/MAIN_OUT/decision.json I9_mpnn_vs_emu units[1].ci95[1]",
 "text": "0.29",
@@ -11688,11 +11243,6 @@
 "source": "studies/ml_baselines/MAIN_OUT/decision.json I9_mpnn_vs_emu units[1].delta (signed, tab:units)",
 "text": "+0.209",
 "value": 0.209354391045656
-},
-"n3.i9.mpnn.s3": {
-"source": "studies/ml_baselines/MAIN_OUT/decision.json I9_mpnn_vs_emu units[2].delta",
-"text": "0.03",
-"value": 0.03245935270486755
 },
 "n3.i9.mpnn.s3.hi": {
 "source": "studies/ml_baselines/MAIN_OUT/decision.json I9_mpnn_vs_emu units[2].ci95[1]",
@@ -11964,20 +11514,15 @@
 "text": "-0.083",
 "value": -0.08266137850328448
 },
-"n3.r.p200.emu.s1": {
-"source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.hyst_L128.cycles.methods.emu.rel_A_m",
-"text": "-0.030",
-"value": -0.029957560962715735
+"n3.r.p200.mpnn.max": {
+"source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.hyst_L128.cycles.methods.mpnn*.rel_A_m (max)",
+"text": "+0.263",
+"value": 0.263187323889712
 },
-"n3.r.p200.emu.s2": {
-"source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.hyst_L128.cycles.methods.emu_s2.rel_A_m",
-"text": "-0.054",
-"value": -0.05383293284405599
-},
-"n3.r.p200.emu.s3": {
-"source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.hyst_L128.cycles.methods.emu_s3.rel_A_m",
-"text": "-0.083",
-"value": -0.08266137850328448
+"n3.r.p200.mpnn.min": {
+"source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.hyst_L128.cycles.methods.mpnn*.rel_A_m (min)",
+"text": "-0.115",
+"value": -0.11512073120815203
 },
 "n3.r.p200.mpnn.s1": {
 "source": "studies/ml_baselines/MAIN_OUT/i9/score_i9.json protocols.hyst_L128.cycles.methods.mpnn_s1.rel_A_m",
@@ -12344,20 +11889,10 @@
 "text": "0.065",
 "value": 0.06468464185794194
 },
-"nc12.d1.hyst.E.emu.sd": {
-"source": "studies/backbone_nn_c12/SUMMARY.json seed_stats contract_1 hyst_L128 E_m2_emulator_same_seed sd (ddof 1)",
-"text": "0.023",
-"value": 0.023349451492775918
-},
 "nc12.d1.hyst.E.mpnn.m": {
 "source": "studies/backbone_nn_c12/SUMMARY.json seed_stats contract_1 hyst_L128 E_m2_mpnn mean (n = 3)",
 "text": "0.198",
 "value": 0.19824849317471185
-},
-"nc12.d1.hyst.E.mpnn.sd": {
-"source": "studies/backbone_nn_c12/SUMMARY.json seed_stats contract_1 hyst_L128 E_m2_mpnn sd (ddof 1)",
-"text": "0.117",
-"value": 0.11719029708313579
 },
 "nc12.d1.hyst.mpnn.max": {
 "source": "studies/backbone_nn_c12/SUMMARY.json rows contract 1 hyst_L128 E_m2_full_record (max over model seeds)",
@@ -12469,20 +12004,10 @@
 "text": "0.057",
 "value": 0.05745519573489825
 },
-"nc12.d2.hyst.E.emu.sd": {
-"source": "studies/backbone_nn_c12/SUMMARY.json seed_stats contract_2 hyst_L128 E_m2_emulator_same_seed sd (ddof 1)",
-"text": "0.002",
-"value": 0.0021300163746179415
-},
 "nc12.d2.hyst.E.mpnn.m": {
 "source": "studies/backbone_nn_c12/SUMMARY.json seed_stats contract_2 hyst_L128 E_m2_mpnn mean (n = 3)",
 "text": "0.156",
 "value": 0.15643448382616043
-},
-"nc12.d2.hyst.E.mpnn.sd": {
-"source": "studies/backbone_nn_c12/SUMMARY.json seed_stats contract_2 hyst_L128 E_m2_mpnn sd (ddof 1)",
-"text": "0.098",
-"value": 0.09792104777992668
 },
 "nc12.d2.hyst.mpnn.max": {
 "source": "studies/backbone_nn_c12/SUMMARY.json rows contract 2 hyst_L128 E_m2_full_record (max over model seeds)",
@@ -12629,11 +12154,6 @@
 "text": "5",
 "value": 5
 },
-"nc12.hystslow.dE.pos.res": {
-"source": "same: interval entirely above zero",
-"text": "3",
-"value": 3
-},
 "nc12.nonper.dE.n": {
 "source": "studies/backbone_nn_c12/SUMMARY.json rows, non-periodic protocols: units x protocols with D_E_emu",
 "text": "48",
@@ -12643,16 +12163,6 @@
 "source": "same: D_E_emu < 0 (MPNN closer)",
 "text": "36",
 "value": 36
-},
-"nc12.nonper.dE.neg.res": {
-"source": "same: interval entirely below zero",
-"text": "8",
-"value": 8
-},
-"nc12.nonper.dE.pos.res": {
-"source": "same: interval entirely above zero",
-"text": "2",
-"value": 2
 },
 "nc12.p.nonper": {
 "source": "non-periodic protocols of the ten (six at L = 128, two L = 64 controls)",
@@ -12704,35 +12214,15 @@
 "text": "-0.065",
 "value": -0.0646843994035093
 },
-"pc.e.d128.min.hi": {
-"source": "pc.p2.e.d128.s3.hi",
-"text": "-0.054",
-"value": -0.054031437312474055
-},
-"pc.e.d128.min.lo": {
-"source": "pc.p2.e.d128.s3.lo",
-"text": "-0.075",
-"value": -0.07533736149454454
-},
 "pc.e.d128.neg": {
 "source": "same: Delta < 0 (favours GP-FSS)",
 "text": "four",
 "value": 4
 },
-"pc.e.d128.neg.res": {
-"source": "same: interval below zero",
-"text": "two",
-"value": 2
-},
 "pc.e.d128.pos": {
 "source": "same: Delta > 0 (favours the emulator)",
 "text": "5",
 "value": 5
-},
-"pc.e.d128.pos.res": {
-"source": "same: interval above zero",
-"text": "four",
-"value": 4
 },
 "pc.e.d64.n": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): units with a paired m^2 contrast at L = 64",
@@ -12749,40 +12239,15 @@
 "text": "-0.0049",
 "value": -0.004929958868137314
 },
-"pc.e.d64.p2s1.hi": {
-"source": "same, ci95[1]",
-"text": "-0.0001",
-"value": -0.00012946025385367904
-},
-"pc.e.d64.p2s1.lo": {
-"source": "same, ci95[0]",
-"text": "-0.0097",
-"value": -0.009730457482420948
-},
 "pc.e.d64.p2s3": {
 "source": "pc.p2.e.d64.s3 (dataset 3, model seed 3; four decimals: the upper end of seed 1 is -0.0001)",
 "text": "-0.0271",
 "value": -0.027126144273725228
 },
-"pc.e.d64.p2s3.hi": {
-"source": "same, ci95[1]",
-"text": "-0.0222",
-"value": -0.02220475787042191
-},
-"pc.e.d64.p2s3.lo": {
-"source": "same, ci95[0]",
-"text": "-0.0320",
-"value": -0.03204753067702855
-},
 "pc.e.d64.pos": {
 "source": "same: Delta > 0 (favours the emulator)",
 "text": "7",
 "value": 7
-},
-"pc.e.d64.pos.res": {
-"source": "same: interval above zero",
-"text": "five",
-"value": 5
 },
 "pc.e.dU.maxabs": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): max |Delta E_U4| over datasets, model seeds and both sizes",
@@ -12849,160 +12314,80 @@
 "text": "0.014",
 "value": 0.01438369611231783
 },
-"pc.hh.gp.E_U4_L128.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.008",
-"value": 0.007631890024265212
-},
 "pc.hh.gp.E_U4_L64": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.EU4_64.gp, mean over the three datasets",
 "text": "0.006",
 "value": 0.005650641333559994
-},
-"pc.hh.gp.E_U4_L64.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.003",
-"value": 0.0026324082764355807
 },
 "pc.hh.gp.E_m2_L128": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.Em2.gp, mean over the three datasets",
 "text": "0.052",
 "value": 0.05200838527772034
 },
-"pc.hh.gp.E_m2_L128.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.016",
-"value": 0.01626590532091566
-},
 "pc.hh.gp.E_m2_L64": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.Em2_64.gp, mean over the three datasets",
 "text": "0.025",
 "value": 0.02482777907640546
-},
-"pc.hh.gp.E_m2_L64.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.003",
-"value": 0.0030176069160771563
 },
 "pc.hh.s1.E_U4_L128": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.EU4.s1, mean over the three datasets",
 "text": "0.009",
 "value": 0.008545175029648374
 },
-"pc.hh.s1.E_U4_L128.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.004",
-"value": 0.004356412363115556
-},
 "pc.hh.s1.E_U4_L64": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.EU4_64.s1, mean over the three datasets",
 "text": "0.004",
 "value": 0.0039340298556748724
-},
-"pc.hh.s1.E_U4_L64.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.002",
-"value": 0.0018525763387838325
 },
 "pc.hh.s1.E_m2_L128": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.Em2.s1, mean over the three datasets",
 "text": "0.024",
 "value": 0.023624155329276492
 },
-"pc.hh.s1.E_m2_L128.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.012",
-"value": 0.012450273530042374
-},
 "pc.hh.s1.E_m2_L64": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.Em2_64.s1, mean over the three datasets",
 "text": "0.016",
 "value": 0.015927731562448758
-},
-"pc.hh.s1.E_m2_L64.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.008",
-"value": 0.0079480176606311
 },
 "pc.hh.s2.E_U4_L128": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.EU4.s2, mean over the three datasets",
 "text": "0.008",
 "value": 0.00752148657448579
 },
-"pc.hh.s2.E_U4_L128.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.000",
-"value": 0.0004603508842963526
-},
 "pc.hh.s2.E_U4_L64": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.EU4_64.s2, mean over the three datasets",
 "text": "0.004",
 "value": 0.003850538339896934
-},
-"pc.hh.s2.E_U4_L64.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.000",
-"value": 0.00032546611112966293
 },
 "pc.hh.s2.E_m2_L128": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.Em2.s2, mean over the three datasets",
 "text": "0.028",
 "value": 0.02792849525107437
 },
-"pc.hh.s2.E_m2_L128.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.007",
-"value": 0.007435190284494956
-},
 "pc.hh.s2.E_m2_L64": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.Em2_64.s2, mean over the three datasets",
 "text": "0.015",
 "value": 0.015239711508697592
-},
-"pc.hh.s2.E_m2_L64.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.003",
-"value": 0.003418435682279189
 },
 "pc.hh.s3.E_U4_L128": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.EU4.s3, mean over the three datasets",
 "text": "0.010",
 "value": 0.010159560952128624
 },
-"pc.hh.s3.E_U4_L128.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.010",
-"value": 0.009737270663422871
-},
 "pc.hh.s3.E_U4_L64": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.EU4_64.s3, mean over the three datasets",
 "text": "0.005",
 "value": 0.0054539916776823695
-},
-"pc.hh.s3.E_U4_L64.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.004",
-"value": 0.00410757058213826
 },
 "pc.hh.s3.E_m2_L128": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.Em2.s3, mean over the three datasets",
 "text": "0.034",
 "value": 0.03364026172606261
 },
-"pc.hh.s3.E_m2_L128.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.032",
-"value": 0.032109182613475555
-},
 "pc.hh.s3.E_m2_L64": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): e.Em2_64.s3, mean over the three datasets",
 "text": "0.018",
 "value": 0.018477345170034003
-},
-"pc.hh.s3.E_m2_L64.sd": {
-"source": "same, SD over datasets (ddof = 1)",
-"text": "0.016",
-"value": 0.015620636958375804
 },
 "pc.p.Em2.emu.max": {
 "source": "same, max",
@@ -13043,21 +12428,6 @@
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): relaxation model predicted / reference loop area; min",
 "text": "31",
 "value": 30.72322528328709
-},
-"pc.p.r.belowres": {
-"source": "same: 95% interval below zero",
-"text": "8",
-"value": 8
-},
-"pc.p.r.max": {
-"source": "same, max",
-"text": "-0.004",
-"value": -0.004294110421751096
-},
-"pc.p.r.min": {
-"source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): r of the emulator units; min",
-"text": "-0.080",
-"value": -0.08031695856126564
 },
 "pc.p.r.n": {
 "source": "n4.* (dataset 1), pc.p1.* (dataset 2), pc.p2.* (dataset 3): emulator units (three datasets x three model seeds)",
@@ -13108,16 +12478,6 @@
 "source": "studies/potts_c12/OUT_p2_proto/score.json cycles.methods.emu_s3.rel_A_m(_ci95)",
 "text": "-0.004",
 "value": -0.004294110421751096
-},
-"pc.p2.p.r.emu3.hi": {
-"source": "studies/potts_c12/OUT_p2_proto/score.json cycles.methods.emu_s3.rel_A_m(_ci95)",
-"text": "0.018",
-"value": 0.017881149386254493
-},
-"pc.p2.p.r.emu3.lo": {
-"source": "studies/potts_c12/OUT_p2_proto/score.json cycles.methods.emu_s3.rel_A_m(_ci95)",
-"text": "-0.026",
-"value": -0.026469370229756685
 },
 "phi6.fit.rms.max": {
 "source": "same (max)",
@@ -13229,90 +12589,30 @@
 "text": "1.63",
 "value": 1.6288317643344155
 },
-"pw.Dv3.p1600.m2r.hi": {
-"source": "same, ci95[1]",
-"text": "1.67",
-"value": 1.666171199472775
-},
-"pw.Dv3.p1600.m2r.lo": {
-"source": "same, ci95[0]",
-"text": "1.59",
-"value": 1.5914923291960559
-},
 "pw.Dv3.p1600.r": {
 "source": "studies/prior_work_v3/OUT/dxi/score_families_v3.json: P.1600.models.D-v3_L128.r.point",
 "text": "+0.65",
 "value": 0.6512004869532237
-},
-"pw.Dv3.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.69",
-"value": 0.6887873933177088
-},
-"pw.Dv3.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.61",
-"value": 0.6136135805887387
 },
 "pw.Dv3.p200.m2r": {
 "source": "studies/prior_work_v3/OUT/dxi/score_families_v3.json: P.200.models.D-v3_L128.m2_ratio.point",
 "text": "3.09",
 "value": 3.0852904020504193
 },
-"pw.Dv3.p200.m2r.hi": {
-"source": "same, ci95[1]",
-"text": "3.18",
-"value": 3.1841025631257294
-},
-"pw.Dv3.p200.m2r.lo": {
-"source": "same, ci95[0]",
-"text": "2.99",
-"value": 2.986478240975109
-},
 "pw.Dv3.p200.r": {
 "source": "studies/prior_work_v3/OUT/dxi/score_families_v3.json: P.200.models.D-v3_L128.r.point",
 "text": "+1.76",
 "value": 1.7559329337854113
-},
-"pw.Dv3.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "+1.84",
-"value": 1.84380181968191
-},
-"pw.Dv3.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "+1.67",
-"value": 1.6680640478889126
 },
 "pw.Dv3.p400.m2r": {
 "source": "studies/prior_work_v3/OUT/dxi/score_families_v3.json: P.400.models.D-v3_L128.m2_ratio.point",
 "text": "2.30",
 "value": 2.3024299351482007
 },
-"pw.Dv3.p400.m2r.hi": {
-"source": "same, ci95[1]",
-"text": "2.37",
-"value": 2.3658433790090623
-},
-"pw.Dv3.p400.m2r.lo": {
-"source": "same, ci95[0]",
-"text": "2.24",
-"value": 2.239016491287339
-},
 "pw.Dv3.p400.r": {
 "source": "studies/prior_work_v3/OUT/dxi/score_families_v3.json: P.400.models.D-v3_L128.r.point",
 "text": "+1.19",
 "value": 1.1880118517757192
-},
-"pw.Dv3.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+1.25",
-"value": 1.2497205754348335
-},
-"pw.Dv3.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "+1.13",
-"value": 1.126303128116605
 },
 "pw.Dv3.veq": {
 "source": "studies/prior_work_v3/OUT/gate/D_s2.dpmv3_32.gate.json V_eq (rollout-validation score, DPM-Solver-v3 NFE 32)",
@@ -13348,36 +12648,6 @@
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: window-mean m^2 of the networks, min",
 "text": "0.64",
 "value": 0.6411626915009339
-},
-"pw.G.r.p1600.max": {
-"source": "same, max",
-"text": "-0.81",
-"value": -0.8146036604116049
-},
-"pw.G.r.p1600.min": {
-"source": "same, P = 1600, min",
-"text": "-0.83",
-"value": -0.8276701548569878
-},
-"pw.G.r.p200.max": {
-"source": "same, max",
-"text": "+1.76",
-"value": 1.755204031680468
-},
-"pw.G.r.p200.min": {
-"source": "studies/prior_work/OUT_dxi_A/score_families.json: r of the networks, P = 200, min",
-"text": "+1.66",
-"value": 1.6597135859703922
-},
-"pw.G.r.p400.max": {
-"source": "same, max",
-"text": "+0.30",
-"value": 0.29569869426738093
-},
-"pw.G.r.p400.min": {
-"source": "same, P = 400, min",
-"text": "+0.25",
-"value": 0.24562191011706003
 },
 "pw.base.G.nE": {
 "source": "same, networks, phase-curve error contrasts",
@@ -13439,16 +12709,6 @@
 "text": "-0.038",
 "value": -0.03787481348619781
 },
-"pw.e1.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.004",
-"value": -0.004067244139369652
-},
-"pw.e1.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.072",
-"value": -0.07168238283302597
-},
 "pw.emu.E.max": {
 "source": "same, max",
 "text": "0.090",
@@ -13474,30 +12734,15 @@
 "text": "-0.102",
 "value": -0.1023595689228853
 },
-"pw.emu.p1600.r.sd": {
-"source": "same, SD (ddof 1)",
-"text": "0.006",
-"value": 0.006328855165566163
-},
 "pw.emu.p200.r.m": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: r of the emulator seeds, steady-state units, mean",
 "text": "-0.049",
 "value": -0.04891624073508166
 },
-"pw.emu.p200.r.sd": {
-"source": "same, SD (ddof 1)",
-"text": "0.030",
-"value": 0.030146774634630433
-},
 "pw.emu.p400.r.m": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: r of the emulator seeds, steady-state units, mean",
 "text": "-0.088",
 "value": -0.08767559840628596
-},
-"pw.emu.p400.r.sd": {
-"source": "same, SD (ddof 1)",
-"text": "0.012",
-"value": 0.011813751564898735
 },
 "pw.gate.D.l24m2.max": {
 "source": "same, max",
@@ -13548,11 +12793,6 @@
 "source": "studies/prior_work/OUT/SELECTION.json: val_nll_gap of all network candidates, min",
 "text": "0.0347",
 "value": 0.03468968967596686
-},
-"pw.gate.G.gapse.max": {
-"source": "same, max paired SE",
-"text": "0.0002",
-"value": 0.00015662422933076267
 },
 "pw.gate.G.l24m2.max": {
 "source": "same, max",
@@ -13669,45 +12909,15 @@
 "text": "-0.828",
 "value": -0.8276701548569878
 },
-"pw.k5.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.824",
-"value": -0.8240104329158959
-},
-"pw.k5.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.831",
-"value": -0.8313298767980797
-},
 "pw.k5.p200.r": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: P.200.models.G-k5_L128.r.point",
 "text": "+1.727",
 "value": 1.727363598509191
 },
-"pw.k5.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "+1.799",
-"value": 1.799294398477096
-},
-"pw.k5.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "+1.655",
-"value": 1.6554327985412862
-},
 "pw.k5.p400.r": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: P.400.models.G-k5_L128.r.point",
 "text": "+0.277",
 "value": 0.27745203295347354
-},
-"pw.k5.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.306",
-"value": 0.30562910143872557
-},
-"pw.k5.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.249",
-"value": 0.24927496446822153
 },
 "pw.p200.l8.m2w": {
 "source": "score.json P.200.small.8.m2w (microscopic L = 8 run of the same drive)",
@@ -13724,100 +12934,30 @@
 "text": "-0.816",
 "value": -0.8159960820840255
 },
-"pw.u.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.811",
-"value": -0.8113374116379451
-},
-"pw.u.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.821",
-"value": -0.8206547525301059
-},
 "pw.u.p200.r": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: P.200.models.G-ce_L128.r.point",
 "text": "+1.755",
 "value": 1.755204031680468
-},
-"pw.u.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "+1.824",
-"value": 1.8235186420876075
-},
-"pw.u.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "+1.687",
-"value": 1.6868894212733285
 },
 "pw.u.p400.r": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: P.400.models.G-ce_L128.r.point",
 "text": "+0.296",
 "value": 0.29569869426738093
 },
-"pw.u.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.323",
-"value": 0.32347534035160164
-},
-"pw.u.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.268",
-"value": 0.26792204818316023
-},
 "pw.w.p1600.r": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: P.1600.models.G-wbce_L128.r.point",
 "text": "-0.815",
 "value": -0.8146036604116049
-},
-"pw.w.p1600.r.hi": {
-"source": "same, ci95[1]",
-"text": "-0.809",
-"value": -0.8090873472546207
-},
-"pw.w.p1600.r.lo": {
-"source": "same, ci95[0]",
-"text": "-0.820",
-"value": -0.8201199735685891
 },
 "pw.w.p200.r": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: P.200.models.G-wbce_L128.r.point",
 "text": "+1.660",
 "value": 1.6597135859703922
 },
-"pw.w.p200.r.hi": {
-"source": "same, ci95[1]",
-"text": "+1.727",
-"value": 1.7268369284369305
-},
-"pw.w.p200.r.lo": {
-"source": "same, ci95[0]",
-"text": "+1.593",
-"value": 1.592590243503854
-},
 "pw.w.p400.r": {
 "source": "studies/prior_work/OUT_dxi_A/score_families.json: P.400.models.G-wbce_L128.r.point",
 "text": "+0.246",
 "value": 0.24562191011706003
-},
-"pw.w.p400.r.hi": {
-"source": "same, ci95[1]",
-"text": "+0.276",
-"value": 0.2757475864797819
-},
-"pw.w.p400.r.lo": {
-"source": "same, ci95[0]",
-"text": "+0.215",
-"value": 0.21549623375433813
-},
-"refh.chi2": {
-"source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains): pooled chi^2 of the window-mean m^2 about the weighted set means (chain standard errors)",
-"text": "91.0",
-"value": 90.98949131483543
-},
-"refh.dof": {
-"source": "same: degrees of freedom (runs - sets)",
-"text": "89",
-"value": 89
 },
 "refh.ngroups": {
 "source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains): sets (period 200-6400 x L = 64, 128, 256; same cycles, cycle window, burn-in, chains)",
@@ -13828,11 +12968,6 @@
 "source": "studies/*/OUT*/truth/truth_P*_L*.npz (run list in ref_homogeneity.py RUNS; NN, T = 2.27 + 0.25 sin, 1,320 chains): reference runs in sets of the same design",
 "text": "104",
 "value": 104
-},
-"refh.p": {
-"source": "same: chi-square survival probability",
-"text": "0.42",
-"value": 0.421551820523705
 },
 "rfm.a.absr.m": {
 "source": "studies/rf_match_j2/SUMMARY.json rows (stage p200) = OUT_<arm><k>/i9/rf_post.json: |r_new| over steady-state units, mean",
@@ -13903,11 +13038,6 @@
 "source": "same D_nll_min_emu: number negative (new lower)",
 "text": "9",
 "value": 9
-},
-"rfm.a.dnllmin.emu.sd": {
-"source": "same, SD (ddof 1)",
-"text": "0.6",
-"value": 0.6081655015654237
 },
 "rfm.a.dremu.above": {
 "source": "same D_r_emu: number with the 95 % interval above zero",
@@ -14148,11 +13278,6 @@
 "source": "same D_nll_min_emu: number negative (new lower)",
 "text": "8",
 "value": 8
-},
-"rfm.ap.dnllmin.emu.sd": {
-"source": "same, SD (ddof 1)",
-"text": "0.9",
-"value": 0.9334778080483936
 },
 "rfm.ap.dremu.above": {
 "source": "same D_r_emu: number with the 95 % interval above zero",
@@ -14528,11 +13653,6 @@
 "source": "same D_nll_min_emu: number negative (new lower)",
 "text": "3",
 "value": 3
-},
-"rfm.b.dnllmin.emu.sd": {
-"source": "same, SD (ddof 1)",
-"text": "1.2",
-"value": 1.153589081441371
 },
 "rfm.b.dremu.above": {
 "source": "same D_r_emu: number with the 95 % interval above zero",
@@ -15079,11 +14199,6 @@
 "text": "+0.61",
 "value": 0.607038826178134
 },
-"sgl.p1600.dr.below": {
-"source": "same: intervals below zero",
-"text": "3",
-"value": 3
-},
 "sgl.p1600.dr.max": {
 "source": "same, max",
 "text": "-0.061",
@@ -15109,40 +14224,15 @@
 "text": "-0.094",
 "value": -0.0936720647528317
 },
-"sgl.p1600.emu.r.sd": {
-"source": "same, SD (ddof 1)",
-"text": "0.016",
-"value": 0.01577190301395729
-},
 "sgl.p1600.m2r": {
 "source": "studies/sgle_baseline/MAIN_OUT/score.json primary.P.1600.units.sgle_A3_L128.raw.m2_ratio",
 "text": "1.65",
 "value": 1.6520360901470699
 },
-"sgl.p1600.m2r.hi": {
-"source": "same, upper end",
-"text": "1.71",
-"value": 1.7102003322479657
-},
-"sgl.p1600.m2r.lo": {
-"source": "same, 95 % interval, lower end",
-"text": "1.59",
-"value": 1.593871848046174
-},
 "sgl.p1600.r": {
 "source": "studies/sgle_baseline/MAIN_OUT/score.json primary.P.1600.units.sgle_A3_L128.raw.r",
 "text": "+0.016",
 "value": 0.015757967347842294
-},
-"sgl.p1600.r.hi": {
-"source": "same, upper end",
-"text": "+0.050",
-"value": 0.04974650235082397
-},
-"sgl.p1600.r.lo": {
-"source": "same, 95 % interval, lower end",
-"text": "-0.018",
-"value": -0.018230567655139383
 },
 "sgl.p200.E": {
 "source": "studies/sgle_baseline/MAIN_OUT/score.json primary.P.200.units.sgle_A3_L128.raw.E_m2",
@@ -15169,11 +14259,6 @@
 "text": "-0.054",
 "value": -0.054221859664534744
 },
-"sgl.p200.emu.r.sd": {
-"source": "same, SD (ddof 1)",
-"text": "0.028",
-"value": 0.027895391075898526
-},
 "sgl.p200.init.minus.m": {
 "source": "same: window-mean m of the chains started minus",
 "text": "-0.47",
@@ -15194,16 +14279,6 @@
 "text": "+5.94",
 "value": 5.937082500866046
 },
-"sgl.p200.r.hi": {
-"source": "same, upper end",
-"text": "+6.15",
-"value": 6.145905897067051
-},
-"sgl.p200.r.lo": {
-"source": "same, 95 % interval, lower end",
-"text": "+5.73",
-"value": 5.728259104665041
-},
 "sgl.p400.E": {
 "source": "studies/sgle_baseline/MAIN_OUT/score.json primary.P.400.units.sgle_A3_L128.raw.E_m2",
 "text": "1.52",
@@ -15219,11 +14294,6 @@
 "text": "-0.076",
 "value": -0.07559302220520736
 },
-"sgl.p400.emu.r.sd": {
-"source": "same, SD (ddof 1)",
-"text": "0.014",
-"value": 0.014001133008646416
-},
 "sgl.p400.m2r": {
 "source": "studies/sgle_baseline/MAIN_OUT/score.json primary.P.400.units.sgle_A3_L128.raw.m2_ratio",
 "text": "4.52",
@@ -15233,16 +14303,6 @@
 "source": "studies/sgle_baseline/MAIN_OUT/score.json primary.P.400.units.sgle_A3_L128.raw.r",
 "text": "+1.44",
 "value": 1.4405732674767044
-},
-"sgl.p400.r.hi": {
-"source": "same, upper end",
-"text": "+1.52",
-"value": 1.522238051308706
-},
-"sgl.p400.r.lo": {
-"source": "same, 95 % interval, lower end",
-"text": "+1.36",
-"value": 1.358908483644703
 },
 "sgl.sel.em2.max": {
 "source": "same, max",
@@ -15379,11 +14439,6 @@
 "text": "12.726",
 "value": 12.725895380607948
 },
-"sr.units.j0.clo.min": {
-"source": "claim_scope cs.rep.j0.s*.c.lo, min over scored model seeds",
-"text": "12.45",
-"value": 12.452940191090764
-},
 "sr.units.j1.c.max": {
 "source": "claim_scope cs.rep.j1.s*.c, max over scored model seeds",
 "text": "12.753",
@@ -15393,11 +14448,6 @@
 "source": "claim_scope cs.rep.j1.s*.c, min over scored model seeds",
 "text": "12.685",
 "value": 12.685461797819974
-},
-"sr.units.j1.clo.min": {
-"source": "claim_scope cs.rep.j1.s*.c.lo, min over scored model seeds",
-"text": "12.38",
-"value": 12.37505232862705
 },
 "sr.units.j2.c.max": {
 "source": "claim_scope cs.rep.j2.s*.c, max over scored model seeds",
@@ -15409,11 +14459,6 @@
 "text": "12.700",
 "value": 12.700100414836887
 },
-"sr.units.j2.clo.min": {
-"source": "claim_scope cs.rep.j2.s*.c.lo, min over scored model seeds",
-"text": "12.41",
-"value": 12.409759443056108
-},
 "sr.units.nn0.c.max": {
 "source": "claim_scope cs.rep.nn0.s*.c, max over scored model seeds",
 "text": "12.573",
@@ -15423,11 +14468,6 @@
 "source": "claim_scope cs.rep.nn0.s*.c, min over scored model seeds",
 "text": "12.520",
 "value": 12.520393934917253
-},
-"sr.units.nn0.clo.min": {
-"source": "claim_scope cs.rep.nn0.s*.c.lo, min over scored model seeds",
-"text": "12.09",
-"value": 12.086395360246934
 },
 "sr.units.nn2.c.max": {
 "source": "claim_scope cs.rep.nn2.s*.c, max over scored model seeds",
@@ -15439,11 +14479,6 @@
 "text": "12.467",
 "value": 12.466556584484668
 },
-"sr.units.nn2.clo.min": {
-"source": "claim_scope cs.rep.nn2.s*.c.lo, min over scored model seeds",
-"text": "12.05",
-"value": 12.046081846492608
-},
 "sr.units.potts.c.max": {
 "source": "claim_scope cs.rep.potts.s*.c, max over scored model seeds",
 "text": "18.093",
@@ -15453,11 +14488,6 @@
 "source": "claim_scope cs.rep.potts.s*.c, min over scored model seeds",
 "text": "18.052",
 "value": 18.052403864766244
-},
-"sr.units.potts.clo.min": {
-"source": "claim_scope cs.rep.potts.s*.c.lo, min over scored model seeds",
-"text": "17.76",
-"value": 17.755931292493898
 },
 "sr.units.potts1.c.max": {
 "source": "claim_scope cs.rep.potts1.s*.c, max over scored model seeds",
@@ -15469,11 +14499,6 @@
 "text": "18.061",
 "value": 18.06125670423774
 },
-"sr.units.potts1.clo.min": {
-"source": "claim_scope cs.rep.potts1.s*.c.lo, min over scored model seeds",
-"text": "17.76",
-"value": 17.755642701301763
-},
 "sr.units.potts2.c.max": {
 "source": "claim_scope cs.rep.potts2.s*.c, max over scored model seeds",
 "text": "18.341",
@@ -15483,11 +14508,6 @@
 "source": "claim_scope cs.rep.potts2.s*.c, min over scored model seeds",
 "text": "18.277",
 "value": 18.276850859712987
-},
-"sr.units.potts2.clo.min": {
-"source": "claim_scope cs.rep.potts2.s*.c.lo, min over scored model seeds",
-"text": "17.96",
-"value": 17.95718249092944
 },
 "sr.units.pottsall.c.max": {
 "source": "same, max",
@@ -15499,25 +14519,10 @@
 "text": "18.05",
 "value": 18.052403864766244
 },
-"sr.units.pottsall.clo.min": {
-"source": "claim_scope cs.rep.potts{,1,2}.s*.c.lo, min over the nine Potts units",
-"text": "17.76",
-"value": 17.755642701301763
-},
 "sto.c.absmax": {
 "source": "studies/stage_order/OUT/max |seed-mean contrast| over periods, orders and the two metrics",
 "text": "0.020",
 "value": 0.01978425262525274
-},
-"sto.g.hi.max": {
-"source": "studies/stage_order/OUT/largest upper end of the gap-ratio intervals (E_m2_phase) over P and order",
-"text": "+0.03",
-"value": 0.02782330818229405
-},
-"sto.g.lo.min": {
-"source": "studies/stage_order/OUT/smallest lower end of the gap-ratio intervals (E_m2_phase) over P and order",
-"text": "-0.02",
-"value": -0.01739972288815107
 },
 "sto.nfinite": {
 "source": "studies/stage_order/OUT/finite-window units of the reordered models (nunits - nsteady)",
@@ -15559,60 +14564,20 @@
 "text": "-0.0001",
 "value": -0.00010557688176004998
 },
-"sto.nll.o1243.total.hi": {
-"source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1243_minus_A.total ci95 hi",
-"text": "+0.0004",
-"value": 0.00036734312079625235
-},
-"sto.nll.o1243.total.lo": {
-"source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1243_minus_A.total ci95 lo (t, df 2)",
-"text": "-0.0006",
-"value": -0.0005784968843163523
-},
 "sto.nll.o1423.rank2": {
 "source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1423_minus_A.rank[1] (seed mean)",
 "text": "+0.0070",
 "value": 0.0069997604906185396
-},
-"sto.nll.o1423.rank2.hi": {
-"source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1423_minus_A.rank[1] ci95 hi",
-"text": "+0.0073",
-"value": 0.007269712018205292
-},
-"sto.nll.o1423.rank2.lo": {
-"source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1423_minus_A.rank[1] ci95 lo",
-"text": "+0.0067",
-"value": 0.0067298089630317874
 },
 "sto.nll.o1423.rank3": {
 "source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1423_minus_A.rank[2] (seed mean)",
 "text": "-0.0072",
 "value": -0.007154470590461694
 },
-"sto.nll.o1423.rank3.hi": {
-"source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1423_minus_A.rank[2] ci95 hi",
-"text": "-0.0068",
-"value": -0.006761256234795759
-},
-"sto.nll.o1423.rank3.lo": {
-"source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1423_minus_A.rank[2] ci95 lo",
-"text": "-0.0075",
-"value": -0.007547684946127629
-},
 "sto.nll.o1423.total": {
 "source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1423_minus_A.total (seed mean)",
 "text": "-0.0001",
 "value": -0.00014437219344391275
-},
-"sto.nll.o1423.total.hi": {
-"source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1423_minus_A.total ci95 hi",
-"text": "+0.0012",
-"value": 0.0011776265695448915
-},
-"sto.nll.o1423.total.lo": {
-"source": "studies/stage_order/OUT/nll_rank.json contrasts.AR4-RF5-o1423_minus_A.total ci95 lo (t, df 2)",
-"text": "-0.0015",
-"value": -0.0014663709564327171
 },
 "sto.norder": {
 "source": "studies/stage_order/OUT/order types: orbits of the 24 orders under translations by one coarse site and transposition (computed)",
@@ -16009,26 +14974,6 @@
 "text": "2.2",
 "value": 2.194445118340621
 },
-"sx.dz.main.int.hi": {
-"source": "same, upper",
-"text": "0.029",
-"value": 0.02928277239184427
-},
-"sx.dz.main.int.lo": {
-"source": "studies/dynamics_z/results_main.json D_I5H1.E1.dz_mean.ci_conditional_on_seeds, lower",
-"text": "-0.045",
-"value": -0.04546660939737779
-},
-"sx.dz.main.q.hi": {
-"source": "same, upper",
-"text": "0.074",
-"value": 0.07404046591300414
-},
-"sx.dz.main.q.lo": {
-"source": "studies/dynamics_z/results_main.json D_I5H1.E2.L128_16-256.dz_mean.ci_conditional_on_seeds, lower",
-"text": "-0.019",
-"value": -0.019159834843220456
-},
 "sx.dz.ref.zint": {
 "source": "studies/dynamics_z/results_main.json E1.z_eff.truth.point (reference z_int)",
 "text": "2.19",
@@ -16094,11 +15039,6 @@
 "text": "+0.058",
 "value": 0.05763674278513285
 },
-"sx.hh.U4.L128.sd": {
-"source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json ... E_U4_L128.sd",
-"text": "0.014",
-"value": 0.014058375066865967
-},
 "sx.hh.common.emu.max": {
 "source": "same, max",
 "text": "0.10",
@@ -16114,180 +15054,90 @@
 "text": "0.010",
 "value": 0.009696854976937175
 },
-"sx.hh.emu_s1.E_U4_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.009",
-"value": 0.008748755248700295
-},
 "sx.hh.emu_s1.E_U4_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s1.E_U4_L64.mean (over contracts)",
 "text": "0.005",
 "value": 0.0052906103276958065
-},
-"sx.hh.emu_s1.E_U4_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.004",
-"value": 0.004458418252902466
 },
 "sx.hh.emu_s1.E_m2_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s1.E_m2_L128.mean (over contracts)",
 "text": "0.035",
 "value": 0.035133480094373226
 },
-"sx.hh.emu_s1.E_m2_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.032",
-"value": 0.03151384371343639
-},
 "sx.hh.emu_s1.E_m2_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s1.E_m2_L64.mean (over contracts)",
 "text": "0.021",
 "value": 0.020756307368477184
-},
-"sx.hh.emu_s1.E_m2_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.017",
-"value": 0.01691915069727842
 },
 "sx.hh.emu_s1.Eq_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.emu_s1.Eq_L128.mean (over contracts)",
 "text": "0.117",
 "value": 0.1165159543355306
 },
-"sx.hh.emu_s1.Eq_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.051",
-"value": 0.05076760176131813
-},
 "sx.hh.emu_s1.Eq_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.emu_s1.Eq_L64.mean (over contracts)",
 "text": "0.068",
 "value": 0.06777464225888252
-},
-"sx.hh.emu_s1.Eq_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.029",
-"value": 0.02864666843565127
 },
 "sx.hh.emu_s2.E_U4_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s2.E_U4_L128.mean (over contracts)",
 "text": "0.011",
 "value": 0.010673403119047483
 },
-"sx.hh.emu_s2.E_U4_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.004",
-"value": 0.004278865719952976
-},
 "sx.hh.emu_s2.E_U4_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s2.E_U4_L64.mean (over contracts)",
 "text": "0.006",
 "value": 0.00642135910068949
-},
-"sx.hh.emu_s2.E_U4_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.002",
-"value": 0.002172331764357701
 },
 "sx.hh.emu_s2.E_m2_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s2.E_m2_L128.mean (over contracts)",
 "text": "0.034",
 "value": 0.03380244877189398
 },
-"sx.hh.emu_s2.E_m2_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.020",
-"value": 0.02026120924149959
-},
 "sx.hh.emu_s2.E_m2_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s2.E_m2_L64.mean (over contracts)",
 "text": "0.019",
 "value": 0.019085705435524385
-},
-"sx.hh.emu_s2.E_m2_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.011",
-"value": 0.01050804758390979
 },
 "sx.hh.emu_s2.Eq_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.emu_s2.Eq_L128.mean (over contracts)",
 "text": "0.085",
 "value": 0.08477383976181348
 },
-"sx.hh.emu_s2.Eq_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.055",
-"value": 0.05471330077143717
-},
 "sx.hh.emu_s2.Eq_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.emu_s2.Eq_L64.mean (over contracts)",
 "text": "0.088",
 "value": 0.08800535773237546
-},
-"sx.hh.emu_s2.Eq_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.028",
-"value": 0.028119203837124733
 },
 "sx.hh.emu_s3.E_U4_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s3.E_U4_L128.mean (over contracts)",
 "text": "0.008",
 "value": 0.008444760693237185
 },
-"sx.hh.emu_s3.E_U4_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.009",
-"value": 0.009150636288270038
-},
 "sx.hh.emu_s3.E_U4_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s3.E_U4_L64.mean (over contracts)",
 "text": "0.005",
 "value": 0.004776669316925108
-},
-"sx.hh.emu_s3.E_U4_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.004",
-"value": 0.004190500035170971
 },
 "sx.hh.emu_s3.E_m2_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s3.E_m2_L128.mean (over contracts)",
 "text": "0.029",
 "value": 0.028527487069368362
 },
-"sx.hh.emu_s3.E_m2_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.030",
-"value": 0.030105237653665982
-},
 "sx.hh.emu_s3.E_m2_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.emu_s3.E_m2_L64.mean (over contracts)",
 "text": "0.017",
 "value": 0.01716593870272239
-},
-"sx.hh.emu_s3.E_m2_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.015",
-"value": 0.015329185290952695
 },
 "sx.hh.emu_s3.Eq_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.emu_s3.Eq_L128.mean (over contracts)",
 "text": "0.128",
 "value": 0.12817094226678213
 },
-"sx.hh.emu_s3.Eq_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.036",
-"value": 0.036420402331256416
-},
 "sx.hh.emu_s3.Eq_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.emu_s3.Eq_L64.mean (over contracts)",
 "text": "0.061",
 "value": 0.06089557955662409
-},
-"sx.hh.emu_s3.Eq_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.009",
-"value": 0.009034416827231698
 },
 "sx.hh.full.U4.max": {
 "source": "same, max",
@@ -16304,180 +15154,90 @@
 "text": "0.019",
 "value": 0.01890111946682634
 },
-"sx.hh.gpfss.E_U4_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.015",
-"value": 0.014517339061336341
-},
 "sx.hh.gpfss.E_U4_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.gpfss.E_U4_L64.mean (over contracts)",
 "text": "0.008",
 "value": 0.007738119117547275
-},
-"sx.hh.gpfss.E_U4_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.004",
-"value": 0.004441949427271488
 },
 "sx.hh.gpfss.E_m2_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.gpfss.E_m2_L128.mean (over contracts)",
 "text": "0.055",
 "value": 0.05533080876046664
 },
-"sx.hh.gpfss.E_m2_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.043",
-"value": 0.04255494923812321
-},
 "sx.hh.gpfss.E_m2_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.gpfss.E_m2_L64.mean (over contracts)",
 "text": "0.020",
 "value": 0.019937114955472995
-},
-"sx.hh.gpfss.E_m2_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.014",
-"value": 0.013935020020166953
 },
 "sx.hh.m3.E_U4_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.m3.E_U4_L128.mean (over contracts)",
 "text": "0.283",
 "value": 0.2826871971289317
 },
-"sx.hh.m3.E_U4_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.005",
-"value": 0.0050035011124865605
-},
 "sx.hh.m3.E_U4_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.m3.E_U4_L64.mean (over contracts)",
 "text": "0.215",
 "value": 0.21514948705832163
-},
-"sx.hh.m3.E_U4_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.006",
-"value": 0.00593946749369364
 },
 "sx.hh.m3.E_m2_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.m3.E_m2_L128.mean (over contracts)",
 "text": "11.1",
 "value": 11.10737419128418
 },
-"sx.hh.m3.E_m2_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.1",
-"value": 0.11289305885415396
-},
 "sx.hh.m3.E_m2_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.m3.E_m2_L64.mean (over contracts)",
 "text": "2.63",
 "value": 2.633695125579834
-},
-"sx.hh.m3.E_m2_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.11",
-"value": 0.11014029118886692
 },
 "sx.hh.m3.Eq_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.m3.Eq_L128.mean (over contracts)",
 "text": "0.504",
 "value": 0.5043120284875234
 },
-"sx.hh.m3.Eq_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.015",
-"value": 0.015082734334804802
-},
 "sx.hh.m3.Eq_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.m3.Eq_L64.mean (over contracts)",
 "text": "0.466",
 "value": 0.46634621421496075
-},
-"sx.hh.m3.Eq_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.014",
-"value": 0.013750766447188532
 },
 "sx.hh.m3c4.E_U4_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.m3c4.E_U4_L128.mean (over contracts)",
 "text": "0.224",
 "value": 0.22431718309720358
 },
-"sx.hh.m3c4.E_U4_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.006",
-"value": 0.006151583762709314
-},
 "sx.hh.m3c4.E_U4_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.m3c4.E_U4_L64.mean (over contracts)",
 "text": "0.156",
 "value": 0.15622982879479727
-},
-"sx.hh.m3c4.E_U4_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.006",
-"value": 0.005591922299855184
 },
 "sx.hh.m3c4.E_m2_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.m3c4.E_m2_L128.mean (over contracts)",
 "text": "4.04",
 "value": 4.038233041763306
 },
-"sx.hh.m3c4.E_m2_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.14",
-"value": 0.1351473243999568
-},
 "sx.hh.m3c4.E_m2_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json equilibrium.m3c4.E_m2_L64.mean (over contracts)",
 "text": "1.25",
 "value": 1.2502180337905884
-},
-"sx.hh.m3c4.E_m2_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.07",
-"value": 0.06569571313024643
 },
 "sx.hh.m3c4.Eq_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.m3c4.Eq_L128.mean (over contracts)",
 "text": "0.428",
 "value": 0.42764192819595337
 },
-"sx.hh.m3c4.Eq_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.014",
-"value": 0.013714490012539122
-},
 "sx.hh.m3c4.Eq_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.m3c4.Eq_L64.mean (over contracts)",
 "text": "0.388",
 "value": 0.3882286151250203
-},
-"sx.hh.m3c4.Eq_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.011",
-"value": 0.010776798312254863
 },
 "sx.hh.m4.Eq_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.m4.Eq_L128.mean (over contracts)",
 "text": "0.059",
 "value": 0.05900853928793321
 },
-"sx.hh.m4.Eq_L128.sd": {
-"source": "same, sd over contracts",
-"text": "0.020",
-"value": 0.02021632380291065
-},
 "sx.hh.m4.Eq_L64": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json quench.m4.Eq_L64.mean (over contracts)",
 "text": "0.043",
 "value": 0.04345036515778645
-},
-"sx.hh.m4.Eq_L64.sd": {
-"source": "same, sd over contracts",
-"text": "0.030",
-"value": 0.03003831662586217
 },
 "sx.hh.npos.E_U4_L128": {
 "source": "studies/headtohead/MAIN_OUT/aggregate/aggregate.json replication_contrast.distribution.E_U4_L128: units favouring the emulator by sign",
@@ -16679,16 +15439,6 @@
 "text": "+0.61",
 "value": 0.6127838960066793
 },
-"sx.tp.tdgl.c.hi": {
-"source": "same, interval (upper)",
-"text": "0.64",
-"value": 0.6440687451352729
-},
-"sx.tp.tdgl.c.lo": {
-"source": "same, interval (lower)",
-"text": "0.58",
-"value": 0.5814990468780856
-},
 "sx.tp.tdgl.hyst": {
 "source": "studies/protocol_baseline2/MAIN_OUT/score.json protocols.hyst_L128.summary.tdgl.E_m2.point",
 "text": "3.032",
@@ -16709,20 +15459,10 @@
 "text": "1.659",
 "value": 1.6588548421859741
 },
-"sx.tp.tdgl.r.hi": {
-"source": "same, [1]",
-"text": "-0.63",
-"value": -0.6311839201823201
-},
 "sx.tp.tdgl.r.hystslow": {
 "source": "studies/protocol_baseline2/MAIN_OUT/score.json protocols.hystslow_L128.cycles.methods.tdgl.rel_A_m",
 "text": "-0.87",
 "value": -0.8724379106451065
-},
-"sx.tp.tdgl.r.lo": {
-"source": "studies/protocol_baseline2/MAIN_OUT/score.json protocols.hyst_L128.cycles.methods.tdgl.rel_A_m_ci95[0]",
-"text": "-0.65",
-"value": -0.6542989937564699
 },
 "sx.tp.tdgl.r1000": {
 "source": "studies/protocol_baseline2/MAIN_OUT/score.json protocols.kz_lin_r1000_L128.summary.tdgl.E_m2.point",
@@ -16804,20 +15544,50 @@
 "text": "0.580",
 "value": 0.5795306754743179
 },
+"sxe.j0.cross.r": {
+"source": "studies/protocol_j2/I9_OUT_s0: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: cross extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+1.798",
+"value": 1.7979136286531006
+},
+"sxe.j0.fss.r": {
+"source": "studies/protocol_j2/I9_OUT_s0: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: fss extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+12.81",
+"value": 12.813776734418335
+},
 "sxe.j0.sa.r": {
 "source": "studies/protocol_j2/I9_OUT_s0: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
 "text": "-0.575",
 "value": -0.5750180939788345
+},
+"sxe.j0.two.r": {
+"source": "studies/protocol_j2/I9_OUT_s0: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: two extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+11.44",
+"value": 11.44015520812302
 },
 "sxe.j1.chi": {
 "source": "studies/protocol_j2/I9_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
 "text": "0.576",
 "value": 0.5764008904604092
 },
+"sxe.j1.cross.r": {
+"source": "studies/protocol_j2/I9_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: cross extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+1.794",
+"value": 1.794287443007084
+},
+"sxe.j1.fss.r": {
+"source": "studies/protocol_j2/I9_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: fss extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+12.80",
+"value": 12.795873637482588
+},
 "sxe.j1.sa.r": {
 "source": "studies/protocol_j2/I9_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
 "text": "-0.576",
 "value": -0.5755688841360607
+},
+"sxe.j1.two.r": {
+"source": "studies/protocol_j2/I9_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: two extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+11.42",
+"value": 11.42403236866581
 },
 "sxe.j2.chi": {
 "source": "studies/protocol_j2/I9_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
@@ -16834,10 +15604,25 @@
 "text": "0.576",
 "value": 0.5764008904604092
 },
+"sxe.j2.cross.r": {
+"source": "studies/protocol_j2/I9_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: cross extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+1.788",
+"value": 1.7878378645850383
+},
+"sxe.j2.fss.r": {
+"source": "studies/protocol_j2/I9_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: fss extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+12.76",
+"value": 12.764030968916673
+},
 "sxe.j2.sa.r": {
 "source": "studies/protocol_j2/I9_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
 "text": "-0.577",
 "value": -0.576548526288972
+},
+"sxe.j2.two.r": {
+"source": "studies/protocol_j2/I9_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: two extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+11.40",
+"value": 11.395356087963094
 },
 "sxe.nn.chi.max": {
 "source": "same, max",
@@ -16854,35 +15639,75 @@
 "text": "0.538",
 "value": 0.5375209276723882
 },
-"sxe.nn0.sa.absr": {
-"source": "studies/protocol/MAIN_OUT: |r| of the L^-2 rescaling of the L = 24 run (the smallest of the four extrapolations)",
-"text": "0.56",
-"value": 0.5574064805236936
+"sxe.nn0.cross.r": {
+"source": "studies/protocol/MAIN_OUT: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: cross extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+1.244",
+"value": 1.244350028660115
+},
+"sxe.nn0.fss.r": {
+"source": "studies/protocol/MAIN_OUT: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: fss extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+12.60",
+"value": 12.6030544518929
 },
 "sxe.nn0.sa.r": {
 "source": "studies/protocol/MAIN_OUT: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
 "text": "-0.557",
 "value": -0.5574064805236936
 },
+"sxe.nn0.two.r": {
+"source": "studies/protocol/MAIN_OUT: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: two extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+12.76",
+"value": 12.756721356565993
+},
 "sxe.nn1.chi": {
 "source": "studies/protocol/REP_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
 "text": "0.539",
 "value": 0.5387450762461264
+},
+"sxe.nn1.cross.r": {
+"source": "studies/protocol/REP_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: cross extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+1.223",
+"value": 1.2234327637817404
+},
+"sxe.nn1.fss.r": {
+"source": "studies/protocol/REP_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: fss extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+12.48",
+"value": 12.476274453456083
 },
 "sxe.nn1.sa.r": {
 "source": "studies/protocol/REP_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
 "text": "-0.562",
 "value": -0.5615314368638884
 },
+"sxe.nn1.two.r": {
+"source": "studies/protocol/REP_OUT_s1: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: two extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+12.63",
+"value": 12.6285091878763
+},
 "sxe.nn2.chi": {
 "source": "studies/protocol/REP_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
 "text": "0.540",
 "value": 0.5401347418056941
 },
+"sxe.nn2.cross.r": {
+"source": "studies/protocol/REP_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: cross extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+1.237",
+"value": 1.236617038602939
+},
+"sxe.nn2.fss.r": {
+"source": "studies/protocol/REP_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: fss extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+12.56",
+"value": 12.556184630572508
+},
 "sxe.nn2.sa.r": {
 "source": "studies/protocol/REP_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
 "text": "-0.559",
 "value": -0.5589314526723224
+},
+"sxe.nn2.two.r": {
+"source": "studies/protocol/REP_OUT_s2: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: two extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+12.71",
+"value": 12.70932207030886
 },
 "sxe.potts.chi": {
 "source": "studies/potts/MAIN_OUT_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
@@ -16898,6 +15723,16 @@
 "source": "chi_24 / chi_128 over the three potts datasets, min",
 "text": "0.932",
 "value": 0.9324659854302464
+},
+"sxe.potts.cross.r": {
+"source": "studies/potts/MAIN_OUT_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: cross extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+1.515",
+"value": 1.5154945002498184
+},
+"sxe.potts.fss.r": {
+"source": "studies/potts/MAIN_OUT_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: fss extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+18.13",
+"value": 18.13272078068057
 },
 "sxe.potts.sa.E.max": {
 "source": "same, max",
@@ -16924,35 +15759,60 @@
 "text": "-0.135",
 "value": -0.1348604866171168
 },
-"sxe.potts.sa.r.max": {
-"source": "same, max",
-"text": "-0.130",
-"value": -0.12965689422228732
-},
-"sxe.potts.sa.r.min": {
-"source": "Potts datasets 1-3: r of the L^-2 rescaling of the L = 24 run, min",
-"text": "-0.135",
-"value": -0.1351939603052934
+"sxe.potts.two.r": {
+"source": "studies/potts/MAIN_OUT_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: two extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+28.30",
+"value": 28.303512051816085
 },
 "sxe.potts1.chi": {
 "source": "studies/potts_c12/OUT_p1_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
 "text": "0.933",
 "value": 0.9331161397421238
 },
+"sxe.potts1.cross.r": {
+"source": "studies/potts_c12/OUT_p1_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: cross extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+1.515",
+"value": 1.5145248864296081
+},
+"sxe.potts1.fss.r": {
+"source": "studies/potts_c12/OUT_p1_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: fss extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+18.13",
+"value": 18.125345948223043
+},
 "sxe.potts1.sa.r": {
 "source": "studies/potts_c12/OUT_p1_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
 "text": "-0.135",
 "value": -0.1351939603052934
+},
+"sxe.potts1.two.r": {
+"source": "studies/potts_c12/OUT_p1_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: two extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+28.29",
+"value": 28.292216821290506
 },
 "sxe.potts2.chi": {
 "source": "studies/potts_c12/OUT_p2_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: 24^2 x window-mean m^2 at L = 24 / (128^2 x that of the reference)",
 "text": "0.932",
 "value": 0.9324659854302464
 },
+"sxe.potts2.cross.r": {
+"source": "studies/potts_c12/OUT_p2_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: cross extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+1.561",
+"value": 1.5608194978498284
+},
+"sxe.potts2.fss.r": {
+"source": "studies/potts_c12/OUT_p2_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: fss extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+18.35",
+"value": 18.345107088310467
+},
 "sxe.potts2.sa.r": {
 "source": "studies/potts_c12/OUT_p2_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: sa extrapolation to L = 128, r = loop area / reference - 1",
 "text": "-0.130",
 "value": -0.12965689422228732
+},
+"sxe.potts2.two.r": {
+"source": "studies/potts_c12/OUT_p2_proto: pred/small_hyst_L{8,16,24}.npz against truth/truth_hyst_L128.npz, cycles 8-23: two extrapolation to L = 128, r = loop area / reference - 1",
+"text": "+28.38",
+"value": 28.37981338026476
 },
 "sys.j2.tc": {
 "source": "studies/protocol_j2/make_configs.py TC_J050 (J050 (16,24) Binder crossing) = shared/tc/out_tc/RESULTS.md J050 row; tc_source of cfg_i9_J050_s{0,1,2}.json and cfg_contract_J050.json",
@@ -16968,10 +15828,5 @@
 "source": "100*(sys.j2.tc / sys.j2.tc.lit - 1)",
 "text": "0.07",
 "value": 0.06835092799999387
-},
-"sys.j2.tc.sd": {
-"source": "studies/protocol_j2/make_configs.py TC_ROW sd(16,24) column = RESULTS.md J050 row; statistical SD of the (16,24) crossing only",
-"text": "0.0006",
-"value": 0.00063
 }
 }
