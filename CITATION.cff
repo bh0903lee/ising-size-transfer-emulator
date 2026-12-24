@@ -14,7 +14,7 @@ doi: "10.5281/zenodo.25367419"
 repository-code: "https://github.com/bh0903lee/ising-size-transfer-emulator"
 preferred-citation:
   type: article
-  title: "Predicting the driven response of large spin lattices from local dynamics learned on small ones"
+  title: "Predicting the driven response of large spin lattices from local dynamics learned on small lattices"
   authors:
     - family-names: Lee
       given-names: Byounghwa

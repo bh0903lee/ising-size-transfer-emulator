@@ -6,7 +6,7 @@ Archived on Zenodo: https://doi.org/10.5281/zenodo.25367419 (all versions; resol
 Release v2.0.2: https://doi.org/10.5281/zenodo.25551971; release v2.0.1: https://doi.org/10.5281/zenodo.25473581; release v2.0.0: https://doi.org/10.5281/zenodo.25367420.
 
 Unreleased (branch `main`, after v2.0.2): update for the revised manuscript, now titled *Predicting the driven response
-of large spin lattices from local dynamics learned on small ones*. `results/paper_numbers.json` now holds the 3,166
+of large spin lattices from local dynamics learned on small lattices*. `results/paper_numbers.json` now holds the 3,166
 numbers cited by the revised manuscript, its supplementary material and the Extended Data Tables: 170 added (the four
 small-lattice extrapolations on the ten temperature histories, `numbers/sources/history_extrap.py`; the window-mean
 $m^2$ and loop areas of Table 1, `numbers/sources/focus_main.py`; further per-dataset extrapolation and backbone ranges),
@@ -35,7 +35,7 @@ the paper (file keys `gpfss` unchanged); one check label and two docstrings corr
 Code and processed results for the paper
 
 > Byounghwa Lee and Kyoung-Min Kim, *Predicting the driven response of large spin lattices from local dynamics learned
-> on small ones* (2026).
+> on small lattices* (2026).
 
 The repository holds the code of every study in the supplementary study table (reference Monte Carlo, the emulator and
 the alternative learned backbones, the classical, kernel, prior-work, Ginzburg-Landau and closure baselines, scoring
